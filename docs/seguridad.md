@@ -3,22 +3,22 @@
 
 ## 1. Cuenta y dominio (Cloudflare)
 - [ ] Autenticación de dos factores en la cuenta de Cloudflare (llave de seguridad o app de autenticación)
-- [ ] DNSSEC activado (DNS → Settings)
+- [ ] DNSSEC activado (DNS → Settings) — activado el 3 dic 2026, DS en publicación; marcar al verlo con `dig DS`
 - [ ] Bloqueo de transferencia del dominio y renovación automática (Domain Registration)
 - [ ] Email Routing: `security@` y `contacto@catastroabierto.org` reenvían al buzón del mantenedor (nunca se publica el correo personal)
 
 ## 2. Tráfico (Security)
-- [ ] Bot Fight Mode activado
-- [ ] Bloqueo de bots de IA (scrapers) activado
-- [ ] Free Managed Ruleset activo (viene por defecto)
+- [x] Bot Fight Mode activado (3 dic 2026)
+- [x] Bloqueo de bots de IA de **entrenamiento** (Block) + Bot Preference Sync en `robots.txt`; buscadores y agentes personales permitidos (3 dic 2026)
+- [x] Free Managed Ruleset activo (viene por defecto; «Always active», 3 dic 2026)
 - [ ] Protección DDoS (automática)
 - [ ] Rate limiting (1 regla en plan gratuito): reservada para `/api/*` o formularios cuando existan
 - [ ] Turnstile en todo formulario
 
 ## 3. Cifrado (SSL/TLS)
-- [ ] Modo Full (strict)
-- [ ] Always Use HTTPS
-- [ ] TLS mínimo 1.2; TLS 1.3 activado
+- [x] Modo Full (strict) (3 dic 2026)
+- [x] Always Use HTTPS (3 dic 2026)
+- [x] TLS mínimo 1.2; TLS 1.3 activado (3 dic 2026)
 - [ ] HSTS (activar después de confirmar que todo el sitio carga por HTTPS; empezar con max-age corto)
 
 ## 4. Encabezados del sitio (`apps/web/public/_headers`)
