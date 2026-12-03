@@ -99,15 +99,28 @@ Todo en `dash.cloudflare.com` → seleccionar la cuenta → **catastroabierto.or
 | # | Qué | Clics | Valor |
 | --- | --- | --- | --- |
 | 5.1 | 2FA en la cuenta | Ícono de perfil → **My Profile** → **Authentication** → **Two-Factor Authentication** / Security keys | Activado (llave o app); guardar los códigos de respaldo fuera de la computadora |
-| 5.2 | DNSSEC | **DNS** → **Settings** → **DNSSEC** → **Enable DNSSEC** | Activo (con el Registrar de Cloudflare se publica solo) |
-| 5.3 | SSL/TLS | **SSL/TLS** → **Overview** → **Full (strict)** | Full (strict) |
-| 5.4 | HTTPS obligatorio | **SSL/TLS** → **Edge Certificates** → **Always Use HTTPS** | On |
-| 5.5 | TLS mínimo | misma página → **Minimum TLS Version** | TLS 1.2 · **TLS 1.3**: On |
-| 5.6 | Bot Fight Mode | **Security** → **Settings** (filtro *Bot traffic*) → **Bot fight mode** | On |
-| 5.7 | Bots de IA | misma sección → **Block AI bots** | Bloquear en todas las páginas |
-| 5.8 | WAF gratuito | **Security** → **WAF** → *Managed rules* | Free Managed Ruleset activo (por defecto) |
+| 5.2 | DNSSEC | **DNS** → **Settings** → **DNSSEC** → **Enable DNSSEC** | Activo (con el Registrar de Cloudflare se publica solo) · ⏳ en este proyecto: activado, DS en publicación (3 dic 2026) |
+| 5.3 | SSL/TLS | **SSL/TLS** → **Overview** → **Configure** → **Full (Strict)** → **Save** | Full (strict) · ✅ 3 dic 2026 |
+| 5.4 | HTTPS obligatorio | **SSL/TLS** → **Edge Certificates** → **Always Use HTTPS** | On · ✅ 3 dic 2026 |
+| 5.5 | TLS mínimo | misma página → **Minimum TLS Version** | TLS 1.2 · **TLS 1.3**: On · ✅ 3 dic 2026 |
+| 5.6 | Bot Fight Mode | **Security** → **Settings** (grupo *Bot traffic*) → **Bot fight mode** | On · ✅ 3 dic 2026 (ya venía encendido) |
+| 5.7 | Bots de IA | misma sección → **AI Crawler and Agent access policies** (antes *Block AI bots*) | *Training*: **Block** · *Search* y *Agents*: Allow · **Bot Preference Sync**: On · ✅ 3 dic 2026 |
+| 5.8 | WAF gratuito | **Security** → **Settings** (grupo *Bot traffic*) → **Cloudflare managed ruleset** (antes **Security** → **WAF** → *Managed rules*) | Activo por defecto · ✅ 3 dic 2026 («Always active») |
 | 5.9 | Rate limiting | **Security** → **WAF** → *Rate limiting rules* | Reservada (1 regla gratis) para `/api/*` o formularios |
 | 5.10 | HSTS | **SSL/TLS** → **Edge Certificates** → **HSTS** | ⏳ Solo cuando todo el sitio cargue por HTTPS; empezar con max-age corto |
+
+### Registro de ejecución en el panel (catastroabierto.org)
+Lo que se vio y se pulsó, en orden. Sirve para repetirlo en otro dominio y para saber qué cambió y cuándo.
+
+| Fecha | Paso | Quién | Ruta real de clics (panel de dic 2026) | Qué se vio | Resultado |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-03 | Acceso | Mantenedor | `dash.cloudflare.com` → iniciar sesión (contraseña y 2FA las teclea el mantenedor) → **Domains** → **catastroabierto.org** | Menú lateral: Overview, DNS, Email, SSL/TLS, Security, AI Crawl Control… | Zona abierta (plan Free) |
+| 2026-12-03 | 5.2 DNSSEC | Mantenedor | **DNS** → **Settings** → tarjeta **DNSSEC** | *"DNSSEC is pending while we automatically add the DS record on your domain"* y un botón rojo **Cancel Setup** | Ya estaba activado. **No pulsar Cancel Setup** (lo desactiva). Verificar después con `dig DS catastroabierto.org +short` hasta que aparezca el registro DS |
+| 2026-12-03 | 5.3 SSL/TLS | Mantenedor | **SSL/TLS** → **Overview** → **Configure** → elegir **Full (Strict)** → **Save** | El modo por defecto era **Automatic SSL/TLS** («Currently running: Full»), que no valida el certificado del origen | *Current encryption mode: Full (strict)* |
+| 2026-12-03 | 5.4 y 5.5 | Mantenedor | **SSL/TLS** → **Edge Certificates** → interruptor **Always Use HTTPS** → On · selector **Minimum TLS Version** → **TLS 1.2** | Estado inicial: Always Use HTTPS apagado, TLS mínimo **1.0 (default)**, TLS 1.3 y Opportunistic Encryption ya encendidos, HSTS sin activar | Aplicado (confirmado por el mantenedor). Se comprueba con `curl` cuando el sitio exista (§9 y §11). HSTS sigue sin activar a propósito (5.10) |
+| 2026-12-03 | 5.6 y 5.8 | Mantenedor | **Security** → **Settings** → grupo **Bot traffic** | *Bot fight mode*: **On** (ya venía encendido) · *Cloudflare managed ruleset*: **Always active** · *AI Labyrinth (Beta)*: apagado · *Email Address Obfuscation*: encendido | Sin cambios: ya cumplían la línea base |
+| 2026-12-03 | 5.7 Bots de IA | Mantenedor | **Security** → **Settings** → **Bot traffic** → clic en **AI Crawler and Agent access policies** (o ⚙ 4) → *Training*: **Block** → **Enable Bot Preference Sync**: On → **Save** | El panel separa por categoría: *Search*, *Training*, *Agents* y *Personal Agents* (Claude, OpenAI, Gemini, Meta); todas venían en **Allow**. Opciones de *Training*: Block · Block on pages with ads · Disallow · Allow | Se bloquea solo el **entrenamiento** (Block = corte en el borde; Disallow solo avisa en `robots.txt`). *Search* y *Agents* quedan en Allow: buscadores y asistentes que actúan a nombre de una persona. Verificar `robots.txt` cuando exista el sitio (§11) |
+| 2026-12-03 | AI Labyrinth (Beta) | Mantenedor | **Security** → **Settings** → **Bot traffic** → interruptor **AI Labyrinth** → Off | Se encendió por accidente al buscar «AI» en el filtro de ajustes | Apagado de nuevo. Fuera de la línea base: está en beta e inserta enlaces ocultos en el HTML; se evaluará cuando el sitio sea estable |
 
 **Consola (API de Cloudflare):** crea un token en **My Profile → API Tokens → Create Token** con permisos *Zone Settings: Edit*, *DNS: Edit*, *Bot Management: Edit* y *Email Routing Rules: Edit*, limitado a la zona. Guárdalo solo en una variable de entorno, nunca en el repo.
 ```bash
@@ -202,4 +215,7 @@ Verificar: `curl -sI https://catastroabierto.org | head -5` → `HTTP/2 200` y `
 | `push declined due to email privacy restrictions` | Commit con el correo personal y privacidad activada | Commitear con `ID+usuario@users.noreply.github.com` (§1) |
 | Correo de autor mal formado en un commit | Se usó la salida de un comando que falló al armar el correo | Validar que el ID sea numérico antes de usarlo; reescribir el commit (`--amend --reset-author`) y *force push* **antes** de proteger `main` |
 | No se pudo hacer *force push* después | Regla de `main` sin force push (§3) | Es lo esperado: corregir con un commit nuevo |
+| El panel muestra **Automatic SSL/TLS (recommended)** en lugar de los modos de la guía | Cloudflare activa por defecto el modo automático, que escanea el origen y hoy aplicaba *Full* (sin validar certificado) | **SSL/TLS** → **Overview** → **Configure** → elegir **Full (Strict)** explícitamente → **Save** |
+| Un interruptor cambió solo al usar el buscador de **Security → Settings** | Al filtrar por texto, un clic de más activó *AI Labyrinth* | Revisar la captura de toda la sección antes de salir y revertir lo que no estaba en el plan |
+| DNSSEC aparece «pending» con un botón **Cancel Setup** | Con Cloudflare Registrar el DS se publica solo y tarda en propagarse | Esperar; no cancelar. Verificar con `dig DS dominio +short` |
 | PDF grande no se importa en NotebookLM | Tamaño y estructura interna dañada | Dividir y reparar con `qpdf` + `pypdf` en partes de < 100 págs. |
