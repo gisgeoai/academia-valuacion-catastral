@@ -1,5 +1,5 @@
 # P0 · Extracción validada de las Tablas de valores 2027
-**Fuente:** Decreto 386, Gaceta del Gobierno del Estado de México, 2 dic 2026, Sección Segunda, Tomo CCXXII No. 101 (`sesiones/sesion_1/insumos/dic022.pdf`, 747 págs.) · **Protocolo v0.1 · 3 dic 2026**
+**Fuente:** Decreto 386, Gaceta del Gobierno del Estado de México, 2 dic 2026, Sección Segunda, Tomo CCXXII No. 101 (PDF oficial: https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/gct/2026/dic022.pdf, 747 págs.; no se versiona en el repo) · **Protocolo v0.1 · 3 dic 2026**
 
 ## 1. Lo que contiene el PDF (diagnóstico de la sesión 1)
 
@@ -12,7 +12,7 @@
 
 ## 2. Principio
 
-Las cifras se extraen **solo con Python determinista** (regla 4 del archivo de sesión). NotebookLM **no** genera números para la base: sirve para navegar el decreto, contestar preguntas sobre su texto y como **verificador independiente** por muestreo. La fuente de verdad es siempre la página del PDF.
+Las cifras se extraen **solo con Python determinista** (regla 2 de `CLAUDE.md`). NotebookLM **no** genera números para la base: sirve para navegar el decreto, contestar preguntas sobre su texto y como **verificador independiente** por muestreo. La fuente de verdad es siempre la página del PDF.
 
 ## 3. Protocolo de validación (5 capas)
 
@@ -34,8 +34,8 @@ Las cifras se extraen **solo con Python determinista** (regla 4 del archivo de s
 - `salidas/reporte_validacion.md` con los resultados de V1–V5.
 - `salidas/bitacora_diferencias.csv` con cada discrepancia y cómo se resolvió.
 
-## 5. Bloqueos al 3 dic 2026
+## 5. Estado al 3 dic 2026
 
-- **NotebookLM:** la skill está en WSL (`~/.claude/skills/`), y Claude no puede leer rutas de WSL. Copiarla a `C:\0_ia_projects\project_1\skills\`.
-- **Repo `gisspatial/gisgeoai`:** la app de GitHub de Claude no tiene acceso. Darle acceso a ese repo.
-- **Figma:** conector no instalado.
+- **NotebookLM:** el PDF completo no se importa (tamaño y estructura dañada). Se divide en 10 partes reparadas con `qpdf` + `pypdf`, cortadas al inicio de un municipio (págs. 1–80, 81–154, 155–229, 230–302, 303–376, 377–448, 449–518, 519–615, 616–687, 688–747). La skill de NotebookLM corre solo en Claude Code local.
+- **Límite de consultas:** la versión gratuita de NotebookLM tiene límite diario; la muestra de V5 puede reducirse a 2 registros por municipio o repartirse en varios días.
+- **Primer registro de control:** Cuautitlán, zona 01, COD 004, tipo H, frente 7, fondo 15, área 105, $3,263.00/m² (pág. 3).
