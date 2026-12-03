@@ -25,11 +25,12 @@
 `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `frame-ancestors 'none'` (vía CSP). Más `/.well-known/security.txt`.
 
 ## 5. Repositorio (GitHub)
-- [ ] Secret scanning + push protection
-- [ ] Private vulnerability reporting
-- [ ] Dependabot alerts y security updates
-- [ ] CodeQL (code scanning) para TypeScript y Python
-- [ ] Protección de `main`: PR obligatorio, CI en verde, sin force push
+- [x] Secret scanning + push protection (3 dic 2026)
+- [x] Private vulnerability reporting (3 dic 2026)
+- [x] Dependency graph, Dependabot alerts, alertas de malware y security updates agrupadas (3 dic 2026)
+- [ ] CodeQL (code scanning) para TypeScript y Python — activar cuando exista código
+- [x] Protección de `main`: sin force push ni borrado (3 dic 2026)
+- [ ] Protección de `main`: PR obligatorio y CI en verde — activar cuando exista `ci.yml`
 
 ## 6. Rutina
 - Semanal: Security → Events en Cloudflare; alertas de Dependabot.
