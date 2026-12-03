@@ -13,7 +13,7 @@ Phase 0 — foundations. See the master plan (Spanish): [`docs/PLAN.md`](docs/PL
 - **Web:** Astro + React islands + TypeScript, MDX lessons, MapLibre GL.
 - **Valuation engine:** pure, deterministic TypeScript package with tests (no LLM ever computes values).
 - **Data pipeline:** Python extraction of the 2027 tables with a 5-layer validation protocol ([`data-pipeline/protocolo_validacion.md`](data-pipeline/protocolo_validacion.md)).
-- **Hosting:** Cloudflare Pages on a custom domain.
+- **Hosting:** Cloudflare Pages at [catastroabierto.org](https://catastroabierto.org) (coming soon).
 
 ## Development setup
 

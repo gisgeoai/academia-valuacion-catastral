@@ -1,5 +1,5 @@
 # Academia de Valuación Catastral · Plan maestro v0.1
-**Repo:** `gisgeoai/academia-valuacion-catastral` (público) · **Dominio:** propio, comprado en Cloudflare · **Fecha:** 3 dic 2026
+**Repo:** `gisgeoai/academia-valuacion-catastral` (público) · **Dominio:** `catastroabierto.org` (Cloudflare Registrar) · sitio en `catastroabierto.org` · **Fecha:** 3 dic 2026
 
 > **Qué es:** plataforma web interactiva y educativa para capacitar a valuadores catastrales nuevos en el proceso completo, de punta a punta, para **predios** y **condominios** del Estado de México.
 > **Qué no es:** no emite avalúos oficiales ni usa datos institucionales. Todos los predios son **sintéticos**; las normas y las Tablas de valores 2027 son **públicas** (Gaceta del Gobierno). Cada cálculo lleva un aviso de uso educativo.
@@ -140,7 +140,7 @@ Script: `scripts/setup_claude_code.sh`. Uso de cada una en este proyecto:
 
 | Fase | Fechas | Entregable |
 | --- | --- | --- |
-| 0. Cimientos | dic 2026 | Repo, CLAUDE.md, DESIGN.md v0, CI, despliegue de "hola mundo" en el dominio propio |
+| 0. Cimientos | dic 2026 | Repo, CLAUDE.md, DESIGN.md v0, CI, despliegue de "hola mundo" en catastroabierto.org con la línea base de seguridad (docs/seguridad.md) |
 | 1. Datos | dic 2026 – ene 2027 | P0: Tablas 2027 extraídas y validadas (V1–V5); generador de predios sintéticos |
 | 2. Motor | ene – feb 2027 | `motor-valuacion` con suelo, construcción y total; cobertura ≥ 90 %, mutación ≥ 80 % |
 | 3. MVP predios | feb – abr 2027 | Módulos 0–6 y simulador de predio; prueba con 3–5 valuadores |
