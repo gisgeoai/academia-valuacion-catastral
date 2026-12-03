@@ -1,0 +1,157 @@
+# Academia de Valuación Catastral · Plan maestro v0.1
+**Repo:** `gisgeoai/academia-valuacion-catastral` (público) · **Dominio:** propio, comprado en Cloudflare · **Fecha:** 3 dic 2026
+
+> **Qué es:** plataforma web interactiva y educativa para capacitar a valuadores catastrales nuevos en el proceso completo, de punta a punta, para **predios** y **condominios** del Estado de México.
+> **Qué no es:** no emite avalúos oficiales ni usa datos institucionales. Todos los predios son **sintéticos**; las normas y las Tablas de valores 2027 son **públicas** (Gaceta del Gobierno). Cada cálculo lleva un aviso de uso educativo.
+
+---
+
+## 1. Usuarios y objetivos de aprendizaje
+
+| Perfil | Necesita | Éxito = |
+| --- | --- | --- |
+| Valuador novato | Entender el proceso completo y practicarlo sin riesgo | Resuelve un caso integrador de predio y uno de condominio con < 2 % de error frente a la solución determinista |
+| Instructor / coordinador | Asignar rutas, ver avance y errores frecuentes | Detecta en qué paso se equivoca el grupo |
+| Valuador con experiencia | Repaso rápido y consulta de normas | Encuentra la regla y su artículo en < 30 s |
+
+## 2. Ruta de aprendizaje (punta a punta)
+
+| # | Módulo | Contenido | Interacción principal |
+| --- | --- | --- | --- |
+| 0 | Bienvenida y diagnóstico | Qué hace un valuador catastral; examen de entrada | Quiz adaptativo |
+| 1 | Marco normativo | Código Financiero (Título Quinto), Reglamento, Manual Catastral, Ley General de Armonización Catastral y Registral | Línea del tiempo de normas con vigencia y citas |
+| 2 | El inmueble y su clave | Clave catastral (estructura con datos sintéticos), cartografía, manzana, zona | Mapa: ubicar el predio y leer su clave |
+| 3 | Levantamiento y linderos | Medidas, colindancias, superficie de terreno | Dibujar el polígono; la superficie se calcula sola |
+| 4 | Valor del suelo | Área homogénea, banda de valor, valor unitario (Tablas 2027) y factores del Manual Catastral | Simulador: elegir la tabla correcta y aplicar factores |
+| 5 | Valor de construcción | Tipología, clase, edad y conservación | Constructor de construcciones por niveles |
+| 6 | Valor catastral total | Integración suelo + construcciones; relación con el predial | Hoja de cálculo guiada paso a paso |
+| 7 | Condominios | Régimen de propiedad en condominio, unidades privativas, áreas comunes, indivisos | Editor visual de condominio: asignar indivisos y ver el valor por unidad |
+| 8 | Trámites y actualización | Alta, actualización, rectificación, inconformidades | Simulación de expediente con decisiones |
+| 9 | Casos integradores | Casos completos de predio y condominio, incluidos casos borde (zonas de frontera, construcciones no manifestadas) | Evaluación práctica con retroalimentación paso a paso |
+
+**Regla de contenido:** cada fórmula y factor se toma del Manual Catastral vigente y se cita (apartado y fecha). Lo que depende del criterio del valuador se marca como **"criterio"** y se explica, sin dar una sola respuesta.
+
+## 3. Arquitectura
+
+```mermaid
+flowchart LR
+  subgraph Datos públicos
+    G[Gaceta: Tablas 2027 · Decreto 386] --> P[Pipeline Python P0: extracción + validación V1–V5]
+    N[Normas: corpus.csv del RAG]
+  end
+  P --> J[(JSON/CSV versionados)]
+  S[Generador de predios y condominios sintéticos] --> J
+  J --> C[Motor de cálculo TS · paquete puro con pruebas]
+  C --> W[Sitio Astro + islas React]
+  N --> W
+  W --> CF[Cloudflare Pages + dominio propio]
+  W -. fase 3 .-> API[API Workers/FastAPI · avance de alumnos]
+  API -. fase 3 .-> DB[(D1 o PostgreSQL/PostGIS)]
+  RAG[Asistente RAG normativo] -. 2028 .-> W
+```
+
+### Decisiones (ADR resumidos)
+
+| # | Decisión | Por qué | Alternativa descartada |
+| --- | --- | --- | --- |
+| ADR-01 | **Astro + islas de React + TypeScript** | Sitio de contenido (lecciones en MDX) con interactividad solo donde hace falta; carga rápida; ecosistema amplio | Angular (pesado para un sitio de contenido); Next.js (más complejo de alojar estático) |
+| ADR-02 | **Cloudflare Pages** con el dominio propio registrado en Cloudflare; despliegue por GitHub (preview por PR) | Dominio y DNS en el mismo proveedor, HTTPS automático, gratis para sitios estáticos | GitHub Pages (sin previews por PR) |
+| ADR-03 | **Motor de cálculo como paquete aparte** (`packages/motor-valuacion`), funciones puras, sin UI | Regla 4: los números salen de código determinista y probado; se puede reutilizar en el RAG y en la app móvil | Lógica dentro de los componentes |
+| ADR-04 | **Datos estáticos versionados** (JSON/CSV) en fase 1–2; backend solo en fase 3 | Cero costo y cero datos personales al inicio | Base de datos desde el día 1 |
+| ADR-05 | **MapLibre GL** para mapas, con cartografía sintética y fondo OSM | Libre, sin llave de pago | Mapbox / Google Maps |
+| ADR-06 | **Máquina de estados (XState)** para el flujo de valuación paso a paso | Cada paso tiene estados claros (pendiente, válido, con error); facilita la retroalimentación | Lógica con banderas sueltas |
+| ADR-07 | Pipeline P0 se integra en `data-pipeline/` de este repo | Las tablas reales alimentan el simulador | Repo separado |
+
+### Estructura del repo
+
+```
+academia-valuacion-catastral/
+├── CLAUDE.md                # reglas del proyecto para Claude Code (importa DESIGN.md)
+├── DESIGN.md                # sistema de diseño (tokens, tipografía, componentes)
+├── apps/web/                # Astro + React: lecciones MDX, simuladores, mapa
+├── packages/motor-valuacion/# cálculo determinista (TS) + pruebas (Vitest, mutación)
+├── packages/ui/             # componentes y tokens compartidos
+├── data-pipeline/           # P0: extracción y validación de las Tablas 2027 (Python)
+├── data/                    # tablas extraídas, predios y condominios sintéticos
+├── content/                 # lecciones, casos y bancos de preguntas
+├── e2e/                     # Playwright: flujos completos + accesibilidad
+├── docs/                    # PLAN.md, ADR, diagramas (Archify)
+└── .github/workflows/       # ci.yml, e2e.yml, security-audit (manual), deploy en Cloudflare
+```
+
+## 4. Patrones de diseño modernos
+
+| Capa | Patrón | Uso concreto |
+| --- | --- | --- |
+| Dominio | **Arquitectura hexagonal (puertos y adaptadores)** | El motor no sabe de dónde vienen las tablas (JSON hoy, API mañana) |
+| Dominio | **Strategy** | Cada factor (frente, fondo, forma, topografía, esquina, edad, conservación) es una estrategia intercambiable y probada por separado |
+| Dominio | **Value Objects** con validación (Zod) | `Superficie`, `ValorUnitario`, `Indiviso` no aceptan valores imposibles |
+| Dominio | **Composite** | Condominio = unidades privativas + áreas comunes; el valor se compone |
+| Aplicación | **State machine** (XState) | Flujo de valuación y de expediente |
+| Aplicación | **Repository** | `TablasRepository`, `PrediosRepository` |
+| UI | **Islands architecture** | Solo hidratan los simuladores |
+| UI | **Feature-sliced** + componentes compuestos (compound components) | Cada módulo encapsula su UI, estado y pruebas |
+| UI | **Design tokens** desde `DESIGN.md` | Un solo origen para colores, tipografía y espaciado |
+| Educación | **Divulgación progresiva**, *worked examples* → práctica guiada → práctica libre, repetición espaciada | Pedagogía basada en evidencia para tareas procedimentales |
+| Calidad | **TDD + puertas de calidad** (ub-mode: CRAP < 10, sin duplicación, pruebas de mutación) | Sobre todo en el motor de cálculo |
+
+## 5. Diseño de interfaz y experiencia (UI/UX)
+
+**Dirección visual:** técnica, sobria y confiable (es formación profesional del gobierno, no un juego), con detalles de calidez en la retroalimentación. Base tipográfica legible para tablas numéricas (cifras tabulares), modo claro y oscuro, contraste WCAG 2.2 AA.
+
+**Proceso:**
+1. Elegir 5 referencias de `awesome-design-md` y sintetizar **un** `DESIGN.md` propio (no copiar una marca).
+2. Wireframes de baja fidelidad de las 8 pantallas clave en Figma (requiere un asiento de edición en Figma).
+3. Prototipo de alta fidelidad y pruebas con 3–5 valuadores (guion de tareas, tiempo y errores).
+4. Implementación con Taste skill + Frontend design; auditoría con Impeccable y Web Design Guidelines; pruebas e2e y de accesibilidad con Playwright.
+
+**Pantallas clave:**
+1. **Inicio / mi ruta:** avance por módulo, siguiente lección, racha.
+2. **Lección:** texto corto + ejemplo resuelto + mini práctica; citas normativas desplegables.
+3. **Simulador de predio:** mapa a la izquierda; pasos a la derecha (ubicar → medir → suelo → construcción → total); cada paso valida y explica el error.
+4. **Editor de condominio:** plano esquemático de unidades y áreas comunes; tabla de indivisos que debe sumar 100 %.
+5. **Ficha del predio sintético:** todos los datos y el desglose del cálculo, exportable a PDF.
+6. **Consulta normativa:** búsqueda con filtros de vigencia (en 2028 la responde el RAG).
+7. **Evaluación:** caso integrador con tiempo, puntuación por paso y retroalimentación.
+8. **Panel del instructor** (fase 3): grupos, avance, errores frecuentes por paso.
+
+**Principios UX:** un paso a la vez; el error se explica con la regla y su cita; nunca se pierde el trabajo (guardado local); funciona en tablet de campo; teclado completo y lector de pantalla.
+
+## 6. Herramientas de Claude Code (instalar en WSL antes de empezar)
+
+Script: `scripts/setup_claude_code.sh`. Uso de cada una en este proyecto:
+
+| Herramienta | Uso en el proyecto | Cuándo |
+| --- | --- | --- |
+| claude-code-setup (oficial de Anthropic) | Recomendar hooks, skills, MCP y subagentes para el repo | Al crear el repo |
+| superpowers | Lluvia de ideas → plan → TDD → revisión | Todo el desarrollo |
+| ub-mode (Uncle Bob) | TDD, refactorización y puertas de calidad en el motor de cálculo | Motor y dominio |
+| archify | Diagramas de arquitectura interactivos en `docs/` | Cada hito |
+| awesome-design-md (5 referencias) | Insumo para el `DESIGN.md` propio | Fase de diseño |
+| taste-skill | Interfaz con criterio visual, sin aspecto genérico de IA | Implementación de UI |
+| frontend-design | Dirección estética y tipográfica | Implementación de UI |
+| impeccable | Auditoría y pulido de diseño (`/audit`) | Antes de cada release |
+| web-design-guidelines (Vercel) | Revisión de accesibilidad y UX en formato `archivo:línea` | En cada PR de UI |
+| Playwright MCP (Microsoft) | Navegar el sitio, pruebas e2e y capturas | Pruebas y QA |
+| security-audit (Cloudflare) | Auditoría de seguridad en 6 fases antes de publicar | Antes de cada release pública |
+| caveman | Respuestas cortas para ahorrar tokens en tareas mecánicas | **No** para redactar lecciones: el contenido educativo necesita explicación completa |
+
+## 7. Ruta de entregables
+
+| Fase | Fechas | Entregable |
+| --- | --- | --- |
+| 0. Cimientos | dic 2026 | Repo, CLAUDE.md, DESIGN.md v0, CI, despliegue de "hola mundo" en el dominio propio |
+| 1. Datos | dic 2026 – ene 2027 | P0: Tablas 2027 extraídas y validadas (V1–V5); generador de predios sintéticos |
+| 2. Motor | ene – feb 2027 | `motor-valuacion` con suelo, construcción y total; cobertura ≥ 90 %, mutación ≥ 80 % |
+| 3. MVP predios | feb – abr 2027 | Módulos 0–6 y simulador de predio; prueba con 3–5 valuadores |
+| 4. Condominios | abr – jun 2027 | Módulo 7 y editor de condominio |
+| 5. Evaluación | jun – ago 2027 | Módulos 8–9, casos integradores, panel de instructor (con backend) |
+| 6. Integración | 2028 | Consulta normativa conectada al RAG y a la app móvil |
+
+## 8. Riesgos y reglas
+
+- **Exactitud técnica:** cada fórmula pasa revisión de un valuador certificado antes de publicarse.
+- **Datos:** prohibidos datos de sistemas institucionales o padrones reales; solo datos sintéticos y publicaciones oficiales.
+- **Licencias de las skills:** revisar la licencia de cada una (ub-mode no declara licencia en su repo); se usan como herramientas, no se redistribuyen.
+- **Figma:** se necesita un asiento de edición para los wireframes.
+- **Hash SHA-1** en el repo por compatibilidad con integraciones (Cloudflare, CI).
