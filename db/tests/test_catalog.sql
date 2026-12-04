@@ -3,6 +3,9 @@
 \o /dev/null
 BEGIN;
 SET LOCAL ROLE :"role";
+-- Start from empty catalogs even when the lab already holds loaded data (data-pipeline/load_catalogs.py).
+-- TRUNCATE is transactional: the ROLLBACK at the end restores everything.
+TRUNCATE catalog.source_document, catalog.value_table_edition, catalog.municipality CASCADE;
 
 -- Helpers (dropped by the final ROLLBACK).
 CREATE FUNCTION public._test_assert(p_ok boolean, p_label text) RETURNS void LANGUAGE plpgsql AS $$
