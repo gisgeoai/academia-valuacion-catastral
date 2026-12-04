@@ -198,25 +198,49 @@ npm create astro@latest apps/web -- --template minimal --install --no-git --skip
 
 **Problema encontrado:** `npx astro check` pide instalar `@astrojs/check` de forma interactiva; se omitió por ahora (agregarlo como dependencia de desarrollo cuando haya más páginas).
 
-## 8. Cloudflare Pages ⏳
-**Opción A · Despliegue directo (prueba rápida):**
-```bash
-wrangler pages project create academia-valuacion-catastral --production-branch main
-wrangler pages deploy apps/web/dist --project-name academia-valuacion-catastral
-```
-Devuelve una URL `*.pages.dev` para comprobar.
+## 8. Cloudflare Pages ✅ (4 dic 2026)
+Integración con GitHub: despliegue en cada push a `main` y preview por PR.
 
-**Opción B · Integración con GitHub (recomendada, despliegue en cada push y preview por PR):**
-**Workers & Pages** → **Create** → **Pages** → **Connect to Git** → autoriza la app de Cloudflare solo para el repo → elige el repo →
-- Production branch: `main`
-- Framework preset: **Astro**
-- Build command: `npm run build` · Build output: `dist` · Root directory: `apps/web`
-- Variable de entorno `NODE_VERSION` = `22`
-→ **Save and Deploy**.
+1. **Workers & Pages** → **Create** (asistente «Create an app»). Ese asistente crea un **Worker**: no usar **Continue with GitHub**. Al pie: «Need to use the legacy Pages workflow? **Continue to Pages**» → **Import an existing Git repository**.
+2. La app de Cloudflare en GitHub, limitada a este repo: github.com → Settings → Applications → **Cloudflare Workers and Pages** → Configure → **Only select repositories**.
+3. Configuración:
 
-## 9. Dominio propio en Pages ⏳
-Proyecto de Pages → **Custom domains** → **Set up a custom domain** → `catastroabierto.org` → **Activate domain** (como la zona está en la misma cuenta, Cloudflare crea el CNAME solo). Repetir con `www.catastroabierto.org` y redirigirlo al dominio raíz (**Rules → Redirect Rules**).
-Verificar: `curl -sI https://catastroabierto.org | head -5` → `HTTP/2 200` y `server: cloudflare`.
+| Campo | Valor |
+| --- | --- |
+| Project name | `academia-valuacion-catastral` → `academia-valuacion-catastral.pages.dev` |
+| Production branch | `main` |
+| Framework preset | Astro |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Root directory | `apps/web` |
+| Variable de entorno | `NODE_VERSION` = `22.23.4` (versión de parche exacta) |
+
+4. **Save and Deploy**. En el log del primer build: `nodejs@22.23.4, npm@10.9.9`, `npm clean-install`, «Parsed 2 valid header rules», 6 archivos publicados.
+
+**Previews:** cada PR recibe una URL `<rama>.academia-valuacion-catastral.pages.dev`, **pública** por defecto. Si algún día una rama contiene algo que no deba verse, protegerlas con Cloudflare Access. Pages ya envía `X-Robots-Tag: noindex` en las previews, y `_headers` lo agrega a todo `*.pages.dev`.
+
+**404 real:** sin `404.html` en la raíz, Pages sirve `index.html` con 200 para cualquier ruta inexistente (modo SPA). `src/pages/404.astro` lo evita ([documentación](https://developers.cloudflare.com/pages/configuration/serving-pages/)).
+
+## 9. Dominio propio en Pages ✅ (4 dic 2026)
+1. Proyecto de Pages → **Custom domains** → **Set up a custom domain** → `catastroabierto.org` → **Activate domain**. Como la zona está en la misma cuenta, Cloudflare crea el `CNAME` del apex hacia `academia-valuacion-catastral.pages.dev` (proxied) y emite el certificado (Let's Encrypt).
+2. **`www` → apex con Bulk Redirects** (no agregar `www` como dominio de Pages: crearía una segunda copia del sitio):
+   - DNS: `A` `www` → `192.0.2.1`, **Proxied** (dirección reservada para documentación; solo sirve para que el proxy reciba la petición).
+   - Panel de la cuenta → **Bulk Redirects** → lista `redirects_www`: `www.catastroabierto.org` → `https://catastroabierto.org`, **301**, con *Preserve query string*, *Subpath matching*, *Preserve path suffix* e *Include subdomains*.
+   - Regla `www a dominio principal` con esa lista → **Save and Deploy**.
+
+**Verificación (4 dic 2026):**
+
+| Prueba | Resultado |
+| --- | --- |
+| `https://catastroabierto.org/` | 200, encabezados de `_headers` |
+| `/no-existe-xyz` | 404 |
+| `/robots.txt`, `/.well-known/security.txt` | 200 `text/plain` |
+| `http://catastroabierto.org/` | 301 a https |
+| `https://www.catastroabierto.org/algo?x=1` | 301 → `https://catastroabierto.org/algo?x=1` |
+| `*.pages.dev` | igual que el apex, más `x-robots-tag: noindex` |
+| Certificados | apex: Let's Encrypt, SAN `catastroabierto.org` y `*.catastroabierto.org`; pages.dev: Google Trust Services |
+
+**robots.txt administrado:** la zona tiene activo el *robots.txt* administrado de Cloudflare: antepone *Content-Signal* (`search=yes, ai-train=no`) y bloquea los rastreadores de entrenamiento de IA antes de nuestro `robots.txt`. En `*.pages.dev` se ve solo el nuestro. Decisión pendiente del mantenedor: conservarlo o apagarlo.
 
 ## 10. CI y protección de rama ⏳
 1. `.github/workflows/ci.yml`: instalar, lint, pruebas y build en cada push y PR.
@@ -245,4 +269,8 @@ Verificar: `curl -sI https://catastroabierto.org | head -5` → `HTTP/2 200` y `
 | Un interruptor cambió solo al usar el buscador de **Security → Settings** | Al filtrar por texto, un clic de más activó *AI Labyrinth* | Revisar la captura de toda la sección antes de salir y revertir lo que no estaba en el plan |
 | DNSSEC aparece «pending» con un botón **Cancel Setup** | Con Cloudflare Registrar el DS se publica solo y tarda en propagarse | Esperar; no cancelar. Verificar con `dig DS dominio +short` |
 | Los correos reenviados por Email Routing llegan a **Spam** en Gmail | Dominio recién creado y sin reputación; el reenvío cambia el servidor que entrega el mensaje | En Gmail: abrir el mensaje → **No es spam**. Crear un filtro: buscar `to:(@catastroabierto.org)` → **Crear filtro** → **Nunca enviar a spam**. Si persiste, revisar **Mostrar original** (resultados SPF, DKIM, ARC) |
+| «Create an app» lleva a configurar un Worker (`npx wrangler deploy`) | El asistente nuevo crea Workers; Pages quedó como «legacy Pages workflow» | Enlace **Continue to Pages** al pie del primer paso |
+| Toda ruta inexistente respondía 200 con la portada | Sin `404.html`, Pages usa el modo SPA | `src/pages/404.astro` (PR #12) |
+| `www` no respondía tras crear el registro | El resolvedor local guardó la respuesta negativa anterior | Probar con `curl --resolve` hacia la IP que da `1.1.1.1`, o esperar a que caduque la caché |
+| `curl` en PowerShell: `CRYPT_E_REVOCATION_OFFLINE` | schannel de Windows no alcanzó el servidor de revocación | Probar desde Ubuntu, o `curl --ssl-no-revoke` solo para diagnóstico |
 | PDF grande no se importa en NotebookLM | Tamaño y estructura interna dañada | Dividir y reparar con `qpdf` + `pypdf` en partes de < 100 págs. |
