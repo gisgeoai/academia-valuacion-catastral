@@ -104,8 +104,8 @@ INSERT INTO synthetic.condominium (parcel_id, regime) VALUES (:'condo_parcel_id'
 RETURNING id AS condo_id \gset
 
 SELECT public._test_expect_error(
-    format($q$INSERT INTO synthetic.condominium_unit (condominium_id, unit_code, kind, undivided_share)
-              VALUES (%L, 'AC-1', 'common_area', 0.1)$q$, :'condo_id'),
+    format($q$INSERT INTO synthetic.condominium_unit (condominium_id, unit_code, kind, undivided_share_pct)
+              VALUES (%L, 'AC-1', 'common_area', 10)$q$, :'condo_id'),
     '23514', 'common areas carry no undivided share');
 
 SELECT public._test_expect_error(
@@ -113,21 +113,21 @@ SELECT public._test_expect_error(
               VALUES (%L, 'U-9', 'private')$q$, :'condo_id'),
     '23514', 'private units need an undivided share');
 
--- Valid: three private units (0.333334 + 0.333333 + 0.333333 = 1) plus a common area.
-INSERT INTO synthetic.condominium_unit (condominium_id, unit_code, kind, undivided_share) VALUES
-    (:'condo_id', 'U-1', 'private', 0.333334),
-    (:'condo_id', 'U-2', 'private', 0.333333),
-    (:'condo_id', 'U-3', 'private', 0.333333);
+-- Valid: three private units (33.33334 + 33.33333 + 33.33333 = 100 %) plus a common area.
+INSERT INTO synthetic.condominium_unit (condominium_id, unit_code, kind, undivided_share_pct) VALUES
+    (:'condo_id', 'U-1', 'private', 33.33334),
+    (:'condo_id', 'U-2', 'private', 33.33333),
+    (:'condo_id', 'U-3', 'private', 33.33333);
 INSERT INTO synthetic.condominium_unit (condominium_id, unit_code, kind) VALUES (:'condo_id', 'AC-1', 'common_area');
 SET CONSTRAINTS ALL IMMEDIATE;
-SELECT public._test_assert(true, 'shares adding up to exactly 1 are accepted');
+SELECT public._test_assert(true, 'indivisos adding up to exactly 100 % are accepted');
 SET CONSTRAINTS ALL DEFERRED;
 
--- Invalid: shares changed so they add up to 0.999999. Checked at commit (forced here), then undone.
+-- Invalid: indivisos changed so they add up to 99.99999 %. Checked at commit (forced here), then undone.
 SAVEPOINT shares_off;
-UPDATE synthetic.condominium_unit SET undivided_share = 0.333332 WHERE condominium_id = :'condo_id' AND unit_code = 'U-3';
+UPDATE synthetic.condominium_unit SET undivided_share_pct = 33.33332 WHERE condominium_id = :'condo_id' AND unit_code = 'U-3';
 SELECT public._test_expect_error('SET CONSTRAINTS ALL IMMEDIATE', '23514',
-    'shares adding up to 0.999999 are rejected at commit');
+    'indivisos adding up to 99.99999 % are rejected at commit');
 ROLLBACK TO SAVEPOINT shares_off;
 SET CONSTRAINTS ALL DEFERRED;
 
@@ -145,6 +145,20 @@ SELECT public._test_assert(
     NOT EXISTS (SELECT 1 FROM synthetic.condominium_unit WHERE condominium_id = :'condo_id'),
     'deleting a condominium removes its units without tripping the shares check');
 ROLLBACK TO SAVEPOINT condo_delete;
+SET CONSTRAINTS ALL DEFERRED;
+
+-- Worked example of the Manual Catastral 2024 (PDF pp. 68-69): 25 units,
+-- 20 x 3.47826 % + 5 x 6.08696 % = 100.00000 %. Synthetic keys, same percentages.
+INSERT INTO synthetic.parcel (synthetic_key, edition_id, municipality_id, zone_code, area_m2)
+VALUES ('SYN-C-0002', :'edition_id', :'mun_id', '01', 3194.80)
+RETURNING id AS manual_parcel_id \gset
+INSERT INTO synthetic.condominium (parcel_id, regime) VALUES (:'manual_parcel_id', 'Mixto')
+RETURNING id AS manual_condo_id \gset
+INSERT INTO synthetic.condominium_unit (condominium_id, unit_code, kind, undivided_share_pct)
+SELECT :'manual_condo_id', format('U-%s', n), 'private', CASE WHEN n <= 20 THEN 3.47826 ELSE 6.08696 END
+FROM generate_series(1, 25) AS n;
+SET CONSTRAINTS ALL IMMEDIATE;
+SELECT public._test_assert(true, 'Manual 2024 example: 20 x 3.47826 + 5 x 6.08696 = 100 % is accepted');
 SET CONSTRAINTS ALL DEFERRED;
 
 -- 4. Learning cases
