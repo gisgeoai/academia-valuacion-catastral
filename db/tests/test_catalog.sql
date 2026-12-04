@@ -47,7 +47,7 @@ VALUES (:'edition_id', :'mun_id', '01'), (:'edition_id', :'mun_id', '02');
 
 INSERT INTO catalog.homogeneous_area
     (edition_id, municipality_id, zone_code, cod, area_type, frontage_m, depth_m, lot_area_m2, value_per_m2, source_page)
-VALUES (:'edition_id', :'mun_id', '01', '004', 'H', 7, 15, 105, 3263.00, 3)
+VALUES (:'edition_id', :'mun_id', '01', '004', 'H3', 7, 15, 105, 3263.00, 3)
 RETURNING id AS area_id \gset
 
 -- 1. Identifiers
@@ -56,12 +56,12 @@ SELECT public._test_assert(uuid_extract_version(:'doc_id'::uuid) = 7, 'ids defau
 -- 2. Control record reads back exactly as published
 SELECT public._test_assert(
     (SELECT (a.area_type, a.frontage_m, a.depth_m, a.lot_area_m2, a.value_per_m2, a.source_page)
-            = ('H'::text, 7.00::numeric, 15.00::numeric, 105.00::numeric, 3263.00::numeric, 3)
+            = ('H3'::text, 7.00::numeric, 15.00::numeric, 105.00::numeric, 3263.00::numeric, 3)
      FROM catalog.homogeneous_area a
      JOIN catalog.municipality m ON m.id = a.municipality_id
      JOIN catalog.value_table_edition e ON e.id = a.edition_id
      WHERE m.name = 'Cuautitlán' AND a.zone_code = '01' AND a.cod = '004' AND e.year = 2027),
-    'control record Cuautitlan 01/004: H, 7, 15, 105, 3263.00, page 3');
+    'control record Cuautitlan 01/004: H3, 7, 15, 105, 3263.00, page 3');
 
 INSERT INTO catalog.homogeneous_area_block (homogeneous_area_id, block_code) VALUES (:'area_id', '001');
 SELECT public._test_expect_error(
