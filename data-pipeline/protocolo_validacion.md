@@ -38,4 +38,4 @@ Las cifras se extraen **solo con Python determinista** (regla 2 de `CLAUDE.md`).
 
 - **NotebookLM:** el PDF completo no se importa (tamaño y estructura dañada). Se divide en 10 partes reparadas con `qpdf` + `pypdf`, cortadas al inicio de un municipio (págs. 1–80, 81–154, 155–229, 230–302, 303–376, 377–448, 449–518, 519–615, 616–687, 688–747). La skill de NotebookLM corre solo en Claude Code local.
 - **Límite de consultas:** la versión gratuita de NotebookLM tiene límite diario; la muestra de V5 puede reducirse a 2 registros por municipio o repartirse en varios días.
-- **Primer registro de control:** Cuautitlán, zona 01, COD 004, tipo H, frente 7, fondo 15, área 105, $3,263.00/m² (pág. 3).
+- **Primer registro de control:** Cuautitlán, zona 01, COD 004, tipo H 3 (letra de uso de suelo + dígito de jerarquía; se guarda como `H3`), frente 7, fondo 15, área 105, $3,263.00/m² (pág. 3 del PDF). Verificado contra el PDF el 4 dic 2026; NotebookLM coincidió en las cifras pero citó «página 2»: confirmar siempre la página en el PDF.
