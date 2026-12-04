@@ -62,6 +62,7 @@ flowchart LR
 | ADR-06 | **Máquina de estados (XState)** para el flujo de valuación paso a paso | Cada paso tiene estados claros (pendiente, válido, con error); facilita la retroalimentación | Lógica con banderas sueltas |
 | ADR-07 | Pipeline P0 se integra en `data-pipeline/` de este repo | Las tablas reales alimentan el simulador | Repo separado |
 | ADR-08 | **Desarrollo en Ubuntu (WSL2)**, repo en `~/dev/proyectos/` y Claude Code instalado en Ubuntu ([detalle](adr/ADR-08-entorno-ubuntu-wsl.md)) | Mismo entorno Linux que GitHub Actions y Cloudflare Pages; herramientas del plan en bash; sin fallas de PowerShell 5.1; más rápido que `/mnt/c` | Windows nativo; Dev Container |
+| ADR-09 | **Base de datos:** copia derivada y desechable de `data/` en fases 1–2; esquemas en inglés (`catalog`, `synthetic`, `app`); ningún cálculo en SQL; `app` con RLS solo en fase 3; PostgreSQL+PostGIS provisional para producción ([detalle](adr/ADR-09-database-design.md)) | Valida las tablas con consultas sin romper ADR-04; privacidad por defecto | Backend y datos personales desde el día 1; D1 sin RLS ni PostGIS |
 
 ### Estructura del repo
 
