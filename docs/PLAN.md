@@ -55,7 +55,7 @@ flowchart LR
 | # | Decisión | Por qué | Alternativa descartada |
 | --- | --- | --- | --- |
 | ADR-01 | **Astro + islas de React + TypeScript** | Sitio de contenido (lecciones en MDX) con interactividad solo donde hace falta; carga rápida; ecosistema amplio | Angular (pesado para un sitio de contenido); Next.js (más complejo de alojar estático) |
-| ADR-02 | **Cloudflare Pages** con el dominio propio registrado en Cloudflare; despliegue por GitHub (preview por PR) | Dominio y DNS en el mismo proveedor, HTTPS automático, gratis para sitios estáticos | GitHub Pages (sin previews por PR) |
+| ADR-02 | **Cloudflare Pages** con el dominio propio registrado en Cloudflare; despliegue por GitHub (preview por PR). **Revisar** al llegar a la fase 3 (API) o si Cloudflare anuncia el retiro de Pages: desde el 04-12-2026 el panel ofrece Workers por defecto y llama a Pages «legacy Pages workflow» | Dominio y DNS en el mismo proveedor, HTTPS automático, gratis para sitios estáticos | GitHub Pages (sin previews por PR) |
 | ADR-03 | **Motor de cálculo como paquete aparte** (`packages/motor-valuacion`), funciones puras, sin UI | Regla 4: los números salen de código determinista y probado; se puede reutilizar en el RAG y en la app móvil | Lógica dentro de los componentes |
 | ADR-04 | **Datos estáticos versionados** (JSON/CSV) en fase 1–2; backend solo en fase 3 | Cero costo y cero datos personales al inicio | Base de datos desde el día 1 |
 | ADR-05 | **MapLibre GL** para mapas, con cartografía sintética y fondo OSM | Libre, sin llave de pago | Mapbox / Google Maps |
