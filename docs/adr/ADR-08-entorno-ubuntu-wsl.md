@@ -19,7 +19,7 @@ El mismo Ubuntu es el **laboratorio de desarrollo de todos los proyectos** del m
 ## Consecuencias
 - Hay que instalar en Ubuntu Claude Code, Node 22 y las skills del plan. (4 dic 2026: Claude Code 2.1.336 y Node 22.23.5 instalados; Node 18, sin soporte, retirado.)
 - `/etc/wsl.conf` deja de heredar el PATH de Windows (`appendWindowsPath=false`) para que herramientas de Windows no reemplacen a las de Linux.
-- Servicios locales compartidos (por ejemplo PostgreSQL 16 + PostGIS en el puerto 5433, solo `localhost`) se documentan fuera del repo, en `~/dev/infra/`; la base de producción sigue la decisión ADR-04.
+- Servicios locales compartidos (por ejemplo PostgreSQL 18 + PostGIS en el puerto 5433, solo `localhost`) se documentan fuera del repo, en `~/dev/infra/`; la base sigue la decisión ADR-04 y el diseño de [ADR-09](ADR-09-database-design.md).
 - Los archivos locales de sesión (bitácora, insumos) siguen en `C:\0_ia_projects\project_1` y se leen desde `/mnt/c/...`; nunca se copian al repo.
 - WSL comparte red con Windows: los servicios que escuchan en `0.0.0.0` dentro de WSL pueden quedar expuestos. Ver la línea base del entorno en `docs/seguridad.md`.
 
