@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+
+const titulo = 'Academia de Valuación Catastral';
+const descripcion =
+  'Plataforma educativa para aprender valuación catastral de predios y condominios en el Estado de México.';
+---
+
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={descripcion} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{titulo} · Próximamente</title>
+  </head>
+  <body>
+    <main>
+      <p class="etiqueta">Próximamente</p>
+      <h1>{titulo}</h1>
+      <p class="resumen">
+        Estamos preparando un curso interactivo, de punta a punta, para que las personas que
+        empiezan en la valuación catastral practiquen con casos de predios y condominios.
+      </p>
+
+      <section aria-labelledby="aviso-titulo" class="aviso">
+        <h2 id="aviso-titulo">Aviso de uso educativo</h2>
+        <ul>
+          <li>Este sitio es solo para aprender. No emite avalúos ni valores catastrales oficiales.</li>
+          <li>
+            Todos los predios y condominios de los ejercicios son ficticios. No usamos datos de
+            personas ni de padrones institucionales.
+          </li>
+          <li>
+            Las normas y tablas de valores que citamos son públicas y se indica su fuente y fecha.
+          </li>
+        </ul>
+      </section>
+
+      <p class="contacto">
+        Contacto: <a href="mailto:contacto@catastroabierto.org">contacto@catastroabierto.org</a>
+      </p>
+    </main>
+  </body>
+</html>

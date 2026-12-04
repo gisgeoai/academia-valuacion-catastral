@@ -1,0 +1,6 @@
+Contact: mailto:security@catastroabierto.org
+Contact: https://github.com/gisgeoai/academia-valuacion-catastral/security/advisories/new
+Expires: 2027-12-04T00:00:00.000Z
+Policy: https://github.com/gisgeoai/academia-valuacion-catastral/blob/main/SECURITY.md
+Preferred-Languages: es, en
+Canonical: https://catastroabierto.org/.well-known/security.txt
