@@ -93,13 +93,13 @@ Archivo `SECURITY.md` en la raíz: canal de reporte (`security@dominio` + report
 - Al comprarlo en Cloudflare, la zona DNS queda creada en la misma cuenta y no hay que cambiar *nameservers*.
 - Después: **Domain Registration** → dominio → **Auto-renew: On**; el bloqueo de transferencia queda activo por defecto (verificar).
 
-## 5. Seguridad en Cloudflare ⏳
+## 5. Seguridad en Cloudflare ✅ (excepto 2FA y HSTS, que activa el mantenedor)
 Todo en `dash.cloudflare.com` → seleccionar la cuenta → **catastroabierto.org**. El menú puede cambiar de nombre; busca la opción con el buscador del panel si no la encuentras.
 
 | # | Qué | Clics | Valor |
 | --- | --- | --- | --- |
 | 5.1 | 2FA en la cuenta | Ícono de perfil → **My Profile** → **Authentication** → **Two-Factor Authentication** / Security keys | Activado (llave o app); guardar los códigos de respaldo fuera de la computadora |
-| 5.2 | DNSSEC | **DNS** → **Settings** → **DNSSEC** → **Enable DNSSEC** | Activo (con el Registrar de Cloudflare se publica solo) · ⏳ en este proyecto: activado, DS en publicación (3 dic 2026) |
+| 5.2 | DNSSEC | **DNS** → **Settings** → **DNSSEC** → **Enable DNSSEC** | Activo (con el Registrar de Cloudflare se publica solo) · ✅ 3 dic 2026 (DS publicado: key tag 2371, algoritmo 13, digest 2) |
 | 5.3 | SSL/TLS | **SSL/TLS** → **Overview** → **Configure** → **Full (Strict)** → **Save** | Full (strict) · ✅ 3 dic 2026 |
 | 5.4 | HTTPS obligatorio | **SSL/TLS** → **Edge Certificates** → **Always Use HTTPS** | On · ✅ 3 dic 2026 |
 | 5.5 | TLS mínimo | misma página → **Minimum TLS Version** | TLS 1.2 · **TLS 1.3**: On · ✅ 3 dic 2026 |
@@ -115,7 +115,7 @@ Lo que se vio y se pulsó, en orden. Sirve para repetirlo en otro dominio y para
 | Fecha | Paso | Quién | Ruta real de clics (panel de dic 2026) | Qué se vio | Resultado |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-03 | Acceso | Mantenedor | `dash.cloudflare.com` → iniciar sesión (contraseña y 2FA las teclea el mantenedor) → **Domains** → **catastroabierto.org** | Menú lateral: Overview, DNS, Email, SSL/TLS, Security, AI Crawl Control… | Zona abierta (plan Free) |
-| 2026-12-03 | 5.2 DNSSEC | Mantenedor | **DNS** → **Settings** → tarjeta **DNSSEC** | *"DNSSEC is pending while we automatically add the DS record on your domain"* y un botón rojo **Cancel Setup** | Ya estaba activado. **No pulsar Cancel Setup** (lo desactiva). Verificar después con `dig DS catastroabierto.org +short` hasta que aparezca el registro DS |
+| 2026-12-03 | 5.2 DNSSEC | Mantenedor | **DNS** → **Settings** → tarjeta **DNSSEC** | *"DNSSEC is pending while we automatically add the DS record on your domain"* y un botón rojo **Cancel Setup** | Ya estaba activado. **No pulsar Cancel Setup** (lo desactiva). Verificar después con `dig DS catastroabierto.org +short` hasta que aparezca el registro DS. **El mismo día apareció** (key tag 2371, algoritmo 13 = ECDSA P-256, digest 2 = SHA-256), unos 20 minutos después |
 | 2026-12-03 | 5.3 SSL/TLS | Mantenedor | **SSL/TLS** → **Overview** → **Configure** → elegir **Full (Strict)** → **Save** | El modo por defecto era **Automatic SSL/TLS** («Currently running: Full»), que no valida el certificado del origen | *Current encryption mode: Full (strict)* |
 | 2026-12-03 | 5.4 y 5.5 | Mantenedor | **SSL/TLS** → **Edge Certificates** → interruptor **Always Use HTTPS** → On · selector **Minimum TLS Version** → **TLS 1.2** | Estado inicial: Always Use HTTPS apagado, TLS mínimo **1.0 (default)**, TLS 1.3 y Opportunistic Encryption ya encendidos, HSTS sin activar | Aplicado (confirmado por el mantenedor). Se comprueba con `curl` cuando el sitio exista (§9 y §11). HSTS sigue sin activar a propósito (5.10) |
 | 2026-12-03 | 5.6 y 5.8 | Mantenedor | **Security** → **Settings** → grupo **Bot traffic** | *Bot fight mode*: **On** (ya venía encendido) · *Cloudflare managed ruleset*: **Always active** · *AI Labyrinth (Beta)*: apagado · *Email Address Obfuscation*: encendido | Sin cambios: ya cumplían la línea base |
@@ -136,17 +136,27 @@ cf PUT bot_management '{"fight_mode":true,"ai_bots_protection":"block"}'
 ```
 > Verifica los nombres de los endpoints en la documentación de la API de Cloudflare antes de usarlos en otro proyecto; el panel es la referencia si algo cambia.
 
-## 6. Email Routing ⏳
+## 6. Email Routing ✅
 Correos públicos del proyecto sin exponer el buzón personal.
 
 **Navegador:** zona → **Email** → **Email Routing** →
-1. **Get started / Enable Email Routing** → acepta que Cloudflare agregue los registros **MX** y **SPF** (TXT) en DNS.
+> **Panel de dic 2026:** Email Routing se movió al nivel de cuenta: menú lateral **Compute** → **Email Service** → **Email Routing** → **Onboard Domain** → *Zone*: el dominio → **Continue** → *Verify and activate*.
+
+1. **Get started / Enable Email Routing** (hoy **Onboard Domain**) → acepta que Cloudflare agregue los registros **MX** y **SPF** (TXT) en DNS.
 2. **Destination addresses** → **Add destination address** → tu buzón real → Cloudflare manda un correo de verificación → abre el enlace (lo haces tú).
 3. **Routing rules** → **Create address**:
    - `security@catastroabierto.org` → *Send to an email* → buzón verificado.
    - `contacto@catastroabierto.org` → igual.
 4. **Catch-all**: dejarlo desactivado (o en *Drop*) para no recibir spam a direcciones inventadas.
 5. Prueba: manda un correo a `security@catastroabierto.org` desde otra cuenta y confirma que llega.
+
+### Registro de ejecución (catastroabierto.org)
+| Fecha | Paso | Quién | Ruta real de clics (panel de dic 2026) | Qué se vio | Resultado |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-03 | Activar | Mantenedor | **Compute** → **Email Service** → **Email Routing** → **Onboard Domain** → *Zone*: `catastroabierto.org` → **Continue** → aceptar registros | 3 × MX `route1/2/3.mx.cloudflare.net` (prioridad 76, 88, 98), TXT DKIM en `cf2024-1._domainkey`, TXT SPF `v=spf1 include:_spf.mx.cloudflare.net ~all`; los MX y DKIM aparecen *Locked* | Activado. Ningún registro A/AAAA/CNAME: el sitio no se toca. **No pulsar Unlock**. Verificado con `dig`/`Resolve-DnsName` (MX, SPF y DKIM públicos) |
+| 2026-12-03 | Destino | Mantenedor | **Email Routing** → **Destination addresses** → escribir el buzón → **Add address** → abrir el correo de verificación | Estado **Verified** | Buzón del mantenedor verificado (no se escribe en el repo) |
+| 2026-12-03 | Direcciones | Mantenedor | **Routing rules** → **Create routing rule** → *Email pattern*: `security` @ dominio → *Action*: **Send to an email** → *Destination*: buzón verificado → **Save** · repetir con `contacto` | Lista: `security@` y `contacto@` **Active**; **Catch-all**: *Drop*, **Disabled** | Listo; sin reglas extra |
+| 2026-12-03 | Prueba | Mantenedor | Desde otra cuenta: un correo a `security@` y otro a `contacto@` | Llegaron los dos, en **Spam** | Entrega ✅. Para Spam ver §12 |
 
 **Consola (API):**
 ```bash
@@ -218,4 +228,5 @@ Verificar: `curl -sI https://catastroabierto.org | head -5` → `HTTP/2 200` y `
 | El panel muestra **Automatic SSL/TLS (recommended)** en lugar de los modos de la guía | Cloudflare activa por defecto el modo automático, que escanea el origen y hoy aplicaba *Full* (sin validar certificado) | **SSL/TLS** → **Overview** → **Configure** → elegir **Full (Strict)** explícitamente → **Save** |
 | Un interruptor cambió solo al usar el buscador de **Security → Settings** | Al filtrar por texto, un clic de más activó *AI Labyrinth* | Revisar la captura de toda la sección antes de salir y revertir lo que no estaba en el plan |
 | DNSSEC aparece «pending» con un botón **Cancel Setup** | Con Cloudflare Registrar el DS se publica solo y tarda en propagarse | Esperar; no cancelar. Verificar con `dig DS dominio +short` |
+| Los correos reenviados por Email Routing llegan a **Spam** en Gmail | Dominio recién creado y sin reputación; el reenvío cambia el servidor que entrega el mensaje | En Gmail: abrir el mensaje → **No es spam**. Crear un filtro: buscar `to:(@catastroabierto.org)` → **Crear filtro** → **Nunca enviar a spam**. Si persiste, revisar **Mostrar original** (resultados SPF, DKIM, ARC) |
 | PDF grande no se importa en NotebookLM | Tamaño y estructura interna dañada | Dividir y reparar con `qpdf` + `pypdf` en partes de < 100 págs. |
