@@ -109,8 +109,8 @@ SELECT public._test_expect_error(
     '23505', 'cod is unique per municipality even across zones (V4)');
 
 INSERT INTO catalog.value_band (edition_id, municipality_id, zone_code, street_name, cod, value_per_m2, source_page)
-VALUES (:'edition_id', :'mun_id', '01', 'Avenida de prueba', '004', 4000.00, 3);
-SELECT public._test_assert(true, 'a value band may reuse a cod of a homogeneous area (different record type)');
+VALUES (:'edition_id', :'mun_id', '01', 'Avenida de prueba', '304', 4000.00, 3);
+SELECT public._test_assert(true, 'value bands and homogeneous areas keep separate cod series');
 
 -- 5. Validity periods never overlap
 SELECT public._test_expect_error(
@@ -150,7 +150,47 @@ SELECT public._test_expect_error(
               VALUES ('MX-MEX', 'depth', 'test-1', %L, 'test', '[1, 2]', DATE '2027-01-01')$q$, :'doc_id'),
     '23514', 'factor definition is a JSON object');
 
--- 7. Validation runs
+-- 7. Manual Catastral 2024 codes (migration 0003)
+UPDATE catalog.municipality SET inegi_code = '024' WHERE id = :'mun_id';
+SELECT public._test_expect_error(
+    format($q$UPDATE catalog.municipality SET cadastral_code = '24' WHERE id = %L$q$, :'mun_id'),
+    '23514', 'cadastral_code has exactly 3 digits');
+INSERT INTO catalog.municipality (jurisdiction, name, cadastral_code, inegi_code)
+VALUES ('MX-MEX', 'Toluca', '101', '106');
+SELECT public._test_assert(
+    (SELECT cadastral_code <> inegi_code FROM catalog.municipality WHERE name = 'Toluca'),
+    'cadastral and INEGI codes are stored separately (Toluca 101 vs 106)');
+
+INSERT INTO catalog.homogeneous_area
+    (edition_id, municipality_id, zone_code, cod, area_type, frontage_m, depth_m, lot_area_m2, value_per_m2, source_page)
+VALUES (:'edition_id', :'mun_id', '02', '010', 'H1', 7, 15, 105, 100, 3);
+SELECT public._test_assert(true, 'area_type accepts land-use letter plus hierarchy digit (H1)');
+SELECT public._test_expect_error(
+    format($q$INSERT INTO catalog.homogeneous_area (edition_id, municipality_id, zone_code, cod, area_type,
+              frontage_m, depth_m, lot_area_m2, value_per_m2, source_page)
+              VALUES (%L, %L, '02', '011', 'HAB', 7, 15, 105, 100, 3)$q$, :'edition_id', :'mun_id'),
+    '23514', 'area_type is one letter and at most one digit');
+
+SELECT public._test_expect_error(
+    format($q$INSERT INTO catalog.value_band (edition_id, municipality_id, zone_code, street_name, cod,
+              value_per_m2, source_page) VALUES (%L, %L, '01', 'Calle', '299', 100, 3)$q$, :'edition_id', :'mun_id'),
+    '23514', 'value band cod starts at 300');
+SELECT public._test_expect_error(
+    format($q$INSERT INTO catalog.value_band (edition_id, municipality_id, zone_code, street_name, cod,
+              band_side, value_per_m2, source_page) VALUES (%L, %L, '01', 'Calle', '305', 'X', 100, 3)$q$,
+           :'edition_id', :'mun_id'),
+    '23514', 'band_side is E, M or a published combination');
+SELECT public._test_expect_error(
+    format($q$INSERT INTO catalog.value_band (edition_id, municipality_id, zone_code, street_name, cod,
+              street_key, value_per_m2, source_page) VALUES (%L, %L, '01', 'Calle', '306', '0010001', 100, 3)$q$,
+           :'edition_id', :'mun_id'),
+    '23514', 'street_key is 7 digits and a street-type letter');
+INSERT INTO catalog.value_band (edition_id, municipality_id, zone_code, street_name, cod, band_side, street_key,
+                                value_per_m2, source_page)
+VALUES (:'edition_id', :'mun_id', '01', 'Calle de prueba', '307', 'EM', '0010001A', 100, 3);
+SELECT public._test_assert(true, 'a complete value band is accepted');
+
+-- 8. Validation runs
 SELECT public._test_expect_error(
     format($q$INSERT INTO catalog.validation_run (edition_id, check_code, passed, pipeline_version)
               VALUES (%L, 'V9', true, '0.1.0')$q$, :'edition_id'),
