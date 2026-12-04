@@ -71,6 +71,20 @@ SELECT public._test_expect_error(
               VALUES ('SYN-0004', %L, %L, '99', 100)$q$, :'edition_id', :'mun_id'),
     '23503', 'a parcel belongs to an existing zone');
 
+-- INEGI geostatistical references (0004)
+UPDATE synthetic.parcel SET inegi_locality_code = '0001', inegi_ageb_code = '001A', inegi_block_code = '001'
+WHERE id = :'parcel_id';
+SELECT public._test_assert(true, 'a parcel can carry locality, AGEB and block codes');
+SELECT public._test_expect_error(
+    format($q$UPDATE synthetic.parcel SET inegi_ageb_code = '001Z' WHERE id = %L$q$, :'parcel_id'),
+    '23514', 'AGEB check character is 0-9 or A-P');
+SELECT public._test_expect_error(
+    format($q$UPDATE synthetic.parcel SET inegi_locality_code = NULL WHERE id = %L$q$, :'parcel_id'),
+    '23514', 'an AGEB needs its locality');
+SELECT public._test_expect_error(
+    format($q$UPDATE synthetic.parcel SET inegi_ageb_code = NULL WHERE id = %L$q$, :'parcel_id'),
+    '23514', 'a block needs its AGEB');
+
 -- 2. Buildings
 SELECT public._test_expect_error(
     format($q$INSERT INTO synthetic.building (parcel_id, typology, class, age_years, conservation, levels, built_area_m2)

@@ -29,3 +29,5 @@ Passwords go in `~/.pgpass`, never in this repository.
 - Validity as `effective_from` / `effective_to` (exclusive, `NULL` = in force) with a generated `valid_during` range; periods cannot overlap (`WITHOUT OVERLAPS`, needs `btree_gist`).
 - Every catalog row cites its `source_document` and page. Rows are reloaded rather than edited, so tables carry `created_at` only; `updated_at` arrives with the `app` schema in phase 3.
 - Synthetic parcel keys start with `SYN-`; real cadastral keys never enter this database.
+- Two code systems coexist: the state cadastral codes of the Manual Catastral del Estado de México (2024) — municipality, zone, block, homogeneous area, value band, street key — and the INEGI Marco Geoestadístico codes (state, municipality, locality, AGEB, block) for federal integration. For example, Toluca is `101` in the clave catastral and `15`/`106` in INEGI.
+- The federal Clave Única Catastral is not modeled yet: add it once its official format is published and verified.

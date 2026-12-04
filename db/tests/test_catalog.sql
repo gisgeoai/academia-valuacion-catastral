@@ -151,12 +151,22 @@ SELECT public._test_expect_error(
     '23514', 'factor definition is a JSON object');
 
 -- 7. Manual Catastral 2024 codes (migration 0003)
-UPDATE catalog.municipality SET inegi_code = '024' WHERE id = :'mun_id';
+SELECT public._test_expect_error(
+    format($q$UPDATE catalog.municipality SET inegi_code = '024' WHERE id = %L$q$, :'mun_id'),
+    '23514', 'an INEGI municipality code needs its INEGI state code (0004)');
+UPDATE catalog.municipality SET inegi_state_code = '15', inegi_code = '024' WHERE id = :'mun_id';
+SELECT public._test_expect_error(
+    format($q$UPDATE catalog.municipality SET inegi_state_code = '015' WHERE id = %L$q$, :'mun_id'),
+    '23514', 'inegi_state_code has exactly 2 digits');
 SELECT public._test_expect_error(
     format($q$UPDATE catalog.municipality SET cadastral_code = '24' WHERE id = %L$q$, :'mun_id'),
     '23514', 'cadastral_code has exactly 3 digits');
-INSERT INTO catalog.municipality (jurisdiction, name, cadastral_code, inegi_code)
-VALUES ('MX-MEX', 'Toluca', '101', '106');
+INSERT INTO catalog.municipality (jurisdiction, name, cadastral_code, inegi_state_code, inegi_code)
+VALUES ('MX-MEX', 'Toluca', '101', '15', '106');
+SELECT public._test_expect_error(
+    $q$INSERT INTO catalog.municipality (jurisdiction, name, inegi_state_code, inegi_code)
+       VALUES ('MX-MEX', 'Duplicado', '15', '106')$q$,
+    '23505', 'INEGI state + municipality code is unique');
 SELECT public._test_assert(
     (SELECT cadastral_code <> inegi_code FROM catalog.municipality WHERE name = 'Toluca'),
     'cadastral and INEGI codes are stored separately (Toluca 101 vs 106)');
