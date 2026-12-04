@@ -24,6 +24,9 @@
 
 ## 4. Encabezados del sitio (`apps/web/public/_headers`)
 `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `frame-ancestors 'none'` (vía CSP). Más `/.well-known/security.txt`.
+- [x] Archivos creados (4 dic 2026, rama `feat/scaffold`); el CI comprueba que se publiquen
+- [ ] Verificar en producción con `curl -sI` y securityheaders.com (T4/T5)
+- [ ] Renovar `security.txt` antes del 4 dic 2027 (campo `Expires`)
 
 ## 5. Repositorio (GitHub)
 - [x] Secret scanning + push protection (3 dic 2026)

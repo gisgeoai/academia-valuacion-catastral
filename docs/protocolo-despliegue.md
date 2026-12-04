@@ -171,7 +171,7 @@ curl -s -X POST -H "Authorization: Bearer $CF_API_TOKEN" -H "Content-Type: appli
 done
 ```
 
-## 7. Esqueleto del sitio ⏳
+## 7. Esqueleto del sitio ✅ (4 dic 2026, rama `feat/scaffold`)
 ```bash
 cd ~ && gh repo clone gisgeoai/academia-valuacion-catastral && cd academia-valuacion-catastral
 mkdir -p apps packages
@@ -181,6 +181,22 @@ npm create astro@latest apps/web -- --template minimal --install --no-git --skip
 - `--no-git`: no crear un repo dentro del repo.
 - `npm run build` genera `apps/web/dist`, la carpeta que publica Pages.
 - Agregar `apps/web/public/_headers` (encabezados de seguridad) y `apps/web/public/.well-known/security.txt`.
+
+**Lo que se hizo en este proyecto (4 dic 2026):**
+| Pieza | Archivo | Nota |
+| --- | --- | --- |
+| Node 22 | `nvm install 22 && nvm alias default 22` | Astro 7 pide Node ≥ 22.23.4 (`engines` en `apps/web/package.json`) |
+| Sitio | `apps/web` (Astro 7 + `@astrojs/react`) | Página «próximamente» en es-MX con el aviso de uso educativo |
+| CSS sin estilos en línea | `astro.config.mjs` → `build.inlineStylesheets: 'never'` | Permite un CSP con `style-src 'self'` |
+| Encabezados | `apps/web/public/_headers` | CSP estricto (`'self'`, `frame-ancestors 'none'`), `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`, COOP |
+| security.txt | `apps/web/public/.well-known/security.txt` | RFC 9116; vence el 4 dic 2027 (renovar antes) |
+| Motor | `packages/motor-valuacion` (TypeScript + Vitest) | `areaRectangular(frente, fondo)`; rechaza ≤ 0, NaN e infinito; caso de control 7 × 15 = 105. Escrito con TDD: 9 pruebas en rojo → verde |
+| CI | `.github/workflows/ci.yml` | Dos trabajos: pruebas y tipos del motor; build del sitio y revisión de que `_headers` y `security.txt` se publiquen. Permisos de solo lectura |
+| Dependabot | `.github/dependabot.yml` | npm (sitio y motor) y GitHub Actions, semanal |
+
+> **Pendiente para cuando haya islas de React:** Astro inserta scripts en línea para hidratarlas; habrá que ajustar el CSP (hashes) o usar el soporte de CSP de Astro. Responsable: sebas-seguridad.
+
+**Problema encontrado:** `npx astro check` pide instalar `@astrojs/check` de forma interactiva; se omitió por ahora (agregarlo como dependencia de desarrollo cuando haya más páginas).
 
 ## 8. Cloudflare Pages ⏳
 **Opción A · Despliegue directo (prueba rápida):**
