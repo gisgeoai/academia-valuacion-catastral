@@ -16,3 +16,4 @@ test-results/
 Thumbs.db
 .vscode/
 .idea/
+.claude/settings.local.json
