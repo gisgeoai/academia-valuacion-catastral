@@ -3,9 +3,10 @@
 
 ## 1. Cuenta y dominio (Cloudflare)
 - [ ] Autenticación de dos factores en la cuenta de Cloudflare (llave de seguridad o app de autenticación)
-- [ ] DNSSEC activado (DNS → Settings) — activado el 3 dic 2026, DS en publicación; marcar al verlo con `dig DS`
+- [x] DNSSEC activado (DNS → Settings) — DS publicado el 3 dic 2026
 - [ ] Bloqueo de transferencia del dominio y renovación automática (Domain Registration)
-- [ ] Email Routing: `security@` y `contacto@catastroabierto.org` reenvían al buzón del mantenedor (nunca se publica el correo personal)
+- [x] Email Routing: `security@` y `contacto@catastroabierto.org` reenvían al buzón del mantenedor (nunca se publica el correo personal) — catch-all desactivado; entrega probada (3 dic 2026; llegan a Spam hasta crear el filtro de Gmail)
+- [ ] Mejora futura: registro DMARC (`_dmarc`), empezando con `p=none` para observar y después `quarantine`
 
 ## 2. Tráfico (Security)
 - [x] Bot Fight Mode activado (3 dic 2026)
