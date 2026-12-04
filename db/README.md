@@ -1,0 +1,31 @@
+# db
+
+Database schema for the lab copy of the project data ([ADR-09](../docs/adr/ADR-09-database-design.md)).
+In phases 1–2 the database is a **derived, disposable copy** of `data/`: the repository is the source
+of truth, and no cadastral value is computed in SQL.
+
+| Path | Purpose |
+| --- | --- |
+| `migrations/NNNN_name.sql` | Schema changes, applied in order. Never edit an applied migration; add a new one. |
+| `migrate.sh` | Applies pending migrations, one transaction each, and records them in `public.schema_migration` with their sha256. |
+| `tests/test_*.sql` | SQL tests; each file runs in a transaction that is rolled back. |
+| `tests/run.sh` | Runs all tests and prints `ok - …` per check. |
+
+## Usage (local lab)
+
+```bash
+bash db/migrate.sh      # apply pending migrations
+bash db/tests/run.sh    # run the tests (leave no data behind)
+```
+
+Defaults: Unix socket, port `5433`, database `academia`, then `SET ROLE academia_owner`.
+Override with the standard libpq variables (`PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`) and `DB_ROLE`.
+Passwords go in `~/.pgpass`, never in this repository.
+
+## Conventions
+
+- Identifiers in English, `snake_case`, singular tables; official text (municipality and street names) in Spanish as published.
+- `uuid` keys from `uuidv7()` (PostgreSQL 18); money and unit values `numeric(14,2)`; undivided shares `numeric(9,6)`.
+- Validity as `effective_from` / `effective_to` (exclusive, `NULL` = in force) with a generated `valid_during` range; periods cannot overlap (`WITHOUT OVERLAPS`, needs `btree_gist`).
+- Every catalog row cites its `source_document` and page. Rows are reloaded rather than edited, so tables carry `created_at` only; `updated_at` arrives with the `app` schema in phase 3.
+- Synthetic parcel keys start with `SYN-`; real cadastral keys never enter this database.
