@@ -54,3 +54,40 @@ jobs:
           test -f dist/_headers
           test -f dist/.well-known/security.txt
           ! grep -qE '<(style|script)>' dist/index.html
+
+  db:
+    name: Database migrations
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgis/postgis:18-3.7
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGUSER: postgres
+      PGPASSWORD: postgres # throwaway CI container, not a secret
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: psql client
+        run: command -v psql || (sudo apt-get update && sudo apt-get install -y postgresql-client)
+      - name: Bootstrap database (mirrors the lab template)
+        run: psql -X -d postgres -f db/ci/bootstrap.sql
+      - name: Apply migrations
+        run: PGDATABASE=academia bash db/migrate.sh
+      - name: Apply again (everything must be skipped)
+        run: |
+          PGDATABASE=academia bash db/migrate.sh | tee second-run.txt
+          ! grep -q '^apply' second-run.txt
+      - name: SQL tests
+        run: PGDATABASE=academia bash db/tests/run.sh

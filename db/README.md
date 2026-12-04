@@ -10,6 +10,7 @@ of truth, and no cadastral value is computed in SQL.
 | `migrate.sh` | Applies pending migrations, one transaction each, and records them in `public.schema_migration` with their sha256. |
 | `tests/test_*.sql` | SQL tests; each file runs in a transaction that is rolled back. |
 | `tests/run.sh` | Runs all tests and prints `ok - …` per check. |
+| `ci/bootstrap.sql` | CI only: creates the role, database and schemas that the lab template provides (`postgis/postgis:18-3.7` container). |
 
 ## Usage (local lab)
 
