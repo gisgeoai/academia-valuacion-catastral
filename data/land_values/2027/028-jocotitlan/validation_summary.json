@@ -1,0 +1,44 @@
+{
+  "areas": 88,
+  "bands": 0,
+  "checks": {
+    "V1": {
+      "details": {
+        "areas": 88,
+        "bands": 0,
+        "errors": 0,
+        "source_exceptions": 0
+      },
+      "passed": true
+    },
+    "V2": {
+      "details": {
+        "areas_checked": 88,
+        "errors": 0
+      },
+      "passed": true
+    },
+    "V3": {
+      "details": {
+        "errors": 0,
+        "pages_checked": 7
+      },
+      "passed": true
+    },
+    "V4": {
+      "details": {
+        "errors": 0,
+        "warnings": 8
+      },
+      "passed": true
+    }
+  },
+  "municipality": "JOCOTITLAN",
+  "municipality_code": "028",
+  "pdf_pages": [
+    128,
+    134
+  ],
+  "pdf_sha256": "98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292",
+  "pipeline_version": "df0fcbb"
+}

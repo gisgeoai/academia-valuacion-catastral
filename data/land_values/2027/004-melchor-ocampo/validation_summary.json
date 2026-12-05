@@ -1,0 +1,44 @@
+{
+  "areas": 17,
+  "bands": 24,
+  "checks": {
+    "V1": {
+      "details": {
+        "areas": 17,
+        "bands": 24,
+        "errors": 0,
+        "source_exceptions": 0
+      },
+      "passed": true
+    },
+    "V2": {
+      "details": {
+        "areas_checked": 17,
+        "errors": 0
+      },
+      "passed": true
+    },
+    "V3": {
+      "details": {
+        "errors": 0,
+        "pages_checked": 4
+      },
+      "passed": true
+    },
+    "V4": {
+      "details": {
+        "errors": 0,
+        "warnings": 5
+      },
+      "passed": true
+    }
+  },
+  "municipality": "MELCHOR OCAMPO",
+  "municipality_code": "004",
+  "pdf_pages": [
+    15,
+    18
+  ],
+  "pdf_sha256": "98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292",
+  "pipeline_version": "df0fcbb"
+}

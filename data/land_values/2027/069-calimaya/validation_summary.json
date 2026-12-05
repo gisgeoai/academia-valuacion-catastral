@@ -1,0 +1,44 @@
+{
+  "areas": 92,
+  "bands": 0,
+  "checks": {
+    "V1": {
+      "details": {
+        "areas": 92,
+        "bands": 0,
+        "errors": 0,
+        "source_exceptions": 0
+      },
+      "passed": true
+    },
+    "V2": {
+      "details": {
+        "areas_checked": 92,
+        "errors": 0
+      },
+      "passed": true
+    },
+    "V3": {
+      "details": {
+        "errors": 0,
+        "pages_checked": 7
+      },
+      "passed": true
+    },
+    "V4": {
+      "details": {
+        "errors": 0,
+        "warnings": 3
+      },
+      "passed": true
+    }
+  },
+  "municipality": "CALIMAYA",
+  "municipality_code": "069",
+  "pdf_pages": [
+    333,
+    339
+  ],
+  "pdf_sha256": "98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292",
+  "pipeline_version": "df0fcbb"
+}

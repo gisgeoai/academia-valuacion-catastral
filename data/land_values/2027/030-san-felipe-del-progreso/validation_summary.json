@@ -1,0 +1,44 @@
+{
+  "areas": 98,
+  "bands": 16,
+  "checks": {
+    "V1": {
+      "details": {
+        "areas": 98,
+        "bands": 16,
+        "errors": 0,
+        "source_exceptions": 0
+      },
+      "passed": true
+    },
+    "V2": {
+      "details": {
+        "areas_checked": 98,
+        "errors": 0
+      },
+      "passed": true
+    },
+    "V3": {
+      "details": {
+        "errors": 0,
+        "pages_checked": 6
+      },
+      "passed": true
+    },
+    "V4": {
+      "details": {
+        "errors": 0,
+        "warnings": 11
+      },
+      "passed": true
+    }
+  },
+  "municipality": "SAN FELIPE DEL PROGRESO",
+  "municipality_code": "030",
+  "pdf_pages": [
+    138,
+    143
+  ],
+  "pdf_sha256": "98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292",
+  "pipeline_version": "df0fcbb"
+}

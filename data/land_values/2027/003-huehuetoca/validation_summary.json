@@ -1,0 +1,44 @@
+{
+  "areas": 58,
+  "bands": 25,
+  "checks": {
+    "V1": {
+      "details": {
+        "areas": 58,
+        "bands": 25,
+        "errors": 0,
+        "source_exceptions": 0
+      },
+      "passed": true
+    },
+    "V2": {
+      "details": {
+        "areas_checked": 58,
+        "errors": 0
+      },
+      "passed": true
+    },
+    "V3": {
+      "details": {
+        "errors": 0,
+        "pages_checked": 6
+      },
+      "passed": true
+    },
+    "V4": {
+      "details": {
+        "errors": 0,
+        "warnings": 14
+      },
+      "passed": true
+    }
+  },
+  "municipality": "HUEHUETOCA",
+  "municipality_code": "003",
+  "pdf_pages": [
+    10,
+    15
+  ],
+  "pdf_sha256": "98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292",
+  "pipeline_version": "df0fcbb"
+}
