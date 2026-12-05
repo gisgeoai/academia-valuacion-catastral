@@ -15,6 +15,7 @@ import validate_land_values as vv  # noqa: E402
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 SHA = "0" * 64
+PAGE_TEXT = {p: (FIXTURES / f"pdf_page_{p:03d}_layout.txt").read_text(encoding="utf-8") for p in (15, 16)}
 PAGES = {p: (FIXTURES / f"pdf_page_{p:03d}_layout.txt").read_text(encoding="utf-8") for p in range(3, 10)}
 
 
@@ -69,7 +70,76 @@ class V3Test(unittest.TestCase):
     def test_missing_area_record_is_reported(self) -> None:
         areas, bands = ev.parse_page(PAGES[3], 3, SHA)
         problems = vv.check_v3(PAGES[3], 3, areas[:-1], bands)
-        self.assertTrue(any("14 area titles but 13 area records" in p for p in problems))
+        self.assertTrue(any("14 zone-start lines but 13 area records" in p for p in problems))
+
+    def test_duplicated_area_record_is_reported(self) -> None:
+        areas, bands = ev.parse_page(PAGES[3], 3, SHA)
+        problems = vv.check_v3(PAGES[3], 3, [*areas, areas[0]], bands)
+        self.assertTrue(any("14 zone-start lines but 15 area records" in p for p in problems))
+
+    def test_dropping_a_record_of_a_page_with_extra_zones_is_reported(self) -> None:
+        text = (FIXTURES / "pdf_page_013_layout.txt").read_text(encoding="utf-8")
+        areas, bands = ev.parse_page(text, 13, SHA)
+        self.assertEqual(vv.check_v3(text, 13, areas, bands), [])
+        extra_zone = next(a for a in areas if a.line == 12)  # "06 001 ..." line under the 05 row
+        problems = vv.check_v3(text, 13, [a for a in areas if a is not extra_zone], bands)
+        self.assertTrue(any("zone-start lines" in p for p in problems), problems)
+
+    def test_one_title_may_head_several_zone_records(self) -> None:
+        text = (
+            "Á R E A   H O M O G É N E A\n"
+            "ZONA MANZANAS    COD Tipo Frente Fondo Área Val m2\n"
+            " 05     001 002      054   F 1     400     600     240,000   10.00\n"
+            " 06     003 004\n"
+        )
+        areas, bands = ev.parse_page(text, 5, SHA)
+        self.assertEqual(len(areas), 2)
+        self.assertEqual(vv.check_v3(text, 5, areas, bands), [])
+
+    def test_more_titles_than_records_is_reported(self) -> None:
+        text = "Á R E A   H O M O G É N E A\nZONA MANZANAS\nÁ R E A   H O M O G É N E A\n 01     001 002      001   H 1    10    20    200   100.00\n"
+        areas, bands = ev.parse_page(text, 5, SHA)
+        problems = vv.check_v3(text, 5, areas, bands)
+        self.assertTrue(any("2 area titles but 1 area records" in p for p in problems), problems)
+
+    def test_two_line_header_quotes_and_previous_page_number_are_not_data(self) -> None:
+        # From PDF page 38 the header has quote lines; page 39 prints an invisible '38' (page - 1).
+        for page in (39, 44):
+            text = (FIXTURES / f"pdf_page_{page:03d}_layout.txt").read_text(encoding="utf-8")
+            areas, bands = ev.parse_page(text, page, SHA)
+            top = [a for a in areas if a.page == page]
+            problems = vv.check_v3(text, page, areas, bands)
+            if page == 44:  # its first list is a continuation: only the spill is missing here
+                problems = [p for p in problems if "line 12" not in p]
+            self.assertEqual(problems, [], f"page {page} ({len(top)} areas)")
+
+    def test_other_stray_numbers_under_the_last_row_are_still_reported(self) -> None:
+        text = (FIXTURES / "pdf_page_039_layout.txt").read_text(encoding="utf-8").replace("  38\n", "  57\n")
+        areas, bands = ev.parse_page(text, 39, SHA)
+        self.assertEqual(len(vv.check_v3(text, 39, areas, bands)), 1)
+
+    def test_previous_page_number_is_ignored_only_right_above_the_footer(self) -> None:
+        text = (FIXTURES / "pdf_page_039_layout.txt").read_text(encoding="utf-8")
+        no_footer = text.replace("PERIÓDICO OFICIAL", "GACETA")
+        self.assertNotEqual(no_footer, text)
+        areas, bands = ev.parse_page(no_footer, 39, SHA)
+        self.assertTrue(any("data-looking" in p for p in vv.check_v3(no_footer, 39, areas, bands)))
+
+    def test_band_rows_headers_and_continuations_are_not_zone_starts(self) -> None:
+        for page in (3, 4, 5, 6, 7, 8, 9, 15, 16, 31, 63, 104):
+            text = (FIXTURES / f"pdf_page_{page:03d}_layout.txt").read_text(encoding="utf-8")
+            areas, bands = ev.parse_page(text, page, SHA)
+            self.assertEqual(vv.zone_start_lines(text), sorted(a.line for a in areas), f"page {page}")
+
+    def test_page_top_continuation_is_accepted_only_when_the_parser_attached_it(self) -> None:
+        records = ev.parse_pages({15: PAGE_TEXT[15], 16: PAGE_TEXT[16]}, SHA)
+        areas = [r for r in records if isinstance(r, ev.AreaRecord)]
+        bands = [r for r in records if isinstance(r, ev.BandRecord)]
+        self.assertEqual(vv.check_v3(PAGE_TEXT[16], 16, areas, bands), [])
+        unattached_a, unattached_b = ev.parse_page(PAGE_TEXT[16], 16, SHA)
+        problems = vv.check_v3(PAGE_TEXT[16], 16, unattached_a, unattached_b)
+        self.assertEqual(len(problems), 1)
+        self.assertIn("p16 line 9", problems[0])
 
     def test_band_title_without_rows_is_reported(self) -> None:
         text = "B A N D A   D E   V A L O R\nZONA MANZANAS   COD   Val m2\n\n"

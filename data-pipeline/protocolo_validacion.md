@@ -40,7 +40,7 @@ Un dato impreso en el PDF oficial puede violar una regla de V1 (caso: Tultitlán
 
 ## 4. Salidas
 
-Regla de conteo V3: por página, títulos «ÁREA HOMOGÉNEA» == registros de área extraídos; una diferencia indica un registro perdido o duplicado.
+Regla de conteo V3 (v2, independiente del parser): un título «ÁREA HOMOGÉNEA» puede encabezar un registro que aplica a varias zonas (la fila con valores lleva la primera zona y las siguientes líneas empiezan con otra zona de 2 dígitos y solo traen manzanas; el parser emite un registro por zona y COD). Por eso ya no se compara contra los títulos. Por página se cuentan, con un patrón propio de `validate_land_values.py` (no el del parser), las líneas que inician una zona (hasta un espacio, zona de 2 dígitos, 2 o más espacios y una manzana de 3 dígitos) y se exige: registros de área == líneas que inician zona, y títulos <= registros de área. Se conservan: cada bloque «BANDA DE VALOR» produce al menos una fila, y ninguna línea con aspecto de dato queda sin registro. Una lista de manzanas al inicio de página, antes de cualquier título de tabla, continúa la última fila de la página anterior (págs. 16, 44 y 715, verificadas contra la imagen): el parser la anexa a ese registro y la anota en `spill`; V3 solo la acepta si fue anexada. Los números invisibles «página − 1» impresos justo arriba del pie (págs. 39, 48, 51, 714, 721, …) no son manzanas y se ignoran solo en esa posición. V3 se corre en las págs. 3–721; las págs. 722–745 son la tabla de construcciones (sin registros de suelo).
 
 - `salidas/areas_homogeneas.csv`, `salidas/bandas_valor.csv` (luego tablas en PostGIS del repo RAG).
 - `salidas/reporte_validacion.md` con los resultados de V1–V5.
