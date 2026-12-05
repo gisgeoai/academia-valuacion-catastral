@@ -102,7 +102,8 @@ def check_v3(
       titles are only an upper bound: titles <= area records);
     - every band title block has at least one band row;
     - no data-looking line matched no record; manzana-only lines at the page top are valid only when
-      the parser attached them to the last row of the previous page (record.spill). Header quote lines
+      the parser attached them to the last row of the previous page (record.spill); the same holds
+      for an area row at the page top that was merged into the previous page's record. Header quote lines
       (from PDF page 38) and the invisible previous-page number under the last row are ignored.
     Pass the records of all pages scanned so far (or at least of this page and the previous one).
     """
@@ -112,12 +113,14 @@ def check_v3(
     page_bands = [b for b in bands if b.page == page]
     spilled = {line for r in [*areas, *bands] for pg, line in r.spill if pg == page}
 
-    starts = len(zone_start_lines(text))
-    if starts != len(page_areas):
-        problems.append(f"p{page}: {starts} zone-start lines but {len(page_areas)} area records")
+    start_lines = zone_start_lines(text)
+    merged_rows = len(spilled & set(start_lines))  # first piece of the page was merged into the previous page's record
+    expected = len(page_areas) + merged_rows
+    if len(start_lines) != expected:
+        problems.append(f"p{page}: {len(start_lines)} zone-start lines but {expected} area records")
     titles = len(AREA_TITLE.findall(text))
-    if titles > len(page_areas):
-        problems.append(f"p{page}: {titles} area titles but {len(page_areas)} area records")
+    if titles > expected:
+        problems.append(f"p{page}: {titles} area titles but {expected} area records")
 
     title_lines = [i for i, ln in enumerate(lines, 1) if AREA_TITLE.search(ln) or BAND_TITLE.search(ln)]
     for i, ln in enumerate(lines, 1):
@@ -136,7 +139,10 @@ def check_v3(
         if i in record_lines:
             extends_record = True
             continue
-        if i in spilled or HEADER_QUOTE.match(ln):
+        if i in spilled:
+            extends_record = True  # a merged area row or a page-top list: lines below extend it
+            continue
+        if HEADER_QUOTE.match(ln):
             continue
         if ln.strip() == str(page - 1) and _above_footer(lines, i):
             continue  # invisible previous-page number printed under the last row (pages 39, 48, 51, 714, 721)
