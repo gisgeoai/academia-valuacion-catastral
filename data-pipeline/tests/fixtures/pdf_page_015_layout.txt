@@ -1,0 +1,78 @@
+      Miércoles 2 de diciembre de 2026                               Sección Segunda                                Tomo: CCXXII No. 101
+
+
+
+ HUEHUETOCA
+                                                     Á R E A     H O M O G É N E A
+ZONA MANZANAS                                                                                      COD Tipo Frente               Fondo                      Área       Val m2
+ 09     050                                                                                            003   E 1         150            300              45,000         152.00
+                                                     Á R E A     H O M O G É N E A
+ZONA MANZANAS                                                                                      COD Tipo Frente               Fondo                      Área       Val m2
+ 09     011                                                                                            004   H 2          15              20                    300 2,541.00
+
+B A N D A        D E   V A L O R
+                                              ZONA         MANZANAS                                                                COD                                 Val m2
+CARRETE       HUEHUETOCA-JOROBAS               09    011                                                                            302                               3,364.00
+                                                     Á R E A     H O M O G É N E A
+ZONA MANZANAS                                                                                      COD Tipo Frente               Fondo                      Área       Val m2
+ 09     002 003 004 005 006 008 013 014 015 018 019 020 021 027 030 031 032 033 034                    009   H 1          20              20                    400     592.00
+        036 038 040 042 043 044 045 047 048 049 056 057 058 059 061 062 261 262
+                                                     Á R E A     H O M O G É N E A
+ZONA MANZANAS                                                                                      COD Tipo Frente               Fondo                      Área       Val m2
+ 09     080 081 082 083 084 085 086 087 088 089 090                                                    031   H 3           8              15                    120 1,604.00
+
+B A N D A        D E   V A L O R
+                                              ZONA         MANZANAS                                                                COD                                 Val m2
+CALLE         JILOTEPEC                        09    080 081   086 087                                                              314                               2,386.00
+                                                     Á R E A     H O M O G É N E A
+ZONA MANZANAS                                                                                      COD Tipo Frente               Fondo                      Área       Val m2
+ 09     052 055 098 099 100 110 264                                                                    036   H 1          50            100                5,000         54.00
+                                                     Á R E A     H O M O G É N E A
+ZONA MANZANAS                                                                                      COD Tipo Frente               Fondo                      Área       Val m2
+ 09     200 201 202 203 204 205 206 207 208 209 210 211 212 213 214 215 216 217 218                    068   H 3          18              14                    252 2,276.00
+        219 220 221 222 223 224 225 226 227 228 229 230 231 232 233 234 235 236 237
+        238 239 240 241 242 243 244 245 246 247 248 249 250 251 252 253 254 255 256
+        257 258 259 260
+                                                     Á R E A     H O M O G É N E A
+ZONA MANZANAS                                                                                      COD Tipo Frente               Fondo                      Área       Val m2
+ 09     046 051 054 101 102 103 104 105 106 107 108 109 111 112 113 114 115 116 117                    070   H 3          16              15                    240 2,276.00
+        118 119 120 121 122 123 263
+                                                     Á R E A     H O M O G É N E A
+ZONA MANZANAS                                                                                      COD Tipo Frente               Fondo                      Área       Val m2
+ 10     001                                                                                            053   L 3     1000             5000          5000,000             21.50
+
+
+      MUNICIPIO:       MELCHOR OCAMPO                                                                                               CODIGO:                     004
+
+
+                                                     Á R E A     H O M O G É N E A
+ZONA MANZANAS                                                                                      COD Tipo Frente               Fondo                      Área       Val m2
+ 01     005 007 010 011 012 015 016 017 018 019 020 021 022 023 024 025 026 027 028                    001   H 2          15              20                    300 1,234.00
+        030 032 033 035 038 039 040 041 042 043 044 045 046 047 048 049 050 051 052
+        053 054 055 056 057 058 059 060 061 062 064 065 066 068 069 070 071 072 073
+        074 075 076 077 078 079 081 082 083 085 086 087 088 089 090 091 092 093 094
+        095 096 097 098 099 100 101 102 103 104 105 107 108 109 110 112 114 115 116
+        117 118 119 120 121 122 123 124 125 126 127 128 129 130 132 133 134 135 137
+        139 140 141 142 143 144 145 148 149 150 153 154 155 157 158 159 160 161 162
+        163 164 165 166 167 168 169 170 171 172 173 175 176 177 178 179 180 182 183
+        184 185 186 187 188 190 192 193 194 202 245 247 250 255 256 257 258 259 260
+        281 282 296 302 303 304 305 312 313 319 320 338 339 340 341 342 343 345 560
+        570 576 577 578 585 586 587 588 589 595
+
+B A N D A        D E   V A L O R
+                                              ZONA         MANZANAS                                                                COD                                 Val m2
+BOULEVA       CENTENARIO DEL HIMNO NACIONAL    01    092 094   095 099   100 101   102 108   109 110    112 116    121              300                               1,478.00
+                                                     124 125   126 127   129 130   133 134   135 139    140 141    142
+                                                     143 144   149 150   153 154   155 158   160 161    162 185    192
+                                                     340 341   570
+AVENIDA       HEROES DE CHAPULTEPEC            01    047 048   049 051   052 054   105 107   108 109    110 112    114              301                               1,478.00
+AVENIDA       FRANCISCO I.   MADERO            01    005 007   012 015   016 019   021 022   025 026    032 033    048              302                               1,478.00
+
+
+
+                                                                                                                                   PERIÓDICO OFICIAL
+                                                                                                                                  GACETA
+                                                                                                                               DEL GOBIERNO
+                                                                                                                                Gobierno del Estado de México
+                                                                         15
+

@@ -21,6 +21,9 @@ FOOTER_LINES = {"PERIÓDICO OFICIAL", "GACETA", "DEL GOBIERNO"}
 MUNICIPIO_MARKER = re.compile(
     r"^\s*MUNICIPIO:\s+(?P<name>[A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ .'-]*?)\s+CODIGO:\s+(?P<code>\d{3})\s*$", re.M
 )
+TABLE_TITLE = re.compile(
+    r"Á\s+R\s+E\s+A\s+H\s+O\s+M\s+O\s+G\s+É\s+N\s+E\s+A|B\s+A\s+N\s+D\s+A\s+D\s+E\s+V\s+A\s+L\s+O\s+R|^\s*ZONA\s+MANZANAS"
+)
 MONEY = r"\d[\d,]*(?:\.\d+)?"
 BAND_ROW = re.compile(
     r"^(?P<vialidad>[A-ZÁÉÍÓÚÑ].*?)\s+(?P<zona>\d{2})\s{2,}"
@@ -43,6 +46,7 @@ class AreaRecord:
     line: int
     pdf_sha256: str
     municipio_code: str | None = None
+    spill: tuple[tuple[int, int], ...] = ()  # (page, line) of manzana lines that continue it on later pages
 
 
 @dataclass(frozen=True)
@@ -57,6 +61,7 @@ class BandRecord:
     line: int
     pdf_sha256: str
     municipio_code: str | None = None
+    spill: tuple[tuple[int, int], ...] = ()
 
 
 def sha256_file(path: Path) -> str:
@@ -122,19 +127,32 @@ def parse_page(
     `carry` is the (name, code) in force at the end of the previous page; it is used only when
     the page header names that same municipality.
     """
-    areas, bands, _ = _parse_page(text, page_number, pdf_sha256, carry)
-    return areas, bands
+    return _parse_page(text, page_number, pdf_sha256, carry).records()
 
 
-def _parse_page(
-    text: str, page_number: int, pdf_sha256: str, carry: tuple[str, str] | None
-) -> tuple[list[AreaRecord], list[BandRecord], tuple[str, str | None]]:
+@dataclass(frozen=True)
+class _PageResult:
+    areas: list[AreaRecord]
+    bands: list[BandRecord]
+    municipio: str
+    code: str | None
+    tail: AreaRecord | BandRecord | None  # last record, still open to a continuation on the next page
+    top_lines: list[tuple[int, list[str]]]  # (line, manzanas) before any table on the page
+
+    def records(self) -> tuple[list[AreaRecord], list[BandRecord]]:
+        return self.areas, self.bands
+
+
+def _parse_page(text: str, page_number: int, pdf_sha256: str, carry: tuple[str, str] | None) -> _PageResult:
     areas: list[AreaRecord] = []
     bands: list[BandRecord] = []
     municipio = ""
     code: str | None = None
     current: AreaRecord | BandRecord | None = None  # record that a continuation line extends
     anchor: AreaRecord | None = None  # last data row of the block: extra zones copy its values
+    tail: AreaRecord | BandRecord | None = None  # survives footers; only a new table title ends it
+    top_open = True  # no table seen yet: a manzana-only line continues the previous page's last row
+    top_lines: list[tuple[int, list[str]]] = []
 
     def extend(record: AreaRecord | BandRecord, tokens: list[str]) -> AreaRecord | BandRecord:
         extended = replace(record, manzanas=record.manzanas + tuple(tokens))
@@ -146,6 +164,8 @@ def _parse_page(
         tokens = line.split()
         band = BAND_ROW.match(line)
         marker = MUNICIPIO_MARKER.match(line)
+        if TABLE_TITLE.search(line) or marker:
+            tail, top_open = None, False
         if marker:
             # Municipality changes mid-page: later rows belong to the new one; no row continues
             # across the marker.
@@ -157,7 +177,7 @@ def _parse_page(
                 code = carry[1]
         elif is_area_row(tokens):
             cod, letter, digit, frente, fondo, area, val_m2 = tokens[-7:]
-            current = AreaRecord(
+            current = tail = AreaRecord(
                 municipio=municipio,
                 zona=tokens[0],
                 manzanas=tuple(tokens[1:-7]),
@@ -172,13 +192,13 @@ def _parse_page(
                 pdf_sha256=pdf_sha256,
                 municipio_code=code,
             )
-            anchor = current
+            anchor, top_open = current, False
             areas.append(current)
         elif anchor is not None and is_extra_zone_line(tokens):
-            current = replace(anchor, zona=tokens[0], manzanas=tuple(tokens[1:]), line=number)
+            current = tail = replace(anchor, zona=tokens[0], manzanas=tuple(tokens[1:]), line=number)
             areas.append(current)
         elif band:
-            current = BandRecord(
+            current = tail = BandRecord(
                 municipio=municipio,
                 vialidad=" ".join(band["vialidad"].split()),
                 zona=band["zona"],
@@ -190,13 +210,15 @@ def _parse_page(
                 pdf_sha256=pdf_sha256,
                 municipio_code=code,
             )
-            anchor = None
+            anchor, top_open = None, False
             bands.append(current)
         elif current is not None and is_continuation(line):
-            current = extend(current, tokens)
+            current = tail = extend(current, tokens)
+        elif top_open and is_continuation(line):
+            top_lines.append((number, tokens))
         else:
             current = anchor = None
-    return areas, bands, (municipio, code)
+    return _PageResult(areas, bands, municipio, code, tail, top_lines)
 
 
 def parse_pages(
@@ -206,15 +228,29 @@ def parse_pages(
 
     A page without marker (e.g. page 9, header COYOTEPEC) inherits the code from the previous
     page only if the header names the same municipality; otherwise the code stays None.
+
+    A manzana-only line at the top of a page, before any table title, continues the last row of
+    the previous page (PDF pages 16, 44, 715): it is appended to that record and its (page, line)
+    is kept in `spill`. Pages with no table (construction tables, from PDF page 722) are skipped.
     """
     items = sorted(pages.items() if isinstance(pages, Mapping) else pages)
     records: list[AreaRecord | BandRecord] = []
     carry: tuple[str, str] | None = None
+    tail: AreaRecord | BandRecord | None = None
     for number, text in items:
-        areas, bands, (name, code) = _parse_page(text, number, pdf_sha256, carry)
-        records.extend([*areas, *bands])
-        carry = (name, code) if code else None
+        page = _parse_page(text, number, pdf_sha256, carry)
+        has_tables = bool(page.areas or page.bands)  # a page without tables only has a page number
+        for line, tokens in page.top_lines if tail is not None and has_tables else ():
+            joined = replace(tail, manzanas=tail.manzanas + tuple(tokens), spill=tail.spill + ((number, line),))
+            records[_index_of(records, tail)] = tail = joined
+        records.extend([*page.areas, *page.bands])
+        carry = (page.municipio, page.code) if page.code else None
+        tail = page.tail
     return records
+
+
+def _index_of(records: list[AreaRecord | BandRecord], record: AreaRecord | BandRecord) -> int:
+    return next(i for i, r in enumerate(records) if r is record)
 
 
 @dataclass(frozen=True)

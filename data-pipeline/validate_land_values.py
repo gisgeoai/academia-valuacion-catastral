@@ -22,8 +22,10 @@ from extract_land_values import MUNICIPIO_MARKER, AreaRecord, BandRecord, is_con
 
 AREA_TITLE = re.compile(r"Á\s+R\s+E\s+A\s+H\s+O\s+M\s+O\s+G\s+É\s+N\s+E\s+A")
 BAND_TITLE = re.compile(r"B\s+A\s+N\s+D\s+A\s+D\s+E\s+V\s+A\s+L\s+O\s+R")
+ZONE_START = re.compile(r"^ ?\d{2} {2,}\d{3}(?:\s|$)")
 AREA_TYPE = re.compile(r"^[A-Z][1-9]$")
 NOISE = re.compile(r"^\s*(Miércoles|ZONA\s+MANZANAS|Gobierno del Estado|PERIÓDICO OFICIAL|GACETA|DEL GOBIERNO)")
+HEADER_QUOTE = re.compile(r'^\s*("2026\. Año del Humanismo|el Estado No\. 101\s*$|de México"\s*$)')
 MIN_OUTLIER_SAMPLE = 10
 
 
@@ -75,17 +77,46 @@ def check_v2(areas: Sequence[AreaRecord]) -> list[str]:
     ]
 
 
+def _above_footer(lines: list[str], i: int) -> bool:
+    """True when the next non-blank line after line `i` (1-based) is the page footer."""
+    following = next((ln for ln in lines[i:] if ln.strip()), "")
+    return following.strip().startswith("PERIÓDICO OFICIAL")
+
+
+def zone_start_lines(text: str) -> list[int]:
+    """1-based lines that start an area zone: independent of the parser (own pattern, no shared regex).
+
+    A line that begins (after at most one space) with a 2-digit zone, two or more spaces and a
+    3-digit manzana. Band rows begin with a street type, band and manzana continuations are indented
+    and start with 3 digits, headers and footers have no such prefix.
+    """
+    return [i for i, ln in enumerate(text.splitlines(), 1) if ZONE_START.match(ln)]
+
+
 def check_v3(
     text: str, page: int, areas: Sequence[AreaRecord], bands: Sequence[BandRecord]
 ) -> list[str]:
-    """Completeness of one page: title counts, band blocks with rows, silently dropped lines."""
+    """Completeness of one page, independent of the parser's own row regexes.
+
+    - area records on the page == lines that start a zone (one title may head several zones, so
+      titles are only an upper bound: titles <= area records);
+    - every band title block has at least one band row;
+    - no data-looking line matched no record; manzana-only lines at the page top are valid only when
+      the parser attached them to the last row of the previous page (record.spill). Header quote lines
+      (from PDF page 38) and the invisible previous-page number under the last row are ignored.
+    Pass the records of all pages scanned so far (or at least of this page and the previous one).
+    """
     problems: list[str] = []
     lines = text.splitlines()
     page_areas = [a for a in areas if a.page == page]
     page_bands = [b for b in bands if b.page == page]
+    spilled = {line for r in [*areas, *bands] for pg, line in r.spill if pg == page}
 
+    starts = len(zone_start_lines(text))
+    if starts != len(page_areas):
+        problems.append(f"p{page}: {starts} zone-start lines but {len(page_areas)} area records")
     titles = len(AREA_TITLE.findall(text))
-    if titles != len(page_areas):
+    if titles > len(page_areas):
         problems.append(f"p{page}: {titles} area titles but {len(page_areas)} area records")
 
     title_lines = [i for i, ln in enumerate(lines, 1) if AREA_TITLE.search(ln) or BAND_TITLE.search(ln)]
@@ -105,6 +136,10 @@ def check_v3(
         if i in record_lines:
             extends_record = True
             continue
+        if i in spilled or HEADER_QUOTE.match(ln):
+            continue
+        if ln.strip() == str(page - 1) and _above_footer(lines, i):
+            continue  # invisible previous-page number printed under the last row (pages 39, 48, 51, 714, 721)
         if is_continuation(ln) and i != last_nonblank:
             if not extends_record:
                 problems.append(f"p{page} line {i}: continuation line with no record above: {ln.strip()}")
