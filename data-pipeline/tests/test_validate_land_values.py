@@ -180,15 +180,67 @@ class V4Test(unittest.TestCase):
         self.assertIn("p3", res.errors[0])
         self.assertIn("p4", res.errors[0])
 
-    def test_rule_a_applies_to_bands_in_same_zone(self) -> None:
-        res = vv.check_v4([], [band(cod="306"), band(cod="306", line=30, manzanas=("002",))])
-        self.assertEqual(len(res.errors), 1)
-        self.assertIn("band COD 306", res.errors[0])
+    def test_band_cod_repeated_with_same_street_and_value_is_one_aggregated_warning(self) -> None:
+        res = vv.check_v4(
+            [],
+            [band(cod="306", manzanas=("001",)), band(cod="306", zona="02", line=30, manzanas=("002",), page=4),
+             band(cod="306", zona="03", line=40, manzanas=("003",), page=5), band(cod="307")],
+        )
+        self.assertEqual(res.errors, [])
+        self.assertEqual(len(res.warnings), 1)
+        w = res.warnings[0]
+        self.assertIn("band COD 306 repeated (same street, same value)", w)
+        for place in ("p3 line 20 zona 01", "p4 line 30 zona 02", "p5 line 40 zona 03"):
+            self.assertIn(place, w)
+        self.assertIn("criterio: Manual rule 19 says one band belongs to one area", w)
+        self.assertIn("pendiente de valuador certificado", w)
 
-    def test_band_cod_repeated_in_municipality_is_error_even_across_zonas(self) -> None:
-        res = vv.check_v4([], [band(cod="306"), band(cod="306", zona="02", line=30)])
+    def test_band_cod_repeated_in_same_zone_without_shared_manzana_is_only_a_warning(self) -> None:
+        res = vv.check_v4([], [band(cod="306"), band(cod="306", line=30, manzanas=("002",))])
+        self.assertEqual(res.errors, [])
+        self.assertEqual(len(res.warnings), 1)
+
+    def test_band_warnings_are_per_municipality_and_cod(self) -> None:
+        res = vv.check_v4(
+            [], [band(cod="306"), band(cod="306", line=30, manzanas=("002",)), band(cod="306", municipio="Y"),
+                 band(cod="306", municipio="Y", line=30, manzanas=("002",))],
+        )
+        self.assertEqual(res.errors, [])
+        self.assertEqual(len(res.warnings), 2)
+
+    def test_band_cod_with_different_val_m2_anywhere_is_error(self) -> None:
+        for zona in ("01", "02"):
+            with self.subTest(zona=zona):
+                res = vv.check_v4(
+                    [], [band(cod="306"), band(cod="306", zona=zona, line=30, manzanas=("002",), val_m2=Decimal("60.00"))]
+                )
+                self.assertEqual(len(res.errors), 1)
+                self.assertIn("band COD 306 has different val_m2", res.errors[0])
+                self.assertIn("p3 line 30", res.errors[0])
+                self.assertEqual(res.warnings, [])
+
+    def test_band_cod_with_different_street_is_error(self) -> None:
+        res = vv.check_v4([], [band(cod="306"), band(cod="306", zona="02", line=30, vialidad="CALLE B")])
         self.assertEqual(len(res.errors), 1)
+        self.assertIn("band COD 306 has different vialidad", res.errors[0])
+        self.assertEqual(res.warnings, [])
+
+    def test_band_manzana_in_two_rows_of_same_zone_and_cod_is_error(self) -> None:
+        res = vv.check_v4(
+            [], [band(cod="306", manzanas=("001", "002")), band(cod="306", line=30, manzanas=("002", "003"))]
+        )
+        self.assertEqual(len(res.errors), 1)
+        self.assertIn("manzana 002 in zona 01", res.errors[0])
         self.assertIn("band COD 306", res.errors[0])
+        self.assertIn("p3 line 30", res.errors[0])
+
+    def test_same_manzana_in_two_zonas_of_a_repeated_band_cod_is_not_an_error(self) -> None:
+        res = vv.check_v4([], [band(cod="306"), band(cod="306", zona="02", line=30)])
+        self.assertEqual(res.errors, [])
+
+    def test_unrepeated_band_cods_have_no_band_warning(self) -> None:
+        res = vv.check_v4([], [band(cod="306"), band(cod="307", line=30)])
+        self.assertEqual((res.errors, res.warnings), ([], []))
 
     def test_rule_b_same_cod_different_attributes_across_zonas_is_error(self) -> None:
         for field, other in (
@@ -219,14 +271,26 @@ class V4Test(unittest.TestCase):
         res = vv.check_v4([area(cod="004"), area(cod="004", page=4)], [])
         self.assertEqual(len(res.errors), 1)
 
-    def test_rule_d_band_cod_equal_to_area_cod_is_error(self) -> None:
+    def test_area_and_band_cod_series_are_separate_so_overlap_is_not_an_error(self) -> None:
         res = vv.check_v4([area(cod="300")], [band(cod="300")])
-        self.assertEqual(len(res.errors), 1)
-        self.assertIn("COD 300", res.errors[0])
-        self.assertIn("p3 line 10", res.errors[0])
-        self.assertIn("p3 line 20", res.errors[0])
-        self.assertEqual(vv.check_v4([area(cod="001")], [band(cod="300")]).errors, [])
-        self.assertEqual(vv.check_v4([area(cod="300")], [band(cod="300", municipio="Y")]).errors, [])
+        self.assertEqual(res.errors, [])
+
+    def test_overlap_of_area_and_band_cods_is_one_warning_per_municipality(self) -> None:
+        res = vv.check_v4(
+            [area(cod="300"), area(cod="301", zona="02", manzanas=("002",)), area(cod="001", manzanas=("003",)),
+             area(cod="300", municipio="Y")],
+            [band(cod="300"), band(cod="301", line=30), band(cod="302", line=40),
+             band(cod="300", municipio="Y"), band(cod="301", municipio="Z")],
+        )
+        self.assertEqual(res.errors, [])
+        self.assertEqual(len(res.warnings), 2)
+        by_municipio = {w.split(":")[0]: w for w in res.warnings}
+        self.assertIn("area and band COD numbers overlap on 2 codes; separate series by kind", by_municipio["X"])
+        self.assertIn("overlap on 1 codes; separate series by kind", by_municipio["Y"])
+        self.assertNotIn("Z", by_municipio)
+
+    def test_no_overlap_warning_when_series_are_disjoint(self) -> None:
+        self.assertEqual(vv.check_v4([area(cod="001")], [band(cod="300")]).warnings, [])
 
     def test_rule_e_identical_attributes_across_zonas_is_multi_zone_warning(self) -> None:
         res = vv.check_v4(
@@ -270,6 +334,44 @@ class FixturesTest(unittest.TestCase):
         self.assertEqual(len(v4.warnings), 3)
         for cod in ("004", "005", "023"):
             self.assertEqual(sum(f"multi-zone area COD {cod}" in w for w in v4.warnings), 1, cod)
+
+
+REAL = {p: (FIXTURES / f"pdf_page_{p:03d}_layout.txt").read_text(encoding="utf-8")
+        for p in (10, 13, 15, 40, 41, 526, 568, 583, 601)}
+
+
+def _real_v4(pages: tuple[int, ...]) -> vv.V4Result:
+    records = ev.parse_pages({p: REAL[p] for p in pages}, SHA)
+    return vv.check_v4(
+        [r for r in records if isinstance(r, ev.AreaRecord)], [r for r in records if isinstance(r, ev.BandRecord)]
+    )
+
+
+class RealBandRepeatsTest(unittest.TestCase):
+    def test_huehuetoca_band_302_repeated_across_zonas_is_a_warning_not_an_error(self) -> None:
+        res = _real_v4((10, 13, 15))
+        self.assertEqual([e for e in res.errors if "band" in e], [])
+        warns = [w for w in res.warnings if "band COD 302 repeated" in w]
+        self.assertEqual(len(warns), 1)
+        for page in ("p10", "p13", "p15"):
+            self.assertIn(page, warns[0])
+
+    def test_chalco_band_371_repeated_in_same_zone_is_a_warning_not_an_error(self) -> None:
+        res = _real_v4((40, 41))
+        self.assertEqual([e for e in res.errors if "band" in e], [])
+        warns = [w for w in res.warnings if "band COD 371 repeated" in w]
+        self.assertEqual(len(warns), 1)
+        self.assertIn("p40", warns[0])
+        self.assertIn("p41", warns[0])
+
+    def test_toluca_and_metepec_area_band_overlap_is_one_warning_each(self) -> None:
+        for pages, municipio in (((526, 568), "TOLUCA"), ((583, 601), "METEPEC")):
+            with self.subTest(municipio=municipio):
+                res = _real_v4(pages)
+                self.assertEqual([e for e in res.errors if "used by area" in e], [])
+                overlaps = [w for w in res.warnings if "area and band COD numbers overlap" in w]
+                self.assertEqual(len(overlaps), 1)
+                self.assertTrue(overlaps[0].startswith(f"{municipio}:"))
 
 
 if __name__ == "__main__":

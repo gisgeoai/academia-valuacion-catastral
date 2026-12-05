@@ -181,14 +181,14 @@ def _places(records: Sequence[AreaRecord | BandRecord]) -> str:
     return ", ".join(f"{_where(r)} zona {r.zona}" for r in records)
 
 
-def _check_cod_per_zone(kind: str, group: Sequence, municipio: str, errors: list[str]) -> None:
-    """Rule (a): the same (municipio, zona, cod) in two rows of the same kind."""
+def _check_cod_per_zone(group: Sequence[AreaRecord], municipio: str, errors: list[str]) -> None:
+    """Rule (a): the same (municipio, zona, cod) in two area rows."""
     seen: dict[tuple[str, str], list] = defaultdict(list)
     for r in group:
         seen[(r.zona, r.cod)].append(r)
     for (zona, cod), same in seen.items():
         if len(same) > 1:
-            errors.append(f"{municipio}: {kind} COD {cod} repeated in zona {zona} ({_places(same)})")
+            errors.append(f"{municipio}: area COD {cod} repeated in zona {zona} ({_places(same)})")
 
 
 def _check_area_cods_across_zones(group: Sequence[AreaRecord], municipio: str, result: V4Result) -> None:
@@ -224,29 +224,63 @@ def _check_manzana_owners(group: Sequence[AreaRecord], municipio: str, errors: l
             errors.append(f"{municipio}: manzana {manzana} in zona {zona} appears in areas {places}")
 
 
+BAND_REPEAT_CRITERIO = (
+    "criterio: Manual rule 19 says one band belongs to one area; pendiente de valuador certificado"
+)
+
+
+def _check_band_manzanas(cod: str, same: Sequence[BandRecord], municipio: str, errors: list[str]) -> None:
+    """A manzana in two rows of one (municipio, zona, band COD)."""
+    owners: dict[tuple[str, str], list[BandRecord]] = defaultdict(list)
+    for b in same:
+        for m in dict.fromkeys(b.manzanas):
+            owners[(b.zona, m)].append(b)
+    for (zona, manzana), rows in owners.items():
+        if len(rows) > 1:
+            errors.append(
+                f"{municipio}: manzana {manzana} in zona {zona} appears in several rows of band COD {cod} "
+                f"({_places(rows)})"
+            )
+
+
+def _check_band_cods(group: Sequence[BandRecord], municipio: str, result: V4Result) -> None:
+    """A band COD may repeat as printed; it is an error only if value or street differ, or a manzana is shared."""
+    by_cod: dict[str, list[BandRecord]] = defaultdict(list)
+    for b in group:
+        by_cod[b.cod].append(b)
+    for cod, same in by_cod.items():
+        if len(same) < 2:
+            continue
+        differing = [f for f in ("val_m2", "vialidad") if len({getattr(b, f) for b in same}) > 1]
+        for field_name in differing:
+            result.errors.append(f"{municipio}: band COD {cod} has different {field_name} ({_places(same)})")
+        _check_band_manzanas(cod, same, municipio, result.errors)
+        if not differing:
+            result.warnings.append(
+                f"{municipio}: band COD {cod} repeated (same street, same value) in {_places(same)}; "
+                f"{BAND_REPEAT_CRITERIO}"
+            )
+
+
 def check_v4(areas: Sequence[AreaRecord], bands: Sequence[BandRecord]) -> V4Result:
-    """Coherence (rules a-f of the V4 protocol row); see protocolo_validacion.md."""
+    """Coherence (rules a-f of the V4 protocol row); see protocolo_validacion.md.
+
+    Area COD and band COD are separate series keyed by (kind, COD): sharing numbers is only a warning.
+    """
     result = V4Result()
     area_groups, band_groups = _by_municipio(areas), _by_municipio(bands)
     for municipio, group in area_groups.items():
-        _check_cod_per_zone("area", group, municipio, result.errors)
+        _check_cod_per_zone(group, municipio, result.errors)
         _check_area_cods_across_zones(group, municipio, result)
         _check_manzana_owners(group, municipio, result.errors)
     for municipio, group in band_groups.items():
-        _check_cod_per_zone("band", group, municipio, result.errors)
-        by_cod: dict[str, list[BandRecord]] = defaultdict(list)
-        for b in group:
-            by_cod[b.cod].append(b)
-        for cod, same in by_cod.items():
-            if len({b.zona for b in same}) > 1:
-                result.errors.append(f"{municipio}: band COD {cod} repeated across zonas ({_places(same)})")
-        area_by_cod = {a.cod: a for a in area_groups.get(municipio, [])}
-        for b in group:
-            if b.cod in area_by_cod:
-                a = area_by_cod[b.cod]
-                result.errors.append(
-                    f"{municipio}: COD {b.cod} used by area {_where(a)} and band {_where(b)}"
-                )
+        _check_band_cods(group, municipio, result)
+    for municipio, group in area_groups.items():
+        shared = {a.cod for a in group} & {b.cod for b in band_groups.get(municipio, [])}
+        if shared:
+            result.warnings.append(
+                f"{municipio}: area and band COD numbers overlap on {len(shared)} codes; separate series by kind"
+            )
     result.warnings.extend(warn_value_outliers(areas, bands))
     return result
 
