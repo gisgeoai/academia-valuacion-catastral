@@ -21,14 +21,16 @@ Las cifras se extraen **solo con Python determinista** (regla 2 de `CLAUDE.md`).
 | V1 | Estructura | Cada registro tiene todos sus campos y tipos (Pydantic): `cod` de 3 dígitos, `zona` de 2, `val_m2` > 0 | falta un campo o no se puede convertir |
 | V2 | Aritmética interna | `area == frente × fondo` en cada área homogénea | difiere (señala error de lectura de columnas) |
 | V3 | Completitud | 125 municipios detectados (y los que ratifican 2026 según el art. tercero); ninguna página de tablas sin registros; ninguna manzana huérfana sin registro padre | conteos no cuadran |
-| V4 | Coherencia | `cod` único por municipio y tipo de registro; valores dentro de rango por municipio (alerta si > 3 desviaciones del promedio); sin manzanas duplicadas entre áreas de la misma zona | duplicados o atípicos sin explicación |
+| V4 | Coherencia | **Error (bloquea):** (a) mismo `(municipio, zona, cod)` en dos renglones del mismo tipo; (b) mismo `(municipio, cod)` con `tipo`, `frente`, `fondo`, `area` o `val_m2` distintos entre zonas; (c) misma `(zona, manzana)` en dos áreas distintas del municipio; (d) `cod` de banda igual al de un área del municipio; `cod` de banda repetido en el municipio. **Advertencia (bitácora, no bloquea):** (e) mismo `(municipio, cod)` en varias zonas con atributos idénticos = «área multizona» (criterio: pendiente de valuador certificado); (f) valores atípicos > 3 desviaciones del promedio (con ≥ 10 registros). Base: Manual Catastral 2024 (Gaceta 29-may-2024), reglas 19 y 20 del apartado de catálogos | cualquier error (a)–(d); las advertencias (e)–(f) quedan sin explicar tras la revisión |
 | V5 | Verificación cruzada | Muestra aleatoria estratificada (p. ej. 3 registros por municipio ≈ 375): (a) se compara contra la imagen de la página; (b) se pregunta a NotebookLM el valor del mismo registro y se compara | cualquier diferencia → revisión humana y registro en bitácora |
 
-**Métrica de aceptación propuesta:** V1–V4 al 100 %; V5 con 0 diferencias en la muestra. Si aparece una diferencia, se amplía la muestra de ese municipio al 100 %.
+**Métrica de aceptación propuesta:** V1–V4 al 100 % sin errores (las advertencias de V4 no bloquean, pero cada una se registra y se revisa; la lectura «área multizona» es *criterio: pendiente de valuador certificado*); V5 con 0 diferencias en la muestra. Si aparece una diferencia, se amplía la muestra de ese municipio al 100 %.
 
 **Trazabilidad:** cada registro guarda `pagina`, `linea` y el `sha256` del PDF, para volver a la fuente en un clic.
 
 ## 4. Salidas
+
+Regla de conteo V3: por página, títulos «ÁREA HOMOGÉNEA» == registros de área extraídos; una diferencia indica un registro perdido o duplicado.
 
 - `salidas/areas_homogeneas.csv`, `salidas/bandas_valor.csv` (luego tablas en PostGIS del repo RAG).
 - `salidas/reporte_validacion.md` con los resultados de V1–V5.

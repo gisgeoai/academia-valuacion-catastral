@@ -11,12 +11,16 @@ from __future__ import annotations
 import hashlib
 import re
 import subprocess
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
 from decimal import Decimal
 from pathlib import Path
 
 MUNICIPIO_LINE = re.compile(r"^\s*[A-ZÁÉÍÓÚÑ ]+$")
 FOOTER_LINES = {"PERIÓDICO OFICIAL", "GACETA", "DEL GOBIERNO"}
+MUNICIPIO_MARKER = re.compile(
+    r"^\s*MUNICIPIO:\s+(?P<name>[A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ .'-]*?)\s+CODIGO:\s+(?P<code>\d{3})\s*$", re.M
+)
 MONEY = r"\d[\d,]*(?:\.\d+)?"
 BAND_ROW = re.compile(
     r"^(?P<vialidad>[A-ZÁÉÍÓÚÑ].*?)\s+(?P<zona>\d{2})\s{2,}"
@@ -38,6 +42,7 @@ class AreaRecord:
     page: int
     line: int
     pdf_sha256: str
+    municipio_code: str | None = None
 
 
 @dataclass(frozen=True)
@@ -51,6 +56,7 @@ class BandRecord:
     page: int
     line: int
     pdf_sha256: str
+    municipio_code: str | None = None
 
 
 def sha256_file(path: Path) -> str:
@@ -83,12 +89,27 @@ def is_continuation(line: str) -> bool:
 
 
 def parse_page(
-    text: str, page_number: int, pdf_sha256: str
+    text: str,
+    page_number: int,
+    pdf_sha256: str,
+    carry: tuple[str, str] | None = None,
 ) -> tuple[list[AreaRecord], list[BandRecord]]:
-    """Parse the layout text of one page into area records and band records."""
+    """Parse the layout text of one page into area records and band records.
+
+    `carry` is the (name, code) in force at the end of the previous page; it is used only when
+    the page header names that same municipality.
+    """
+    areas, bands, _ = _parse_page(text, page_number, pdf_sha256, carry)
+    return areas, bands
+
+
+def _parse_page(
+    text: str, page_number: int, pdf_sha256: str, carry: tuple[str, str] | None
+) -> tuple[list[AreaRecord], list[BandRecord], tuple[str, str | None]]:
     areas: list[AreaRecord] = []
     bands: list[BandRecord] = []
     municipio = ""
+    code: str | None = None
     current: AreaRecord | BandRecord | None = None  # record that a continuation line extends
 
     def extend(record: AreaRecord | BandRecord, tokens: list[str]) -> AreaRecord | BandRecord:
@@ -100,8 +121,16 @@ def parse_page(
     for number, line in enumerate(text.splitlines(), start=1):
         tokens = line.split()
         band = BAND_ROW.match(line)
-        if not municipio and MUNICIPIO_LINE.match(line) and line.strip() not in FOOTER_LINES:
+        marker = MUNICIPIO_MARKER.match(line)
+        if marker:
+            # Municipality changes mid-page: later rows belong to the new one; no row continues
+            # across the marker.
+            municipio, code = marker["name"], marker["code"]
+            current = None
+        elif not municipio and MUNICIPIO_LINE.match(line) and line.strip() not in FOOTER_LINES:
             municipio = line.strip()
+            if carry and carry[0] == municipio:
+                code = carry[1]
         elif len(tokens) >= 9 and re.fullmatch(r"\d{2}", tokens[0]) and re.fullmatch(MONEY, tokens[-1]):
             cod, letter, digit, frente, fondo, area, val_m2 = tokens[-7:]
             current = AreaRecord(
@@ -117,6 +146,7 @@ def parse_page(
                 page=page_number,
                 line=number,
                 pdf_sha256=pdf_sha256,
+                municipio_code=code,
             )
             areas.append(current)
         elif band:
@@ -130,10 +160,62 @@ def parse_page(
                 page=page_number,
                 line=number,
                 pdf_sha256=pdf_sha256,
+                municipio_code=code,
             )
             bands.append(current)
         elif current is not None and is_continuation(line):
             current = extend(current, tokens)
         else:
             current = None
-    return areas, bands
+    return areas, bands, (municipio, code)
+
+
+def parse_pages(
+    pages: Mapping[int, str] | Iterable[tuple[int, str]], pdf_sha256: str
+) -> list[AreaRecord | BandRecord]:
+    """Parse consecutive pages in page order, carrying the municipality marker across pages.
+
+    A page without marker (e.g. page 9, header COYOTEPEC) inherits the code from the previous
+    page only if the header names the same municipality; otherwise the code stays None.
+    """
+    items = sorted(pages.items() if isinstance(pages, Mapping) else pages)
+    records: list[AreaRecord | BandRecord] = []
+    carry: tuple[str, str] | None = None
+    for number, text in items:
+        areas, bands, (name, code) = _parse_page(text, number, pdf_sha256, carry)
+        records.extend([*areas, *bands])
+        carry = (name, code) if code else None
+    return records
+
+
+@dataclass(frozen=True)
+class MunicipalityExtraction:
+    """Records of one municipality plus the records of other municipalities seen in the pages."""
+
+    areas: list[AreaRecord]
+    bands: list[BandRecord]
+    rejected: list[AreaRecord | BandRecord]
+
+
+def extract_municipality(
+    pages: Mapping[int, str] | Iterable[tuple[int, str]], name: str, pdf_sha256: str
+) -> MunicipalityExtraction:
+    """All area and band records of `name` (as printed, upper case) across the given pages.
+
+    Pure: takes page texts. Records attributed to any other municipality (a page range that
+    overshoots, or a mid-page change) are returned in `rejected` so the caller can flag them.
+    """
+    result = MunicipalityExtraction([], [], [])
+    for record in parse_pages(pages, pdf_sha256):
+        if record.municipio != name:
+            result.rejected.append(record)
+        elif isinstance(record, AreaRecord):
+            result.areas.append(record)
+        else:
+            result.bands.append(record)
+    return result
+
+
+def read_pdf_pages(pdf: Path, first: int, last: int) -> dict[int, str]:
+    """Thin I/O helper: layout text of pages first..last (inclusive, 1-based)."""
+    return {n: pdf_page_text(pdf, n) for n in range(first, last + 1)}
