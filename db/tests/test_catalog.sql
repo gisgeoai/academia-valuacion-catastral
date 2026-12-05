@@ -105,11 +105,21 @@ SELECT public._test_expect_error(
               VALUES (%L, %L, '99', '006', 'H', 7, 15, 105, 100, 3)$q$, :'edition_id', :'mun_id'),
     '23503', 'an area needs an existing zone of the same edition and municipality');
 
+-- The decree prints an area once per zone it touches, repeating its attributes (COD 004 appears in
+-- zona 01 on page 3 and in zona 02 on page 4 of Cuautitlan). A row is identified as printed:
+-- (edition, municipality, zone, cod). Cross-zone consistency is checked by V4, not by a constraint.
 SELECT public._test_expect_error(
     format($q$INSERT INTO catalog.homogeneous_area (edition_id, municipality_id, zone_code, cod, area_type,
               frontage_m, depth_m, lot_area_m2, value_per_m2, source_page)
-              VALUES (%L, %L, '02', '004', 'H', 8, 16, 128, 100, 3)$q$, :'edition_id', :'mun_id'),
-    '23505', 'cod is unique per municipality even across zones (V4)');
+              VALUES (%L, %L, '01', '004', 'H3', 7, 15, 105, 3263.00, 3)$q$, :'edition_id', :'mun_id'),
+    '23505', 'the same cod cannot be printed twice in one zone (V4)');
+
+INSERT INTO catalog.homogeneous_area
+    (edition_id, municipality_id, zone_code, cod, area_type, frontage_m, depth_m, lot_area_m2, value_per_m2, source_page)
+VALUES (:'edition_id', :'mun_id', '02', '004', 'H3', 7, 15, 105, 3263.00, 4);
+SELECT public._test_assert(
+    (SELECT count(*) FROM catalog.homogeneous_area WHERE municipality_id = :'mun_id' AND cod = '004') = 2,
+    'a multi-zone area is stored as one printed row per zone (decree repeats its attributes)');
 
 INSERT INTO catalog.value_band (edition_id, municipality_id, zone_code, street_name, cod, value_per_m2, source_page)
 VALUES (:'edition_id', :'mun_id', '01', 'Avenida de prueba', '304', 4000.00, 3);
