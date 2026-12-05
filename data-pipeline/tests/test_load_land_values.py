@@ -26,7 +26,7 @@ REPO = Path(__file__).resolve().parents[2]
 MUNICIPALITIES = REPO / "data/catalogs/2027/municipalities.csv"
 PAGES = {p: (FIXTURES / f"pdf_page_{p:03d}_layout.txt").read_text(encoding="utf-8") for p in range(3, 9)}
 REAL_SHA = lv.DECREE_SHA256
-COMMITTED = REPO / "data/land_values/2027/cuautitlan"
+COMMITTED = REPO / "data/land_values/2027/001-cuautitlan"
 
 
 def read(path: Path) -> tuple[list[str], list[list[str]]]:
@@ -54,7 +54,7 @@ class LoaderV1Case(unittest.TestCase):
 
     def setUp(self) -> None:
         self._copy = tempfile.TemporaryDirectory()
-        self.dir = Path(self._copy.name) / "d"
+        self.dir = Path(self._copy.name) / "001-cuautitlan"
         shutil.copytree(self.good, self.dir)
         self.addCleanup(self._copy.cleanup)
 
@@ -239,11 +239,11 @@ class NoConnectionTest(LoaderV1Case):
         self.assertEqual(code, 0)
         run.assert_not_called()
 
-    def test_custom_directory_cannot_be_loaded(self) -> None:
-        code, run, err = self.run_main("--data-dir", str(self.dir))
-        self.assertEqual(code, 1)  # the SQL script reads the fixed pilot path
-        self.assertIn("--check-only", err)
-        run.assert_not_called()
+    def test_a_directory_loads_through_psql_run_inside_it(self) -> None:
+        code, run, _ = self.run_main("--data-dir", str(self.dir))
+        self.assertEqual(code, 0)
+        run.assert_called_once()
+        self.assertEqual(Path(run.call_args.kwargs["cwd"]), self.dir)  # the SQL script reads the CSVs by relative name
 
 
 if __name__ == "__main__":

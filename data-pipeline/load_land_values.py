@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""Validate the Cuautitlan land-value CSV files and load them into the database (pilot).
+"""Validate the land-value CSV files of Decree 386 and load them into the database, per municipality.
 
 Usage:
-    python3 data-pipeline/load_land_values.py              # validate, then load
-    python3 data-pipeline/load_land_values.py --check-only # validate only, no database
+    python3 data-pipeline/load_land_values.py --municipality 001   # one municipality by cadastral code
+    python3 data-pipeline/load_land_values.py --all                # the 125 directories of data/land_values/2027
+    python3 data-pipeline/load_land_values.py --all --check-only   # validate only, no database
 
 Validation (layer V1 of data-pipeline/protocolo_validacion.md) uses only the standard library and
-runs before any connection is opened: if a single check fails, the database is not touched.
-The load runs data-pipeline/sql/load_land_values.sql through psql in one transaction, is idempotent
-and needs the MX-MEX 2027 draft edition created by load_catalogs.py (it never creates one).
+runs for every selected directory before any connection is opened: if a single check fails anywhere,
+the database is not touched. The load then runs data-pipeline/sql/load_land_values.sql through psql,
+one transaction PER municipality (inside that municipality's directory, where the script reads the
+CSV files by name): a failure rolls back only that municipality, is reported, the others still load
+and the exit status is 1. It is idempotent and needs the MX-MEX 2027 draft edition created by
+load_catalogs.py (it never creates one, never changes its status and never writes V5).
 
 Connection: standard libpq variables, same defaults as load_catalogs.py (Unix socket, port 5433,
 database "academia", then SET ROLE to DB_ROLE). No credentials in this file.
@@ -26,10 +30,15 @@ import sys
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # `python3 -I` does not add the script directory
+
+from build_land_values import CatalogMunicipality, load_catalog, normalize_name  # noqa: E402
+from validate_land_values import SourceException, load_source_exceptions  # noqa: E402
+
 REPO = Path(__file__).resolve().parent.parent
-DATA_DIR = Path("data/land_values/2027/cuautitlan")  # relative to REPO; the SQL script uses the same paths
+DATA_ROOT = REPO / "data/land_values/2027"
 CATALOG_CSV = REPO / "data/catalogs/2027/municipalities.csv"
-LOAD_SQL = Path("data-pipeline/sql/load_land_values.sql")
+LOAD_SQL = REPO / "data-pipeline/sql/load_land_values.sql"
 
 DECREE_SHA256 = "98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292"
 AREA_FILE = "homogeneous_areas.csv"
@@ -53,6 +62,7 @@ POSITIVE_INT = re.compile(r"^[1-9][0-9]*$")
 SPILL = re.compile(r"^[1-9][0-9]*:[1-9][0-9]*(\|[1-9][0-9]*:[1-9][0-9]*)*$")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 ROLE_RE = re.compile(r"^[a-z_][a-z0-9_]*$")
+DIR_NAME = re.compile(r"^([0-9]{3})-[a-z0-9-]+$")
 BAND_MIN_COD = "300"  # value_band_cod_range_check
 
 
@@ -60,7 +70,7 @@ class LoadError(Exception):
     """A file failed validation; the message lists every problem found."""
 
 
-def _read(path: Path, header: list[str], problems: list[str]) -> list[dict[str, str]]:
+def _read(path: Path, header: list[str], problems: list[str], allow_empty: bool = False) -> list[dict[str, str]]:
     if not path.is_file():
         problems.append(f"{path.name}: file not found")
         return []
@@ -75,7 +85,7 @@ def _read(path: Path, header: list[str], problems: list[str]) -> list[dict[str, 
             problems.append(f"{path.name} line {line}: {len(values)} columns, expected {len(header)}")
         else:
             out.append({**dict(zip(header, values)), "_line": str(line)})
-    if not out:
+    if not out and not allow_empty:  # a municipality may have no value bands; the summary count says so
         problems.append(f"{path.name}: no data rows")
     return out
 
@@ -146,18 +156,20 @@ def _check_unique(rows: list[dict[str, str]], key: tuple[str, ...], name: str, p
         seen.add(value)
 
 
-def _check_summary(path: Path, areas: int, bands: int, problems: list[str]) -> None:
+def _check_summary(path: Path, areas: int, bands: int, expected_code: str | None, problems: list[str]) -> str | None:
+    """Check validation_summary.json against the CSV counts; returns its municipality_code (None if unreadable)."""
     if not path.is_file():
         problems.append(f"{path.name}: file not found")
-        return
+        return None
+    code: str | None = None
     try:
         summary = json.loads(path.read_text(encoding="utf-8"))
         checks = summary["checks"]
         if sorted(checks) != CHECKS:
             problems.append(f"{path.name}: checks are {sorted(checks)}, expected exactly {CHECKS} (V5 is not loaded)")
-        for code in CHECKS:
-            if not checks.get(code, {}).get("passed") is True:
-                problems.append(f"{path.name}: check {code} did not pass")
+        for check in CHECKS:
+            if not checks.get(check, {}).get("passed") is True:
+                problems.append(f"{path.name}: check {check} did not pass")
         if summary["areas"] != areas or summary["bands"] != bands:
             problems.append(
                 f"{path.name}: areas/bands {summary['areas']}/{summary['bands']} differ from CSV rows {areas}/{bands}"
@@ -166,8 +178,15 @@ def _check_summary(path: Path, areas: int, bands: int, problems: list[str]) -> N
             problems.append(f"{path.name}: pdf_sha256 is not the Decree 386 hash")
         if not str(summary["pipeline_version"]).strip():
             problems.append(f"{path.name}: empty pipeline_version")
+        code = summary["municipality_code"]
+        if not isinstance(code, str) or not THREE_DIGITS.match(code):
+            problems.append(f"{path.name}: municipality_code {code!r} is not 3 digits")
+            code = None
+        elif expected_code is not None and code != expected_code:
+            problems.append(f"{path.name}: municipality_code {code} differs from the directory code {expected_code}")
     except (ValueError, KeyError, TypeError, AttributeError) as error:
         problems.append(f"{path.name}: unreadable summary ({error!r})")
+    return code
 
 
 def municipality_codes(catalog_csv: Path) -> set[str]:
@@ -175,62 +194,153 @@ def municipality_codes(catalog_csv: Path) -> set[str]:
         return {row["cadastral_code"] for row in csv.DictReader(handle)}
 
 
-def validate_dir(data_dir: Path, catalog_csv: Path = CATALOG_CSV) -> list[str]:
-    """V1 problems of the land-value files; an empty list means they are valid. Stdlib only, no database."""
+def exception_code(exception: SourceException, catalog: list[CatalogMunicipality]) -> str | None:
+    """Cadastral code of the municipality a documented source exception names (as printed in the decree)."""
+    codes = [m.code for m in catalog if normalize_name(m.name) == normalize_name(exception.municipio)]
+    return codes[0] if len(codes) == 1 else None
+
+
+def _check_quarantined(
+    name: str, kind: str, rows: list[dict[str, str]], code: str | None,
+    exceptions: list[SourceException], catalog: list[CatalogMunicipality], problems: list[str],
+) -> None:
+    """A record documented as quarantined (source_exceptions.csv) must never be in a file that gets loaded."""
+    for e in exceptions:
+        if e.treatment != "quarantine" or e.record_kind != kind or exception_code(e, catalog) != code:
+            continue
+        for row in rows:
+            if (row["zone"], row["cod"], row["source_page"]) == (e.zona, e.cod, str(e.pdf_page)) and \
+                    _decimal(row["value_per_m2"]) == _decimal(e.published_value):
+                problems.append(f"{name} line {row['_line']}: quarantined record ({e.describe()}) must not be loaded")
+
+
+def validate_dir(
+    data_dir: Path, catalog_csv: Path = CATALOG_CSV, exceptions: list[SourceException] | None = None
+) -> list[str]:
+    """V1 problems of one municipality directory; an empty list means it is valid. Stdlib only, no database.
+
+    A directory named '<code>-<slug>' may only hold rows and a summary of that code; any other name still
+    needs all its rows and its summary to carry one and the same code.
+    """
     problems: list[str] = []
-    codes = municipality_codes(catalog_csv)
+    catalog = load_catalog(catalog_csv)
+    codes = {m.code for m in catalog}
+    named = DIR_NAME.match(data_dir.name)
+    expected = named.group(1) if named else None
     areas = _read(data_dir / AREA_FILE, AREA_HEADER, problems)
-    bands = _read(data_dir / BAND_FILE, BAND_HEADER, problems)
-    for row in areas:
-        _check_common(AREA_FILE, row, codes, problems)
-        _check_area(row, problems)
-    for row in bands:
-        _check_common(BAND_FILE, row, codes, problems)
-        _check_band(row, problems)
+    bands = _read(data_dir / BAND_FILE, BAND_HEADER, problems, allow_empty=True)
+    code = _check_summary(data_dir / SUMMARY_FILE, len(areas), len(bands), expected, problems)
+    own = expected or code
+    for name, rows, check in ((AREA_FILE, areas, _check_area), (BAND_FILE, bands, _check_band)):
+        for row in rows:
+            _check_common(name, row, codes, problems)
+            check(row, problems)
+            if own is not None and row["municipality_code"] != own:
+                problems.append(f"{name} line {row['_line']}: municipality_code {row['municipality_code']!r} is not {own}")
     _check_unique(areas, ("municipality_code", "zone", "cod"), AREA_FILE, problems)
     _check_unique(bands, ("municipality_code", "zone", "cod", "source_page", "source_line"), BAND_FILE, problems)
-    _check_summary(data_dir / SUMMARY_FILE, len(areas), len(bands), problems)
+    known = load_source_exceptions() if exceptions is None else exceptions
+    _check_quarantined(AREA_FILE, "area", areas, own, known, catalog, problems)
+    _check_quarantined(BAND_FILE, "band", bands, own, known, catalog, problems)
     return problems
 
 
-def load(role: str, summary: str) -> None:
+def municipality_dirs(root: Path, selection: str | None) -> list[Path]:
+    """Municipality directories under `root` in code order: all of them, or the one with cadastral code `selection`."""
+    found = sorted(d for d in root.iterdir() if d.is_dir() and DIR_NAME.match(d.name)) if root.is_dir() else []
+    if selection is None:
+        if not found:
+            raise LoadError(f"no municipality directories '<code>-<name>' in {root}")
+        return found
+    if not THREE_DIGITS.match(selection):
+        raise LoadError(f"municipality {selection!r} is not a 3-digit cadastral code")
+    chosen = [d for d in found if d.name.startswith(selection + "-")]
+    if len(chosen) != 1:
+        raise LoadError(f"municipality {selection}: {len(chosen)} directories in {root}")
+    return chosen
+
+
+def control_record(data_dir: Path) -> dict:
+    """First row of each CSV of the directory: the loader re-reads it from the database after loading."""
+    with (data_dir / AREA_FILE).open(encoding="utf-8", newline="") as handle:
+        area = next(csv.DictReader(handle))
+    with (data_dir / BAND_FILE).open(encoding="utf-8", newline="") as handle:
+        band = next(csv.DictReader(handle), None)
+    return {
+        "municipality_code": area["municipality_code"],
+        "area": {
+            **{c: area[c] for c in ("zone", "cod", "area_type", "frontage_m", "depth_m", "lot_area_m2",
+                                    "value_per_m2", "source_page", "source_line")},
+            "blocks": len(area["blocks"].split("|")),
+        },
+        "band": None if band is None else {
+            **{c: band[c] for c in ("zone", "cod", "street_name", "value_per_m2", "source_page", "source_line")},
+            "blocks": len(band["blocks"].split("|")),
+        },
+    }
+
+
+def load(data_dir: Path, role: str, summary: str, controls: str) -> str:
+    """Run the SQL script for one municipality directory (one transaction); returns psql's output."""
     if not ROLE_RE.match(role):
         raise LoadError(f"invalid DB_ROLE: {role!r}")
     env = dict(os.environ)
     env.setdefault("PGPORT", "5433")
     env.setdefault("PGDATABASE", "academia")
-    subprocess.run(
+    done = subprocess.run(
         ["psql", "-X", "-q", "-v", "ON_ERROR_STOP=1", "--set", f"role={role}", "--set", f"summary={summary}",
-         "-f", str(LOAD_SQL)],
-        cwd=REPO,  # \copy in the SQL script reads paths relative to the repository root
+         "--set", f"controls={controls}", "-f", str(LOAD_SQL)],
+        cwd=data_dir,  # \copy in the SQL script reads the CSV files by name from the current directory
         env=env,
         check=True,
+        stdout=subprocess.PIPE,
+        text=True,
     )
+    return done.stdout or ""
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    what = parser.add_mutually_exclusive_group(required=True)
+    what.add_argument("--municipality", metavar="CODE", help="load one municipality by cadastral code, e.g. 001")
+    what.add_argument("--all", action="store_true", help="load every municipality directory under --data-root")
+    what.add_argument("--data-dir", type=Path, help="load this one directory (any name; for testing)")
+    parser.add_argument("--data-root", type=Path, default=DATA_ROOT, help="directory holding the municipality directories")
     parser.add_argument("--check-only", action="store_true", help="validate the files and stop")
-    parser.add_argument("--data-dir", type=Path, default=REPO / DATA_DIR, help="directory to validate (testing)")
     args = parser.parse_args(argv)
     try:
-        if not args.check_only and args.data_dir.resolve() != (REPO / DATA_DIR).resolve():
-            raise LoadError("only the pilot directory can be loaded; use --check-only for another directory")
-        problems = validate_dir(args.data_dir)
+        dirs = [args.data_dir] if args.data_dir else municipality_dirs(args.data_root, None if args.all else args.municipality)
+        try:
+            exceptions = load_source_exceptions()
+        except ValueError as error:
+            raise LoadError(str(error)) from error
+        problems = [f"{d.name}: {p}" for d in dirs for p in validate_dir(d, CATALOG_CSV, exceptions)]
         if problems:
             raise LoadError("\n".join(problems))
-        summary = (args.data_dir / SUMMARY_FILE).read_text(encoding="utf-8")
-        print(f"V1 ok: {args.data_dir}", flush=True)
-        if not args.check_only:
-            load(os.environ.get("DB_ROLE", "academia_owner"), json.dumps(json.loads(summary), sort_keys=True))
-            print("loaded")
+        count = len(dirs)
+        print(f"V1 ok: {count} municipalit{'y' if count == 1 else 'ies'}", flush=True)
+        if args.check_only:
+            return 0
+        role = os.environ.get("DB_ROLE", "academia_owner")
+        if not ROLE_RE.match(role):
+            raise LoadError(f"invalid DB_ROLE: {role!r}")
     except LoadError as error:
         print(f"validation failed, database not touched:\n{error}", file=sys.stderr)
         return 1
-    except subprocess.CalledProcessError as error:
-        print(f"load failed (transaction rolled back): psql exit {error.returncode}", file=sys.stderr)
-        return 1
-    return 0
+    loaded = 0
+    for directory in dirs:
+        summary = json.dumps(json.loads((directory / SUMMARY_FILE).read_text(encoding="utf-8")), sort_keys=True)
+        try:
+            output = load(directory, role, summary, json.dumps(control_record(directory), sort_keys=True))
+        except subprocess.CalledProcessError as error:
+            print(f"load failed for {directory.name} (transaction rolled back): psql exit {error.returncode}", file=sys.stderr)
+            continue
+        loaded += 1
+        print(f"loaded {directory.name}", flush=True)
+        if count == 1:
+            print(output, end="")
+    print(f"loaded {loaded} of {count}")
+    return 0 if loaded == count else 1
 
 
 if __name__ == "__main__":

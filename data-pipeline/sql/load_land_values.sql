@@ -1,11 +1,14 @@
--- Load the Cuautitlan land values (pilot) from data/land_values/2027/cuautitlan in one transaction.
--- Run it through data-pipeline/load_land_values.py: that script validates the files first (layer V1),
--- sets :role and :summary (validation_summary.json) and runs psql from the repository root, so the
--- \copy paths below resolve.
+-- Load the land values of ONE municipality from the CSV files of the current directory, in one transaction.
+-- Run it through data-pipeline/load_land_values.py: that script validates the files first (layer V1), runs
+-- psql inside the municipality directory '<code>-<name>' (so the \copy file names below resolve) and sets
+--   :role      role to SET LOCAL ROLE to
+--   :summary   validation_summary.json of the municipality
+--   :controls  JSON with the first row of each CSV file, re-read from the database after loading.
 -- Idempotent: zones, areas and bands are upserts on their natural key, blocks are replaced per record
 -- and validation_run only gains a row when its result, details or pipeline version are new.
 -- The edition MX-MEX 2027 must already exist (load_catalogs.py); this script never creates it and
--- never changes its status ('draft' until V5 passes).
+-- never changes its status ('draft' until V5 passes). Rows documented as source exceptions
+-- (quarantine) are not in the CSV files and are never inserted.
 \set ON_ERROR_STOP 1
 SET client_min_messages = warning;
 BEGIN;
@@ -19,8 +22,8 @@ CREATE TEMP TABLE stage_band (
     municipality_code text, zone text, street_name text, cod text, blocks text, value_per_m2 text,
     source_page text, source_line text, spill text, pdf_sha256 text
 ) ON COMMIT DROP;
-\copy stage_area FROM 'data/land_values/2027/cuautitlan/homogeneous_areas.csv' WITH (FORMAT csv, HEADER match)
-\copy stage_band FROM 'data/land_values/2027/cuautitlan/value_bands.csv' WITH (FORMAT csv, HEADER match)
+\copy stage_area FROM 'homogeneous_areas.csv' WITH (FORMAT csv, HEADER match)
+\copy stage_band FROM 'value_bands.csv' WITH (FORMAT csv, HEADER match)
 
 -- The edition and its decree must exist and be the one the CSV files were extracted from.
 DO $$
@@ -115,24 +118,30 @@ JOIN catalog.value_band v
  AND v.cod = s.cod AND v.source_page = s.source_page::integer AND v.source_line = s.source_line::integer
 CROSS JOIN LATERAL string_to_table(s.blocks, '|') AS blk;
 
--- Results of V1-V4 as run by build_land_values.py (validation_summary.json). V5 is never written here.
--- A row is added only when no identical result exists, so a repeated load adds nothing.
-INSERT INTO catalog.validation_run (edition_id, check_code, passed, details, pipeline_version)
-SELECT :'edition_id'::uuid, c.key, (c.value ->> 'passed')::boolean,
+-- Results of V1-V4 as run by build_land_values.py (validation_summary.json), one set per municipality.
+-- V5 is never written here. A row is added only when no identical result exists, so a repeated load adds nothing.
+CREATE TEMP TABLE stage_check ON COMMIT DROP AS
+SELECT c.key AS check_code, (c.value ->> 'passed')::boolean AS passed,
        (c.value -> 'details') || jsonb_build_object(
-           'municipality', :'summary'::jsonb ->> 'municipality', 'pdf_pages', :'summary'::jsonb -> 'pdf_pages'),
-       :'summary'::jsonb ->> 'pipeline_version'
+           'municipality', :'summary'::jsonb ->> 'municipality',
+           'municipality_code', :'summary'::jsonb ->> 'municipality_code',
+           'pdf_pages', :'summary'::jsonb -> 'pdf_pages') AS details,
+       :'summary'::jsonb ->> 'pipeline_version' AS pipeline_version
 FROM jsonb_each(:'summary'::jsonb -> 'checks') c
-WHERE c.key IN ('V1', 'V2', 'V3', 'V4')
-  AND NOT EXISTS (
-      SELECT 1 FROM catalog.validation_run r
-      WHERE r.edition_id = :'edition_id'::uuid AND r.check_code = c.key
-        AND r.passed = (c.value ->> 'passed')::boolean
-        AND r.details = (c.value -> 'details') || jsonb_build_object(
-            'municipality', :'summary'::jsonb ->> 'municipality', 'pdf_pages', :'summary'::jsonb -> 'pdf_pages')
-        AND r.pipeline_version = :'summary'::jsonb ->> 'pipeline_version');
+WHERE c.key IN ('V1', 'V2', 'V3', 'V4');
 
--- Post-load checks: the database holds exactly what the CSV files hold for these municipalities.
+INSERT INTO catalog.validation_run (edition_id, check_code, passed, details, pipeline_version)
+SELECT :'edition_id'::uuid, s.check_code, s.passed, s.details, s.pipeline_version
+FROM stage_check s
+WHERE NOT EXISTS (
+    SELECT 1 FROM catalog.validation_run r
+    WHERE r.edition_id = :'edition_id'::uuid AND r.check_code = s.check_code AND r.passed = s.passed
+      AND r.details = s.details AND r.pipeline_version = s.pipeline_version);
+
+-- psql does not substitute variables inside $$ blocks: pass summary and controls as transaction settings.
+SELECT set_config('load.summary', :'summary', true), set_config('load.controls', :'controls', true);
+
+-- Post-load checks: the database holds exactly what the CSV files hold for this municipality.
 -- Any failure rolls everything back.
 DO $$
 DECLARE
@@ -143,6 +152,9 @@ DECLARE
             (SELECT municipality_code FROM stage_area UNION SELECT municipality_code FROM stage_band));
     v_expected bigint;
     v_actual bigint;
+    c jsonb := current_setting('load.controls')::jsonb;
+    v_count bigint;
+    v_code text;
 BEGIN
     SELECT count(*) INTO v_expected FROM stage_area;
     SELECT count(*) INTO v_actual FROM catalog.homogeneous_area
@@ -182,9 +194,53 @@ BEGIN
         RAISE EXCEPTION 'homogeneous_zone rows: % in database, % in CSV', v_actual, v_expected;
     END IF;
 
-    -- Control record, checked by hand on PDF p. 3: Cuautitlan zona 01, COD 004, H3, 7 x 15 = 105, $3,263.00,
-    -- manzanas 19 + 16 = 35 on two lines.
+    -- Exactly one municipality per run: the CSV files, the summary and the controls name the same code.
+    SELECT count(DISTINCT municipality_code), min(municipality_code) INTO v_count, v_code FROM
+        (SELECT municipality_code FROM stage_area UNION ALL SELECT municipality_code FROM stage_band) s;
+    IF v_count <> 1 OR v_code IS DISTINCT FROM c ->> 'municipality_code'
+       OR v_code IS DISTINCT FROM current_setting('load.summary')::jsonb ->> 'municipality_code' THEN
+        RAISE EXCEPTION 'CSV files hold % municipality codes (%), controls name %', v_count, v_code, c ->> 'municipality_code';
+    END IF;
+
+    -- Control record of this municipality: the first row of its CSV file, re-read from the database with
+    -- the number of blocks it has there.
     IF NOT EXISTS (
+        SELECT 1 FROM catalog.homogeneous_area a
+        JOIN catalog.municipality m ON m.id = a.municipality_id
+        WHERE a.edition_id = v_edition AND m.jurisdiction = 'MX-MEX' AND m.cadastral_code = c ->> 'municipality_code'
+          AND a.zone_code = c -> 'area' ->> 'zone' AND a.cod = c -> 'area' ->> 'cod'
+          AND a.area_type = c -> 'area' ->> 'area_type'
+          AND a.frontage_m = (c -> 'area' ->> 'frontage_m')::numeric AND a.depth_m = (c -> 'area' ->> 'depth_m')::numeric
+          AND a.lot_area_m2 = (c -> 'area' ->> 'lot_area_m2')::numeric
+          AND a.value_per_m2 = (c -> 'area' ->> 'value_per_m2')::numeric
+          AND a.source_page = (c -> 'area' ->> 'source_page')::integer
+          AND a.source_line = (c -> 'area' ->> 'source_line')::integer
+          AND (SELECT count(*) FROM catalog.homogeneous_area_block b WHERE b.homogeneous_area_id = a.id)
+              = (c -> 'area' ->> 'blocks')::bigint
+    ) THEN
+        RAISE EXCEPTION 'area control record (municipality %, zona %, COD %) does not match its CSV row',
+            c ->> 'municipality_code', c -> 'area' ->> 'zone', c -> 'area' ->> 'cod';
+    END IF;
+
+    IF c -> 'band' IS NOT NULL AND jsonb_typeof(c -> 'band') = 'object' AND NOT EXISTS (
+        SELECT 1 FROM catalog.value_band v
+        JOIN catalog.municipality m ON m.id = v.municipality_id
+        WHERE v.edition_id = v_edition AND m.jurisdiction = 'MX-MEX' AND m.cadastral_code = c ->> 'municipality_code'
+          AND v.zone_code = c -> 'band' ->> 'zone' AND v.cod = c -> 'band' ->> 'cod'
+          AND v.street_name = c -> 'band' ->> 'street_name'
+          AND v.value_per_m2 = (c -> 'band' ->> 'value_per_m2')::numeric
+          AND v.source_page = (c -> 'band' ->> 'source_page')::integer
+          AND v.source_line = (c -> 'band' ->> 'source_line')::integer
+          AND (SELECT count(*) FROM catalog.value_band_block b WHERE b.value_band_id = v.id)
+              = (c -> 'band' ->> 'blocks')::bigint
+    ) THEN
+        RAISE EXCEPTION 'band control record (municipality %, zona %, COD %) does not match its CSV row',
+            c ->> 'municipality_code', c -> 'band' ->> 'zone', c -> 'band' ->> 'cod';
+    END IF;
+
+    -- Extra control for Cuautitlan, checked by hand on PDF p. 3: zona 01, COD 004, H3, 7 x 15 = 105, $3,263.00,
+    -- manzanas 19 + 16 = 35 on two lines.
+    IF c ->> 'municipality_code' = '001' AND NOT EXISTS (
         SELECT 1 FROM catalog.homogeneous_area a
         JOIN catalog.municipality m ON m.id = a.municipality_id
         WHERE a.edition_id = v_edition AND m.jurisdiction = 'MX-MEX' AND m.cadastral_code = '001'
