@@ -28,6 +28,16 @@ Las cifras se extraen **solo con Python determinista** (regla 2 de `CLAUDE.md`).
 
 **Trazabilidad:** cada registro guarda `pagina`, `linea` y el `sha256` del PDF, para volver a la fuente en un clic.
 
+### Excepciones documentadas de la fuente
+
+Un dato impreso en el PDF oficial puede violar una regla de V1 (caso: Tultitlán, zona 01, COD 060, pág. 31, `val_m2` impreso como `0.0`). Los datos del PDF nunca se corrigen ni se inventan; si su significado se desconoce, es "criterio" y queda pendiente de un valuador certificado.
+
+- **Cuándo se permite:** solo para un valor impreso en el PDF oficial, verificado en la imagen de la página, con evidencia y fecha de verificación. Nunca por un error de extracción (ese se corrige en el parser).
+- **Dónde:** `data-pipeline/source_exceptions.csv` (`pdf_page, municipio, zona, cod, record_kind, field, published_value, treatment, verified_on, evidence`). Se valida al cargarlo: campos conocidos, tratamiento permitido (hoy solo `quarantine`), fecha ISO, sin claves duplicadas.
+- **Tratamiento `quarantine`:** el registro se conserva tal como se publicó en la extracción, pero no se carga al catálogo (`split_quarantined`).
+- **V1:** un registro que coincide con la excepción (página, municipio, zona, cod, tipo) y cuyo valor es igual al documentado no es error; se reporta aparte como "excepción documentada de la fuente". Si la clave coincide pero el valor difiere, o la excepción no coincide con ningún registro de las páginas revisadas (excepción obsoleta), es error. La excepción solo exime la comprobación `val_m2 > 0`; cualquier otro defecto del registro sigue siendo error.
+- **Nunca se edita a mano** el valor extraído: solo se agrega o retira una fila del CSV, con su evidencia.
+
 ## 4. Salidas
 
 Regla de conteo V3: por página, títulos «ÁREA HOMOGÉNEA» == registros de área extraídos; una diferencia indica un registro perdido o duplicado.

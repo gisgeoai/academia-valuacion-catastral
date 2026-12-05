@@ -8,11 +8,15 @@ never corrected.
 
 from __future__ import annotations
 
+import csv
 import re
 import statistics
 from collections import defaultdict
 from collections.abc import Sequence
 from dataclasses import dataclass, field
+from datetime import date
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
 
 from extract_land_values import MUNICIPIO_MARKER, AreaRecord, BandRecord, is_continuation
 
@@ -27,25 +31,38 @@ def _where(record: AreaRecord | BandRecord) -> str:
     return f"p{record.page} line {record.line}"
 
 
+def _kind(record: AreaRecord | BandRecord) -> str:
+    return "area" if isinstance(record, AreaRecord) else "band"
+
+
+def _v1_record_problems(r: AreaRecord | BandRecord) -> tuple[list[str], list[str]]:
+    """V1 problems of one record as (val_m2 problems, all other problems)."""
+    where = f"{_where(r)} {_kind(r)} COD {r.cod}"
+    value_problems: list[str] = []
+    problems: list[str] = []
+    if not re.fullmatch(r"\d{3}", r.cod):
+        problems.append(f"{where}: COD must be 3 digits")
+    if not re.fullmatch(r"\d{2}", r.zona):
+        problems.append(f"{where}: zona '{r.zona}' must be 2 digits")
+    if r.val_m2 <= 0:
+        value_problems.append(f"{where}: val_m2 {r.val_m2} must be > 0")
+    if not r.manzanas or not all(re.fullmatch(r"\d{3}", m) for m in r.manzanas):
+        problems.append(f"{where}: manzanas missing or not 3 digits: {r.manzanas}")
+    if isinstance(r, AreaRecord):
+        if not AREA_TYPE.fullmatch(r.area_type):
+            problems.append(f"{where}: tipo '{r.area_type}' does not match [A-Z][1-9]")
+    elif not r.vialidad.strip():
+        problems.append(f"{where}: empty vialidad")
+    return value_problems, problems
+
+
 def check_v1(areas: Sequence[AreaRecord], bands: Sequence[BandRecord]) -> list[str]:
-    """Structure: field formats and positive values."""
+    """Structure: field formats and positive values (no source exceptions applied)."""
     problems: list[str] = []
     for r in [*areas, *bands]:
-        kind = "area" if isinstance(r, AreaRecord) else "band"
-        where = f"{_where(r)} {kind} COD {r.cod}"
-        if not re.fullmatch(r"\d{3}", r.cod):
-            problems.append(f"{where}: COD must be 3 digits")
-        if not re.fullmatch(r"\d{2}", r.zona):
-            problems.append(f"{where}: zona '{r.zona}' must be 2 digits")
-        if r.val_m2 <= 0:
-            problems.append(f"{where}: val_m2 {r.val_m2} must be > 0")
-        if not r.manzanas or not all(re.fullmatch(r"\d{3}", m) for m in r.manzanas):
-            problems.append(f"{where}: manzanas missing or not 3 digits: {r.manzanas}")
-        if isinstance(r, AreaRecord):
-            if not AREA_TYPE.fullmatch(r.area_type):
-                problems.append(f"{where}: tipo '{r.area_type}' does not match [A-Z][1-9]")
-        elif not r.vialidad.strip():
-            problems.append(f"{where}: empty vialidad")
+        value_problems, other = _v1_record_problems(r)
+        problems.extend(other)
+        problems.extend(value_problems)
     return problems
 
 
@@ -211,3 +228,167 @@ def warn_value_outliers(areas: Sequence[AreaRecord], bands: Sequence[BandRecord]
                         f"(mean {mean:.2f}, sd {sd:.2f})"
                     )
     return warnings
+
+
+# --- Documented source exceptions -------------------------------------------------------------
+# A value printed in the official PDF that violates a rule (e.g. val_m2 0.0) is never corrected.
+# It is documented in source_exceptions.csv, quarantined (never loaded) and reported apart from errors.
+
+EXCEPTION_COLUMNS = (
+    "pdf_page", "municipio", "zona", "cod", "record_kind", "field",
+    "published_value", "treatment", "verified_on", "evidence",
+)
+EXCEPTION_TREATMENTS = {"quarantine"}
+EXCEPTION_FIELDS = {"val_m2"}
+EXCEPTION_KINDS = {"area", "band"}
+SOURCE_EXCEPTIONS_PATH = Path(__file__).resolve().parent / "source_exceptions.csv"
+
+
+@dataclass(frozen=True)
+class SourceException:
+    pdf_page: int
+    municipio: str
+    zona: str
+    cod: str
+    record_kind: str
+    field: str
+    published_value: str
+    treatment: str
+    verified_on: str
+    evidence: str
+
+    @property
+    def key(self) -> tuple[int, str, str, str, str]:
+        return (self.pdf_page, self.municipio, self.zona, self.cod, self.record_kind)
+
+    def describe(self) -> str:
+        return f"p{self.pdf_page} {self.municipio} zona {self.zona} {self.record_kind} COD {self.cod}"
+
+
+def _row_problems(row: dict[str, str]) -> list[str]:
+    problems: list[str] = []
+    if not re.fullmatch(r"\d+", row["pdf_page"]):
+        problems.append("page must be a positive integer")
+    if not row["municipio"].strip():
+        problems.append("municipio is empty")
+    if not re.fullmatch(r"\d{2}", row["zona"]):
+        problems.append("zona must be 2 digits")
+    if not re.fullmatch(r"\d{3}", row["cod"]):
+        problems.append("cod must be 3 digits")
+    if row["record_kind"] not in EXCEPTION_KINDS:
+        problems.append(f"kind '{row['record_kind']}' not in {sorted(EXCEPTION_KINDS)}")
+    if row["field"] not in EXCEPTION_FIELDS:
+        problems.append(f"field '{row['field']}' not in {sorted(EXCEPTION_FIELDS)}")
+    try:
+        Decimal(row["published_value"])
+    except InvalidOperation:
+        problems.append(f"value '{row['published_value']}' is not a number")
+    if row["treatment"] not in EXCEPTION_TREATMENTS:
+        problems.append(f"treatment '{row['treatment']}' not in {sorted(EXCEPTION_TREATMENTS)}")
+    try:
+        date.fromisoformat(row["verified_on"])
+    except ValueError:
+        problems.append(f"date '{row['verified_on']}' is not ISO (YYYY-MM-DD)")
+    if not row["evidence"].strip():
+        problems.append("evidence is empty")
+    return problems
+
+
+def load_source_exceptions(path: Path = SOURCE_EXCEPTIONS_PATH) -> list[SourceException]:
+    """Load and validate source_exceptions.csv; raises ValueError listing every problem."""
+    with path.open(encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        if tuple(reader.fieldnames or ()) != EXCEPTION_COLUMNS:
+            raise ValueError(f"{path.name}: header must be {','.join(EXCEPTION_COLUMNS)}")
+        rows = list(reader)
+    problems: list[str] = []
+    loaded: list[SourceException] = []
+    for n, row in enumerate(rows, 2):
+        if None in row or any(v is None for v in row.values()):
+            problems.append(f"line {n}: wrong number of columns")
+            continue
+        row_problems = _row_problems(row)
+        problems.extend(f"line {n}: {p}" for p in row_problems)
+        if not row_problems:
+            loaded.append(SourceException(**{**row, "pdf_page": int(row["pdf_page"])}))
+    seen: set[tuple] = set()
+    for e in loaded:
+        if e.key in seen:
+            problems.append(f"{e.describe()}: duplicate exception key")
+        seen.add(e.key)
+    if problems:
+        raise ValueError(f"{path.name}: " + "; ".join(problems))
+    return loaded
+
+
+@dataclass(frozen=True)
+class V1Result:
+    """V1 outcome: errors block acceptance; exceptions are documented source exceptions (reported, not errors)."""
+
+    errors: list[str] = field(default_factory=list)
+    exceptions: list[str] = field(default_factory=list)
+
+
+def _record_key(r: AreaRecord | BandRecord) -> tuple[int, str, str, str, str]:
+    return (r.page, r.municipio, r.zona, r.cod, _kind(r))
+
+
+def _published(r: AreaRecord | BandRecord, exception: SourceException) -> bool:
+    """True when the record's field holds exactly the documented published value."""
+    return getattr(r, exception.field) == Decimal(exception.published_value)
+
+
+def check_v1_with_exceptions(
+    areas: Sequence[AreaRecord],
+    bands: Sequence[BandRecord],
+    exceptions: Sequence[SourceException],
+    scanned_pages: set[int] | None = None,
+) -> V1Result:
+    """V1 where a record matching a documented exception (same key and published value) is not an error.
+
+    The waiver covers only the documented field's positivity check; every other V1 problem of that
+    record is still an error. A key match with a different value, or an exception matching no record
+    on a scanned page (stale), is an error. Pages default to those of the given records.
+    """
+    records = [*areas, *bands]
+    pages = {r.page for r in records} if scanned_pages is None else scanned_pages
+    by_key = {e.key: e for e in exceptions}
+    result = V1Result()
+    used: set[tuple] = set()
+    for r in records:
+        value_problems, problems = _v1_record_problems(r)
+        result.errors.extend(problems)
+        exception = by_key.get(_record_key(r))
+        if exception is None:
+            result.errors.extend(value_problems)
+            continue
+        used.add(exception.key)
+        if _published(r, exception):
+            result.exceptions.append(
+                f"{_where(r)} {_kind(r)} COD {r.cod}: documented source exception, "
+                f"{exception.field} {getattr(r, exception.field)} ({exception.treatment}; "
+                f"verified {exception.verified_on})"
+            )
+        else:
+            result.errors.extend(value_problems)
+            result.errors.append(
+                f"{_where(r)} {_kind(r)} COD {r.cod}: {exception.field} {getattr(r, exception.field)} "
+                f"differs from documented exception value {exception.published_value}"
+            )
+    for e in exceptions:
+        if e.key not in used and e.pdf_page in pages:
+            result.errors.append(f"{e.describe()}: documented exception matches no record on a scanned page")
+    return result
+
+
+def split_quarantined(
+    records: Sequence[AreaRecord | BandRecord], exceptions: Sequence[SourceException]
+) -> tuple[list[AreaRecord | BandRecord], list[AreaRecord | BandRecord]]:
+    """(loadable, quarantined): quarantined records are returned untouched and must never be loaded."""
+    by_key = {e.key: e for e in exceptions if e.treatment == "quarantine"}
+    loadable: list[AreaRecord | BandRecord] = []
+    quarantined: list[AreaRecord | BandRecord] = []
+    for r in records:
+        exception = by_key.get(_record_key(r))
+        (quarantined if exception and _published(r, exception) else loadable).append(r)
+    return loadable, quarantined
