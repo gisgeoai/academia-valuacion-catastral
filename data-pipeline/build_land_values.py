@@ -587,16 +587,16 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--first and --last need --municipality")
     version = args.pipeline_version or git_short_hash()
     try:
+        catalog = load_catalog()
+        target = None if args.all else resolve_municipality(args.municipality, catalog)  # fail on a bad name before reading the PDF
         if not args.pdf.is_file():
             raise BuildAborted([f"PDF not found: {args.pdf}"])
         digest = sha256_file(args.pdf)
         if digest != DECREE_SHA256:
             raise BuildAborted([f"PDF sha256 {digest} is not the Decree 386 file ({DECREE_SHA256})"])
-        catalog = load_catalog()
         exceptions = load_source_exceptions()
         if args.all:
             return _main_all(args, digest, catalog, exceptions, version)
-        target = resolve_municipality(args.municipality, catalog)
         item, pages = _plan_one(args.pdf, target, args.first, args.last, catalog)
         results, failures = build_municipalities(pages, digest, [item], exceptions)
         if failures:

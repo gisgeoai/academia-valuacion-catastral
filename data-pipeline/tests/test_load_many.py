@@ -10,6 +10,7 @@ import contextlib
 import csv
 import io
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -225,7 +226,7 @@ class LoadFlowTest(ManyDirectoriesCase):
         self.assertEqual(json.loads(setting["summary"])["municipality_code"], "002")
         self.assertEqual(json.loads(setting["controls"])["municipality_code"], "002")
         self.assertEqual(setting["role"], "academia_owner")
-        self.assertEqual(call.kwargs["env"]["PGPORT"], "5433")
+        self.assertEqual(call.kwargs["env"]["PGPORT"], os.environ.get("PGPORT", "5433"))  # the loader only sets a default
 
     def test_a_failing_municipality_is_reported_and_the_others_still_load(self) -> None:
         def fail_second(argv, **kwargs):
