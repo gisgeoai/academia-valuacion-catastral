@@ -88,6 +88,29 @@ def is_continuation(line: str) -> bool:
     return bool(tokens) and all(re.fullmatch(r"\d{3}", t) for t in tokens)
 
 
+def is_area_row(tokens: list[str]) -> bool:
+    """A homogeneous-area data row: zone, manzanas, COD, then Tipo letter, Tipo digit and 4 numbers.
+
+    The COD is not checked here so a malformed one (e.g. '-') still yields a record that V1 reports.
+    """
+    return (
+        len(tokens) >= 9
+        and re.fullmatch(r"\d{2}", tokens[0]) is not None
+        and re.fullmatch(MONEY, tokens[-1]) is not None
+        and re.fullmatch(r"[A-Z]", tokens[-6]) is not None
+        and re.fullmatch(r"[1-9]", tokens[-5]) is not None
+    )
+
+
+def is_extra_zone_line(tokens: list[str]) -> bool:
+    """A zone that shares the COD/values of the row above: 2-digit zone followed only by manzanas."""
+    return (
+        len(tokens) >= 2
+        and re.fullmatch(r"\d{2}", tokens[0]) is not None
+        and all(re.fullmatch(r"\d{3}", t) for t in tokens[1:])
+    )
+
+
 def parse_page(
     text: str,
     page_number: int,
@@ -111,6 +134,7 @@ def _parse_page(
     municipio = ""
     code: str | None = None
     current: AreaRecord | BandRecord | None = None  # record that a continuation line extends
+    anchor: AreaRecord | None = None  # last data row of the block: extra zones copy its values
 
     def extend(record: AreaRecord | BandRecord, tokens: list[str]) -> AreaRecord | BandRecord:
         extended = replace(record, manzanas=record.manzanas + tuple(tokens))
@@ -126,12 +150,12 @@ def _parse_page(
             # Municipality changes mid-page: later rows belong to the new one; no row continues
             # across the marker.
             municipio, code = marker["name"], marker["code"]
-            current = None
+            current = anchor = None
         elif not municipio and MUNICIPIO_LINE.match(line) and line.strip() not in FOOTER_LINES:
             municipio = line.strip()
             if carry and carry[0] == municipio:
                 code = carry[1]
-        elif len(tokens) >= 9 and re.fullmatch(r"\d{2}", tokens[0]) and re.fullmatch(MONEY, tokens[-1]):
+        elif is_area_row(tokens):
             cod, letter, digit, frente, fondo, area, val_m2 = tokens[-7:]
             current = AreaRecord(
                 municipio=municipio,
@@ -148,6 +172,10 @@ def _parse_page(
                 pdf_sha256=pdf_sha256,
                 municipio_code=code,
             )
+            anchor = current
+            areas.append(current)
+        elif anchor is not None and is_extra_zone_line(tokens):
+            current = replace(anchor, zona=tokens[0], manzanas=tuple(tokens[1:]), line=number)
             areas.append(current)
         elif band:
             current = BandRecord(
@@ -162,11 +190,12 @@ def _parse_page(
                 pdf_sha256=pdf_sha256,
                 municipio_code=code,
             )
+            anchor = None
             bands.append(current)
         elif current is not None and is_continuation(line):
             current = extend(current, tokens)
         else:
-            current = None
+            current = anchor = None
     return areas, bands, (municipio, code)
 
 
