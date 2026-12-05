@@ -125,6 +125,21 @@ INSERT INTO catalog.value_band (edition_id, municipality_id, zone_code, street_n
 VALUES (:'edition_id', :'mun_id', '01', 'Avenida de prueba', '304', 4000.00, 3);
 SELECT public._test_assert(true, 'value bands and homogeneous areas keep separate cod series');
 
+-- The decree repeats a band cod as printed (Chalco COD 371 on pp. 40 and 41; Huehuetoca COD 302 in zonas 01
+-- and 07, with the same value). A band row is identified as printed: (zone, cod, page, line).
+INSERT INTO catalog.value_band (edition_id, municipality_id, zone_code, street_name, cod, value_per_m2, source_page, source_line)
+VALUES (:'edition_id', :'mun_id', '01', 'Avenida de prueba', '304', 4000.00, 5, 10);
+INSERT INTO catalog.value_band (edition_id, municipality_id, zone_code, street_name, cod, value_per_m2, source_page, source_line)
+VALUES (:'edition_id', :'mun_id', '02', 'Avenida de prueba', '304', 4000.00, 4, 8);
+SELECT public._test_assert(
+    (SELECT count(*) FROM catalog.value_band WHERE municipality_id = :'mun_id' AND cod = '304') = 3,
+    'a band cod repeats across zones and across blocks, one row per printed row');
+SELECT public._test_expect_error(
+    format($q$INSERT INTO catalog.value_band (edition_id, municipality_id, zone_code, street_name, cod,
+              value_per_m2, source_page, source_line) VALUES (%L, %L, '01', 'Avenida de prueba', '304', 4000.00, 5, 10)$q$,
+           :'edition_id', :'mun_id'),
+    '23505', 'the same printed band row (zone, cod, page, line) cannot be loaded twice');
+
 -- 5. Validity periods never overlap
 SELECT public._test_expect_error(
     format($q$INSERT INTO catalog.value_table_edition (jurisdiction, year, decree, source_document_id, effective_from)

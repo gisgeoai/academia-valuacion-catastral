@@ -232,6 +232,10 @@ def parse_pages(
     A manzana-only line at the top of a page, before any table title, continues the last row of
     the previous page (PDF pages 16, 44, 715): it is appended to that record and its (page, line)
     is kept in `spill`. Pages with no table (construction tables, from PDF page 722) are skipped.
+
+    An area box that overflows a page is printed again at the top of the next page with the same
+    zone, COD and values (PDF pages 13/14, 52/53, 398/399): the two pieces are merged into one
+    record, the second piece's row (page, line) kept in `spill` (see `_continues_area`).
     """
     items = sorted(pages.items() if isinstance(pages, Mapping) else pages)
     records: list[AreaRecord | BandRecord] = []
@@ -243,10 +247,41 @@ def parse_pages(
         for line, tokens in page.top_lines if tail is not None and has_tables else ():
             joined = replace(tail, manzanas=tail.manzanas + tuple(tokens), spill=tail.spill + ((number, line),))
             records[_index_of(records, tail)] = tail = joined
-        records.extend([*page.areas, *page.bands])
+        areas, page_tail = page.areas, page.tail
+        if isinstance(tail, AreaRecord) and _continues_area(tail, _first_record(page)):
+            piece = areas[0]
+            merged = replace(
+                tail, manzanas=tail.manzanas + piece.manzanas, spill=tail.spill + ((number, piece.line),) + piece.spill
+            )
+            records[_index_of(records, tail)] = merged
+            areas = areas[1:]
+            page_tail = merged if page_tail is piece else page_tail
+        records.extend([*areas, *page.bands])
         carry = (page.municipio, page.code) if page.code else None
-        tail = page.tail
+        tail = page_tail
     return records
+
+
+def _first_record(page: _PageResult) -> AreaRecord | BandRecord | None:
+    """The record that starts first on the page (by line), area or band."""
+    return min([*page.areas, *page.bands], key=lambda r: r.line, default=None)
+
+
+def _continues_area(tail: AreaRecord, first: AreaRecord | BandRecord | None) -> bool:
+    """True when `first` is the rest of `tail`, whose box overflowed onto the next page.
+
+    The page repeats the title and prints the same municipality, zone, COD and values as its very
+    first record (PDF pages 13/14, 52/53, 398/399). Only then are the two pieces one record, and only
+    if their manzanas do not overlap; any difference in a value keeps them apart for V4 to report.
+    """
+    return (
+        isinstance(first, AreaRecord)
+        and all(getattr(first, f) == getattr(tail, f) for f in _SAME_RECORD_FIELDS)
+        and not set(first.manzanas) & set(tail.manzanas)
+    )
+
+
+_SAME_RECORD_FIELDS = ("municipio", "zona", "cod", "area_type", "frente", "fondo", "area", "val_m2")
 
 
 def _index_of(records: list[AreaRecord | BandRecord], record: AreaRecord | BandRecord) -> int:
