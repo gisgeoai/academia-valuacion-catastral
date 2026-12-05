@@ -70,13 +70,16 @@ class ExtractMunicipalityTest(unittest.TestCase):
 
 
 class PdfHelperTest(unittest.TestCase):
-    def test_pdf_pages_reads_each_page_through_pdf_page_text(self) -> None:
+    def test_pdf_pages_reads_all_pages_with_one_pdftotext_call(self) -> None:
+        from types import SimpleNamespace
         from unittest import mock
 
-        with mock.patch.object(ev, "pdf_page_text", side_effect=lambda pdf, n: f"t{n}") as read:
+        done = SimpleNamespace(stdout="t3\f" + "t4\f" + "t5\f")
+        with mock.patch.object(ev.subprocess, "run", return_value=done) as run:
             pages = ev.read_pdf_pages(Path("d.pdf"), 3, 5)
-        self.assertEqual(pages, {3: "t3", 4: "t4", 5: "t5"})
-        self.assertEqual(read.call_count, 3)
+        self.assertEqual(pages, {3: "t3\f", 4: "t4\f", 5: "t5\f"})
+        self.assertEqual(run.call_count, 1)
+        self.assertEqual(run.call_args.args[0][:5], ["pdftotext", "-f", "3", "-l", "5"])
 
 
 REAL_PDF = Path("/mnt/c/0_ia_projects/project_1/sesiones/sesion_1/insumos/dic022.pdf")

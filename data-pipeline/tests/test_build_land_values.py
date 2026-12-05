@@ -20,7 +20,7 @@ CATALOG = REPO / "data/catalogs/2027/municipalities.csv"
 FAKE_SHA = "0" * 64
 PAGES = {p: (FIXTURES / f"pdf_page_{p:03d}_layout.txt").read_text(encoding="utf-8") for p in range(3, 9)}
 REAL_PDF = next((p for p in bl.DEFAULT_PDFS if p.exists()), None)
-COMMITTED = REPO / "data/land_values/2027/cuautitlan"
+COMMITTED = REPO / "data/land_values/2027/001-cuautitlan"
 WHEN = "2026-12-04"
 VERSION = "abc1234"
 
@@ -64,6 +64,55 @@ class CuautitlanCountsTest(unittest.TestCase):
         self.assertEqual(bl.municipality_code("CUAUTITLAN", CATALOG), "001")
         with self.assertRaises(bl.BuildAborted):
             bl.municipality_code("NO EXISTE", CATALOG)
+
+
+class ContextPageTest(unittest.TestCase):
+    """PDF page 715 starts with manzana lines of the previous municipality (Valle de Chalco Solidaridad)
+    and changes to Luvianos in the middle of the page: Luvianos needs page 714 as parsing context."""
+
+    PAGES_714_715 = {n: (FIXTURES / f"pdf_page_{n:03d}_layout.txt").read_text(encoding="utf-8") for n in (714, 715)}
+
+    def luvianos(self, pages):
+        return bl.build(pages, FAKE_SHA, "LUVIANOS", "123", [], first=715, last=715)
+
+    def test_without_the_previous_page_the_top_lines_belong_to_no_row(self) -> None:
+        with self.assertRaises(bl.BuildAborted) as caught:
+            self.luvianos({715: self.PAGES_714_715[715]})
+        self.assertTrue(any(e.startswith("V3:") and "continuation line with no record above" in e for e in caught.exception.errors))
+
+    def test_with_the_previous_page_as_context_only_the_range_is_checked_and_counted(self) -> None:
+        result = self.luvianos(self.PAGES_714_715)
+        self.assertEqual((result.first, result.last), (715, 715))
+        v3 = next(c for c in result.checks if c.code == "V3")
+        self.assertEqual(v3.details["pages_checked"], 1)  # page 714 is context, not part of the range
+        self.assertTrue(all(r.page == 715 for r in [*result.areas, *result.bands]))
+        self.assertEqual(result.rejected_count, 2)  # the two Valle de Chalco rows above the marker, none from page 714
+        self.assertEqual(result.shared_pages, (715,))
+        self.assertEqual(result.rejected_example, "VALLE DE CHALCO SOLIDARIDAD, pág. 715")
+
+
+class SharedPagesTest(unittest.TestCase):
+    def test_cuautitlan_shares_only_its_last_page(self) -> None:
+        result = build()
+        self.assertEqual(result.shared_pages, (8,))
+        self.assertEqual(result.rejected_example, "COYOTEPEC, pág. 8")
+
+    def test_readme_names_the_shared_pages_and_the_regeneration_command(self) -> None:
+        text = bl.readme_md(build(), VERSION, WHEN)
+        self.assertIn("la pág. 8 cambia de municipio a mitad de página", text)
+        self.assertIn("python3 -I data-pipeline/build_land_values.py --municipality 001", text)
+
+    def test_readme_says_when_the_decree_prints_no_value_bands(self) -> None:
+        import dataclasses
+
+        none = dataclasses.replace(build(), bands=[])
+        self.assertIn("no tiene bandas de valor", bl.readme_md(none, VERSION, WHEN))
+        self.assertNotIn("no tiene bandas de valor", bl.readme_md(build(), VERSION, WHEN))
+
+    def test_report_gives_an_example_of_the_rows_left_out(self) -> None:
+        text = bl.report_md(build(), VERSION, WHEN)
+        self.assertIn("19 registros de otros municipios", text)
+        self.assertIn("COYOTEPEC, pág. 8", text)
 
 
 class OutputFilesTest(unittest.TestCase):
@@ -219,7 +268,7 @@ class RealPdfTest(unittest.TestCase):
     def test_committed_csv_files_are_reproduced_from_the_pdf(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "cuautitlan"
-            self.assertEqual(bl.main(["--pdf", str(REAL_PDF), "--out", str(out)]), 0)
+            self.assertEqual(bl.main(["--pdf", str(REAL_PDF), "--municipality", "001", "--out", str(out)]), 0)
             for name in ("homogeneous_areas.csv", "value_bands.csv"):  # README/report/summary carry date and commit
                 self.assertEqual((out / name).read_bytes(), (COMMITTED / name).read_bytes(), name)
 
@@ -228,7 +277,7 @@ class RealPdfTest(unittest.TestCase):
             fake = Path(tmp) / "other.pdf"
             fake.write_bytes(b"%PDF-1.4 not the decree")
             out = Path(tmp) / "out"
-            self.assertEqual(bl.main(["--pdf", str(fake), "--out", str(out)]), 1)
+            self.assertEqual(bl.main(["--pdf", str(fake), "--municipality", "001", "--out", str(out)]), 1)
             self.assertFalse(out.exists())
 
 

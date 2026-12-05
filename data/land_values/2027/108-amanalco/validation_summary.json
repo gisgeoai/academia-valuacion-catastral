@@ -1,0 +1,44 @@
+{
+  "areas": 65,
+  "bands": 1,
+  "checks": {
+    "V1": {
+      "details": {
+        "areas": 65,
+        "bands": 1,
+        "errors": 0,
+        "source_exceptions": 0
+      },
+      "passed": true
+    },
+    "V2": {
+      "details": {
+        "areas_checked": 65,
+        "errors": 0
+      },
+      "passed": true
+    },
+    "V3": {
+      "details": {
+        "errors": 0,
+        "pages_checked": 5
+      },
+      "passed": true
+    },
+    "V4": {
+      "details": {
+        "errors": 0,
+        "warnings": 18
+      },
+      "passed": true
+    }
+  },
+  "municipality": "AMANALCO",
+  "municipality_code": "108",
+  "pdf_pages": [
+    647,
+    651
+  ],
+  "pdf_sha256": "98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292",
+  "pipeline_version": "df0fcbb"
+}

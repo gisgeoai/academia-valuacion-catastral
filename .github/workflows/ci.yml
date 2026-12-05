@@ -95,10 +95,10 @@ jobs:
         run: PGDATABASE=academia python3 data-pipeline/load_catalogs.py
       - name: Load catalogs again (idempotent)
         run: PGDATABASE=academia python3 data-pipeline/load_catalogs.py
-      - name: Load Cuautitlan land values
-        run: PGDATABASE=academia python3 data-pipeline/load_land_values.py
-      - name: Load Cuautitlan land values again (idempotent)
-        run: PGDATABASE=academia python3 data-pipeline/load_land_values.py
+      - name: Load land values of the 125 municipalities
+        run: PGDATABASE=academia python3 data-pipeline/load_land_values.py --all
+      - name: Load land values again (idempotent)
+        run: PGDATABASE=academia python3 data-pipeline/load_land_values.py --all
       # Runs after the load on purpose: tests must pass on a database that holds real catalogs.
       - name: SQL tests
         run: PGDATABASE=academia bash db/tests/run.sh

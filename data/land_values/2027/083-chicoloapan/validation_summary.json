@@ -1,0 +1,44 @@
+{
+  "areas": 33,
+  "bands": 22,
+  "checks": {
+    "V1": {
+      "details": {
+        "areas": 33,
+        "bands": 22,
+        "errors": 0,
+        "source_exceptions": 0
+      },
+      "passed": true
+    },
+    "V2": {
+      "details": {
+        "areas_checked": 33,
+        "errors": 0
+      },
+      "passed": true
+    },
+    "V3": {
+      "details": {
+        "errors": 0,
+        "pages_checked": 4
+      },
+      "passed": true
+    },
+    "V4": {
+      "details": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "passed": true
+    }
+  },
+  "municipality": "CHICOLOAPAN",
+  "municipality_code": "083",
+  "pdf_pages": [
+    382,
+    385
+  ],
+  "pdf_sha256": "98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292",
+  "pipeline_version": "df0fcbb"
+}

@@ -316,6 +316,83 @@ def extract_municipality(
     return result
 
 
+@dataclass(frozen=True)
+class MunicipalityRange:
+    """First and last PDF page on which a municipality (name as printed in the decree) appears.
+
+    Neighbouring municipalities share a page when the change happens in the middle of it.
+    """
+
+    name: str
+    first: int
+    last: int
+
+
+def page_municipality_names(text: str) -> list[str]:
+    """Names printed on one page, in reading order: the header name, then every `MUNICIPIO:` marker."""
+    names: list[str] = []
+    header_seen = False
+    for line in text.splitlines():
+        marker = MUNICIPIO_MARKER.match(line)
+        if marker:
+            header_seen = True
+            names.append(marker["name"])
+        elif not header_seen and MUNICIPIO_LINE.match(line) and line.strip() and line.strip() not in FOOTER_LINES:
+            header_seen = True
+            names.append(line.strip())
+    return names
+
+
+def detect_ranges(pages: Mapping[int, str]) -> list[MunicipalityRange]:
+    """Page range of every municipality that has table records, in page order.
+
+    A municipality's pages are those where its records appear or where its name is printed as the page
+    header or in a `MUNICIPIO:` marker (headers of pages without tables, such as TRANSITORIOS, are not
+    municipalities). Raises ValueError if the pages of one municipality are not consecutive or if two
+    municipalities overlap on more than one page: the decree is then not laid out as the pipeline assumes.
+    """
+    known = {r.municipio for r in parse_pages(pages, "0" * 64)}
+    for text in pages.values():
+        known.update(m["name"] for m in MUNICIPIO_MARKER.finditer(text))
+    seen: dict[str, set[int]] = {}
+    for number, text in pages.items():
+        for name in page_municipality_names(text):
+            if name in known:
+                seen.setdefault(name, set()).add(number)
+    for record in parse_pages(pages, "0" * 64):
+        seen.setdefault(record.municipio, set()).add(record.page)
+    ranges = []
+    for name, numbers in seen.items():
+        first, last = min(numbers), max(numbers)
+        if numbers != set(range(first, last + 1)):
+            raise ValueError(f"{name}: pages {sorted(numbers)} are not consecutive")
+        ranges.append(MunicipalityRange(name, first, last))
+    ranges.sort(key=lambda r: (r.first, r.last, r.name))
+    for before, after in zip(ranges, ranges[1:]):
+        if after.first < before.last:
+            raise ValueError(f"{before.name} (pages {before.first}-{before.last}) overlaps {after.name} (pages {after.first}-{after.last})")
+    return ranges
+
+
+def split_pdf_text(text: str, first: int) -> dict[int, str]:
+    """Split the output of one pdftotext call into pages: a form feed ends each page (and stays with it)."""
+    pieces = text.split("\f")
+    pages = {first + i: piece + "\f" for i, piece in enumerate(pieces[:-1])}
+    if pieces[-1]:  # no form feed after the last page
+        pages[first + len(pieces) - 1] = pieces[-1]
+    return pages
+
+
 def read_pdf_pages(pdf: Path, first: int, last: int) -> dict[int, str]:
-    """Thin I/O helper: layout text of pages first..last (inclusive, 1-based)."""
-    return {n: pdf_page_text(pdf, n) for n in range(first, last + 1)}
+    """Thin I/O helper: layout text of pages first..last (inclusive, 1-based) from a single pdftotext call.
+
+    Gives the same text per page as `pdf_page_text`, in seconds instead of minutes for the whole decree.
+    """
+    result = subprocess.run(
+        ["pdftotext", "-f", str(first), "-l", str(last), "-layout", str(pdf), "-"],
+        check=True,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+    return split_pdf_text(result.stdout, first)

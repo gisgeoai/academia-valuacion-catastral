@@ -1,0 +1,44 @@
+{
+  "areas": 114,
+  "bands": 44,
+  "checks": {
+    "V1": {
+      "details": {
+        "areas": 114,
+        "bands": 44,
+        "errors": 0,
+        "source_exceptions": 0
+      },
+      "passed": true
+    },
+    "V2": {
+      "details": {
+        "areas_checked": 114,
+        "errors": 0
+      },
+      "passed": true
+    },
+    "V3": {
+      "details": {
+        "errors": 0,
+        "pages_checked": 11
+      },
+      "passed": true
+    },
+    "V4": {
+      "details": {
+        "errors": 0,
+        "warnings": 25
+      },
+      "passed": true
+    }
+  },
+  "municipality": "HUIXQUILUCAN",
+  "municipality_code": "095",
+  "pdf_pages": [
+    479,
+    489
+  ],
+  "pdf_sha256": "98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292",
+  "pipeline_version": "df0fcbb"
+}

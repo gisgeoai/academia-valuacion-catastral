@@ -1,0 +1,44 @@
+{
+  "areas": 54,
+  "bands": 48,
+  "checks": {
+    "V1": {
+      "details": {
+        "areas": 54,
+        "bands": 48,
+        "errors": 0,
+        "source_exceptions": 0
+      },
+      "passed": true
+    },
+    "V2": {
+      "details": {
+        "areas_checked": 54,
+        "errors": 0
+      },
+      "passed": true
+    },
+    "V3": {
+      "details": {
+        "errors": 0,
+        "pages_checked": 11
+      },
+      "passed": true
+    },
+    "V4": {
+      "details": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "passed": true
+    }
+  },
+  "municipality": "CHIMALHUACAN",
+  "municipality_code": "085",
+  "pdf_pages": [
+    387,
+    397
+  ],
+  "pdf_sha256": "98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292",
+  "pipeline_version": "df0fcbb"
+}

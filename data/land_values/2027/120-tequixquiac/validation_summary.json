@@ -1,0 +1,44 @@
+{
+  "areas": 32,
+  "bands": 6,
+  "checks": {
+    "V1": {
+      "details": {
+        "areas": 32,
+        "bands": 6,
+        "errors": 0,
+        "source_exceptions": 0
+      },
+      "passed": true
+    },
+    "V2": {
+      "details": {
+        "areas_checked": 32,
+        "errors": 0
+      },
+      "passed": true
+    },
+    "V3": {
+      "details": {
+        "errors": 0,
+        "pages_checked": 3
+      },
+      "passed": true
+    },
+    "V4": {
+      "details": {
+        "errors": 0,
+        "warnings": 1
+      },
+      "passed": true
+    }
+  },
+  "municipality": "TEQUIXQUIAC",
+  "municipality_code": "120",
+  "pdf_pages": [
+    692,
+    694
+  ],
+  "pdf_sha256": "98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292",
+  "pipeline_version": "df0fcbb"
+}
