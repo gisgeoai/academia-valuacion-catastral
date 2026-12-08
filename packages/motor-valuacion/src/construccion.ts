@@ -36,8 +36,11 @@ import {
 /** Grade of conservation of a construction (Manual IV.4.2.1 num. 2; RCAT art. 48 fr. II). */
 export type GradoConservacion = 'bueno' | 'normal' | 'regular' | 'malo' | 'ruinoso';
 
-/** Unit of measurement a typology is published in (Decreto 386, págs. 722–745). */
-export type UnidadDeMedida = 'M2' | 'ML' | 'M3' | 'KG' | 'TON';
+/** The units of measurement the table of construction values publishes (Decreto 386, págs. 722–724). */
+export const UNIDADES_DE_MEDIDA = ['M2', 'ML', 'M3', 'KG', 'TON'] as const;
+
+/** Unit of measurement a typology is published in. */
+export type UnidadDeMedida = (typeof UNIDADES_DE_MEDIDA)[number];
 
 /** FGC of each grade, as the table prints it. */
 const FACTOR_CONSERVACION: Readonly<Record<GradoConservacion, string>> = {
