@@ -10,13 +10,13 @@ Work language with the user: Spanish. Code, commits and README: English.
 5. Small commits: `feat:`, `fix:`, `docs:`, `chore:`, `test:`.
 6. Explain each technical step briefly; when a task is practice, let the maintainer write the Python/TS and then review it.
 7. **No personal names or emails** in files, commits or metadata. Commit as `gisgeoai` with the GitHub noreply address.
-8. Accessibility WCAG 2.2 AA; e2e + a11y tests with Playwright before merging UI.
+8. Accessibility WCAG 2.2 AA; e2e + a11y tests with Playwright before merging UI. A change to a color token in `DESIGN.md` is not done until `python3 scripts/check_contrast.py` passes.
 
 ## Read first
 - @docs/PLAN.md
 - @docs/reglas-valuacion.md
 - @data-pipeline/protocolo_validacion.md
-- DESIGN.md (pending, phase 0)
+- @DESIGN.md
 
 ## Skills to use
 superpowers (plan/TDD), ub-mode (domain + engine), taste-skill + frontend-design (UI), impeccable + web-design-guidelines (UI review), Playwright MCP (e2e), archify (diagrams), security-audit (before each public release). Do not use caveman when writing lesson content.
