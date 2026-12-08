@@ -1,6 +1,6 @@
 # Reporte de validación: TENANGO DEL AIRE (págs. 86-88)
 
-Decreto 386, sha256 del PDF `98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292`. Versión del pipeline: `df0fcbb`. Fecha: 2026-12-04.
+Decreto 386, sha256 del PDF `98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292`. Versión del pipeline: `b5cef4d`. Fecha: 2026-12-08.
 
 ## V1: APROBADA
 
@@ -23,9 +23,9 @@ Advertencias (3), tal como las emite la validación:
 - TENANGO DEL AIRE: multi-zone area COD 017 in zonas 01, 03, 04 with identical attributes (p87 line 21 zona 01, p87 line 50 zona 03, p88 line 18 zona 04); criterio: pendiente de valuador certificado
 - TENANGO DEL AIRE: multi-zone area COD 009 in zonas 03, 04 with identical attributes (p87 line 35 zona 03, p88 line 11 zona 04); criterio: pendiente de valuador certificado
 
-## V5: PENDIENTE
+## V5: APROBADA
 
-Verificación cruzada (muestra estratificada contra la imagen de la página y contra NotebookLM) todavía no realizada; ningún dato de V5 se ha escrito.
+Verificación cruzada contra la imagen de la página: 3 registros de la muestra, 0 diferencias (semilla 20261208). Lectura visual de los recortes de la página hecha por un modelo de IA, no por una persona: es evidencia del cotejo, nunca un dato. Detalle en `data/land_values/2027/v5/README.md`.
 
 ## Registros en cuarentena
 

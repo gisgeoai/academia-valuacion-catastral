@@ -8,8 +8,8 @@ Datos públicos extraídos del Decreto 386, *Tablas de valores unitarios de suel
 | --- | --- |
 | Páginas del PDF | 350-351 (las págs. 350 y 351 cambian de municipio a mitad de página; solo se toman las filas de este municipio) |
 | sha256 del PDF | `98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292` |
-| Versión del pipeline | `df0fcbb` |
-| Fecha de extracción | 2026-12-04 |
+| Versión del pipeline | `b5cef4d` |
+| Fecha de extracción | 2026-12-08 |
 | Áreas homogéneas | 10 |
 | Bandas de valor | 5 |
 | Filas en cuarentena | 0 |
@@ -18,7 +18,7 @@ Datos públicos extraídos del Decreto 386, *Tablas de valores unitarios de suel
 
 - `homogeneous_areas.csv`: un renglón por área homogénea y zona, tal como se imprime. `blocks` son las manzanas separadas por `|` en el orden impreso; `spill` lista `página:línea` de los renglones de manzanas que la continúan en otra página (vacío si no hay).
 - `value_bands.csv`: un renglón por banda de valor impresa. `street_name` es la vialidad como se publica, con los espacios colapsados. El decreto no publica el lado de la banda (`band_side`) ni la clave de calle (`street_key`): no se inventan.
-- `validation_report.md`: resultados de V1-V4 y advertencias exactas; V5 pendiente.
+- `validation_report.md`: resultados de V1-V5 y advertencias exactas.
 - `validation_summary.json`: los mismos resultados en forma legible por máquina; el cargador (`data-pipeline/load_land_values.py`) lo usa para registrar V1-V4 en `catalog.validation_run`.
 
 ## Notas de criterio
@@ -29,7 +29,7 @@ Datos públicos extraídos del Decreto 386, *Tablas de valores unitarios de suel
 
 ## Validación
 
-V1-V4 aprobadas (ver `validation_report.md`). **V5 pendiente**: muestra estratificada contra la imagen de la página y contra NotebookLM.
+**V1-V5 aprobadas** (ver `validation_report.md`). V5: 3 registros de la muestra, 0 diferencias (semilla 20261208). Lectura visual de los recortes de la página hecha por un modelo de IA, no por una persona: es evidencia del cotejo, nunca un dato. Detalle en `data/land_values/2027/v5/README.md`.
 
 ## Cómo se regeneró
 
