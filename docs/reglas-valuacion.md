@@ -298,6 +298,23 @@ el redondeo del texto normativo, no el dígito impreso en esos 8 ejemplos. Los 8
 documentados aquí para que el contenido educativo no reproduzca la diferencia sin explicarla, y la
 elección entre redondear y truncar se consulta ante el IGECEM (§10).
 
+**El ejemplo de condominio (Manual IV.4.3.4, págs. 67–73).** Es el único ejemplo resuelto de
+condominio del Manual: un mixto de 25 unidades. El motor lo reproduce **exacto** en los 25
+indivisos, ΣTP, TC, el área común de terreno de un departamento, VCTP, el VCTC del departamento, los
+dos valores de construcción privativa y su suma de $5,731,431.70, y el valor íntegro de cinco de las
+siete construcciones comunes. Lo que no coincide, y por qué:
+
+| Dato impreso | El motor calcula | Causa |
+| --- | --- | --- |
+| Cisterna, tipología **II1**, factor 0.88000 | 0.94000 con el cuadro del RCAT art. 48 fr. I | II1 tiene vida útil de **40 años** (CDA 0.01000) y 0.88000 es el factor de una vida de 20 a la misma edad de 6 años que implican las otras seis filas. La prueba usa la fila **tal como se imprime** (20 años) para poder reproducir el ejemplo; el factor publicado no se corrige |
+| Estacionamiento $98,606.93 y barda de malla $3,112.97 | $98,609.28 y $3,113.04 | El Manual multiplica por un valor unitario aplicable **sin redondear** (147.83648 y 142.79660), mientras que su propio cuadro de construcción privativa **sí** lo redondea (4,789 × 0.96574 = 4,624.93 × 98 = 453,243.14 exacto). El motor redondea cada paso a 2 decimales (§5) |
+| Cisterna por unidad $30,093.23 | $30,093.24 | El producto exacto es 30,093.23769: el Manual **trunca** aquí y redondea en otras filas (pendiente núm. 1) |
+| Área común de terreno de una casa **194.48 m²** | 194.47 m² | 3,194.80 × 6.08696 % = 194.46530, que es 194.47 redondeando y 194.46 truncando: **194.48 no es ninguno de los dos**. Es la cifra que hace que la columna sume exactamente 3,194.80 (20 × 111.12 + 5 × 194.48), así que el ejemplo carga el residuo del redondeo a las casas. El motor calcula cada unidad por separado y no reparte un residuo que nadie asignó: **pendiente núm. 22** |
+| Total del condominio $9,962,074.30 | $9,962,041.90 | Suma de las tres causas anteriores: $32.40 |
+
+El propio cuadro de totales no es consistente consigo mismo: imprime **$305,071.98** para el
+departamento 2 y **$305,072.00** para el 1, que tienen exactamente las mismas entradas.
+
 ## 6. La edición 2027 y lo que publica tal cual
 
 Los datos publicados **nunca se corrigen** en la Academia: lo anómalo se documenta y se etiqueta.
@@ -359,8 +376,28 @@ Orden de prelación (RCAT art. 63 fr. IV; Manual IV.4.3.4 núm. 1):
 - **c)** a falta de los anteriores, lo determina la autoridad catastral:
   - horizontal `PIN = (TP / ΣTP) × 100`;
   - vertical `PIN = (CP / ΣCP) × 100`;
-  - mixto `PIN = (CP / ΣCP) × 100` si todas las unidades tienen construcción, o
-    `PIN = (TP o CP) / (ΣTP + ΣCP) × 100` cuando alguna no la tiene.
+  - mixto, **las dos fuentes no dicen lo mismo** (ver el párrafo siguiente).
+
+**criterio · contradicción entre fuentes en el condominio mixto.** El **Reglamento** (art. 63 fr. IV
+inciso c) núm. 3) da una sola fórmula para el mixto: `PIN = (TP o CP) / (ΣTP + ΣCP) × 100`, con TP
+para las partes horizontales y CP para las verticales. El **Manual** (IV.4.3.4 núm. 1 inciso c)
+fr. III) parte el caso en dos: `PIN = (CP / ΣCP) × 100` **cuando todas las unidades cuentan con
+construcción**, y solo si alguna no la tiene, `TP / (ΣTP + ΣCP)` para las horizontales y
+`CP / (ΣTP + ΣCP)` para las verticales, con ΣTP de la parte horizontal y ΣCP de la parte vertical.
+
+Lo decide el **ejemplo resuelto del propio Manual** (§5.1): sus 25 unidades **todas** tienen
+construcción, así que por su fr. III le tocaría `CP / ΣCP`, que daría 72 / 1,930 = **3.73057 %** por
+departamento. El indiviso impreso es **3.47826 %**, que es 72 / (630 + 1,440): el terreno privativo
+de la parte horizontal más la construcción privativa de la parte vertical. Es decir, el ejemplo del
+Manual aplica la fórmula del Reglamento y **no** su propia fr. III.
+
+Por eso el motor usa por defecto la fórmula del Reglamento, que es la que concuerdan el Reglamento y
+el ejemplo del Manual, y expone el parámetro `indivisoMixtoDelManual` para la lectura literal de la
+fr. III, con aviso. Queda como **pendiente núm. 21** ante el IGECEM.
+
+El indiviso calculado se redondea a **5 decimales**, la precisión con que el Manual imprime los
+suyos (3.47826 %, 6.08696 %). Con esa precisión, tres unidades iguales suman 99.99999 %, no 100: de
+ahí que el cierre se valide con tolerancia.
 
 La autoridad puede verificarlos con `PIN = (VCU / ΣVCU) × 100`. El indiviso elegido es **invariable**:
 solo cambia por ley o por acuerdo de los condóminos. **La suma de todos los indivisos debe ser igual
@@ -386,6 +423,13 @@ VCCC = (CC × PIN) × VUC × (FEC × FGC × FN)  por cada tipología común
   verticales (Manual IV.4.3.4 núm. 2 fr. VIII).
 - Las **áreas comunes se valúan aparte y se reparten por indiviso**; no están absorbidas en la unidad
   privativa (RCAT art. 64).
+- El Manual da **dos formas** de repartir una construcción común y dice que «la variación en los
+  resultados es mínima, debido fundamentalmente al redondeo de las superficies calculadas mediante
+  el indiviso»: (1) multiplicar el **valor** íntegro de la construcción común por el indiviso, que
+  es la que usa su ejemplo resuelto y la que el motor aplica por defecto; (2) multiplicar la
+  **superficie** que corresponde al indiviso por el valor unitario aplicable, que es la fórmula
+  literal de arriba y está en el parámetro `areasComunesPorSuperficie`. En el ejemplo del Manual la
+  diferencia entre las dos es de $4.17 sobre $54,027.30, un 0.008 %.
 - `PIN` entra en las fórmulas como **fracción** del porcentaje (un indiviso de 2.5 % multiplica por
   0.025).
 - Las modalidades son horizontal, vertical y mixto (Manual IV.4.3.2). **criterio:** una copropiedad
@@ -460,7 +504,9 @@ catastral total en `catastral.ts`. El VUC se ubica en `vuc.ts` sobre
 `puertos/tablas-construccion.ts`, con una prueba contra las **119 tipologías** publicadas. La
 compuerta del estado de la edición es una sola para todo el motor (`edicion.ts`). El cuadro de
 tipología → vida útil está en `vida-util.ts`, cotejado contra el texto del Reglamento (§4.2), con
-las 9 tipologías sin vida útil resueltas como error y elevadas al pendiente núm. 20.
+las 9 tipologías sin vida útil resueltas como error y elevadas al pendiente núm. 20. Los
+**condominios** están en `condominio.ts`, con el ejemplo resuelto de 25 unidades del Manual como
+prueba (§5.1).
 
 | Caso | Entradas | Esperado |
 | --- | --- | --- |
@@ -508,6 +554,8 @@ oficial se consulta además ante el IGECEM.
 | 18 | ~~Cuadro de vida útil y CDA: cotejar el listado de tipologías contra la Gaceta antes de cargarlo como catálogo (§4.2)~~ · **Resuelto el 08-12-2026**: las 110 tipologías coinciden con el texto del Reglamento y con los ejemplos del Manual; cargado en `src/vida-util.ts`. Lo que destapó está en el núm. 20 | Cotejo documental |
 | 19 | Los 8 renglones de banda cuyo nombre de calle pierde una vocal acentuada en la capa de texto del PDF: cotejar contra la imagen de la página y registrarlos como excepción documentada de la fuente, sin corregir el dato extraído (§3.2) | Cotejo documental (V5) |
 | 20 | Qué vida útil opera para las **9 tipologías con valor publicado 2027 y sin vida útil en el RCAT art. 48 fr. I** (EQ1, EQ2, ER1, ER2, ES1, ES2, IK4, IQ2, QE3): el cuadro del Reglamento no las incluye y el Manual tampoco, así que su FEC no tiene sustento normativo (§4.2) | **IGECEM**, por conducto del catastro municipal · valuador certificado |
+| 21 | Qué fórmula opera para el indiviso de un condominio **mixto cuyas unidades todas tienen construcción**: la del Reglamento, `(TP o CP) / (ΣTP + ΣCP)`, que es la que aplica el ejemplo resuelto del Manual, o la fr. III del Manual, `CP / ΣCP`, que daría otro indiviso para las mismas superficies (§7.2) | **IGECEM** · valuador certificado |
+| 22 | Quién absorbe el **residuo del redondeo** de las áreas comunes repartidas por indiviso: las superficies por unidad, redondeadas a 2 decimales, no suman TC (en el ejemplo del Manual faltan 5 cm², que el cuadro impreso carga a las casas). Lo mismo aplica a los valores (§5.1) | Valuador certificado · IGECEM |
 
 ## 11. Trazabilidad
 

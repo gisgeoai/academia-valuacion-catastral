@@ -68,6 +68,27 @@ export {
   type FuenteRegistro,
 } from './puertos/publicacion.ts';
 export {
+  indivisosDelCondominio,
+  indivisosPorAutoridad,
+  indivisosPorValor,
+  TOLERANCIA_CIERRE_INDIVISOS,
+  valorCondominio,
+  type AvisoCondominio,
+  type Condominio,
+  type ErrorCondominio,
+  type IndivisoDeUnidad,
+  type IndivisosDelCondominio,
+  type ModalidadCondominio,
+  type OpcionesCondominio,
+  type OrigenIndiviso,
+  type ParteDelCondominio,
+  type ResultadoCondominio,
+  type ResultadoIndivisos,
+  type UnidadPrivativa,
+  type ValorCondominio,
+  type ValorUnidadCondominio,
+} from './condominio.ts';
+export {
   type ClaveTipologia,
   type TablasConstruccion,
   type TablasDeValores,
