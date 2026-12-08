@@ -186,7 +186,8 @@ y manzana. Así que la clave de búsqueda es solo `(ejercicio, tipología)`: sin
 sin manzana. El puerto es `src/puertos/tablas-construccion.ts` y la búsqueda, `src/vuc.ts`. El puerto
 devuelve también la **unidad de medida** publicada de la tipología, que es la que debe usarse para
 medir la cantidad: así una cantidad en m³ no se multiplica por un valor publicado por m². La vida
-útil **no** la resuelve el motor: el cuadro de tipología → vida útil depende del pendiente núm. 18.
+útil sí la resuelve el motor, en `src/vida-util.ts`, con el cuadro del RCAT art. 48 fr. I (§4.2);
+para las 9 tipologías que ese cuadro no incluye responde con un error, no con un número.
 
 ### 4.2 Factores de la construcción
 
@@ -197,7 +198,11 @@ medir la cantidad: así una cantidad en m³ no se multiplica por un valor public
 | **FN** niveles | `FN = 1.00 + ((NN − 2) × 0.002)` | 1 y 2 niveles → 1.00000; sin tope (10 niveles = 1.01600; 30 = 1.05600) | Manual IV.4.2.1 núm. 3; RCAT art. 48 fr. III |
 
 **Vida útil y coeficiente de demérito anual (RCAT art. 48 fr. I).** El cuadro está en el
-**Reglamento**, no en el Manual:
+**Reglamento**, no en el Manual. **Cotejado el 08-12-2026** contra el texto del Reglamento (Gaceta
+01-ene-2009, reforma 17-mar-2023): los **110** códigos del cuadro coinciden uno a uno y en el mismo
+orden con el listado de abajo, ninguno aparece en dos vidas útiles, y los cuatro pares
+tipología–vida útil que imprime el Manual en sus ejemplos de FEC (HB3 40, QG3 60, CA3 40, CE1 80)
+confirman la fila de cada uno. Está cargado en `packages/motor-valuacion/src/vida-util.ts`.
 
 | Años de vida útil | CDA | Tipologías |
 | ---: | --- | --- |
@@ -207,6 +212,15 @@ medir la cantidad: así una cantidad en m³ no se multiplica por un valor public
 | 60 | 0.00667 | HD1–HD3 · CB1–CB3 CF1–CF3 · IC1–IC3 IH3 IL1 · QB3 QC1–QC3 QD1–QD3 QE2 QF1 QF2 QG3 QH1–QH3 QJ1 QK2 · EH4 EK3 EK4 |
 | 70 | 0.00571 | HE1–HE3 · CC1–CC3 CF4 · ID1–ID3 IH4 IM2 · QI1–QI3 QD4 |
 | 80 | 0.00500 | HF1–HF3 HG1–HG3 · CD1–CD3 CE1–CE3 · QL1–QL3 |
+
+**Nueve tipologías con precio y sin vida útil.** El cuadro del RCAT asigna vida útil a **110**
+tipologías y las tablas 2027 publican valor para **119**. Las nueve restantes —**EQ1, EQ2, ER1, ER2,
+ES1, ES2** (pág. 724), **IK4, IQ2, QE3** (pág. 723)— sí están **descritas** en el catálogo de
+tipologías del propio Reglamento (p. ej. IK4, «INDUSTRIAL PLANTA TRATADORA MUY ALTA»; EQ1, «ESPECIAL
+CONTENEDOR BAJA»), pero **no aparecen en el cuadro del art. 48 fr. I**, y tampoco en el Manual. Sin
+vida útil no hay CDA, y sin CDA no hay FEC: para esas nueve el factor de edad **no tiene sustento en
+la norma**. El motor responde con un error en lugar de inventar una vida útil. Pendiente núm. 20 de
+§10, ante el IGECEM.
 
 El CDA equivale a **0.40 / vida útil** redondeado a 5 decimales, de modo que al cumplirse la vida útil
 el FEC llega a su piso de 0.60000. Con decimal exacto, «llega» es exacto solo en las tres vidas que
@@ -444,8 +458,9 @@ registros publicados de los 125 municipios. La construcción está en `construcc
 ejemplos impresos de FEC, los tres de FN y el cuadro de niveles del Manual son pruebas) y el valor
 catastral total en `catastral.ts`. El VUC se ubica en `vuc.ts` sobre
 `puertos/tablas-construccion.ts`, con una prueba contra las **119 tipologías** publicadas. La
-compuerta del estado de la edición es una sola para todo el motor (`edicion.ts`). Falta el cuadro de
-tipología → vida útil, que depende del pendiente núm. 18.
+compuerta del estado de la edición es una sola para todo el motor (`edicion.ts`). El cuadro de
+tipología → vida útil está en `vida-util.ts`, cotejado contra el texto del Reglamento (§4.2), con
+las 9 tipologías sin vida útil resueltas como error y elevadas al pendiente núm. 20.
 
 | Caso | Entradas | Esperado |
 | --- | --- | --- |
@@ -490,8 +505,9 @@ oficial se consulta además ante el IGECEM.
 | 15 | Tratamiento de predios en litigio (§8) | Área jurídica · IGECEM |
 | 16 | Manifestación catastral y efectos de la actualización de oficio de construcciones no manifestadas (§8) | Consultar CFEM y RCAT; IGECEM |
 | 17 | Reglas específicas del medio rural en apartados del Manual aún no cotejados (§8) | Manual Catastral; IGECEM |
-| 18 | Cuadro de vida útil y CDA: cotejar el listado de tipologías contra la Gaceta antes de cargarlo como catálogo (§4.2) | Cotejo documental |
+| 18 | ~~Cuadro de vida útil y CDA: cotejar el listado de tipologías contra la Gaceta antes de cargarlo como catálogo (§4.2)~~ · **Resuelto el 08-12-2026**: las 110 tipologías coinciden con el texto del Reglamento y con los ejemplos del Manual; cargado en `src/vida-util.ts`. Lo que destapó está en el núm. 20 | Cotejo documental |
 | 19 | Los 8 renglones de banda cuyo nombre de calle pierde una vocal acentuada en la capa de texto del PDF: cotejar contra la imagen de la página y registrarlos como excepción documentada de la fuente, sin corregir el dato extraído (§3.2) | Cotejo documental (V5) |
+| 20 | Qué vida útil opera para las **9 tipologías con valor publicado 2027 y sin vida útil en el RCAT art. 48 fr. I** (EQ1, EQ2, ER1, ER2, ES1, ES2, IK4, IQ2, QE3): el cuadro del Reglamento no las incluye y el Manual tampoco, así que su FEC no tiene sustento normativo (§4.2) | **IGECEM**, por conducto del catastro municipal · valuador certificado |
 
 ## 11. Trazabilidad
 
