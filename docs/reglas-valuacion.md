@@ -200,11 +200,21 @@ Por **cada unidad constructiva** (edificación) adosada al inmueble:
 | 70 | 0.00571 | HE1–HE3 · CC1–CC3 CF4 · ID1–ID3 IH4 IM2 · QI1–QI3 QD4 |
 | 80 | 0.00500 | HF1–HF3 HG1–HG3 · CD1–CD3 CE1–CE3 · QL1–QL3 |
 
-El CDA equivale a **0.40 / vida útil** redondeado a 5 decimales, lo que hace que al cumplir la vida
-útil el FEC caiga justo en su piso de 0.60000.
+El CDA equivale a **0.40 / vida útil** redondeado a 5 decimales, de modo que al cumplirse la vida útil
+el FEC llega a su piso de 0.60000. Con decimal exacto, «llega» es exacto solo en las tres vidas que
+dividen 0.40 sin residuo: 20, 40 y 80 años dan 0.60000 justo. En 15 y 60 años el cálculo queda un
+poco **por debajo** (0.59995 y 0.59980) y lo rescata el piso; en **70 años** queda un poco **por
+encima**, en **0.60030**, así que a los 70 años una tipología de esa vida útil todavía no está en el
+piso. A partir del año siguiente aplica la regla de «edad mayor a la vida útil» y el factor es
+0.60000.
 
 Reglas de interacción:
 
+- **El piso de 0.40000 del producto nunca se activa con las tablas publicadas.** El FEC tiene piso de
+  0.60000, el FGC más bajo fuera de malo y ruinoso es 0.75000 (regular) y el FN nunca baja de
+  1.00000, así que el producto más bajo alcanzable es **0.45000**. Los dos únicos grados que
+  cruzarían el piso son precisamente los que el mismo párrafo del Manual excluye de él. El motor lo
+  implementa porque la norma lo dice, y lo documenta porque no puede llegar a usarse.
 - **Malo o ruinoso anula edad y niveles:** FEC y FN valen 1.00000 y **no aplica el piso de 0.40000**;
   se emplea el factor de la tabla (0.40000 u 0.08000) directamente (Manual IV.4.2.1, párrafo final;
   RCAT art. 48, párrafo final). Una construcción ruinosa queda en 0.08000; la misma con conservación
@@ -422,7 +432,10 @@ unitarias del motor junto con los ejemplos del Manual que sí son reproducibles 
 está implementado en `packages/motor-valuacion` (módulos `decimal.ts` y `terreno.ts`) con estos casos y los
 ejemplos reproducibles del Manual como pruebas, y la ubicación del VUS en `vus.ts` sobre el puerto
 `puertos/tablas-suelo.ts`, con los adaptadores de CSV y en memoria y una prueba contra los 12,079
-registros publicados de los 125 municipios.
+registros publicados de los 125 municipios. La construcción está en `construccion.ts` (los cuatro
+ejemplos impresos de FEC, los tres de FN y el cuadro de niveles del Manual son pruebas) y el valor
+catastral total en `catastral.ts`. Falta ubicar el VUC a partir de
+`data/catalogs/2027/construction_unit_values.csv`, que hoy llega como dato de entrada.
 
 | Caso | Entradas | Esperado |
 | --- | --- | --- |
