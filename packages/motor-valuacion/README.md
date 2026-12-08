@@ -20,6 +20,7 @@ nothing else: it never infers a judgment input and never invents a factor.
 | `src/vuc.ts` | Locating the VUC: the published value of a typology and the unit its quantity is measured in |
 | `src/vida-util.ts` | The cuadro of RCAT art. 48 fr. I: the useful life of each typology, and a refusal for the nine it leaves out |
 | `src/catastral.ts` | The total cadastral value: `VCT + VCC`, in pesos with cents and with no minimum |
+| `src/condominio.ts` | Condominiums: the indiviso of each unit by the order of precedence, and VCUH or VCUV with the common areas shared out |
 | `src/edicion.ts` | One rule for the whole engine: which state of an edition may appraise |
 | `src/puertos/publicacion.ts` | What both ports share: the edition of a table and where a record is printed |
 | `src/puertos/tablas-construccion.ts` | Port of the statewide table of construction values |
@@ -152,6 +153,58 @@ Three things the norm says that are worth knowing:
   age has no basis in the norm, so the lookup answers with an error rather than a number (pending
   num. 20, for the IGECEM). The age of the construction is still a judgment input of the parcel.
 
+## Condominiums
+
+A condominium is not a parcel with the value split up: the common areas are **valued apart and
+shared out by indiviso** (RCAT art. 64), so each unit is `VCTP + VCTC + VCCP + VCCC`, and a unit of
+the vertical part has no private land area at all.
+
+```ts
+import { valorCondominio } from '@academia/motor-valuacion';
+
+const resultado = valorCondominio(
+  {
+    modalidad: 'mixto',
+    superficieTerrenoM2: '3824.80', // TT; TC = TT - ΣTP is derived
+    unidades: [
+      { identificador: 'A0101', parte: 'vertical', construccionesPrivativas: [departamento] },
+      { identificador: 'B0001', parte: 'horizontal', areaPrivativaTerrenoM2: '126.00',
+        construccionesPrivativas: [casa] },
+    ],
+    construccionesComunes: [cisterna, caseta], // each with its own typology and its full area
+  },
+  '700', // VUS
+);
+```
+
+What is worth knowing before using it:
+
+- **The indiviso follows the order of precedence of RCAT art. 63 fr. IV.** Declare
+  `indivisoPorcentaje` on every unit and that is what appraises, with `origenIndivisos` saying
+  whether it comes from the memoria descriptiva or from the assembly. Declare it on none and the
+  engine computes method c). Declaring it on some and not others is an error: the engine does not
+  mix a declared indiviso with a computed one.
+- **The indivisos have to close at 100 %** and the tolerance is a parameter, because no source says
+  what to do when they do not (`toleranciaCierre`, one hundredth of a point by default, pending
+  num. 11). In practice mode a declaration that does not close falls back to method c) with a
+  warning instead of refusing.
+- **For a mixed condominium the Reglamento and the Manual give different formulas**, and the
+  Manual's own worked example follows the Reglamento's. The engine does that, and
+  `indivisoMixtoDelManual` gives the Manual's literal reading (pending num. 21, section 7.2).
+- **The land of each unit is valued with the bare VUS**, as RCAT art. 64 and the Manual write it.
+  `factoresDeTerreno` applies the factors of the matrix parcel instead, which is the reading of
+  CFEM art. 199 (pending num. 12); it needs `predioMatriz`.
+- **Each share, rounded to two decimals, does not add up to the whole.** The engine computes every
+  unit on its own and does not distribute the residue, because no source says who absorbs it
+  (pending num. 22). The Manual's printed example hands it to the last units.
+- `indivisosPorValor` computes the check of RCAT art. 63 fr. IV, `PIN = (VCU / ΣVCU) × 100`. It is a
+  check: «el indiviso elegido [...] es invariable».
+
+The 25-unit mixed condominium the Manual works out is a test
+([`test/condominio-manual.test.ts`](test/condominio-manual.test.ts)). The engine reproduces its
+indivisos, surfaces and private construction values exactly; the five figures that differ, by cents,
+are each explained in section 5.1 of the rules.
+
 ## Why no floating point
 
 The Manual rounds each factor to five decimals and each value to two, and `0.1` does not exist in
@@ -169,5 +222,4 @@ npm run typecheck
 
 ## Not here yet
 
-- Condominiums: rules already documented in section 7.
 - Mutation testing (the plan asks for ≥ 80 %).
