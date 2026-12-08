@@ -16,6 +16,8 @@ nothing else: it never infers a judgment input and never invents a factor.
 | `src/area.ts` | Area of a rectangular lot (`AB = FeB × FoB`, Manual IV.4.1) |
 | `src/terreno.ts` | The seven land factors, the applicable factor with its 0.50000 floor, the applicable unit value and the VCT |
 | `src/vus.ts` | Locating the VUS: the homogeneous area of a block, the band of the main access, the lot base and the state of the edition |
+| `src/construccion.ts` | The three construction factors, the applicable factor with its floor, the value of each constructive unit and the VCC |
+| `src/catastral.ts` | The total cadastral value: `VCT + VCC`, in pesos with cents and with no minimum |
 | `src/puertos/tablas-suelo.ts` | Port of the published tables: what a record of area and of band looks like, and the four lookups the engine needs |
 | `src/adaptadores/tablas-en-memoria.ts` | Adapter that indexes records already read, and refuses a table that breaks an invariant of V4 |
 | `src/adaptadores/csv-tablas.ts` | Adapter that reads the **text** of the published CSV of `data/land_values/<year>/` |
@@ -79,6 +81,42 @@ rest come back as data a lesson can explain. Three of them are worth knowing abo
   match ignores case, accents and repeated spaces and nothing else, and a lesson offers the published
   streets of the block instead of asking the student to type one.
 
+## Construction, and the whole parcel
+
+Each constructive unit is valued apart, with its own typology, its own VUC and its own factor of
+levels, and the VCC is their sum (Manual IV.4.2). `valorCatastral` appraises a parcel whole.
+
+```ts
+import { valorCatastral } from '@academia/motor-valuacion';
+
+const resultado = valorCatastral(predio, '1800.00', [
+  {
+    cantidad: '120.00',
+    unidad: 'M2',
+    valorUnitarioConstruccion: '5000.00',
+    anios: 20,              // ACI, whole years since the construction or the last remodelling
+    vidaUtilAnios: 40,      // AVU, one of the six lives of RCAT art. 48 fr. I
+    conservacion: 'normal',
+    niveles: 2,
+    tipologia: 'HB3',       // carried through for the lesson to cite, never used to infer
+  },
+]);
+
+toFixed(resultado.valorCatastral, 2); // '821160.00'
+```
+
+Three things the norm says that are worth knowing:
+
+- **A bad or ruinous grade cancels age and levels**, and with them the 0.40000 floor: the factor of
+  the table applies directly, so a ruinous construction stays at 0.08000 (Manual IV.4.2.1, final
+  paragraph).
+- **That 0.40000 floor never binds with the published tables.** Age floors at 0.60000, the lowest
+  grade outside the two excluded ones is 0.75000 and levels are never below 1.00000, so the lowest
+  reachable product is 0.45000. It is implemented because the norm states it.
+- **The useful life arrives as data.** The table of six useful lives and their CDA is in RCAT art. 48
+  fr. I, but the list of which typology has which life is still pending a documentary check against
+  the Gaceta (pending num. 18), so the engine does not map a typology to its life.
+
 ## Why no floating point
 
 The Manual rounds each factor to five decimals and each value to two, and `0.1` does not exist in
@@ -96,5 +134,8 @@ npm run typecheck
 
 ## Not here yet
 
-- Construction (`FEC`, `FGC`, `FN`) and condominiums: rules already documented in sections 4 and 7.
+- Locating the VUC: a port over `data/catalogs/2027/construction_unit_values.csv` (119 typologies
+  with their unit of measurement), so the VUC stops being an input. Pending with it: the typology →
+  useful life catalogue of RCAT art. 48 fr. I.
+- Condominiums: rules already documented in section 7.
 - Mutation testing (the plan asks for ≥ 80 %).
