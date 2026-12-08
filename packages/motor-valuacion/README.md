@@ -216,10 +216,32 @@ with `toFixed`. Measurements are normalized to two decimals before any calculati
 
 ```bash
 npm ci
-npm test          # vitest with coverage; the gate is 90 % (docs/PLAN.md, phase 2)
+npm test              # vitest with coverage; the gate is 90 % (docs/PLAN.md, phase 2)
 npm run typecheck
+npm run test:mutation # Stryker; the gate is a mutation score of 80 %, about two minutes
 ```
+
+## The two gates
+
+Coverage says a line ran. **Mutation testing says a test would have noticed if that line were
+wrong**, which is the question that matters here: a surviving mutant is a change to a cadastral
+figure that the suite lets through.
+
+Current score: **90.08 %** over 1,412 mutants, against the 80 % the plan asks for. It runs as a job
+of its own in CI, so a red score can be told apart from a failing test at a glance.
+
+Two kinds of survivor are left, and they mean different things:
+
+- **The wording of error messages**, 68 of the 131. The tests assert that a refusal happens and
+  which code it carries, not its prose: the prose is explanatory text for lessons, and asserting it
+  everywhere would make the suite brittle without protecting a single figure.
+- **Equivalent mutants**, which no test can kill because the mutated code behaves identically. The
+  ones found so far are marked in place with `// Stryker disable next-line` and their reason, and
+  most say something worth knowing about the norm's formulas: at exactly 3.50 m of frontage, exactly
+  the base depth or exactly the base area, the general formula already gives 1.00000, so those
+  guards are shortcuts rather than rules.
 
 ## Not here yet
 
-- Mutation testing (the plan asks for ≥ 80 %).
+- The typology → useful life catalogue for the nine typologies RCAT art. 48 fr. I leaves out, which
+  waits on pending num. 20.
