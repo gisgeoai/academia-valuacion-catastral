@@ -10,9 +10,9 @@
  * normal outcome of a lesson, not a programming error, so the result is a discriminated union and
  * nothing is thrown.
  *
- * What it does **not** do is say how old a construction is or how long its typology lasts: the table
- * of useful lives is in RCAT art. 48 fr. I, and the list of which typology has which life is still
- * pending a documentary check against the Gaceta (pending num. 18 of section 10).
+ * What it does **not** do is say how old a construction is or how long its typology lasts: the
+ * useful life comes from the cuadro of RCAT art. 48 fr. I, which `src/vida-util.ts` holds, and the
+ * age is a judgment input of the parcel.
  */
 
 import type { UnidadDeMedida } from './construccion.ts';

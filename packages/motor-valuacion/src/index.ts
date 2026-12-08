@@ -81,6 +81,12 @@ export {
   type TablasSuelo,
 } from './puertos/tablas-suelo.ts';
 export {
+  TIPOLOGIAS_POR_VIDA_UTIL,
+  vidaUtilDeTipologia,
+  type ErrorVidaUtil,
+  type ResultadoVidaUtil,
+} from './vida-util.ts';
+export {
   normalizaTipologia,
   ubicarVuc,
   type AvisoVuc,

@@ -22,8 +22,9 @@ import {
   leerValoresConstruccion,
 } from '../src/adaptadores/csv-tablas.ts';
 import { tablasEnMemoria } from '../src/adaptadores/tablas-en-memoria.ts';
-import { UNIDADES_DE_MEDIDA } from '../src/construccion.ts';
+import { UNIDADES_DE_MEDIDA, VIDAS_UTILES } from '../src/construccion.ts';
 import { toFixed } from '../src/decimal.ts';
+import { vidaUtilDeTipologia } from '../src/vida-util.ts';
 import { ubicarVuc } from '../src/vuc.ts';
 import { ubicarVus } from '../src/vus.ts';
 import type { AreaHomogenea, BandaValor } from '../src/puertos/tablas-suelo.ts';
@@ -220,6 +221,29 @@ describe('the published table of construction values of the 2027 edition', () =>
     expect(resultado.ubicacion.unidad).toBe('M2');
     expect(toFixed(resultado.ubicacion.valorUnitarioConstruccion, 2)).toBe('1475.00');
     expect(resultado.ubicacion.fuente?.pagina).toBe(722);
+  });
+
+  // The cuadro of RCAT art. 48 fr. I (reforma 17-mar-2023) assigns a useful life to 110 typologies,
+  // and the 2027 tables price 119. These nine are described in the Reglamento's catalogue of
+  // typologies but left out of that cuadro, so their factor of age has no basis in the norm.
+  it('prices nine typologies that RCAT art. 48 fr. I gives no useful life', () => {
+    const sinVidaUtil = valoresConstruccion
+      .filter((valor) => !vidaUtilDeTipologia(valor.tipologia).ok)
+      .map((valor) => valor.tipologia)
+      .toSorted();
+
+    expect(sinVidaUtil).toEqual(['EQ1', 'EQ2', 'ER1', 'ER2', 'ES1', 'ES2', 'IK4', 'IQ2', 'QE3']);
+    expect(valoresConstruccion).toHaveLength(119);
+  });
+
+  it('gives the other 110 priced typologies one of the six published useful lives', () => {
+    for (const valor of valoresConstruccion) {
+      const vida = vidaUtilDeTipologia(valor.tipologia);
+      if (!vida.ok) continue;
+      expect(UNIDADES_DE_MEDIDA).toContain(valor.unidad);
+      expect(VIDAS_UTILES).toContain(vida.vidaUtilAnios);
+    }
+    expect(valoresConstruccion.filter((v) => vidaUtilDeTipologia(v.tipologia).ok)).toHaveLength(110);
   });
 
   it('locates EN1, the value the maintainer verified by hand on page 724', () => {
