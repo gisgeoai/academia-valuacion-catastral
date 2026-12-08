@@ -15,6 +15,10 @@ nothing else: it never infers a judgment input and never invents a factor.
 | `src/decimal.ts` | Exact decimal arithmetic (fixed point over `bigint`), rounding half away from zero at the steps the Manual fixes |
 | `src/area.ts` | Area of a rectangular lot (`AB = FeB × FoB`, Manual IV.4.1) |
 | `src/terreno.ts` | The seven land factors, the applicable factor with its 0.50000 floor, the applicable unit value and the VCT |
+| `src/vus.ts` | Locating the VUS: the homogeneous area of a block, the band of the main access, the lot base and the state of the edition |
+| `src/puertos/tablas-suelo.ts` | Port of the published tables: what a record of area and of band looks like, and the four lookups the engine needs |
+| `src/adaptadores/tablas-en-memoria.ts` | Adapter that indexes records already read, and refuses a table that breaks an invariant of V4 |
+| `src/adaptadores/csv-tablas.ts` | Adapter that reads the **text** of the published CSV of `data/land_values/<year>/` |
 
 ```ts
 import { toFixed, valorTerreno } from '@academia/motor-valuacion';
@@ -34,6 +38,47 @@ toFixed(resultado.valorCatastralTerreno, 2);     // '389160.00'
 
 The result carries every factor, so a lesson can show the step that went wrong, with its rule.
 
+## Where the VUS comes from
+
+The engine reads no file and no database: it asks a port for the records the decree publishes
+(ADR-03). An adapter turns the text of the published CSV into those records, and another one indexes
+them.
+
+```ts
+import { leerAreasPublicadas, leerBandasPublicadas, tablasEnMemoria, ubicarVus } from '@academia/motor-valuacion';
+
+const tablas = tablasEnMemoria({
+  ediciones: [{ ejercicio: 2027, estado: 'in_force' }],
+  areas: leerAreasPublicadas(textoDeAreas, 2027),   // the caller reads the files
+  bandas: leerBandasPublicadas(textoDeBandas, 2027),
+});
+
+const resultado = ubicarVus(
+  { municipio: '001', ejercicio: 2027, zona: '01', manzana: '028', calleAccesoPrincipal: 'avenida de los fresnos' },
+  tablas,
+);
+if (resultado.ok) {
+  resultado.ubicacion.origen;              // 'banda'
+  resultado.ubicacion.valorUnitarioSuelo;  // 3411.00, for the whole surface, with no strip of depth
+  resultado.ubicacion.loteBase;            // FoB and AB of the area that contains the block
+  resultado.ubicacion.fuente?.pagina;      // 3: the page of the decree the figure is printed on
+}
+```
+
+Not finding a value is a normal outcome of a lesson, not a programming error, so the result is a
+discriminated union: `manzana-fuera-de-tabla`, `sin-valor-publicado`, `edicion-no-vigente` and the
+rest come back as data a lesson can explain. Three of them are worth knowing about:
+
+- **It appraises only with an edition `in_force`**, or with a `validated` one in explicit practice
+  mode, which the result then flags (section 9 num. 1).
+- **It never chooses between two bands.** Where the decree publishes the same street of a block with
+  two different values — 8 blocks of the 2027 edition — the answer is `banda-ambigua` with both
+  candidates, until the caller picks one (pending num. 4 of the rules).
+- **It never guesses a street.** The decree prints the street in a column of 38 bytes, so long names
+  arrive truncated and one arrives with a letter cut in half. Published data is never corrected: the
+  match ignores case, accents and repeated spaces and nothing else, and a lesson offers the published
+  streets of the block instead of asking the student to type one.
+
 ## Why no floating point
 
 The Manual rounds each factor to five decimals and each value to two, and `0.1` does not exist in
@@ -51,7 +96,5 @@ npm run typecheck
 
 ## Not here yet
 
-- Locating the VUS: reading the published tables to find the homogeneous area of a block, or the band
-  of the main access. That is a repository port, not a formula.
 - Construction (`FEC`, `FGC`, `FN`) and condominiums: rules already documented in sections 4 and 7.
 - Mutation testing (the plan asks for ≥ 80 %).
