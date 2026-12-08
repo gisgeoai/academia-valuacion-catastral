@@ -17,24 +17,28 @@ CREATE TEMP TABLE stage_municipality (
 \copy stage_municipality FROM 'data/catalogs/2027/municipalities.csv' WITH (FORMAT csv, HEADER match)
 
 -- Source documents, identified by the sha256 of the exact PDF used (see data/catalogs/2027/README.md).
-INSERT INTO catalog.source_document (kind, title, publisher, published_on, sha256)
+INSERT INTO catalog.source_document (kind, title, publisher, published_on, sha256, url)
 VALUES ('gazette',
         'Decreto 386: Tablas de valores unitarios de suelo y construcciones 2027 '
         '(Gaceta del Gobierno, 02-12-2026, Seccion Segunda, Tomo CCXXII No. 101)',
         'Gobierno del Estado de Mexico', DATE '2026-12-02',
-        '98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292')
+        '98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292',
+        'https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/gct/2026/dic022.pdf')
 ON CONFLICT (sha256) DO UPDATE
-    SET title = EXCLUDED.title, publisher = EXCLUDED.publisher, published_on = EXCLUDED.published_on
+    SET title = EXCLUDED.title, publisher = EXCLUDED.publisher, published_on = EXCLUDED.published_on,
+        url = EXCLUDED.url
 RETURNING id AS decree_doc_id \gset
 
-INSERT INTO catalog.source_document (kind, title, publisher, published_on, sha256)
+INSERT INTO catalog.source_document (kind, title, publisher, published_on, sha256, url)
 VALUES ('regulation',
         'Reglamento del Titulo Quinto del Codigo Financiero del Estado de Mexico y Municipios, art. 28 '
         '(Gaceta del Gobierno, 01-01-2009; ultima reforma 17-03-2023)',
         'Gobierno del Estado de Mexico', DATE '2009-01-01',
-        '9148c922329ff4f7309462bdd4ed6a17e6fde18a607b690f241b66c47eeb346d')
+        '9148c922329ff4f7309462bdd4ed6a17e6fde18a607b690f241b66c47eeb346d',
+        'https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/rgl/vig/rglvig117.pdf')
 ON CONFLICT (sha256) DO UPDATE
-    SET title = EXCLUDED.title, publisher = EXCLUDED.publisher, published_on = EXCLUDED.published_on
+    SET title = EXCLUDED.title, publisher = EXCLUDED.publisher, published_on = EXCLUDED.published_on,
+        url = EXCLUDED.url
 RETURNING id AS regulation_doc_id \gset
 
 -- Edition stays 'draft' until layers V2-V5 pass (data-pipeline/protocolo_validacion.md).
@@ -71,6 +75,11 @@ BEGIN
     END IF;
     IF (SELECT count(*) FROM catalog.municipality WHERE jurisdiction = 'MX-MEX' AND cadastral_code IS NOT NULL) <> 125 THEN
         RAISE EXCEPTION 'expected 125 municipalities with a cadastral code';
+    END IF;
+    IF EXISTS (SELECT 1 FROM catalog.value_table_edition e
+               JOIN catalog.source_document d ON d.id = e.source_document_id
+               WHERE e.id = v_edition AND d.url IS NULL) THEN
+        RAISE EXCEPTION 'the 2027 source document has no url';
     END IF;
     -- Control values: Decree 386, PDF pp. 722 and 724 (EN1 checked by hand by the maintainer).
     IF NOT EXISTS (SELECT 1 FROM catalog.construction_unit_value WHERE edition_id = v_edition
