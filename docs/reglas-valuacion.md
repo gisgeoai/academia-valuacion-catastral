@@ -79,7 +79,32 @@ VCC = Σ por unidad constructiva [ SC × VUC × (FEC × FGC × FN) ]
 **En el motor.** Claves de búsqueda: área `(municipio, ejercicio, código)`; manzana → área
 `(municipio, ejercicio, zona, manzana)`; banda `(municipio, ejercicio, zona, manzana, código)`. Si la
 manzana no está en la tabla, el resultado es el error «manzana fuera de tabla», salvo que el predio
-sintético declare manzana nueva y su área contenedora.
+sintético declare manzana nueva y su área contenedora. Implementado en `src/vus.ts` con el puerto
+`src/puertos/tablas-suelo.ts` (sesión 7).
+
+**Cómo se nombra la calle del acceso principal.** El campo de la vialidad se publica en una columna
+de 38 bytes y el tipo de vía en una de 7, así que el nombre llega abreviado y, cuando es largo,
+truncado: `CARRETE` por carretera, `BOULEVA` por boulevard, y 18 nombres de la edición 2027 cortados
+al límite (por ejemplo «CARRETE IXTLAHUACA-SAN BARTOLO OXTOTIT»). Además, en **8 renglones de banda**
+la capa de texto del PDF entrega una vocal acentuada mayúscula como una «Ã» suelta, es decir **pierde
+la letra**: «CALLE HERIBERTO ENRÃQUEZ» (Metepec, zona 04, COD 340, pág. 596), «CALLE NICOLÃS BRAVO
+NORTE», «CALLE MARÃA DEL REFUGIO ALEXANDER T» (4 renglones de Toluca), «PLAZA PLAZUELA FCA. MARÃA»
+(Otzolotepec) y «AVENIDA FERROCARRIL CANAL DE LA COMPAÃ» (Chimalhuacán, además truncada). No es un
+error del extractor: `pdftotext` devuelve esos mismos bytes, y la «Ñ» sí llega bien en 27 renglones.
+Queda como pendiente de cotejo (§10 núm. 19).
+
+Los datos publicados no se corrigen, así que el motor compara el nombre **tal como está impreso**, sin
+distinguir mayúsculas, acentos ni espacios repetidos, y **no expande abreviaturas**: expandirlas sería
+inventar el dato. Por eso una lección ofrece las calles con banda de la manzana y el alumno elige una,
+en lugar de escribirla.
+
+**Dos bandas en la misma calle de una manzana.** En la edición 2027 hay **8 manzanas** en las que la
+misma calle aparece con **dos valores distintos** (Tepotzotlán zona 01 manzanas 005 y 008, Xonacatlán
+zona 01 manzana 313, La Paz zona 04 manzana 396, Tlalnepantla de Baz zona 07 manzana 138, y Toluca
+zona 02 manzana 601 y zona 08 manzanas 521 y 522), y **21 más** en las que se repite con el mismo
+valor. Con el mismo valor no hay ambigüedad en la cifra y el motor informa los dos códigos; con
+valores distintos el motor **se niega a elegir** («banda ambigua») hasta que quien consulta indique el
+código de banda. Es el pendiente núm. 4 de §10: requiere el gráfico de bandas municipal.
 
 ### 3.3 Lote base
 
@@ -395,7 +420,9 @@ sigue siendo **común** y entra por indiviso. Cada elemento del condominio sint�
 Datos **inventados**, resultados calculados con la secuencia de este documento. Sirven como pruebas
 unitarias del motor junto con los ejemplos del Manual que sí son reproducibles (§5.1). El valor del suelo ya
 está implementado en `packages/motor-valuacion` (módulos `decimal.ts` y `terreno.ts`) con estos casos y los
-ejemplos reproducibles del Manual como pruebas.
+ejemplos reproducibles del Manual como pruebas, y la ubicación del VUS en `vus.ts` sobre el puerto
+`puertos/tablas-suelo.ts`, con los adaptadores de CSV y en memoria y una prueba contra los 12,079
+registros publicados de los 125 municipios.
 
 | Caso | Entradas | Esperado |
 | --- | --- | --- |
@@ -441,6 +468,7 @@ oficial se consulta además ante el IGECEM.
 | 16 | Manifestación catastral y efectos de la actualización de oficio de construcciones no manifestadas (§8) | Consultar CFEM y RCAT; IGECEM |
 | 17 | Reglas específicas del medio rural en apartados del Manual aún no cotejados (§8) | Manual Catastral; IGECEM |
 | 18 | Cuadro de vida útil y CDA: cotejar el listado de tipologías contra la Gaceta antes de cargarlo como catálogo (§4.2) | Cotejo documental |
+| 19 | Los 8 renglones de banda cuyo nombre de calle pierde una vocal acentuada en la capa de texto del PDF: cotejar contra la imagen de la página y registrarlos como excepción documentada de la fuente, sin corregir el dato extraído (§3.2) | Cotejo documental (V5) |
 
 ## 11. Trazabilidad
 
