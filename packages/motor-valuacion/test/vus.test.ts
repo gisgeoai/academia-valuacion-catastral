@@ -4,7 +4,8 @@ import { toFixed } from '../src/decimal.ts';
 import { tablasEnMemoria } from '../src/adaptadores/tablas-en-memoria.ts';
 import { normalizaCalle, ubicarVus } from '../src/vus.ts';
 import { valorTerreno } from '../src/terreno.ts';
-import type { AreaHomogenea, BandaValor, EdicionTablas } from '../src/puertos/tablas-suelo.ts';
+import type { EdicionTablas } from '../src/puertos/publicacion.ts';
+import type { AreaHomogenea, BandaValor } from '../src/puertos/tablas-suelo.ts';
 
 // Invented municipality and figures (docs/reglas-valuacion.md section 9.1): the engine is tested
 // against the sequence of the document, never against institutional data.
