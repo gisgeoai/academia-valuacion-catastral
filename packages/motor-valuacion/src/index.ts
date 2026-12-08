@@ -1,3 +1,5 @@
+export { leerAreasPublicadas, leerBandasPublicadas } from './adaptadores/csv-tablas.ts';
+export { tablasEnMemoria, type DatosTablas } from './adaptadores/tablas-en-memoria.ts';
 export { areaRectangular } from './area.ts';
 export {
   add,
@@ -37,3 +39,26 @@ export {
   type Predio,
   type ValorTerreno,
 } from './terreno.ts';
+export {
+  type AreaHomogenea,
+  type BandaValor,
+  type ClaveArea,
+  type ClaveManzana,
+  type EdicionTablas,
+  type EstadoEdicion,
+  type FuenteRegistro,
+  type TablasSuelo,
+} from './puertos/tablas-suelo.ts';
+export {
+  normalizaCalle,
+  ubicarVus,
+  type AreaDelPredio,
+  type AvisoVus,
+  type BandaDelPredio,
+  type ConsultaVus,
+  type ErrorVus,
+  type LoteBaseUbicado,
+  type OpcionesUbicacion,
+  type ResultadoVus,
+  type UbicacionVus,
+} from './vus.ts';
