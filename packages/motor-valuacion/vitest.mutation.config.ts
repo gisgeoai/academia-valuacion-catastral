@@ -1,0 +1,19 @@
+import { defineConfig } from 'vitest/config';
+
+// Vitest configuration for the mutation run only (see stryker.config.json).
+//
+// Two differences from vitest.config.ts:
+//
+// 1. `test/tablas-publicadas.test.ts` is left out. Stryker runs the suite inside a sandbox copy of
+//    this package, where the repository's `data/` is not reachable, so that test cannot find the
+//    published tables. Its job is to check the **published data** (12,079 records of 125
+//    municipalities and the 119 typologies), not the logic of the parser, which
+//    `test/csv-tablas.test.ts` and `test/tablas-en-memoria.test.ts` cover on their own.
+// 2. No coverage: Stryker measures its own per-test coverage, and the line gate would only slow
+//    every mutant down.
+export default defineConfig({
+  test: {
+    include: ['test/**/*.test.ts'],
+    exclude: ['test/tablas-publicadas.test.ts'],
+  },
+});

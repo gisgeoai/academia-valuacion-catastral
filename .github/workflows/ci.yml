@@ -32,6 +32,29 @@ jobs:
       - run: npm run typecheck
       - run: npm test
 
+  # Quality gate of phase 2 (docs/PLAN.md): mutation score >= 80 %. A surviving mutant is a change
+  # to a cadastral figure that no test notices, which is the one kind of bug this package cannot
+  # afford. The threshold is in stryker.config.json, so the job fails on its own when the score
+  # drops. It is a job of its own, and not a step of «Engine tests», so that a red mutation score
+  # can be told apart from a failing test at a glance.
+  mutacion:
+    name: Engine mutation testing
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/motor-valuacion
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: packages/motor-valuacion/package-lock.json
+      - run: npm ci
+      - run: npm run test:mutation
+
   web:
     name: Site build
     runs-on: ubuntu-latest
