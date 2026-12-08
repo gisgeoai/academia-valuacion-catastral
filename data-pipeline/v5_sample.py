@@ -110,7 +110,12 @@ def results(picked, readings) -> list[dict]:
             "municipality_code": record["municipality_code"], "sampled": 0, "differences": 0})
         row["sampled"] += 1
         row["differences"] += len(compare(record, readings[str(number)]))
-    return [{**row, "passed": row["differences"] == 0} for _, row in sorted(out.items())]
+    return [{**row, "passed": row["differences"] == 0, "seed": SEED} for _, row in sorted(out.items())]
+
+
+def write_summary(rows: list[dict], path: Path) -> None:
+    """The per-municipality outcome, for the generator to quote in its reports."""
+    path.write_text(json.dumps(rows, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
 REGISTER_SQL = """
@@ -250,7 +255,7 @@ def render(pdf: Path, records, out: Path) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("command", choices=("render", "compare", "register"))
+    parser.add_argument("command", choices=("render", "compare", "summary", "register"))
     parser.add_argument("--pdf", type=Path)
     parser.add_argument("--out", type=Path, required=True, help="folder holding the sheets or readings")
     args = parser.parse_args(argv)
@@ -263,8 +268,14 @@ def main(argv: list[str] | None = None) -> int:
     readings = {}
     for path in sorted(args.out.glob("reading_*.json")):
         readings.update(json.loads(path.read_text(encoding="utf-8")))
-    if args.command == "register":
-        register(results(picked, readings))
+    if args.command in ("summary", "register"):
+        rows = results(picked, readings)
+        if args.command == "summary":
+            write_summary(rows, args.out / "summary.json")
+            print(f"summary.json: {len(rows)} municipalities, "
+                  f"{sum(r['differences'] for r in rows)} differences")
+        else:
+            register(rows)
         return 0
     missing = [n for n in range(1, len(picked) + 1) if str(n) not in readings]
     differences = 0

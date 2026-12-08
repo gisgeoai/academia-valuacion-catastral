@@ -206,6 +206,40 @@ class OutputFilesTest(unittest.TestCase):
             self.assertIn(fragment, readme)
 
 
+class V5SectionTest(unittest.TestCase):
+    """The generator never runs V5: it quotes the summary that v5_sample.py wrote, if there is one."""
+
+    PASSED = {"municipality_code": "001", "sampled": 5, "differences": 0, "passed": True, "seed": 20261208}
+
+    def test_without_a_summary_the_report_still_says_pending(self) -> None:
+        self.assertRegex(bl.report_md(build(), VERSION, WHEN, v5=None), r"V5.*PENDIENTE")
+
+    def test_a_passed_summary_is_quoted_with_its_seed_and_counts(self) -> None:
+        report = bl.report_md(build(), VERSION, WHEN, v5=self.PASSED)
+        self.assertRegex(report, r"V5.*APROBADA")
+        self.assertNotIn("PENDIENTE", report)
+        for fragment in ("5", "0 diferencias", "20261208", "modelo de IA"):
+            self.assertIn(fragment, report)
+
+    def test_a_summary_with_differences_is_reported_as_failed(self) -> None:
+        report = bl.report_md(build(), VERSION, WHEN, v5={**self.PASSED, "differences": 2, "passed": False})
+        self.assertRegex(report, r"V5.*FALLÓ")
+        self.assertIn("2 diferencias", report)
+
+    def test_the_readme_validation_section_follows_the_summary(self) -> None:
+        self.assertIn("V5 pendiente", bl.readme_md(build(), VERSION, WHEN, v5=None))
+        readme = bl.readme_md(build(), VERSION, WHEN, v5=self.PASSED)
+        self.assertNotIn("V5 pendiente", readme)
+        self.assertIn("V1-V5 aprobadas", readme)
+
+    def test_load_v5_reads_the_file_by_municipality_code(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            self.assertIsNone(bl.load_v5(directory))
+            (directory / "summary.json").write_text(json.dumps([self.PASSED]), encoding="utf-8")
+            self.assertEqual(self.PASSED, bl.load_v5(directory)["001"])
+
+
 class AbortTest(unittest.TestCase):
     def assertAborts(self, pages, fragment: str, **kwargs) -> bl.BuildAborted:
         with self.assertRaises(bl.BuildAborted) as caught:

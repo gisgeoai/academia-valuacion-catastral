@@ -1,0 +1,877 @@
+[
+  {
+    "differences": 0,
+    "municipality_code": "001",
+    "passed": true,
+    "sampled": 5,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "002",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "003",
+    "passed": true,
+    "sampled": 4,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "004",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "005",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "006",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "007",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "008",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "009",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "010",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "011",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "012",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "013",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "014",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "015",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "016",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "017",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "018",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "019",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "020",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "021",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "022",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "023",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "024",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "025",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "026",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "027",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "028",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "029",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "030",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "031",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "032",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "033",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "034",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "035",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "036",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "037",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "038",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "039",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "040",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "041",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "042",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "043",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "044",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "045",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "046",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "047",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "048",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "049",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "050",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "051",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "052",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "053",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "054",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "055",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "056",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "057",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "058",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "059",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "060",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "061",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "062",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "063",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "064",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "065",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "066",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "067",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "068",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "069",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "070",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "071",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "072",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "073",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "074",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "075",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "076",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "077",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "078",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "079",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "080",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "081",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "082",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "083",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "084",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "085",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "086",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "087",
+    "passed": true,
+    "sampled": 4,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "088",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "089",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "090",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "091",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "092",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "093",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "094",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "095",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "096",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "097",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "098",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "099",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "100",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "101",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "102",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "103",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "104",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "105",
+    "passed": true,
+    "sampled": 4,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "106",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "107",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "108",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "109",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "110",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "111",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "112",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "113",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "114",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "115",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "116",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "117",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "118",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "119",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "120",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "121",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "122",
+    "passed": true,
+    "sampled": 4,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "123",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "124",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  },
+  {
+    "differences": 0,
+    "municipality_code": "125",
+    "passed": true,
+    "sampled": 3,
+    "seed": 20261208
+  }
+]
