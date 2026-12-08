@@ -227,6 +227,18 @@ describe('ubicarVus · the band of the main access', () => {
     expect(resultado.ubicacion.avisos).toEqual([]);
   });
 
+  // A code is matched trimmed on both sides: the one the caller types and the one the table holds.
+  // Mutation testing asked for this one, and it is the realistic case — the text layer of the
+  // decree pads its columns, so a table built by hand from it can carry a padded code.
+  it('matches a band code trimmed, both in the query and in the table', () => {
+    const conEspacios = tablas({ bandas: [{ ...banda(), codigo: ' 306 ' }] });
+
+    expect(ubicarVus({ ...MANZANA, codigoBanda: ' 306 ' }, tablas({ bandas: [banda()] })).ok).toBe(
+      true,
+    );
+    expect(ubicarVus({ ...MANZANA, codigoBanda: '306' }, conEspacios).ok).toBe(true);
+  });
+
   it('refuses a band code that the block does not have', () => {
     const resultado = ubicarVus({ ...MANZANA, codigoBanda: '399' }, tablas({ bandas: [banda()] }));
 

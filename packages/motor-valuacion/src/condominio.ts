@@ -422,6 +422,8 @@ function indivisosDeclarados(
     ),
   }));
   const total = suma(unidades.map((unidad) => unidad.indiviso.porcentaje));
+  // Stryker disable next-line EqualityOperator: equivalent mutant. When the sum is exactly 100 both
+  // branches give 0, which is the distance to 100 either way.
   const desviacion = compare(total, CIEN) < 0 ? sub(CIEN, total) : sub(total, CIEN);
   if (compare(desviacion, tolerancia) > 0) {
     return error({

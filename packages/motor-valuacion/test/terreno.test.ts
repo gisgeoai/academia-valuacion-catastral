@@ -233,6 +233,39 @@ describe('factoresTerreno', () => {
     expect(f.pisoAplicado).toBe(false);
   });
 
+  // Every optional input of a parcel at once: an irregular shape with its inscribed area, a slope
+  // and an official restriction ruling. Mutation testing asked for this one: with each factor tested
+  // on its own, nothing proved that `factoresTerreno` passes the three optional inputs down.
+  it('passes every optional input down to the factor that needs it', () => {
+    const f = factoresTerreno({
+      superficieM2: '465.00',
+      frenteM: '12.00',
+      fondoM: '38.75',
+      posicion: 'esquinero',
+      loteBase: { fondoBaseM: '25.00', areaBaseM2: '200.00' },
+      forma: 'irregular',
+      areaInscritaM2: '372.00',
+      alturaM: '2.50',
+      areaAprovechableM2: '306.00',
+    });
+
+    expect(toFixed(f.frente, 5)).toBe('1.00000');
+    expect(toFixed(f.fondo, 5)).toBe('0.85806');
+    // FI = 0.50 + ((372.00 / 2) / 465.00) = 0.90000, which only arrives if `forma` and the inscribed
+    // area were handed over.
+    expect(toFixed(f.irregularidad, 5)).toBe('0.90000');
+    expect(toFixed(f.area, 5)).toBe('0.82903');
+    // FT = 1.00 - ((2.50 / 2) / 38.75) = 0.96774.
+    expect(toFixed(f.topografia, 5)).toBe('0.96774');
+    expect(toFixed(f.posicion, 5)).toBe('1.10000');
+    // FR = 0.50 + ((306.00 / 2) / 465.00) = 0.82903.
+    expect(toFixed(f.restriccion, 5)).toBe('0.82903');
+    // The product of the seven, 0.56500, still clears the 0.50000 floor.
+    expect(toFixed(f.producto, 5)).toBe('0.56500');
+    expect(f.pisoAplicado).toBe(false);
+    expect(toFixed(f.aplicable, 5)).toBe('0.56500');
+  });
+
   it('applies the 0.50000 floor and says so', () => {
     const f = factoresTerreno({
       ...intermedio,

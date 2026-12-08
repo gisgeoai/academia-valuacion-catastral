@@ -225,6 +225,8 @@ export function factorConservacion(grado: GradoConservacion): Decimal {
  */
 export function factorNiveles(niveles: number): Decimal {
   const construidos = entero(niveles, 'niveles', 1);
+  // Stryker disable next-line EqualityOperator: equivalent mutant. At exactly two levels the
+  // increment is (2 - 2) x 0.002 = 0, so the formula already gives 1.00000.
   if (construidos <= NIVELES_SIN_INCREMENTO) return ONE;
   const incremento = mul(decimal(construidos - NIVELES_SIN_INCREMENTO), COEFICIENTE_NIVELES);
   return round(add(ONE, incremento), DECIMALES_FACTOR);

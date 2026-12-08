@@ -161,6 +161,8 @@ export type ResultadoVus =
 export function normalizaCalle(calle: string): string {
   return calle
     .normalize('NFD')
+    // Stryker disable next-line Regex: equivalent mutant. With the global flag, stripping runs of
+    // marks and stripping them one at a time leave the same string.
     .replace(/\p{Mn}+/gu, '')
     .toUpperCase()
     .trim()
