@@ -1,6 +1,27 @@
 export { leerAreasPublicadas, leerBandasPublicadas } from './adaptadores/csv-tablas.ts';
 export { tablasEnMemoria, type DatosTablas } from './adaptadores/tablas-en-memoria.ts';
 export { areaRectangular } from './area.ts';
+export { valorCatastral, type ValorCatastral } from './catastral.ts';
+export {
+  coeficienteDemeritoAnual,
+  factorAplicableConstruccion,
+  factorConservacion,
+  factorEdad,
+  factorNiveles,
+  factoresConstruccion,
+  PISO_FACTOR_CONSTRUCCION,
+  PISO_FACTOR_EDAD,
+  valorConstruccion,
+  valorUnidadConstructiva,
+  VIDAS_UTILES,
+  type FactorAplicableConstruccion,
+  type FactoresConstruccion,
+  type GradoConservacion,
+  type UnidadConstructiva,
+  type UnidadDeMedida,
+  type ValorConstruccion,
+  type ValorUnidadConstructiva,
+} from './construccion.ts';
 export {
   add,
   compare,
