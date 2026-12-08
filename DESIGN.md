@@ -1,0 +1,798 @@
+---
+version: 0.1
+name: academia-valuacion-catastral
+description: >-
+  Sistema de diseño propio de la Academia de Valuación Catastral: una hoja técnica, no un panel de
+  marca. Papel cálido y reglas de 1 px como estructura, geometría cuadrada, un solo acento azul
+  pizarra para la acción y el foco, y toda cifra en monoespaciado con cifras tabulares junto a la
+  fuente que la publica. Claro y oscuro son iguales en jerarquía; el contraste se verifica con
+  código, no a ojo.
+fecha: 2026-12-08
+duenio: ulises-ux
+referencias: [IBM, Databricks, Tailwind CSS, GitBook, Linear]
+
+colors:
+  fondo: "#f8f7f4"
+  superficie: "#ffffff"
+  superficie-hundida: "#efede9"
+  texto: "#1f2328"
+  texto-suave: "#4a5058"
+  texto-tenue: "#5c6269"
+  borde: "#d6d3cc"
+  borde-control: "#6f757c"
+  acento: "#0b5d7a"
+  acento-activo: "#084a62"
+  acento-lavado: "#e2eef3"
+  exito: "#0f6b3c"
+  error: "#b3261e"
+  criterio: "#8a5a00"
+  sobre-acento: "#ffffff"
+
+colors-dark:
+  fondo: "#14171a"
+  superficie: "#1c2024"
+  superficie-hundida: "#23282d"
+  texto: "#e8e6e1"
+  texto-suave: "#b4b8bd"
+  texto-tenue: "#9aa0a6"
+  borde: "#3a3f45"
+  borde-control: "#8b9298"
+  acento: "#7cc4dd"
+  acento-activo: "#a7d9ea"
+  acento-lavado: "#17303a"
+  exito: "#6fd79b"
+  error: "#f3a39d"
+  criterio: "#e3c070"
+  sobre-acento: "#14171a"
+
+typography:
+  display:
+    fontFamily: Inter
+    fontSize: 2.5rem
+    fontWeight: 500
+    lineHeight: 1.15
+    letterSpacing: -0.02em
+  titulo-1:
+    fontFamily: Inter
+    fontSize: 2rem
+    fontWeight: 500
+    lineHeight: 1.2
+    letterSpacing: -0.01em
+  titulo-2:
+    fontFamily: Inter
+    fontSize: 1.5rem
+    fontWeight: 600
+    lineHeight: 1.25
+    letterSpacing: 0
+  titulo-3:
+    fontFamily: Inter
+    fontSize: 1.1875rem
+    fontWeight: 600
+    lineHeight: 1.35
+    letterSpacing: 0
+  entrada:
+    fontFamily: Inter
+    fontSize: 1.1875rem
+    fontWeight: 400
+    lineHeight: 1.6
+    letterSpacing: 0
+  cuerpo:
+    fontFamily: Inter
+    fontSize: 1.0625rem
+    fontWeight: 400
+    lineHeight: 1.6
+    letterSpacing: 0
+  cuerpo-chico:
+    fontFamily: Inter
+    fontSize: 0.9375rem
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: 0
+  pie:
+    fontFamily: Inter
+    fontSize: 0.8125rem
+    fontWeight: 400
+    lineHeight: 1.45
+    letterSpacing: 0
+  epigrafe:
+    fontFamily: IBM Plex Mono
+    fontSize: 0.8125rem
+    fontWeight: 600
+    lineHeight: 1.3
+    letterSpacing: 0.08em
+    textTransform: uppercase
+  etiqueta-campo:
+    fontFamily: Inter
+    fontSize: 0.9375rem
+    fontWeight: 600
+    lineHeight: 1.3
+    letterSpacing: 0
+  boton:
+    fontFamily: Inter
+    fontSize: 1rem
+    fontWeight: 500
+    lineHeight: 1.2
+    letterSpacing: 0
+  cifra-destacada:
+    fontFamily: IBM Plex Mono
+    fontSize: 2rem
+    fontWeight: 500
+    lineHeight: 1.1
+    letterSpacing: 0
+    fontVariantNumeric: tabular-nums
+  cifra:
+    fontFamily: IBM Plex Mono
+    fontSize: 1.0625rem
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: 0
+    fontVariantNumeric: tabular-nums
+  factor:
+    fontFamily: IBM Plex Mono
+    fontSize: 0.9375rem
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: 0
+    fontVariantNumeric: tabular-nums
+  clave:
+    fontFamily: IBM Plex Mono
+    fontSize: 0.9375rem
+    fontWeight: 500
+    lineHeight: 1.5
+    letterSpacing: 0.03em
+  formula:
+    fontFamily: IBM Plex Mono
+    fontSize: 0.9375rem
+    fontWeight: 400
+    lineHeight: 1.7
+    letterSpacing: 0
+
+rounded:
+  none: 0px
+  xs: 2px
+  sm: 4px
+  md: 8px
+
+spacing:
+  xxs: 4px
+  xs: 8px
+  sm: 12px
+  md: 16px
+  lg: 24px
+  xl: 32px
+  xxl: 48px
+  seccion: 64px
+  seccion-amplia: 96px
+
+components:
+  boton-primario:
+    backgroundColor: "{colors.acento}"
+    textColor: "{colors.sobre-acento}"
+    typography: "{typography.boton}"
+    rounded: "{rounded.sm}"
+    padding: 12px 20px
+    minHeight: 44px
+  boton-secundario:
+    backgroundColor: "{colors.superficie}"
+    textColor: "{colors.acento}"
+    typography: "{typography.boton}"
+    rounded: "{rounded.sm}"
+    padding: 12px 20px
+    minHeight: 44px
+    border: 1px solid {colors.borde-control}
+  boton-fantasma:
+    backgroundColor: transparent
+    textColor: "{colors.acento}"
+    typography: "{typography.boton}"
+    rounded: "{rounded.sm}"
+    padding: 12px 12px
+    minHeight: 44px
+  campo-texto:
+    backgroundColor: "{colors.superficie}"
+    textColor: "{colors.texto}"
+    typography: "{typography.cuerpo}"
+    rounded: "{rounded.sm}"
+    padding: 10px 12px
+    minHeight: 44px
+    border: 1px solid {colors.borde-control}
+  campo-cifra:
+    backgroundColor: "{colors.superficie}"
+    textColor: "{colors.texto}"
+    typography: "{typography.cifra}"
+    rounded: "{rounded.sm}"
+    padding: 10px 12px
+    minHeight: 44px
+    border: 1px solid {colors.borde-control}
+    textAlign: right
+  campo-error:
+    backgroundColor: "{colors.superficie}"
+    textColor: "{colors.texto}"
+    typography: "{typography.cuerpo}"
+    rounded: "{rounded.sm}"
+    padding: 10px 12px
+    minHeight: 44px
+    border: 1px solid {colors.error}
+  tabla-datos:
+    backgroundColor: "{colors.superficie}"
+    textColor: "{colors.texto}"
+    typography: "{typography.cuerpo-chico}"
+    rounded: "{rounded.none}"
+    padding: 0px
+  celda-cifra:
+    backgroundColor: transparent
+    textColor: "{colors.texto}"
+    typography: "{typography.cifra}"
+    rounded: "{rounded.none}"
+    padding: 10px 12px
+    textAlign: right
+  renglon-total:
+    backgroundColor: "{colors.superficie-hundida}"
+    textColor: "{colors.texto}"
+    typography: "{typography.cifra}"
+    rounded: "{rounded.none}"
+    padding: 12px
+  paso:
+    backgroundColor: "{colors.superficie}"
+    textColor: "{colors.texto}"
+    typography: "{typography.cuerpo}"
+    rounded: "{rounded.sm}"
+    padding: 16px
+    border: 1px solid {colors.borde}
+  paso-en-curso:
+    backgroundColor: "{colors.superficie}"
+    textColor: "{colors.texto}"
+    typography: "{typography.cuerpo}"
+    rounded: "{rounded.sm}"
+    padding: 16px
+    borderLeft: 3px solid {colors.acento}
+  paso-valido:
+    backgroundColor: "{colors.superficie}"
+    textColor: "{colors.texto}"
+    typography: "{typography.cuerpo}"
+    rounded: "{rounded.sm}"
+    padding: 16px
+    borderLeft: 3px solid {colors.exito}
+  paso-error:
+    backgroundColor: "{colors.superficie}"
+    textColor: "{colors.texto}"
+    typography: "{typography.cuerpo}"
+    rounded: "{rounded.sm}"
+    padding: 16px
+    borderLeft: 3px solid {colors.error}
+  chip-fuente:
+    backgroundColor: "{colors.acento-lavado}"
+    textColor: "{colors.texto}"
+    typography: "{typography.pie}"
+    rounded: "{rounded.xs}"
+    padding: 2px 8px
+    minHeight: 24px
+  etiqueta-criterio:
+    backgroundColor: transparent
+    textColor: "{colors.criterio}"
+    typography: "{typography.epigrafe}"
+    rounded: "{rounded.xs}"
+    padding: 2px 6px
+    border: 1px solid {colors.criterio}
+  cita-normativa:
+    backgroundColor: "{colors.superficie-hundida}"
+    textColor: "{colors.texto-suave}"
+    typography: "{typography.cuerpo-chico}"
+    rounded: "{rounded.none}"
+    padding: 12px 16px
+    borderLeft: 3px solid {colors.borde-control}
+  aviso-uso-educativo:
+    backgroundColor: "{colors.superficie-hundida}"
+    textColor: "{colors.texto-suave}"
+    typography: "{typography.cuerpo-chico}"
+    rounded: "{rounded.none}"
+    padding: 12px 16px
+  aviso-modo-practica:
+    backgroundColor: "{colors.superficie}"
+    textColor: "{colors.texto}"
+    typography: "{typography.cuerpo-chico}"
+    rounded: "{rounded.sm}"
+    padding: 12px 16px
+    border: 1px solid {colors.criterio}
+  error-explicado:
+    backgroundColor: "{colors.superficie}"
+    textColor: "{colors.texto}"
+    typography: "{typography.cuerpo}"
+    rounded: "{rounded.sm}"
+    padding: 16px
+    borderLeft: 3px solid {colors.error}
+  desglose-calculo:
+    backgroundColor: "{colors.superficie}"
+    textColor: "{colors.texto}"
+    typography: "{typography.formula}"
+    rounded: "{rounded.none}"
+    padding: 16px
+    border: 1px solid {colors.borde}
+  tarjeta:
+    backgroundColor: "{colors.superficie}"
+    textColor: "{colors.texto}"
+    typography: "{typography.cuerpo}"
+    rounded: "{rounded.sm}"
+    padding: 24px
+    border: 1px solid {colors.borde}
+  panel-mapa:
+    backgroundColor: "{colors.superficie-hundida}"
+    textColor: "{colors.texto}"
+    typography: "{typography.cuerpo-chico}"
+    rounded: "{rounded.none}"
+    padding: 0px
+    border: 1px solid {colors.borde}
+  panel-pasos:
+    backgroundColor: "{colors.fondo}"
+    textColor: "{colors.texto}"
+    typography: "{typography.cuerpo}"
+    rounded: "{rounded.none}"
+    padding: 24px
+  insignia-edicion:
+    backgroundColor: "{colors.superficie-hundida}"
+    textColor: "{colors.texto-suave}"
+    typography: "{typography.epigrafe}"
+    rounded: "{rounded.xs}"
+    padding: 2px 8px
+    minHeight: 24px
+  barra-avance:
+    backgroundColor: "{colors.superficie-hundida}"
+    textColor: "{colors.texto-suave}"
+    typography: "{typography.pie}"
+    rounded: "{rounded.none}"
+    height: 6px
+  encabezado-sitio:
+    backgroundColor: "{colors.fondo}"
+    textColor: "{colors.texto}"
+    typography: "{typography.cuerpo-chico}"
+    rounded: "{rounded.none}"
+    height: 56px
+  pie-sitio:
+    backgroundColor: "{colors.superficie-hundida}"
+    textColor: "{colors.texto-suave}"
+    typography: "{typography.pie}"
+    rounded: "{rounded.none}"
+    padding: 32px 24px
+---
+
+## 1. Qué manda este documento
+
+`CLAUDE.md` importa este archivo: es la única fuente de los colores, la tipografía, el espacio y los
+componentes del sitio. Lo dueña **ulises-ux** y lo revisa en cada PR de interfaz. Si un valor visual
+no está aquí, no existe; si aquí dice una cosa y el código otra, se corrige el código o se cambia
+este documento en el mismo PR.
+
+Nace del proceso que pide `docs/PLAN.md` §5: cinco referencias de `awesome-design-md` sintetizadas en
+**un** sistema propio. Las cinco se leyeron completas y ninguna se copió: de cada una se tomó un
+principio, no su marca, sus colores ni su tipografía.
+
+| Referencia | Qué se tomó | Qué se dejó fuera |
+| --- | --- | --- |
+| **IBM** (Carbon) | Geometría cuadrada y plana; la jerarquía la cargan el filete de 1 px y el cambio de superficie, no la sombra; display en peso ligero, nunca negrita; un solo acento cromático | IBM Blue, IBM Plex Sans como voz de marca, la retícula de 16 columnas |
+| **Databricks** | «Lo que es dato se ve como dato»: monoespaciado para cifras, códigos y epígrafes, de modo que una cifra nunca se confunde con prosa | El rojo de acción, las bandas navy, las sombras teñidas |
+| **Tailwind CSS** | Las reglas de 1 px como estructura de la página —la hoja de dibujo— y el contraste de tamaño con poco contraste de peso | El tramado diagonal, los epígrafes de tres colores, la retícula de celdas cerradas |
+| **GitBook** | La página de lectura: columna angosta, aire entre secciones, cuerpo en texto suave y una sola señal de color | Los botones pastilla, el naranja, el degradado, los mockups con cinta |
+| **Linear** | La escalera de superficies y los estados explícitos de cada paso; el acento reservado al foco y a la acción principal | El lienzo casi negro como única piel, el tracking negativo agresivo, la ausencia de modo claro |
+
+**Lo que este sistema añade por sí mismo** y no viene de ninguna referencia: las reglas de la cifra y
+su procedencia (§5), los estados del paso de valuación con su cita (§9) y el nivel de accesibilidad
+WCAG 2.2 AA verificado (§10). Son los requisitos del proyecto, no gusto visual.
+
+> Los cinco archivos de referencia se consultaron localmente (licencia de getdesign.md) y **no se
+> versionan en este repositorio**: aquí solo vive el sistema propio.
+
+## 2. Tema visual y atmósfera
+
+**Una hoja técnica, no un panel de marca.** El sitio enseña a valuar: su aspecto es el de un
+documento de trabajo confiable —papel cálido, reglas finas, cifras alineadas— con la calidez puesta
+en la retroalimentación, no en la decoración.
+
+- **Papel, no lienzo.** El fondo claro es un blanco cálido (`fondo`); el blanco puro es superficie de
+  tarjeta y de tabla, no del papel. En oscuro, el fondo es gris azulado profundo, nunca `#000000`.
+- **Plano.** Sin sombras salvo en lo que flota (diálogo, menú, globo). La profundidad la dan el filete
+  de 1 px y el cambio de superficie.
+- **Cuadrado.** Radio 0 en tablas, bandas y el marco del mapa; 4 px en botones, campos y tarjetas.
+  **Sin pastillas**: una pastilla lee como marketing.
+- **Un solo acento.** El azul pizarra es acción, enlace y foco. Nada más lo usa; no es fondo de
+  sección ni relleno de tarjeta.
+- **Denso donde hay datos, holgado donde hay lectura.** Una tabla de 12,079 registros y una lección
+  no quieren la misma densidad: §6 las separa.
+- **La cifra es la protagonista.** Cualquier número que el alumno deba leer, comparar o copiar va en
+  monoespaciado con cifras tabulares y con su fuente al lado.
+
+## 3. Color y sus papeles
+
+Dos temas, misma jerarquía. Los nombres son los mismos en claro y oscuro: el componente nunca elige
+un hex, siempre un papel.
+
+| Token | Claro | Oscuro | Para qué |
+| --- | --- | --- | --- |
+| `fondo` | `#f8f7f4` | `#14171a` | Papel de la página |
+| `superficie` | `#ffffff` | `#1c2024` | Tarjeta, tabla, campo, paso |
+| `superficie-hundida` | `#efede9` | `#23282d` | Renglón alterno, renglón de total, cita, pie, banda |
+| `texto` | `#1f2328` | `#e8e6e1` | Títulos, cifras, texto de énfasis |
+| `texto-suave` | `#4a5058` | `#b4b8bd` | Cuerpo de lectura y texto secundario |
+| `texto-tenue` | `#5c6269` | `#9aa0a6` | Ayuda, pie, metadato, estado bloqueado |
+| `borde` | `#d6d3cc` | `#3a3f45` | Divisor y filete decorativo (no interactivo) |
+| `borde-control` | `#6f757c` | `#8b9298` | Borde de campo y de botón: necesita 3:1 |
+| `acento` | `#0b5d7a` | `#7cc4dd` | Acción principal, enlace, anillo de foco |
+| `acento-activo` | `#084a62` | `#a7d9ea` | Estado presionado y enlace visitado/activo |
+| `acento-lavado` | `#e2eef3` | `#17303a` | Relleno del chip de fuente y del resaltado de cita |
+| `exito` | `#0f6b3c` | `#6fd79b` | Paso válido, cierre de indivisos correcto |
+| `error` | `#b3261e` | `#f3a39d` | Paso con error, dato rechazado por el motor |
+| `criterio` | `#8a5a00` | `#e3c070` | Etiqueta **criterio** y aviso de modo de práctica |
+| `sobre-acento` | `#ffffff` | `#14171a` | Texto sobre relleno de acento |
+
+### Contraste medido, no estimado
+
+`scripts/check_contrast.py` lee los tokens de este archivo y calcula la razón de contraste de los
+**25 pares** que el sistema promete, en los dos temas. Al 8-dic-2026 los 50 pasan. Los más ajustados:
+
+| Par | Claro | Oscuro | Umbral |
+| --- | --- | --- | --- |
+| `texto-tenue` sobre `fondo` | 5.75 | 6.81 | 4.5 (texto) |
+| `criterio` sobre `fondo` | 5.53 | 10.32 | 4.5 (texto) |
+| `error` sobre `fondo` | 6.10 | 9.03 | 4.5 (texto) |
+| `acento` sobre `fondo` | 6.85 | 9.25 | 4.5 (texto) · 3.0 (foco) |
+| `borde-control` sobre `fondo` | 4.34 | 5.71 | 3.0 (componente) |
+
+Dos consecuencias que el código debe respetar:
+
+1. **`borde` no sirve para un control.** Con 1.40:1 en claro es un divisor decorativo. El borde de un
+   campo o de un botón es `borde-control`.
+2. **El anillo de foco no puede ser del mismo color que el relleno que rodea.** Sobre superficies
+   neutras el anillo es `acento`; sobre un relleno de `acento` el anillo es `sobre-acento`
+   (blanco en claro: 7.34:1; fondo en oscuro: 9.25:1).
+
+Cambiar un hex sin volver a correr el script es romper la puerta de accesibilidad del plan.
+
+## 4. Tipografía
+
+### Familias
+
+- **Inter** (variable, SIL OFL) para todo el texto. Legible en cuerpo chico, buenas diacríticas de
+  es-MX y **cifras tabulares** por `font-variant-numeric: tabular-nums`.
+- **IBM Plex Mono** (SIL OFL) para cifras, factores, claves catastrales, códigos, fórmulas y
+  epígrafes. Distingue `0`/`O` y `1`/`l`, que en una clave catastral no es un detalle.
+
+Las dos se **sirven desde el propio dominio** en `woff2` subconjunto (latín + es-MX), con
+`font-display: swap` y precarga de los dos archivos. No es preferencia: la CSP del sitio es
+`font-src 'self'` y `style-src 'self'`, así que ni las fuentes ni los estilos salen de terceros y no
+hay estilos en línea. Sustitutos si una fuente no carga: `system-ui, Segoe UI, Roboto, sans-serif` y
+`ui-monospace, SFMono-Regular, Menlo, monospace`.
+
+Pesos: **400, 500 y 600**. Nada de 700 o más: la jerarquía la carga el tamaño.
+
+### Escala
+
+| Token | Tamaño | Peso | Interlínea | Para qué |
+| --- | --- | --- | --- | --- |
+| `display` | 2.5rem / 40px | 500 | 1.15 | Título de portada y de módulo |
+| `titulo-1` | 2rem / 32px | 500 | 1.2 | Título de página |
+| `titulo-2` | 1.5rem / 24px | 600 | 1.25 | Sección de lección, título de paso |
+| `titulo-3` | 1.1875rem / 19px | 600 | 1.35 | Subsección, título de tarjeta |
+| `entrada` | 1.1875rem / 19px | 400 | 1.6 | Entradilla de lección |
+| `cuerpo` | 1.0625rem / 17px | 400 | 1.6 | Texto corrido |
+| `cuerpo-chico` | 0.9375rem / 15px | 400 | 1.5 | Tabla, ayuda, descripción |
+| `pie` | 0.8125rem / 13px | 400 | 1.45 | Metadato, pie de tabla, chip de fuente |
+| `epigrafe` | 0.8125rem / 13px | 600 | 1.3 | Rótulo de sección y de estado, en mono mayúsculas, `+0.08em` |
+| `etiqueta-campo` | 0.9375rem / 15px | 600 | 1.3 | Etiqueta de campo |
+| `boton` | 1rem / 16px | 500 | 1.2 | Etiqueta de botón |
+| `cifra-destacada` | 2rem / 32px | 500 | 1.1 | El valor catastral del resultado |
+| `cifra` | 1.0625rem / 17px | 400 | 1.5 | Cifra en tabla, campo y desglose |
+| `factor` | 0.9375rem / 15px | 400 | 1.5 | Factor a 5 decimales |
+| `clave` | 0.9375rem / 15px | 500 | 1.5 | Clave catastral, código de banda, tipología |
+| `formula` | 0.9375rem / 15px | 400 | 1.7 | Fórmula y desarrollo del cálculo |
+
+Principios:
+
+- **El tamaño hace la jerarquía; el peso casi no.** De `display` a `cuerpo` el peso solo va de 500 a
+  400. Un título en negrita no es más importante: es más ruidoso.
+- **Texto de lectura en `texto-suave`, títulos y cifras en `texto`.** El color es la segunda
+  jerarquía.
+- **El epígrafe es taxonomía, no decoración**: en mono mayúsculas con tracking abierto, marca qué es
+  cada bloque («PASO 3 · SUELO», «CRITERIO», «FUENTE»).
+- **Mono solo donde hay dato.** Una lección no se escribe en monoespaciado.
+- La medida de lectura es de **64–72 caracteres**; `cuerpo` a 17px cumple sin forzar el zoom.
+
+## 5. La cifra y su procedencia
+
+Esta sección es la razón de ser del sistema. La regla 2 de `CLAUDE.md` dice que los valores los
+calcula solo el motor; la consecuencia visual es que **la interfaz nunca presenta una cifra sin decir
+de dónde viene**.
+
+### Formatos (es-MX)
+
+| Dato | Formato | Ejemplo |
+| --- | --- | --- |
+| Dinero | `$` + separador de miles + **2 decimales siempre** | `$821,160.00` |
+| Factor | **5 decimales siempre**, sin recortar ceros | `0.86480` |
+| Indiviso | 5 decimales + espacio duro + `%` | `3.47826 %` |
+| Superficie o cantidad | 2 decimales + la **unidad publicada** de su tipología | `250.00 m²` · `12.00 ml` |
+| Valor unitario | 2 decimales + `/` + unidad publicada | `$1,800.00 /m²` |
+| Clave catastral | mono, agrupada **como se publica**, nunca reformateada | `001 04 340 005` |
+| Código de banda o tipología | mono, tal como se publica | `340` · `HB3` |
+| Nombre de calle | **tal como está impreso**: no se expanden abreviaturas ni se completan truncamientos | `CARRETE IXTLAHUACA-SAN BARTOLO OXTOTIT` |
+| Sin dato | raya, nunca cero | `—` |
+
+Reglas de presentación:
+
+- **Cifras tabulares siempre**, también en los campos de entrada: una columna de cifras debe alinear
+  por el punto decimal.
+- Las columnas numéricas van **alineadas a la derecha**; las de texto, a la izquierda. El encabezado
+  se alinea con su columna.
+- Un valor **no se redondea en la vista**. El motor ya redondeó en el paso que manda (§5 de
+  `docs/reglas-valuacion.md`); la interfaz muestra lo que recibe.
+- Un nombre de calle roto por la fuente (los 8 renglones del pendiente núm. 19) se muestra como está,
+  con un chip de nota, no corregido.
+
+### Procedencia obligatoria
+
+Toda cifra visible lleva **exactamente uno** de estos tres sellos:
+
+| Sello | Componente | Qué dice | Ejemplo |
+| --- | --- | --- | --- |
+| **Fuente publicada** | `chip-fuente` | Edición, página y renglón del dato | `Decreto 386 · 2027 · pág. 596` |
+| **Cita normativa** | `cita-normativa` | Artículo o apartado y fecha de publicación | `Manual IV.4.1.1 núm. 4 · 29-may-2024` |
+| **Criterio** | `etiqueta-criterio` | Que la norma no lo resuelve y ante quién se confirma | `criterio · §10 núm. 2` |
+
+Una cifra que el motor entrega **sin** procedencia es un error de programación, no un caso de
+interfaz: el componente de cifra falla en desarrollo y no renderiza. La vista nunca inventa la
+fuente.
+
+### Desglose del cálculo
+
+`desglose-calculo` muestra, en este orden y siempre con la cifra a la derecha: insumo → fórmula en
+`formula` → factor a 5 decimales → redondeo aplicado → resultado a 2 decimales. Cada renglón lleva su
+sello. Es el componente que convierte un resultado en una lección.
+
+## 6. Rejilla, espacio y maquetación
+
+- **Base de 4 px.** Escala: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 (sección) · 96 (sección amplia).
+- **Columna de contenido:** 1,200 px máximo, centrada, con 24 px de margen lateral (16 px abajo de
+  768 px).
+- **Columna de lectura** (lección, ficha, consulta normativa): 68 caracteres, unos 640 px. El texto
+  **no se centra**: empieza en la línea de la columna.
+- **Separación.** Entre secciones de lectura, 64 px; entre bloques de una tabla, 24 px. Las secciones
+  se separan por aire y por filete, **no cambiando el color de la página**.
+- **Dentro de un componente, apretado:** 16 px de relleno en un paso, 24 px en una tarjeta, 10–12 px
+  en una celda.
+
+### Las tres maquetaciones
+
+| Maquetación | Pantallas del plan | Composición |
+| --- | --- | --- |
+| **Lectura** | 2 (lección), 6 (consulta normativa) | Una columna de 68 caracteres; citas desplegables al margen inferior del párrafo que las invoca |
+| **Trabajo** | 3 (simulador), 4 (editor de condominio) | Dos paneles: `panel-mapa` elástico a la izquierda (mínimo 480 px) y `panel-pasos` de 420–480 px a la derecha, con el paso en curso siempre visible |
+| **Hoja** | 5 (ficha del predio), 7 (evaluación) | Columna de 1,200 px con tablas de ancho completo; encabezado de tabla fijo al desplazar |
+
+Abajo de 1,024 px la maquetación de trabajo **apila**: mapa arriba con altura de 50 vh y pasos
+abajo; el paso en curso recibe el foco al apilarse. Abajo de 768 px el encabezado colapsa en un menú
+y las tablas de más de tres columnas se vuelven listas de pares etiqueta–valor, **sin perder ninguna
+cifra ni su sello**.
+
+**Impresión y PDF** (`ficha-predio`): papel blanco, texto negro, sin fondos; cada cifra conserva su
+sello en texto; los enlaces imprimen su destino; la ficha cabe en A4 vertical y lleva el aviso de uso
+educativo en el pie de cada página.
+
+| Nombre | Ancho | Cambio |
+| --- | --- | --- |
+| Amplio | ≥ 1,440 px | La columna se queda en 1,200 px |
+| Escritorio | 1,200–1,439 px | Maquetación completa |
+| Portátil | 1,024–1,199 px | El panel de pasos baja a 420 px |
+| Tableta | 768–1,023 px | La maquetación de trabajo apila; tarjetas de 2 por fila |
+| Móvil | < 768 px | Una columna; menú colapsado; tablas en pares |
+
+## 7. Profundidad y forma
+
+| Nivel | Tratamiento | Para qué |
+| --- | --- | --- |
+| 0 | Plano, sin borde | Texto corrido, pie, encabezado |
+| 1 | Filete de 1 px `borde` sobre `superficie` | Tarjeta, paso, tabla, marco del mapa |
+| 2 | `superficie-hundida` sobre `fondo` | Renglón alterno, renglón de total, cita, banda |
+| 3 | Filete izquierdo de 3 px en color de estado | Paso en curso, válido, con error; cita normativa |
+| 4 | Anillo de foco: 2 px `acento` + 2 px de separación | Cualquier elemento enfocado |
+| 5 | `0 4px 12px rgba(31,35,40,0.16)` sobre `superficie` | **Solo** lo que flota: diálogo, menú, globo de ayuda |
+
+Radios: `0` en tablas, bandas, celdas y el marco del mapa; `2px` en chips e insignias; `4px` en
+botones, campos y tarjetas; `8px` en diálogos y menús. Nada más. Sin degradados, sin texturas, sin
+imágenes decorativas de inmuebles: la cartografía y los predios del sitio son **sintéticos** y se
+dibujan, no se fotografían.
+
+## 8. Componentes
+
+Cada uno existe en el `components:` del encabezado; aquí va lo que el token no puede decir.
+
+### Acción
+
+- **`boton-primario`** — uno por vista, el paso siguiente. Relleno `acento`, etiqueta
+  `sobre-acento`. Presionado: `acento-activo`. Deshabilitado: `superficie-hundida` con texto
+  `texto-tenue` y `aria-disabled`, **con la razón escrita al lado** (nunca un botón apagado y mudo).
+- **`boton-secundario`** — la alternativa («Revisar mis datos», «Volver al paso anterior»): borde
+  `borde-control`, texto `acento`.
+- **`boton-fantasma`** — acciones terciarias en línea («Ver la cita», «Mostrar el desglose»).
+
+### Entrada
+
+- **`campo-texto`** y **`campo-cifra`** — etiqueta visible siempre arriba (nunca *placeholder* como
+  etiqueta), ayuda abajo en `cuerpo-chico`/`texto-tenue`, unidad como sufijo fijo dentro del campo.
+  `campo-cifra` alinea a la derecha, usa `inputmode="decimal"` y no acepta cambios con la rueda del
+  ratón.
+- **`campo-error`** — borde `error`, icono y texto de error **antes** del campo en el orden del
+  lector de pantalla, `aria-describedby` al mensaje y `aria-invalid`. El error dice la regla y su
+  cita (§9), no «valor inválido».
+
+### Datos
+
+- **`tabla-datos`** — `<table>` real con `<caption>`, `<th scope>` y encabezado fijo al desplazar.
+  Renglones alternos en `superficie-hundida`, filete de 1 px `borde`, altura de renglón de 44 px.
+  Columnas numéricas en `celda-cifra`. Ordenable: el estado va en `aria-sort` y en un icono, nunca
+  solo en el color.
+- **`renglon-total`** — el cierre de una columna de cifras, sobre `superficie-hundida`, con el
+  concepto en 600 y la cifra en `cifra`. En la tabla de indivisos, el total lleva el estado de cierre
+  en 100 % (`exito` si cierra dentro de la tolerancia, `error` si no, con la tolerancia escrita).
+- **`desglose-calculo`** — el paso a paso del §5.
+- **`cifra-destacada`** — el valor catastral del resultado, con su sello debajo.
+
+### Lección y norma
+
+- **`cita-normativa`** — `<details>`/`<summary>`: cerrada muestra la clave corta («CFEM art. 199»);
+  abierta, el texto citado, la fuente y la fecha. Se abre con clic o Enter, **nunca al pasar el
+  ratón**, y se cierra con Escape (WCAG 1.4.13).
+- **`etiqueta-criterio`** — marca lo que la norma no resuelve. Siempre enlaza al pendiente de §10 de
+  `docs/reglas-valuacion.md` que le corresponde.
+- **`chip-fuente`** — edición, página y renglón del dato publicado.
+- **`aviso-uso-educativo`** — en el pie de toda vista que muestre un cálculo y en cada página
+  impresa.
+- **`aviso-modo-practica`** — aparece **solo** cuando la edición en uso está en `validated` y no en
+  `in_force`: borde `criterio` y la frase de que el cálculo es práctica, no valuación vigente. Lo
+  dispara el aviso que ya devuelve el motor (`edicion.ts`), no una bandera de la interfaz.
+- **`insignia-edicion`** — `draft` · `validated` · `in force`, con su fecha de vigencia.
+
+### Flujo
+
+- **`paso`** y sus estados (§9), **`rail-pasos`** (la lista vertical de pasos del simulador, con el
+  avance en texto: «Paso 3 de 5»), **`barra-avance`** (6 px, acompañada siempre del mismo dato en
+  texto).
+
+### Mapa
+
+- **`panel-mapa`** — marco de 1 px, radio 0, sin sombra. Los controles del mapa son botones de 44 px
+  con etiqueta accesible. **Todo lo que se hace arrastrando se puede hacer sin arrastrar**: el
+  polígono se traza con clic o con Enter vértice por vértice, y las medidas se pueden escribir en
+  `campo-cifra` (WCAG 2.5.7). La superficie la calcula el motor, nunca el mapa.
+
+## 9. Estados del paso y cómo se explica un error
+
+El flujo de valuación es una máquina de estados (ADR-06). Cada estado tiene una sola presentación:
+
+| Estado | Filete | Epígrafe | Icono | Texto |
+| --- | --- | --- | --- | --- |
+| `pendiente` | `borde` 1 px | `PASO n` | — | Qué se pide |
+| `en-curso` | `acento` 3 px | `PASO n · EN CURSO` | — | Qué se pide, con sus campos |
+| `valido` | `exito` 3 px | `PASO n · LISTO` | palomita | El resultado con su sello |
+| `error` | `error` 3 px | `PASO n · REVISAR` | signo de admiración | `error-explicado` |
+| `bloqueado` | `borde` 1 px, texto `texto-tenue` | `PASO n · BLOQUEADO` | candado | Qué falta y en qué paso se resuelve |
+
+Ningún estado se distingue **solo** por el color: siempre hay epígrafe y, en válido y error, también
+icono (WCAG 1.4.1).
+
+### `error-explicado`
+
+El motor devuelve una unión discriminada con el **código** del error y su aviso; la interfaz no
+redacta diagnósticos propios. El componente arma cuatro renglones, en este orden:
+
+1. **Qué pasó**, en una frase (la del motor).
+2. **La regla**, con su `cita-normativa`.
+3. **Qué hacer** —el paso o el dato que lo resuelve.
+4. Si corresponde, los **candidatos**: en «banda ambigua», los dos códigos con su valor, para que
+   quien consulta elija; el motor no elige.
+
+El mensaje se anuncia en una región `aria-live="polite"`, el foco va al campo que lo causó, y el
+texto del error nunca sustituye al dato que el alumno ya escribió (WCAG 3.3.1, 3.3.3).
+
+## 10. Accesibilidad: WCAG 2.2 AA, verificada
+
+Es regla 8 de `CLAUDE.md` y puerta de mezcla. Lo que este sistema se obliga a cumplir, con el
+criterio que lo exige:
+
+- **Contraste** 4.5:1 en texto, 3:1 en texto grande (≥ 24 px o ≥ 19 px en 600) y 3:1 en bordes de
+  control e iconos informativos (1.4.3, 1.4.11). Medido en §3.
+- **Foco visible** siempre: anillo de 2 px con 2 px de separación, con 3:1 contra lo que tiene al
+  lado (2.4.7, 2.4.11 *foco no tapado*: el encabezado fijo compensa con
+  `scroll-margin-top: 72px`).
+- **Objetivo táctil** de 44 × 44 px en el sitio, nunca menor a 24 × 24 px (2.5.8). El sitio se usa en
+  tableta de campo.
+- **Sin arrastrar** como único camino (2.5.7): el polígono y los indivisos se pueden capturar con
+  teclado o escribiendo.
+- **No pedir dos veces el mismo dato** (3.3.7): lo que el alumno ya dio en un paso se arrastra al
+  siguiente y se muestra, no se vuelve a pedir.
+- **Ayuda en el mismo lugar** en todas las vistas (3.2.6): la cita y el «qué hacer» siempre al pie
+  del paso.
+- **Teclado completo** y orden de tabulación igual al orden visual; nada atrapa el foco.
+- **Texto redimensionable** al 200 % sin pérdida y reflujo a 320 px de ancho (1.4.4, 1.4.10); el
+  espaciado de texto del 1.4.12 no rompe ninguna tarjeta.
+- **Movimiento**: todo lo animado respeta `prefers-reduced-motion`; nada se mueve solo más de 5 s.
+- **Semántica**: `lang="es-MX"`, un solo `h1` por vista, jerarquía de encabezados sin saltos, tablas
+  con `caption` y `th scope`, formularios con `label` real, estados en `aria-*` y no solo en clases.
+- **Lector de pantalla**: una cifra se anuncia con su unidad y su sello («ochocientos veintiún mil
+  ciento sesenta pesos, fuente Decreto 386 página 596»); los números no se leen dígito a dígito.
+
+### Cómo se verifica
+
+| Puerta | Herramienta | Criterio |
+| --- | --- | --- |
+| Contraste de los tokens | `python3 scripts/check_contrast.py` | Los 25 pares de los dos temas, sin fallas |
+| Accesibilidad automática | Playwright + axe en `e2e/` | 0 violaciones serias o críticas |
+| Rendimiento y buenas prácticas | Lighthouse | ≥ 90, accesibilidad 100 |
+| Teclado y lector | Revisión manual registrada en el PR | Recorrido completo del simulador sin ratón |
+
+La automática no sustituye la manual: axe no ve si una cifra perdió su sello.
+
+## 11. Claro y oscuro
+
+Los dos temas son **de primera clase**, no una cortesía. `color-scheme: light dark`, los tokens se
+definen en `:root` y se sustituyen en `@media (prefers-color-scheme: dark)`. El tema sigue al sistema
+operativo; el conmutador manual con memoria local es **criterio** abierto (§13).
+
+Reglas del tema oscuro:
+
+- El fondo es `#14171a`, no negro puro: el negro absoluto con texto claro cansa en una tableta de
+  campo.
+- Las superficies **suben** de tono (`fondo` → `superficie` → `superficie-hundida`); la jerarquía no
+  se invierte.
+- El acento se **aclara** (`#7cc4dd`) para mantener 9.25:1; no se usa el azul del tema claro.
+- Los colores de estado se aclaran y conservan 4.5:1 sobre las dos superficies.
+- Lo que se imprime siempre usa el tema claro.
+
+## 12. Sí y no
+
+### Sí
+
+- Mostrar toda cifra en monoespaciado con cifras tabulares, con su sello de fuente, cita o criterio.
+- Dejar que las reglas de 1 px y el cambio de superficie hagan la jerarquía.
+- Un solo `boton-primario` por vista: el paso siguiente.
+- Explicar el error con la regla y la cita que lo sustentan.
+- Marcar como **criterio** todo lo que la norma no resuelve, con su número de pendiente.
+- Mostrar el `aviso-modo-practica` cuando la edición no esté `in_force`, en cuanto el motor lo avise.
+- Publicar el dato tal como se publicó: abreviaturas, truncamientos y rarezas incluidas.
+- Mantener 44 px de objetivo táctil y el foco siempre visible.
+- Escribir las cantidades con la **unidad de medida publicada** de su tipología.
+
+### No
+
+- **Que la interfaz calcule.** Ninguna suma, ningún porcentaje, ningún redondeo en la vista: todo
+  viene del motor (regla 2 de `CLAUDE.md`, ADR-03).
+- Mostrar una cifra sin procedencia, o inventarle una.
+- Corregir, completar o expandir un dato publicado —tampoco un nombre de calle roto.
+- Distinguir un estado solo por el color, o apagar un botón sin decir por qué.
+- Usar el acento como fondo de sección o relleno de tarjeta.
+- Botones pastilla, degradados, sombras fuera del nivel 5, tipografía de 700 o más.
+- Cambiar el color de la página entre secciones.
+- Fotografías de inmuebles, claves o cartografía reales: todo es sintético.
+- Nombres, correos ni datos personales en pantallas, capturas o ejemplos (reglas 1 y 7).
+- Pedir al alumno un dato que ya dio, o perder su trabajo al recargar.
+
+## 13. Criterios abiertos (los decide el mantenedor con `ulises-ux`)
+
+| # | Decisión | Opción por omisión hoy |
+| --- | --- | --- |
+| D-01 | Conmutador manual de tema con memoria local, además del del sistema | Solo el del sistema operativo |
+| D-02 | Una serif para el cuerpo de las lecciones, como tercera familia | No: Inter carga lectura y datos |
+| D-03 | Un segundo color para la simbología del mapa (áreas, bandas, el predio) | Pendiente: la simbología se define con `gisela-gis` en el módulo 2 |
+| D-04 | Cartografía base del mapa (OSM raster o vector propio) | Pendiente de ADR en el módulo 2 |
+| D-05 | Juego de iconos (propio mínimo o biblioteca con licencia libre) | Propio mínimo: 8 iconos de 24 px trazados a 1.5 px |
+| D-06 | Si `check_contrast` entra a los checks obligatorios de `main` | Hoy no existe el job; se corre a mano |
+| D-07 | Tamaño de cuerpo en tableta de campo (17 px o 18 px) | 17 px, revisable con las pruebas de usuario de la fase 3 |
+
+## 14. Vacíos conocidos
+
+- **Nada está implementado todavía.** `packages/ui` no existe; `apps/web/src/styles/global.css` tiene
+  seis variables de la línea base de la fase 0 que este documento sustituye. La implementación de los
+  tokens es el primer PR de la fase 3.
+- **Sin maquetas.** El plan (§5) pide *wireframes* de las 8 pantallas en Figma, que requieren un
+  asiento de edición. Este documento describe el sistema, no las pantallas.
+- **Movimiento** sin especificar más allá de `prefers-reduced-motion`: no hay escala de duraciones ni
+  curvas porque todavía no hay una transición que las necesite.
+- **El componente de mapa** está esbozado al mínimo; su especificación llega con los módulos 2 y 3.
+- **Las pruebas con 3–5 valuadores** (plan §5 paso 3) pueden mover la escala tipográfica y la
+  densidad de las tablas. Esta es la v0.1, no la última palabra.
