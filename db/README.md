@@ -27,6 +27,7 @@ Passwords go in `~/.pgpass`, never in this repository.
 
 - Identifiers in English, `snake_case`, singular tables; official text (municipality and street names) in Spanish as published.
 - `uuid` keys from `uuidv7()` (PostgreSQL 18); money and unit values `numeric(14,2)`; undivided shares (indivisos) in percent `numeric(8,5)`, adding up to exactly 100 (Manual Catastral 2024, IV.4.3).
+- An edition of the value tables is `draft`, `validated` or `in_force` (migration 0010; [reglas de valuación](../docs/reglas-valuacion.md) section 6.1): publication does not put it in force, 1 January does (CFEM art. 195). Only `data-pipeline/promote_edition.py` moves that state, and only with the V1–V5 evidence in `catalog.validation_run`.
 - Validity as `effective_from` / `effective_to` (exclusive, `NULL` = in force) with a generated `valid_during` range; periods cannot overlap (`WITHOUT OVERLAPS`, needs `btree_gist`).
 - Every catalog row cites its `source_document` and page. Rows are reloaded rather than edited, so tables carry `created_at` only; `updated_at` arrives with the `app` schema in phase 3.
 - Synthetic parcel keys start with `SYN-`; real cadastral keys never enter this database.

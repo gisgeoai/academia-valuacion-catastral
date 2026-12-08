@@ -41,7 +41,8 @@ ON CONFLICT (sha256) DO UPDATE
         url = EXCLUDED.url
 RETURNING id AS regulation_doc_id \gset
 
--- Edition stays 'draft' until layers V2-V5 pass (data-pipeline/protocolo_validacion.md).
+-- The edition is created as 'draft' and stays there: only data-pipeline/promote_edition.py moves it to
+-- 'validated' (V1-V5 with no differences) or 'in_force' (from 1 January, CFEM art. 195).
 INSERT INTO catalog.value_table_edition (jurisdiction, year, decree, source_document_id, effective_from)
 VALUES ('MX-MEX', 2027, 'Decreto 386', :'decree_doc_id'::uuid, DATE '2027-01-01')
 ON CONFLICT (jurisdiction, year) DO UPDATE
