@@ -11,6 +11,7 @@ export {
   factoresConstruccion,
   PISO_FACTOR_CONSTRUCCION,
   PISO_FACTOR_EDAD,
+  UNIDADES_DE_MEDIDA,
   valorConstruccion,
   valorUnidadConstructiva,
   VIDAS_UTILES,
@@ -61,15 +62,40 @@ export {
   type ValorTerreno,
 } from './terreno.ts';
 export {
+  type EdicionesPublicadas,
+  type EdicionTablas,
+  type EstadoEdicion,
+  type FuenteRegistro,
+} from './puertos/publicacion.ts';
+export {
+  type ClaveTipologia,
+  type TablasConstruccion,
+  type TablasDeValores,
+  type ValorUnitarioConstruccion,
+} from './puertos/tablas-construccion.ts';
+export {
   type AreaHomogenea,
   type BandaValor,
   type ClaveArea,
   type ClaveManzana,
-  type EdicionTablas,
-  type EstadoEdicion,
-  type FuenteRegistro,
   type TablasSuelo,
 } from './puertos/tablas-suelo.ts';
+export {
+  normalizaTipologia,
+  ubicarVuc,
+  type AvisoVuc,
+  type ConsultaVuc,
+  type ErrorVuc,
+  type ResultadoVuc,
+  type UbicacionVuc,
+} from './vuc.ts';
+export {
+  edicionAplicable,
+  type AvisoEdicionEnPractica,
+  type EdicionAplicable,
+  type ErrorEdicion,
+  type OpcionesEdicion,
+} from './edicion.ts';
 export {
   normalizaCalle,
   ubicarVus,

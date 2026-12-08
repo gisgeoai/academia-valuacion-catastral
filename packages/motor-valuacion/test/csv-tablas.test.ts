@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { leerAreasPublicadas, leerBandasPublicadas } from '../src/adaptadores/csv-tablas.ts';
+import {
+  leerAreasPublicadas,
+  leerBandasPublicadas,
+  leerValoresConstruccion,
+} from '../src/adaptadores/csv-tablas.ts';
 
 // Public figures of the Decreto 386 (Gaceta del Gobierno, 2-dic-2026), page 3, as the pipeline
 // writes them in data/land_values/2027/001-cuautitlan/. The first area is the control record of the
@@ -162,5 +166,51 @@ describe('leerBandasPublicadas', () => {
     const texto = csv(CABECERA_BANDAS, `001,01,,306,028,3411.00,3,21,,${SHA}`);
 
     expect(() => leerBandasPublicadas(texto, 2027)).toThrow(/street_name/);
+  });
+});
+
+// Public figures of the Decreto 386, págs. 722–724, as data/catalogs/2027/ holds them.
+const CABECERA_CONSTRUCCION = 'code,category,unit,value_2027,source_page';
+
+describe('leerValoresConstruccion', () => {
+  it('reads a typology with its category, its unit and its page', () => {
+    const valores = leerValoresConstruccion(
+      csv(CABECERA_CONSTRUCCION, 'HA1,BAJA,M2,1475.00,722', 'IK3,ALTA (Elevado concreto),M3,16789.00,723'),
+      2027,
+    );
+
+    expect(valores).toHaveLength(2);
+    expect(valores[0]).toEqual({
+      ejercicio: 2027,
+      tipologia: 'HA1',
+      categoria: 'BAJA',
+      unidad: 'M2',
+      valorUnitario: '1475.00',
+      fuente: { pagina: 722 },
+    });
+    expect(valores[1]?.categoria).toBe('ALTA (Elevado concreto)');
+    expect(valores[1]?.unidad).toBe('M3');
+  });
+
+  it('reads the value from the column that carries the fiscal year', () => {
+    const texto = csv('code,category,unit,value_2028,source_page', 'HA1,BAJA,M2,1600.00,722');
+
+    expect(leerValoresConstruccion(texto, 2028)[0]?.valorUnitario).toBe('1600.00');
+    expect(() => leerValoresConstruccion(texto, 2027)).toThrow(/value_2027/);
+  });
+
+  it('refuses a unit of measurement the table does not publish', () => {
+    const texto = csv(CABECERA_CONSTRUCCION, 'HA1,BAJA,HA,1475.00,722');
+
+    expect(() => leerValoresConstruccion(texto, 2027)).toThrow(/M2, ML, M3, KG, TON/);
+  });
+
+  it('refuses a typology with no code or no category', () => {
+    expect(() =>
+      leerValoresConstruccion(csv(CABECERA_CONSTRUCCION, ',BAJA,M2,1475.00,722'), 2027),
+    ).toThrow(/code/);
+    expect(() =>
+      leerValoresConstruccion(csv(CABECERA_CONSTRUCCION, 'HA1,,M2,1475.00,722'), 2027),
+    ).toThrow(/category/);
   });
 });

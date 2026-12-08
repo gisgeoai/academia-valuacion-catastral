@@ -12,8 +12,11 @@
  * the row where it happens, instead of letting a malformed figure travel into a valuation.
  */
 
+import { UNIDADES_DE_MEDIDA, type UnidadDeMedida } from '../construccion.ts';
 import { decimal } from '../decimal.ts';
-import type { AreaHomogenea, BandaValor, FuenteRegistro } from '../puertos/tablas-suelo.ts';
+import type { FuenteRegistro } from '../puertos/publicacion.ts';
+import type { ValorUnitarioConstruccion } from '../puertos/tablas-construccion.ts';
+import type { AreaHomogenea, BandaValor } from '../puertos/tablas-suelo.ts';
 
 /** Columns of `homogeneous_areas.csv` the engine needs. */
 const COLUMNAS_AREA = [
@@ -39,6 +42,12 @@ const COLUMNAS_BANDA = [
   'value_per_m2',
   'source_page',
 ] as const;
+
+/**
+ * Columns of `construction_unit_values.csv` the engine needs. The value column carries the fiscal
+ * year in its name (`value_2027`), so it is built from the year the caller gives.
+ */
+const COLUMNAS_CONSTRUCCION = ['code', 'category', 'unit', 'source_page'] as const;
 
 /** Separator of the list of blocks inside a field, as the pipeline writes it. */
 const SEPARADOR_MANZANAS = '|';
@@ -198,6 +207,42 @@ export function leerAreasPublicadas(contenido: string, ejercicio: number): reado
     valorUnitarioM2: cifra(fila, 'value_per_m2'),
     manzanas: manzanas(fila),
     fuente: fuente(fila),
+  }));
+}
+
+/** The unit of measurement of a row, which has to be one the table publishes. */
+function unidadDeMedida(fila: Fila): UnidadDeMedida {
+  const valor = texto(fila, 'unit');
+  const unidad = UNIDADES_DE_MEDIDA.find((publicada) => publicada === valor);
+  if (unidad === undefined) {
+    throw new RangeError(
+      `row ${fila.numero}: unit ${valor} is not published; the table uses ${UNIDADES_DE_MEDIDA.join(', ')}`,
+    );
+  }
+  return unidad;
+}
+
+/**
+ * Reads the statewide table of construction values from the text of
+ * `data/catalogs/<year>/construction_unit_values.csv`.
+ *
+ * The value column carries the fiscal year in its name, so the year the caller gives is also what
+ * names the column it reads (`value_2027`).
+ *
+ * @throws {RangeError} When the text is not that file, or a row is not a readable record.
+ */
+export function leerValoresConstruccion(
+  contenido: string,
+  ejercicio: number,
+): readonly ValorUnitarioConstruccion[] {
+  const columnaValor = `value_${ejercicio}`;
+  return tabla(contenido, [...COLUMNAS_CONSTRUCCION, columnaValor]).map((fila) => ({
+    ejercicio,
+    tipologia: texto(fila, 'code'),
+    categoria: texto(fila, 'category'),
+    unidad: unidadDeMedida(fila),
+    valorUnitario: cifra(fila, columnaValor),
+    fuente: { pagina: enteroPositivo(fila, 'source_page') },
   }));
 }
 

@@ -17,7 +17,11 @@ nothing else: it never infers a judgment input and never invents a factor.
 | `src/terreno.ts` | The seven land factors, the applicable factor with its 0.50000 floor, the applicable unit value and the VCT |
 | `src/vus.ts` | Locating the VUS: the homogeneous area of a block, the band of the main access, the lot base and the state of the edition |
 | `src/construccion.ts` | The three construction factors, the applicable factor with its floor, the value of each constructive unit and the VCC |
+| `src/vuc.ts` | Locating the VUC: the published value of a typology and the unit its quantity is measured in |
 | `src/catastral.ts` | The total cadastral value: `VCT + VCC`, in pesos with cents and with no minimum |
+| `src/edicion.ts` | One rule for the whole engine: which state of an edition may appraise |
+| `src/puertos/publicacion.ts` | What both ports share: the edition of a table and where a record is printed |
+| `src/puertos/tablas-construccion.ts` | Port of the statewide table of construction values |
 | `src/puertos/tablas-suelo.ts` | Port of the published tables: what a record of area and of band looks like, and the four lookups the engine needs |
 | `src/adaptadores/tablas-en-memoria.ts` | Adapter that indexes records already read, and refuses a table that breaks an invariant of V4 |
 | `src/adaptadores/csv-tablas.ts` | Adapter that reads the **text** of the published CSV of `data/land_values/<year>/` |
@@ -105,6 +109,33 @@ const resultado = valorCatastral(predio, '1800.00', [
 toFixed(resultado.valorCatastral, 2); // '821160.00'
 ```
 
+The VUC is located the same way as the VUS, through a port. The decree publishes **one table of
+construction values for the whole state**, so the key is just the fiscal year and the typology — no
+municipality, no zone, no block:
+
+```ts
+import { leerValoresConstruccion, tablasEnMemoria, ubicarVuc } from '@academia/motor-valuacion';
+
+const tablas = tablasEnMemoria({
+  ediciones: [{ ejercicio: 2027, estado: 'in_force' }],
+  areas,
+  bandas,
+  valoresConstruccion: leerValoresConstruccion(textoDelCatalogo, 2027), // the caller reads the file
+});
+
+const vuc = ubicarVuc({ ejercicio: 2027, tipologia: 'HB3' }, tablas);
+if (vuc.ok) {
+  vuc.ubicacion.unidad;      // 'M2': the unit the quantity has to be measured in
+  vuc.ubicacion.categoria;   // as published, notes included
+  vuc.ubicacion.fuente;      // the page of the decree
+}
+```
+
+The located unit is the one to pass to `valorUnidadConstructiva`, rather than declaring one: that is
+how a quantity in m³ stops being multiplied by a value published per m². `tipologiasPublicadas`
+returns the 119 typologies of the edition, so a lesson can offer them instead of asking the student
+to type a code.
+
 Three things the norm says that are worth knowing:
 
 - **A bad or ruinous grade cancels age and levels**, and with them the 0.40000 floor: the factor of
@@ -113,9 +144,10 @@ Three things the norm says that are worth knowing:
 - **That 0.40000 floor never binds with the published tables.** Age floors at 0.60000, the lowest
   grade outside the two excluded ones is 0.75000 and levels are never below 1.00000, so the lowest
   reachable product is 0.45000. It is implemented because the norm states it.
-- **The useful life arrives as data.** The table of six useful lives and their CDA is in RCAT art. 48
-  fr. I, but the list of which typology has which life is still pending a documentary check against
-  the Gaceta (pending num. 18), so the engine does not map a typology to its life.
+- **The useful life arrives as data**, even now that the VUC does not. The table of six useful lives
+  and their CDA is in RCAT art. 48 fr. I, but the list of which typology has which life is still
+  pending a documentary check against the Gaceta (pending num. 18), so the engine does not map a
+  typology to its life.
 
 ## Why no floating point
 
@@ -134,8 +166,6 @@ npm run typecheck
 
 ## Not here yet
 
-- Locating the VUC: a port over `data/catalogs/2027/construction_unit_values.csv` (119 typologies
-  with their unit of measurement), so the VUC stops being an input. Pending with it: the typology →
-  useful life catalogue of RCAT art. 48 fr. I.
+- The typology → useful life catalogue of RCAT art. 48 fr. I, which waits on pending num. 18.
 - Condominiums: rules already documented in section 7.
 - Mutation testing (the plan asks for ≥ 80 %).

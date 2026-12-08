@@ -11,13 +11,17 @@
  */
 
 import { compare, numeric, type Numeric } from '../decimal.ts';
+import type { EdicionTablas } from '../puertos/publicacion.ts';
+import type {
+  ClaveTipologia,
+  TablasDeValores,
+  ValorUnitarioConstruccion,
+} from '../puertos/tablas-construccion.ts';
 import type {
   AreaHomogenea,
   BandaValor,
   ClaveArea,
   ClaveManzana,
-  EdicionTablas,
-  TablasSuelo,
 } from '../puertos/tablas-suelo.ts';
 
 /** Published records of one or more editions. */
@@ -25,6 +29,8 @@ export interface DatosTablas {
   readonly ediciones: readonly EdicionTablas[];
   readonly areas: readonly AreaHomogenea[];
   readonly bandas: readonly BandaValor[];
+  /** The statewide table of construction values. Absent means an edition with no VUC loaded yet. */
+  readonly valoresConstruccion?: readonly ValorUnitarioConstruccion[];
 }
 
 /** Separator of the index keys: a control character no cadastral code contains. */
@@ -56,9 +62,10 @@ function difiere(a: AreaHomogenea, b: AreaHomogenea): boolean {
  * @throws {RangeError} When the records break an invariant of V4: two editions of the same fiscal
  * year; the same area code twice in a zone (error (a)); an area code whose figures differ between
  * zones (error (b)); a block listed by two areas of the same zone (error (c)); or a block listed
- * twice by the same band code of a zone (error (h)).
+ * twice by the same band code of a zone (error (h)). Also when a typology is published twice in the
+ * same edition, which `catalog.construction_unit_value` forbids too.
  */
-export function tablasEnMemoria(datos: DatosTablas): TablasSuelo {
+export function tablasEnMemoria(datos: DatosTablas): TablasDeValores {
   const ediciones = new Map<number, EdicionTablas>();
   for (const edicion of datos.ediciones) {
     if (ediciones.has(edicion.ejercicio)) {
@@ -120,6 +127,21 @@ export function tablasEnMemoria(datos: DatosTablas): TablasSuelo {
     }
   }
 
+  const construccionPorTipologia = new Map<string, ValorUnitarioConstruccion>();
+  const construccionPorEjercicio = new Map<number, ValorUnitarioConstruccion[]>();
+  for (const valor of datos.valoresConstruccion ?? []) {
+    const porTipologia = clave(valor.ejercicio, valor.tipologia);
+    if (construccionPorTipologia.has(porTipologia)) {
+      throw new RangeError(
+        `typology ${valor.tipologia} is published twice in the ${valor.ejercicio} table of construction values`,
+      );
+    }
+    construccionPorTipologia.set(porTipologia, valor);
+    const lista = construccionPorEjercicio.get(valor.ejercicio);
+    if (lista === undefined) construccionPorEjercicio.set(valor.ejercicio, [valor]);
+    else lista.push(valor);
+  }
+
   return {
     edicion: (ejercicio) => ediciones.get(ejercicio),
     areaDeManzana: (c: ClaveManzana) =>
@@ -127,5 +149,8 @@ export function tablasEnMemoria(datos: DatosTablas): TablasSuelo {
     areaPorCodigo: (c: ClaveArea) => areasPorCodigo.get(clave(c.municipio, c.ejercicio, c.codigo)),
     bandasDeManzana: (c: ClaveManzana) =>
       bandasPorManzana.get(clave(c.municipio, c.ejercicio, c.zona, c.manzana)) ?? [],
+    valorUnitarioConstruccion: (c: ClaveTipologia) =>
+      construccionPorTipologia.get(clave(c.ejercicio, c.tipologia)),
+    tipologiasPublicadas: (ejercicio: number) => construccionPorEjercicio.get(ejercicio) ?? [],
   };
 }

@@ -16,12 +16,17 @@
  */
 
 import { isPositive, numeric, toText, type Decimal, type Numeric } from './decimal.ts';
+import {
+  edicionAplicable,
+  type AvisoEdicionEnPractica,
+  type ErrorEdicion,
+  type OpcionesEdicion,
+} from './edicion.ts';
+import type { FuenteRegistro } from './puertos/publicacion.ts';
 import type {
   AreaHomogenea,
   BandaValor,
   ClaveManzana,
-  EstadoEdicion,
-  FuenteRegistro,
   TablasSuelo,
 } from './puertos/tablas-suelo.ts';
 import type { LoteBase } from './terreno.ts';
@@ -46,13 +51,8 @@ export interface ConsultaVus extends ClaveManzana {
   readonly manzanaNueva?: { readonly codigoArea: string };
 }
 
-export interface OpcionesUbicacion {
-  /**
-   * Appraise with a `validated` edition, which is published but not yet in force: explicit practice
-   * mode of the academy (section 9 num. 1). Off by default.
-   */
-  readonly modoPractica?: boolean;
-}
+/** Options of the lookup: today only the practice mode of the edition (section 9 num. 1). */
+export type OpcionesUbicacion = OpcionesEdicion;
 
 /** The homogeneous area that applies to the parcel. */
 export interface AreaDelPredio {
@@ -78,7 +78,7 @@ export interface BandaDelPredio {
 
 /** Something a lesson has to say about the value it just got. None of these changes a figure. */
 export type AvisoVus =
-  | { readonly codigo: 'edicion-en-practica'; readonly ejercicio: number; readonly estado: EstadoEdicion }
+  | AvisoEdicionEnPractica
   | { readonly codigo: 'manzana-nueva'; readonly codigoArea: string }
   | { readonly codigo: 'acceso-no-declarado'; readonly callesConBanda: readonly string[] }
   | {
@@ -111,13 +111,7 @@ export interface UbicacionVus {
 
 /** Why the tables give no VUS for the block. Every one of these is a teachable outcome. */
 export type ErrorVus =
-  | { readonly codigo: 'ejercicio-sin-tablas'; readonly ejercicio: number; readonly mensaje: string }
-  | {
-      readonly codigo: 'edicion-no-vigente';
-      readonly ejercicio: number;
-      readonly estado: EstadoEdicion;
-      readonly mensaje: string;
-    }
+  | ErrorEdicion
   | {
       readonly codigo: 'manzana-fuera-de-tabla';
       readonly municipio: string;
@@ -317,30 +311,9 @@ export function ubicarVus(
   tablas: TablasSuelo,
   opciones: OpcionesUbicacion = {},
 ): ResultadoVus {
-  const edicion = tablas.edicion(consulta.ejercicio);
-  if (edicion === undefined) {
-    return error({
-      codigo: 'ejercicio-sin-tablas',
-      ejercicio: consulta.ejercicio,
-      mensaje: `there are no tables of values for fiscal year ${consulta.ejercicio}`,
-    });
-  }
-  const avisos: AvisoVus[] = [];
-  if (edicion.estado !== 'in_force') {
-    if (!(edicion.estado === 'validated' && opciones.modoPractica === true)) {
-      return error({
-        codigo: 'edicion-no-vigente',
-        ejercicio: edicion.ejercicio,
-        estado: edicion.estado,
-        mensaje: `the ${edicion.ejercicio} edition is ${edicion.estado}: only an edition in force appraises, or a validated one in practice mode`,
-      });
-    }
-    avisos.push({
-      codigo: 'edicion-en-practica',
-      ejercicio: edicion.ejercicio,
-      estado: edicion.estado,
-    });
-  }
+  const edicion = edicionAplicable(tablas, consulta.ejercicio, opciones);
+  if (!edicion.ok) return error(edicion.error);
+  const avisos: AvisoVus[] = [...edicion.avisos];
 
   const area = areaDelPredio(consulta, tablas, avisos);
   if ('ok' in area) return area;

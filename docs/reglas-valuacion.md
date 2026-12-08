@@ -180,6 +180,14 @@ Por **cada unidad constructiva** (edificación) adosada al inmueble:
 6. **Valor de la unidad** = cantidad × valor unitario aplicable, a 2 decimales.
 7. **VCC** = suma de los valores individuales.
 
+**En el motor.** La tabla de valores de construcción es **una sola para todo el estado** (Decreto
+386, págs. 722–724; CFEM art. 200), a diferencia de la del suelo, que se publica por municipio, zona
+y manzana. Así que la clave de búsqueda es solo `(ejercicio, tipología)`: sin municipio, sin zona y
+sin manzana. El puerto es `src/puertos/tablas-construccion.ts` y la búsqueda, `src/vuc.ts`. El puerto
+devuelve también la **unidad de medida** publicada de la tipología, que es la que debe usarse para
+medir la cantidad: así una cantidad en m³ no se multiplica por un valor publicado por m². La vida
+útil **no** la resuelve el motor: el cuadro de tipología → vida útil depende del pendiente núm. 18.
+
 ### 4.2 Factores de la construcción
 
 | Factor | Fórmula | Reglas | Cita |
@@ -434,8 +442,10 @@ ejemplos reproducibles del Manual como pruebas, y la ubicación del VUS en `vus.
 `puertos/tablas-suelo.ts`, con los adaptadores de CSV y en memoria y una prueba contra los 12,079
 registros publicados de los 125 municipios. La construcción está en `construccion.ts` (los cuatro
 ejemplos impresos de FEC, los tres de FN y el cuadro de niveles del Manual son pruebas) y el valor
-catastral total en `catastral.ts`. Falta ubicar el VUC a partir de
-`data/catalogs/2027/construction_unit_values.csv`, que hoy llega como dato de entrada.
+catastral total en `catastral.ts`. El VUC se ubica en `vuc.ts` sobre
+`puertos/tablas-construccion.ts`, con una prueba contra las **119 tipologías** publicadas. La
+compuerta del estado de la edición es una sola para todo el motor (`edicion.ts`). Falta el cuadro de
+tipología → vida útil, que depende del pendiente núm. 18.
 
 | Caso | Entradas | Esperado |
 | --- | --- | --- |

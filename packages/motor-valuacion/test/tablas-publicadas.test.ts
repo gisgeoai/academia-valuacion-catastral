@@ -16,14 +16,21 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { leerAreasPublicadas, leerBandasPublicadas } from '../src/adaptadores/csv-tablas.ts';
+import {
+  leerAreasPublicadas,
+  leerBandasPublicadas,
+  leerValoresConstruccion,
+} from '../src/adaptadores/csv-tablas.ts';
 import { tablasEnMemoria } from '../src/adaptadores/tablas-en-memoria.ts';
+import { UNIDADES_DE_MEDIDA } from '../src/construccion.ts';
 import { toFixed } from '../src/decimal.ts';
+import { ubicarVuc } from '../src/vuc.ts';
 import { ubicarVus } from '../src/vus.ts';
 import type { AreaHomogenea, BandaValor } from '../src/puertos/tablas-suelo.ts';
 
 const EJERCICIO = 2027;
 const RAIZ = `../../data/land_values/${EJERCICIO}`;
+const CATALOGO = `../../data/catalogs/${EJERCICIO}/construction_unit_values.csv`;
 
 /** Counts of the full sweep (data-pipeline/protocolo_validacion.md section 6). */
 const AREAS_CARGABLES = 9092;
@@ -175,5 +182,52 @@ describe('the published tables of the 2027 edition', () => {
         { codigo: '311', valorUnitarioM2: '1962.00' },
       ],
     });
+  });
+});
+
+describe('the published table of construction values of the 2027 edition', () => {
+  const valoresConstruccion = leerValoresConstruccion(readFileSync(CATALOGO, 'utf8'), EJERCICIO);
+  const tablas = tablasEnMemoria({
+    ediciones: [{ ejercicio: EJERCICIO, estado: 'in_force' }],
+    areas: [],
+    bandas: [],
+    valoresConstruccion,
+  });
+
+  it('reads the 119 typologies the decree publishes, on pages 722 to 724', () => {
+    expect(valoresConstruccion).toHaveLength(119);
+    expect(new Set(valoresConstruccion.map((v) => v.fuente?.pagina))).toEqual(
+      new Set([722, 723, 724]),
+    );
+    expect(tablas.tipologiasPublicadas(EJERCICIO)).toHaveLength(119);
+  });
+
+  it('publishes every value in one of the five units of measurement, and above zero', () => {
+    for (const valor of valoresConstruccion) {
+      expect(UNIDADES_DE_MEDIDA).toContain(valor.unidad);
+      const ubicado = ubicarVuc({ ejercicio: EJERCICIO, tipologia: valor.tipologia }, tablas);
+      expect(ubicado.ok).toBe(true);
+    }
+  });
+
+  it('locates the first typology of the table: HA1, BAJA, M2, $1,475.00 on page 722', () => {
+    const resultado = ubicarVuc({ ejercicio: EJERCICIO, tipologia: 'ha1' }, tablas);
+
+    expect(resultado.ok).toBe(true);
+    if (!resultado.ok) return;
+    expect(resultado.ubicacion.tipologia).toBe('HA1');
+    expect(resultado.ubicacion.categoria).toBe('BAJA');
+    expect(resultado.ubicacion.unidad).toBe('M2');
+    expect(toFixed(resultado.ubicacion.valorUnitarioConstruccion, 2)).toBe('1475.00');
+    expect(resultado.ubicacion.fuente?.pagina).toBe(722);
+  });
+
+  it('locates EN1, the value the maintainer verified by hand on page 724', () => {
+    const resultado = ubicarVuc({ ejercicio: EJERCICIO, tipologia: 'EN1' }, tablas);
+
+    expect(resultado.ok).toBe(true);
+    if (!resultado.ok) return;
+    expect(toFixed(resultado.ubicacion.valorUnitarioConstruccion, 2)).toBe('5835.00');
+    expect(resultado.ubicacion.fuente?.pagina).toBe(724);
   });
 });
