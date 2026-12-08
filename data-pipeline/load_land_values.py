@@ -11,8 +11,9 @@ runs for every selected directory before any connection is opened: if a single c
 the database is not touched. The load then runs data-pipeline/sql/load_land_values.sql through psql,
 one transaction PER municipality (inside that municipality's directory, where the script reads the
 CSV files by name): a failure rolls back only that municipality, is reported, the others still load
-and the exit status is 1. It is idempotent and needs the MX-MEX 2027 draft edition created by
-load_catalogs.py (it never creates one, never changes its status and never writes V5).
+and the exit status is 1. It is idempotent and needs the MX-MEX 2027 edition created by
+load_catalogs.py (it never creates one, never changes its status and never writes V5). The state of
+that edition is moved only by promote_edition.py.
 
 Connection: standard libpq variables, same defaults as load_catalogs.py (Unix socket, port 5433,
 database "academia", then SET ROLE to DB_ROLE). No credentials in this file.

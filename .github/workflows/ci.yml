@@ -99,6 +99,18 @@ jobs:
         run: PGDATABASE=academia python3 data-pipeline/load_land_values.py --all
       - name: Load land values again (idempotent)
         run: PGDATABASE=academia python3 data-pipeline/load_land_values.py --all
+      # The loaders never write V5 (it is sampled by hand against the page images), so a database
+      # built only by CI must refuse the promotion and leave the edition in 'draft'.
+      - name: Edition promotion needs the V5 evidence
+        run: |
+          if PGDATABASE=academia python3 data-pipeline/promote_edition.py --year 2027 --to validated 2>promote.txt
+          then
+            echo "the edition was promoted without V5 evidence"; cat promote.txt; exit 1
+          fi
+          grep -q 'V5 has no validation run' promote.txt
+          state=$(PGDATABASE=academia psql -X -tA -c "SELECT status FROM catalog.value_table_edition WHERE jurisdiction = 'MX-MEX' AND year = 2027")
+          test "$state" = draft
+
       # Runs after the load on purpose: tests must pass on a database that holds real catalogs.
       - name: SQL tests
         run: PGDATABASE=academia bash db/tests/run.sh

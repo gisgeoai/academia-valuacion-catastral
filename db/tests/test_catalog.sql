@@ -161,6 +161,20 @@ INSERT INTO catalog.value_table_edition (jurisdiction, year, decree, source_docu
 VALUES ('MX-CMX', 2027, 'Otro estado', :'doc_id', DATE '2027-01-01');
 SELECT public._test_assert(true, 'other jurisdictions have their own periods');
 
+-- 5.1 Edition states: draft, validated, in_force (migration 0010; docs/reglas-valuacion.md section 6.1).
+-- Publication does not put an edition in force: that happens on 1 January (CFEM art. 195).
+UPDATE catalog.value_table_edition SET status = 'validated' WHERE id = :'edition_id';
+UPDATE catalog.value_table_edition SET status = 'in_force'  WHERE id = :'edition_id';
+SELECT public._test_assert(
+    (SELECT status FROM catalog.value_table_edition WHERE id = :'edition_id') = 'in_force',
+    'edition status accepts draft, validated and in_force');
+
+SELECT public._test_expect_error(
+    format($q$UPDATE catalog.value_table_edition SET status = 'published' WHERE id = %L$q$, :'edition_id'),
+    '23514', 'published is not an edition state');
+
+UPDATE catalog.value_table_edition SET status = 'draft' WHERE id = :'edition_id';
+
 -- 6. Adjustment factors
 INSERT INTO catalog.adjustment_factor (jurisdiction, kind, version, source_document_id, manual_section,
                                        definition, effective_from)

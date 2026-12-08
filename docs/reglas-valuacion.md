@@ -272,6 +272,11 @@ De ahí los tres estados del catálogo de la Academia:
 | `validated` | V1–V5 sin diferencias y cotejada contra la Gaceta | Valúa solo en **modo de práctica explícito** |
 | `in_force` | Publicada y con fecha ≥ 1 de enero del ejercicio | Valúa |
 
+La promoción de una edición la hace `data-pipeline/promote_edition.py`, que lee la evidencia de
+`catalog.validation_run` y se niega si a una capa V1–V5 le falta una corrida, tiene una fallida o no cubre
+los 125 municipios; `in_force` exige además que ya haya llegado el 1 de enero del ejercicio. El estado
+vive en `catalog.value_table_edition.status` (migración 0010).
+
 Un valor publicado nunca se sustituye por uno no publicado. Cada ejercicio se valúa con **su** tabla:
 no hay transición ni promedio entre ediciones, y desde el 1 de enero el predio toma el área, el VUS y
 el lote base de la edición nueva (CFEM arts. 195, 196 y 198 Bis).

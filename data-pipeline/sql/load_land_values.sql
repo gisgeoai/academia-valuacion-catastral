@@ -7,8 +7,9 @@
 -- Idempotent: zones, areas and bands are upserts on their natural key, blocks are replaced per record
 -- and validation_run only gains a row when its result, details or pipeline version are new.
 -- The edition MX-MEX 2027 must already exist (load_catalogs.py); this script never creates it and
--- never changes its status ('draft' until V5 passes). Rows documented as source exceptions
--- (quarantine) are not in the CSV files and are never inserted.
+-- never changes its status, whatever it is: only data-pipeline/promote_edition.py moves an edition
+-- from 'draft' to 'validated' or 'in_force', and only with the V1-V5 evidence. Rows documented as
+-- source exceptions (quarantine) are not in the CSV files and are never inserted.
 \set ON_ERROR_STOP 1
 SET client_min_messages = warning;
 BEGIN;
