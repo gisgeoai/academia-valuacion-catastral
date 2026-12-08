@@ -78,6 +78,19 @@ class ResultsTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             v5.results([area()], {})
 
+    def test_results_carry_the_seed(self):
+        self.assertEqual(v5.SEED, v5.results([area()], {"1": self.SEEN})[0]["seed"])
+
+    def test_write_summary_round_trips(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        rows = v5.results([area()], {"1": self.SEEN})
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "summary.json"
+            v5.write_summary(rows, path)
+            self.assertEqual(rows, json.loads(path.read_text(encoding="utf-8")))
+
 
 if __name__ == "__main__":
     unittest.main()

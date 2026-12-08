@@ -1,6 +1,6 @@
 # Reporte de validación: LUVIANOS (págs. 715-717)
 
-Decreto 386, sha256 del PDF `98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292`. Versión del pipeline: `df0fcbb`. Fecha: 2026-12-04.
+Decreto 386, sha256 del PDF `98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292`. Versión del pipeline: `b5cef4d`. Fecha: 2026-12-08.
 
 ## V1: APROBADA
 
@@ -26,9 +26,9 @@ Advertencias (6), tal como las emite la validación:
 - LUVIANOS: multi-zone area COD 008 in zonas 10, 14 with identical attributes (p716 line 60 zona 10, p717 line 29 zona 14); criterio: pendiente de valuador certificado
 - LUVIANOS: multi-zone area COD 012 in zonas 10, 13, 14, 15, 16, 17, 18 with identical attributes (p716 line 63 zona 10, p717 line 26 zona 13, p717 line 32 zona 14, p717 line 34 zona 15, p717 line 35 zona 16, p717 line 36 zona 17, p717 line 37 zona 18); criterio: pendiente de valuador certificado
 
-## V5: PENDIENTE
+## V5: APROBADA
 
-Verificación cruzada (muestra estratificada contra la imagen de la página y contra NotebookLM) todavía no realizada; ningún dato de V5 se ha escrito.
+Verificación cruzada contra la imagen de la página: 3 registros de la muestra, 0 diferencias (semilla 20261208). Lectura visual de los recortes de la página hecha por un modelo de IA, no por una persona: es evidencia del cotejo, nunca un dato. Detalle en `data/land_values/2027/v5/README.md`.
 
 ## Registros en cuarentena
 

@@ -124,6 +124,30 @@ class IndexTest(unittest.TestCase):
         self.assertIn(VERSION, text)
         self.assertNotIn("FALLÓ", text)
 
+    def test_index_without_a_summary_says_v5_is_pending(self) -> None:
+        self.assertIn("V5 pendiente", self.build())
+
+    def test_write_all_reads_the_summary_next_to_the_output_root(self) -> None:
+        results, failures = bl.build_municipalities(dict(PAGES), SHA, planned(), [])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / bl.V5_DIR_NAME).mkdir()
+            (root / bl.V5_DIR_NAME / "summary.json").write_text(json.dumps(
+                [{"municipality_code": "001", "sampled": 5, "differences": 0,
+                  "passed": True, "seed": 20261208}]), encoding="utf-8")
+            bl.write_all(results, failures, root, VERSION, WHEN)
+            self.assertIn("V1-V5 aprobadas", (root / "001-cuautitlan" / "README.md").read_text(encoding="utf-8"))
+            self.assertIn("V5 pendiente", (root / "002-coyotepec" / "README.md").read_text(encoding="utf-8"))
+
+    def test_index_reports_v5_per_municipality_from_the_summary(self) -> None:
+        v5 = {"001": {"municipality_code": "001", "sampled": 5, "differences": 0, "passed": True, "seed": 20261208},
+              "002": {"municipality_code": "002", "sampled": 3, "differences": 1, "passed": False, "seed": 20261208}}
+        results, failures = bl.build_municipalities(dict(PAGES), SHA, planned(), [])
+        text = bl.index_md(results, failures, VERSION, WHEN, v5=v5)
+        self.assertNotIn("V5 pendiente", text)
+        self.assertRegex(text, r"\| 001 \|.*\| OK \(5\) \|")
+        self.assertRegex(text, r"\| 002 \|.*\| FALLÓ \(3\) \|")
+
     def test_index_reports_a_failed_municipality_with_its_errors(self) -> None:
         text = self.build(tamper=True)
         self.assertRegex(text, r"\| 001 \| CUAUTITLAN \| 3-8 \|.*FALLÓ")

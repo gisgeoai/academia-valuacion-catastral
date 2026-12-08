@@ -306,13 +306,15 @@ def write_all(
     results: list[BuildResult], failures: list[Failure], root: Path, pipeline_version: str, extracted_on: str
 ) -> None:
     """Write every successful municipality to root/<code>-<slug>/ and the index README.md in root."""
+    v5 = load_v5(root / V5_DIR_NAME)
     for result in results:
         write_outputs(
             result, root / municipality_dir_name(result.municipality_code, result.municipality),
-            pipeline_version, extracted_on,
+            pipeline_version, extracted_on, (v5 or {}).get(result.municipality_code),
         )
     root.mkdir(parents=True, exist_ok=True)
-    (root / "README.md").write_bytes(index_md(results, failures, pipeline_version, extracted_on).encode("utf-8"))
+    (root / "README.md").write_bytes(
+        index_md(results, failures, pipeline_version, extracted_on, v5).encode("utf-8"))
 
 
 # --- Rendering ---------------------------------------------------------------------------------
@@ -375,7 +377,30 @@ def _quarantine_line(record: AreaRecord | BandRecord) -> str:
     return f"pág. {record.page}, línea {record.line}: {kind} zona {record.zona} COD {record.cod}, val_m2 {_plain(record.val_m2)}"
 
 
-def report_md(result: BuildResult, pipeline_version: str, extracted_on: str) -> str:
+V5_DIR_NAME = "v5"
+
+
+def load_v5(directory: Path) -> dict[str, dict] | None:
+    """The V5 summary written by v5_sample.py, by municipality code; None if it was never run."""
+    path = directory / "summary.json"
+    if not path.exists():
+        return None
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    return {row["municipality_code"]: row for row in rows}
+
+
+def _v5_note(v5: dict) -> str:
+    """One sentence stating what V5 found for this municipality, and what the check is worth."""
+    return (
+        f"{v5['sampled']} registros de la muestra, {v5['differences']} diferencias "
+        f"(semilla {v5['seed']}). Lectura visual de los recortes de la página hecha por un "
+        f"modelo de IA, no por una persona: es evidencia del cotejo, nunca un dato. "
+        f"Detalle en `data/land_values/2027/{V5_DIR_NAME}/README.md`."
+    )
+
+
+def report_md(result: BuildResult, pipeline_version: str, extracted_on: str,
+              v5: dict | None = None) -> str:
     sections = []
     for check in result.checks:
         status = "APROBADA" if check.passed else "FALLÓ"
@@ -391,10 +416,15 @@ def report_md(result: BuildResult, pipeline_version: str, extracted_on: str) -> 
         f"Decreto 386, sha256 del PDF `{result.pdf_sha256}`. Versión del pipeline: `{pipeline_version}`. "
         f"Fecha: {extracted_on}.\n\n"
         + "\n\n".join(sections)
-        + "\n\n## V5: PENDIENTE\n\n"
-        "Verificación cruzada (muestra estratificada contra la imagen de la página y contra NotebookLM) "
-        "todavía no realizada; ningún dato de V5 se ha escrito.\n\n"
-        "## Registros en cuarentena\n\n"
+        + (
+            "\n\n## V5: PENDIENTE\n\n"
+            "Verificación cruzada (muestra estratificada contra la imagen de la página y contra NotebookLM) "
+            "todavía no realizada; ningún dato de V5 se ha escrito.\n\n"
+            if v5 is None
+            else f"\n\n## V5: {'APROBADA' if v5['passed'] else 'FALLÓ'}\n\n"
+            f"Verificación cruzada contra la imagen de la página: {_v5_note(v5)}\n\n"
+        )
+        + "## Registros en cuarentena\n\n"
         + _listing([_quarantine_line(r) for r in result.quarantined])
         + "\n\n## Registros fuera de alcance\n\n"
         + (
@@ -418,7 +448,8 @@ def _pages_cell(result: BuildResult) -> str:
     return f"{span} ({where} de municipio a mitad de página; solo se toman las filas de este municipio)"
 
 
-def readme_md(result: BuildResult, pipeline_version: str, extracted_on: str) -> str:
+def readme_md(result: BuildResult, pipeline_version: str, extracted_on: str,
+              v5: dict | None = None) -> str:
     multi_zone = [w for w in next(c for c in result.checks if c.code == "V4").warnings if "multi-zone" in w]
     band_repeat = [w for w in next(c for c in result.checks if c.code == "V4").warnings if "repeated" in w]
     name = result.municipality
@@ -445,8 +476,12 @@ def readme_md(result: BuildResult, pipeline_version: str, extracted_on: str) -> 
         "(`street_key`): no se inventan."
         + (" Este municipio no tiene bandas de valor en el decreto: el archivo solo trae el encabezado." if not result.bands else "")
         + "\n"
-        "- `validation_report.md`: resultados de V1-V4 y advertencias exactas; V5 pendiente.\n"
-        "- `validation_summary.json`: los mismos resultados en forma legible por máquina; el cargador "
+        + (
+            "- `validation_report.md`: resultados de V1-V4 y advertencias exactas; V5 pendiente.\n"
+            if v5 is None
+            else "- `validation_report.md`: resultados de V1-V5 y advertencias exactas.\n"
+        )
+        + "- `validation_summary.json`: los mismos resultados en forma legible por máquina; el cargador "
         "(`data-pipeline/load_land_values.py`) lo usa para registrar V1-V4 en `catalog.validation_run`.\n\n"
         "## Notas de criterio\n\n"
         "- **Área en varias zonas.** El decreto imprime una misma área (mismo COD y mismos atributos) en más de una zona. "
@@ -458,9 +493,15 @@ def readme_md(result: BuildResult, pipeline_version: str, extracted_on: str) -> 
         f"{CRITERIO}. "
         + ("Repeticiones en este municipio:\n" + _listing(band_repeat).replace("- ", "  - ") if band_repeat else "En este municipio no hay bandas con COD repetido.")
         + "\n\n## Validación\n\n"
-        "V1-V4 aprobadas (ver `validation_report.md`). **V5 pendiente**: muestra estratificada contra la imagen de la "
-        "página y contra NotebookLM.\n\n"
-        "## Cómo se regeneró\n\n"
+        + (
+            "V1-V4 aprobadas (ver `validation_report.md`). **V5 pendiente**: muestra estratificada contra la imagen de la "
+            "página y contra NotebookLM.\n\n"
+            if v5 is None
+            else f"**V1-V5 aprobadas** (ver `validation_report.md`). V5: {_v5_note(v5)}\n\n"
+            if v5["passed"]
+            else f"V1-V4 aprobadas; **V5 FALLÓ** (ver `validation_report.md`). V5: {_v5_note(v5)}\n\n"
+        )
+        + "## Cómo se regeneró\n\n"
         f"```\npython3 -I data-pipeline/build_land_values.py --municipality {result.municipality_code}\n```\n"
         "Los CSV salen idénticos byte a byte en cada ejecución; solo cambian la fecha y la versión del pipeline "
         "de este archivo y del reporte.\n"
@@ -471,22 +512,28 @@ def _span(first: int, last: int) -> str:
     return f"{first}-{last}" if first != last else str(first)
 
 
-def index_md(results: list[BuildResult], failures: list[Failure], pipeline_version: str, extracted_on: str) -> str:
-    """Spanish index of the municipality directories: counts and V1-V4 status of each one."""
+def index_md(results: list[BuildResult], failures: list[Failure], pipeline_version: str, extracted_on: str,
+             v5: dict[str, dict] | None = None) -> str:
+    """Spanish index of the municipality directories: counts and V1-V5 status of each one."""
     rows: list[tuple[str, str]] = []
     for r in results:
         directory = municipality_dir_name(r.municipality_code, r.municipality)
         v4 = next(c for c in r.checks if c.code == "V4")
+        own = (v5 or {}).get(r.municipality_code)
+        v5_cell = "pendiente" if own is None else \
+            f"{'OK' if own['passed'] else 'FALLÓ'} ({own['sampled']})"
         rows.append((r.municipality_code, (
             f"| {r.municipality_code} | {r.municipality} | {_span(r.first, r.last)} | {len(r.areas)} | {len(r.bands)} "
-            f"| {len(r.quarantined)} | OK | OK | OK | OK ({len(v4.warnings)}) | [{directory}]({directory}/) |"
+            f"| {len(r.quarantined)} | OK | OK | OK | OK ({len(v4.warnings)}) | {v5_cell} "
+            f"| [{directory}]({directory}/) |"
         )))
     for f in failures:
         item = f.municipality
         failed = {e.split(":")[0] for e in f.errors}
         status = " | ".join("FALLÓ" if code in failed else "OK" for code in ("V1", "V2", "V3", "V4"))
         rows.append((item.code, (
-            f"| {item.code} | {item.printed_name} | {_span(item.first, item.last)} | - | - | - | {status} | no se escribió |"
+            f"| {item.code} | {item.printed_name} | {_span(item.first, item.last)} | - | - | - | {status} | - "
+            f"| no se escribió |"
         )))
     areas = sum(len(r.areas) for r in results)
     bands = sum(len(r.bands) for r in results)
@@ -503,14 +550,19 @@ def index_md(results: list[BuildResult], failures: list[Failure], pipeline_versi
         "que se describen en su `README.md`.",
         "",
         f"Total escrito: {len(results)} municipios, {areas} áreas homogéneas, {bands} bandas de valor, "
-        f"filas en cuarentena (no se cargan): {quarantined}. **V5 pendiente** en todos los municipios.",
+        f"filas en cuarentena (no se cargan): {quarantined}."
+        + (" **V5 pendiente** en todos los municipios." if not v5 else
+           f" V5: {sum(r['sampled'] for r in v5.values())} registros cotejados contra la imagen de la página, "
+           f"{sum(r['differences'] for r in v5.values())} diferencias "
+           f"(ver `{V5_DIR_NAME}/README.md`; lectura por un modelo de IA, no por una persona)."),
         "",
         "Las páginas se comparten con el municipio vecino cuando el cambio ocurre a mitad de página. "
         "V4 (advertencias) entre paréntesis: áreas en varias zonas, bandas con COD repetido y valores atípicos, "
-        "todas con *criterio: pendiente de valuador certificado*.",
+        "todas con *criterio: pendiente de valuador certificado*. V5 entre paréntesis: registros de la muestra.",
         "",
-        "| Código | Municipio | Págs. PDF | Áreas | Bandas | Cuarentena | V1 | V2 | V3 | V4 (advertencias) | Carpeta |",
-        "| --- | --- | --- | ---: | ---: | ---: | --- | --- | --- | --- | --- |",
+        "| Código | Municipio | Págs. PDF | Áreas | Bandas | Cuarentena | V1 | V2 | V3 | V4 (advertencias) "
+        "| V5 (muestra) | Carpeta |",
+        "| --- | --- | --- | ---: | ---: | ---: | --- | --- | --- | --- | --- | --- |",
         *(row for _, row in sorted(rows)),
     ]
     if failures:
@@ -521,15 +573,20 @@ def index_md(results: list[BuildResult], failures: list[Failure], pipeline_versi
     return "\n".join(lines) + "\n"
 
 
-def write_outputs(result: BuildResult, out: Path, pipeline_version: str, extracted_on: str) -> None:
-    """Write the five output files; every text file is UTF-8 with LF line endings."""
+def write_outputs(result: BuildResult, out: Path, pipeline_version: str, extracted_on: str,
+                  v5: dict | None = None) -> None:
+    """Write the five output files; every text file is UTF-8 with LF line endings.
+
+    `validation_summary.json` never carries V5: the loader rejects a summary that does, because
+    only v5_sample.py may write a V5 row (see protocolo_validacion.md).
+    """
     out.mkdir(parents=True, exist_ok=True)
     files = {
         AREA_FILE: _csv_text(AREA_HEADER, area_rows(result)),
         BAND_FILE: _csv_text(BAND_HEADER, band_rows(result)),
         "validation_summary.json": summary_json(result, pipeline_version),
-        "validation_report.md": report_md(result, pipeline_version, extracted_on),
-        "README.md": readme_md(result, pipeline_version, extracted_on),
+        "validation_report.md": report_md(result, pipeline_version, extracted_on, v5),
+        "README.md": readme_md(result, pipeline_version, extracted_on, v5),
     }
     for name, text in files.items():
         (out / name).write_bytes(text.encode("utf-8"))
@@ -603,7 +660,10 @@ def main(argv: list[str] | None = None) -> int:
             raise BuildAborted(failures[0].errors)
         result = results[0]
         out = args.out or LAND_VALUES_DIR / municipality_dir_name(result.municipality_code, result.municipality)
-        write_outputs(result, out, version, args.extracted_on)
+        # The summary is read next to the output directory, exactly as --all does, so that both
+        # paths write the same files for the same municipality.
+        v5 = load_v5(out.parent / V5_DIR_NAME) or {}
+        write_outputs(result, out, version, args.extracted_on, v5.get(result.municipality_code))
     except BuildAborted as aborted:
         print("build aborted, no files written:\n" + "\n".join(aborted.errors), file=sys.stderr)
         return 1

@@ -1,6 +1,6 @@
 # Reporte de validación: OCOYOACAC (págs. 194-199)
 
-Decreto 386, sha256 del PDF `98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292`. Versión del pipeline: `df0fcbb`. Fecha: 2026-12-04.
+Decreto 386, sha256 del PDF `98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292`. Versión del pipeline: `b5cef4d`. Fecha: 2026-12-08.
 
 ## V1: APROBADA
 
@@ -26,9 +26,9 @@ Advertencias (6), tal como las emite la validación:
 - OCOYOACAC: area COD 009 p195 line 35 val_m2 2001.95 (mean 445.07, sd 481.91)
 - OCOYOACAC: area COD 070 p196 line 37 val_m2 2186.59 (mean 445.07, sd 481.91)
 
-## V5: PENDIENTE
+## V5: APROBADA
 
-Verificación cruzada (muestra estratificada contra la imagen de la página y contra NotebookLM) todavía no realizada; ningún dato de V5 se ha escrito.
+Verificación cruzada contra la imagen de la página: 3 registros de la muestra, 0 diferencias (semilla 20261208). Lectura visual de los recortes de la página hecha por un modelo de IA, no por una persona: es evidencia del cotejo, nunca un dato. Detalle en `data/land_values/2027/v5/README.md`.
 
 ## Registros en cuarentena
 

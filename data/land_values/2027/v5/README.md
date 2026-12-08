@@ -19,7 +19,17 @@ Run on 2026-12-08 with `data-pipeline/v5_sample.py` (seed 20261208) on Decree 38
 - `reading_all.json` is evidence only. It is never loaded as data.
 - The edition stays `draft`: the open appraisal criteria are still pending.
 
+## Files
+
+- `reading_all.json`: what the model read from each crop, by sample number.
+- `differences.csv`: every difference the comparison raised and how it was resolved.
+- `summary.json`: the outcome per municipality. `build_land_values.py` quotes it in each
+  municipality's report and in the index; `validation_summary.json` never carries V5, because only
+  `v5_sample.py` may write a V5 row.
+
 ## Reproduce
 
-    python3 data-pipeline/v5_sample.py compare --out data/land_values/2027/v5
+    python3 data-pipeline/v5_sample.py compare  --out data/land_values/2027/v5
+    python3 data-pipeline/v5_sample.py summary  --out data/land_values/2027/v5
     python3 data-pipeline/v5_sample.py register --out data/land_values/2027/v5   # needs the lab database
+    python3 -I data-pipeline/build_land_values.py --all                          # reports quote summary.json

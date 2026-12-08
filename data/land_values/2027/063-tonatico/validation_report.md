@@ -1,6 +1,6 @@
 # Reporte de validación: TONATICO (págs. 313-316)
 
-Decreto 386, sha256 del PDF `98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292`. Versión del pipeline: `df0fcbb`. Fecha: 2026-12-04.
+Decreto 386, sha256 del PDF `98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292`. Versión del pipeline: `b5cef4d`. Fecha: 2026-12-08.
 
 ## V1: APROBADA
 
@@ -25,9 +25,9 @@ Advertencias (5), tal como las emite la validación:
 - TONATICO: multi-zone area COD 093 in zonas 05, 06 with identical attributes (p316 line 17 zona 05, p316 line 30 zona 06); criterio: pendiente de valuador certificado
 - TONATICO: area COD 002 p313 line 40 val_m2 900.49 (mean 76.60, sd 166.46)
 
-## V5: PENDIENTE
+## V5: APROBADA
 
-Verificación cruzada (muestra estratificada contra la imagen de la página y contra NotebookLM) todavía no realizada; ningún dato de V5 se ha escrito.
+Verificación cruzada contra la imagen de la página: 3 registros de la muestra, 0 diferencias (semilla 20261208). Lectura visual de los recortes de la página hecha por un modelo de IA, no por una persona: es evidencia del cotejo, nunca un dato. Detalle en `data/land_values/2027/v5/README.md`.
 
 ## Registros en cuarentena
 

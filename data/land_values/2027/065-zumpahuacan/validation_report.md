@@ -1,6 +1,6 @@
 # Reporte de validación: ZUMPAHUACAN (págs. 322-324)
 
-Decreto 386, sha256 del PDF `98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292`. Versión del pipeline: `df0fcbb`. Fecha: 2026-12-04.
+Decreto 386, sha256 del PDF `98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292`. Versión del pipeline: `b5cef4d`. Fecha: 2026-12-08.
 
 ## V1: APROBADA
 
@@ -27,9 +27,9 @@ Advertencias (7), tal como las emite la validación:
 - ZUMPAHUACAN: multi-zone area COD 053 in zonas 10, 11, 12, 14 with identical attributes (p323 line 64 zona 10, p324 line 17 zona 11, p324 line 23 zona 12, p324 line 30 zona 14); criterio: pendiente de valuador certificado
 - ZUMPAHUACAN: area COD 001 p322 line 16 val_m2 231.00 (mean 36.11, sd 42.85)
 
-## V5: PENDIENTE
+## V5: APROBADA
 
-Verificación cruzada (muestra estratificada contra la imagen de la página y contra NotebookLM) todavía no realizada; ningún dato de V5 se ha escrito.
+Verificación cruzada contra la imagen de la página: 3 registros de la muestra, 0 diferencias (semilla 20261208). Lectura visual de los recortes de la página hecha por un modelo de IA, no por una persona: es evidencia del cotejo, nunca un dato. Detalle en `data/land_values/2027/v5/README.md`.
 
 ## Registros en cuarentena
 

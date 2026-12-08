@@ -1,6 +1,6 @@
 # Reporte de validación: TECAMAC (págs. 236-248)
 
-Decreto 386, sha256 del PDF `98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292`. Versión del pipeline: `df0fcbb`. Fecha: 2026-12-04.
+Decreto 386, sha256 del PDF `98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292`. Versión del pipeline: `b5cef4d`. Fecha: 2026-12-08.
 
 ## V1: APROBADA
 
@@ -27,9 +27,9 @@ Advertencias (7), tal como las emite la validación:
 - TECAMAC: multi-zone area COD 022 in zonas 40, 50 with identical attributes (p246 line 18 zona 40, p248 line 25 zona 50); criterio: pendiente de valuador certificado
 - TECAMAC: band COD 354 repeated (same street, same value) in p245 line 19 zona 32, p245 line 53 zona 32; criterio: Manual rule 19 says one band belongs to one area; pendiente de valuador certificado
 
-## V5: PENDIENTE
+## V5: APROBADA
 
-Verificación cruzada (muestra estratificada contra la imagen de la página y contra NotebookLM) todavía no realizada; ningún dato de V5 se ha escrito.
+Verificación cruzada contra la imagen de la página: 3 registros de la muestra, 0 diferencias (semilla 20261208). Lectura visual de los recortes de la página hecha por un modelo de IA, no por una persona: es evidencia del cotejo, nunca un dato. Detalle en `data/land_values/2027/v5/README.md`.
 
 ## Registros en cuarentena
 
