@@ -393,7 +393,9 @@ sigue siendo **común** y entra por indiviso. Cada elemento del condominio sint�
 ### 9.1 Casos de prueba iniciales
 
 Datos **inventados**, resultados calculados con la secuencia de este documento. Sirven como pruebas
-unitarias del motor junto con los ejemplos del Manual que sí son reproducibles (§5.1).
+unitarias del motor junto con los ejemplos del Manual que sí son reproducibles (§5.1). El valor del suelo ya
+está implementado en `packages/motor-valuacion` (módulos `decimal.ts` y `terreno.ts`) con estos casos y los
+ejemplos reproducibles del Manual como pruebas.
 
 | Caso | Entradas | Esperado |
 | --- | --- | --- |
