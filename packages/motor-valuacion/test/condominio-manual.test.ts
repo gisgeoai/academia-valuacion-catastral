@@ -16,6 +16,8 @@
 import { describe, expect, it } from 'vitest';
 
 import { toFixed } from '../src/decimal.ts';
+import { factorEdad } from '../src/construccion.ts';
+import { vidaUtilDeTipologia } from '../src/vida-util.ts';
 import {
   indivisosPorValor,
   valorCondominio,
@@ -140,6 +142,39 @@ describe('the Manual example · indivisos (RCAT art. 63 fr. IV inciso c)', () =>
     // By value a house weighs 7.75 %, more than its indiviso of 6.08696 % by area.
     expect(toFixed(porValor[0]?.porcentaje ?? valor.areaComunTerrenoM2, 5)).toBe('7.75062');
     expect(toFixed(porValor[5]?.porcentaje ?? valor.areaComunTerrenoM2, 5)).toBe('3.06235');
+  });
+});
+
+describe('the Manual example · the factor of the cistern contradicts the cuadro', () => {
+  // The example gives every common construction the year 1998, and six of the seven factors are
+  // those of six years of age under the useful life the cuadro of RCAT art. 48 fr. I assigns to
+  // their typology. The cistern's is not: at 40 years of useful life and six of age its factor is
+  // 0.94000, and the Manual prints 0.88000, which is a 20-year life. One construction year cannot
+  // produce both, so the printed row is not consistent with the other six.
+  it('prints 0.88000 for II1, which has a useful life of 40 years', () => {
+    const vida = vidaUtilDeTipologia('II1');
+
+    expect(vida.ok).toBe(true);
+    if (!vida.ok) return;
+    expect(vida.vidaUtilAnios).toBe(40);
+    expect(toFixed(factorEdad({ anios: 6, vidaUtilAnios: 40 }), 5)).toBe('0.94000');
+    expect(toFixed(factorEdad({ anios: 6, vidaUtilAnios: 20 }), 5)).toBe('0.88000');
+  });
+
+  it('agrees with the cuadro on the six other common constructions', () => {
+    const esperadas: readonly [string, number][] = [
+      ['EL2', 20], ['EL1', 15], ['EC2', 20], ['EB1', 15], ['IG2', 40],
+    ];
+
+    for (const [tipologia, vidaUtilAnios] of esperadas) {
+      const vida = vidaUtilDeTipologia(tipologia);
+      expect(vida.ok).toBe(true);
+      if (!vida.ok) continue;
+      expect(vida.vidaUtilAnios).toBe(vidaUtilAnios);
+    }
+    // And the two private typologies of the example, HC1 and HE1.
+    expect(vidaUtilDeTipologia('HC1')).toMatchObject({ vidaUtilAnios: 40 });
+    expect(vidaUtilDeTipologia('HE1')).toMatchObject({ vidaUtilAnios: 70 });
   });
 });
 
