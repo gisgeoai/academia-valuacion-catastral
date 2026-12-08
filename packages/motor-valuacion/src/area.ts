@@ -1,22 +1,27 @@
+import { isPositive, mul, numeric, type Decimal, type Numeric } from './decimal.ts';
+
 /**
  * Land area of a rectangular lot, in square metres.
  *
- * Pure and deterministic: no rounding is applied here. Rounding rules belong
- * to the valuation step that consumes this area and must cite the Manual
- * Catastral when they are added.
+ * Exact decimal arithmetic, like every figure of the engine: a surface fed to a valuation is
+ * normalized to two decimals by the step that consumes it (docs/reglas-valuacion.md section 5), and
+ * no rounding happens here.
  *
- * @param frente - Street frontage in metres (must be a finite number > 0).
- * @param fondo - Lot depth in metres (must be a finite number > 0).
- * @throws {RangeError} When either measurement is not a finite number > 0.
+ * The lot base of a homogeneous area follows this identity: AB = FeB × FoB (Manual Catastral 2024,
+ * apartado IV.4.1, paso TERCERO).
+ *
+ * @param frente - Street frontage in metres (a figure greater than 0).
+ * @param fondo - Lot depth in metres (a figure greater than 0).
+ * @throws {RangeError} When either measurement is not a figure greater than 0.
  */
-export function areaRectangular(frente: number, fondo: number): number {
-  assertPositiveMeasurement(frente, 'frente');
-  assertPositiveMeasurement(fondo, 'fondo');
-  return frente * fondo;
+export function areaRectangular(frente: Numeric, fondo: Numeric): Decimal {
+  return mul(medidaPositiva(frente, 'frente'), medidaPositiva(fondo, 'fondo'));
 }
 
-function assertPositiveMeasurement(value: number, name: string): void {
-  if (!Number.isFinite(value) || value <= 0) {
-    throw new RangeError(`${name} must be a finite number greater than 0 (received ${value})`);
+function medidaPositiva(value: Numeric, name: string): Decimal {
+  const medida = numeric(value);
+  if (!isPositive(medida)) {
+    throw new RangeError(`${name} must be a figure greater than 0 (received ${String(value)})`);
   }
+  return medida;
 }
