@@ -13,8 +13,8 @@
  *
  * Everything here is a pure function on exact decimals. Judgment inputs (grade of conservation, age,
  * typology, number of levels) arrive as data: the engine never infers them (section 3.5). The useful
- * life of the typology arrives as data too, because the list of typologies per useful life is still
- * pending a documentary check against the Gaceta (pending num. 18 of section 10).
+ * life of the typology arrives as data too, resolved by `src/vida-util.ts`, which holds the cuadro of
+ * RCAT art. 48 fr. I and refuses the nine priced typologies that cuadro leaves out.
  */
 
 import {
@@ -111,7 +111,10 @@ export interface UnidadConstructiva {
   readonly valorUnitarioConstruccion: Numeric;
   /** ACI, whole years since the initial construction or the last remodelling. */
   readonly anios: number;
-  /** AVU, useful life of the typology in years: one of {@link VIDAS_UTILES}. */
+  /**
+   * AVU, useful life of the typology in years: one of {@link VIDAS_UTILES}. `vidaUtilDeTipologia`
+   * resolves it from the typology, where RCAT art. 48 fr. I assigns one.
+   */
   readonly vidaUtilAnios: number;
   readonly conservacion: GradoConservacion;
   /** NN, number of built levels. */

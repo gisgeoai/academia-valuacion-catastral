@@ -18,6 +18,7 @@ nothing else: it never infers a judgment input and never invents a factor.
 | `src/vus.ts` | Locating the VUS: the homogeneous area of a block, the band of the main access, the lot base and the state of the edition |
 | `src/construccion.ts` | The three construction factors, the applicable factor with its floor, the value of each constructive unit and the VCC |
 | `src/vuc.ts` | Locating the VUC: the published value of a typology and the unit its quantity is measured in |
+| `src/vida-util.ts` | The cuadro of RCAT art. 48 fr. I: the useful life of each typology, and a refusal for the nine it leaves out |
 | `src/catastral.ts` | The total cadastral value: `VCT + VCC`, in pesos with cents and with no minimum |
 | `src/edicion.ts` | One rule for the whole engine: which state of an edition may appraise |
 | `src/puertos/publicacion.ts` | What both ports share: the edition of a table and where a record is printed |
@@ -144,10 +145,12 @@ Three things the norm says that are worth knowing:
 - **That 0.40000 floor never binds with the published tables.** Age floors at 0.60000, the lowest
   grade outside the two excluded ones is 0.75000 and levels are never below 1.00000, so the lowest
   reachable product is 0.45000. It is implemented because the norm states it.
-- **The useful life arrives as data**, even now that the VUC does not. The table of six useful lives
-  and their CDA is in RCAT art. 48 fr. I, but the list of which typology has which life is still
-  pending a documentary check against the Gaceta (pending num. 18), so the engine does not map a
-  typology to its life.
+- **The useful life comes from the typology**, through `vidaUtilDeTipologia`. The cuadro is in the
+  Reglamento (RCAT art. 48 fr. I), not in the Manual, which only says to look the CDA up «en el
+  cuadro de tipologías de construcción». It covers **110** typologies and the 2027 tables price
+  **119**: for the nine it leaves out — EQ1, EQ2, ER1, ER2, ES1, ES2, IK4, IQ2, QE3 — the factor of
+  age has no basis in the norm, so the lookup answers with an error rather than a number (pending
+  num. 20, for the IGECEM). The age of the construction is still a judgment input of the parcel.
 
 ## Why no floating point
 
@@ -166,6 +169,5 @@ npm run typecheck
 
 ## Not here yet
 
-- The typology → useful life catalogue of RCAT art. 48 fr. I, which waits on pending num. 18.
 - Condominiums: rules already documented in section 7.
 - Mutation testing (the plan asks for ≥ 80 %).
