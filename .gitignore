@@ -9,6 +9,9 @@ __pycache__/
 .venv/
 .pytest_cache/
 coverage/
+# Mutation testing: the sandbox and the HTML report (packages/motor-valuacion)
+.stryker-tmp/
+reports/
 playwright-report/
 test-results/
 *.pdf

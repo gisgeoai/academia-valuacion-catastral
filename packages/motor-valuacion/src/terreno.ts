@@ -155,7 +155,11 @@ function superficieRestante(value: Numeric, name: string): Decimal {
  */
 export function factorFrente(frenteM: Numeric): Decimal {
   const frente = medida(frenteM, 'frenteM');
+  // Stryker disable next-line EqualityOperator: equivalent mutant. The two guards are shortcuts
+  // that only differ from the general formula strictly above or below the boundary: at exactly
+  // 3.50 m it already gives 1.00000, and at exactly 1.75 m it already gives the 0.50000 floor.
   if (compare(frente, FRENTE_MINIMO) >= 0) return ONE;
+  // Stryker disable next-line EqualityOperator: equivalent mutant, as above.
   if (compare(frente, FRENTE_MEDIO_MINIMO) <= 0) return PISO_FRENTE;
   return max(round(div(frente, FRENTE_MINIMO), DECIMALES_FACTOR), PISO_FRENTE);
 }
@@ -176,6 +180,9 @@ export function factorFondo(input: {
   const fondo = FONDO_AL_50.has(input.posicion)
     ? round(div(medido, DOS), DECIMALES_MEDIDA)
     : medido;
+  // Stryker disable next-line EqualityOperator: equivalent mutant. The guard matters for a depth
+  // shallower than the base one, where the formula would go above 1; at exactly the base depth the
+  // formula already gives 0.60 + (1 x 0.40) = 1.00000.
   if (compare(fondo, fondoBase) <= 0) return ONE;
   const factor = add(PISO_FONDO, mul(div(fondoBase, fondo), decimal('0.40')));
   return max(round(factor, DECIMALES_FACTOR), PISO_FONDO);
@@ -214,6 +221,9 @@ export function factorIrregularidad(input: {
 export function factorArea(input: { readonly superficieM2: Numeric; readonly areaBaseM2: Numeric }): Decimal {
   const superficie = medida(input.superficieM2, 'superficieM2');
   const areaBase = medida(input.areaBaseM2, 'areaBaseM2');
+  // Stryker disable next-line EqualityOperator: equivalent mutant. The guard matters for a plot
+  // smaller than the base one, where the formula would go above 1 before the 1.00000 cap; at
+  // exactly the base area the formula already gives 0.70 + (1 x 0.30) = 1.00000.
   if (compare(superficie, areaBase) <= 0) return ONE;
   const factor = add(PISO_AREA, mul(div(areaBase, superficie), decimal('0.30')));
   return min(max(round(factor, DECIMALES_FACTOR), PISO_AREA), ONE);

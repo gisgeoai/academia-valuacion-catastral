@@ -1,0 +1,39 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "_comment": "Mutation testing of the engine (docs/PLAN.md, phase 2: mutation >= 80 %). A surviving mutant is a change to a cadastral value that no test notices, which is the one kind of bug this package cannot afford.",
+  "packageManager": "npm",
+  "testRunner": "vitest",
+  "mutate": [
+    "src/**/*.ts",
+    "!src/index.ts"
+  ],
+  "coverageAnalysis": "perTest",
+  "reporters": [
+    "html",
+    "clear-text",
+    "progress"
+  ],
+  "htmlReporter": {
+    "fileName": "reports/mutation/index.html"
+  },
+  "clearTextReporter": {
+    "maxTestsToLog": 0
+  },
+  "thresholds": {
+    "high": 95,
+    "low": 85,
+    "break": 80
+  },
+  "timeoutMS": 20000,
+  "tempDirName": ".stryker-tmp",
+  "ignorePatterns": [
+    "tsconfig.json",
+    "reports",
+    ".stryker-tmp",
+    "coverage"
+  ],
+  "_comment_tsconfig": "tsconfig.json is kept out of the sandbox: Stryker 10 rewrites it through the TypeScript 5 API and this package uses TypeScript 7, whose API no longer has parseConfigFileTextToJson. Vitest transpiles without type information, so the run does not need it.",
+  "vitest": {
+    "configFile": "vitest.mutation.config.ts"
+  }
+}

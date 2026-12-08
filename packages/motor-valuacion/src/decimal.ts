@@ -104,6 +104,8 @@ export function round(value: Decimal, places: number): Decimal {
   }
   const step = 10n ** BigInt(SCALE - places);
   if (step === 1n) return value;
+  // Stryker disable next-line EqualityOperator: equivalent mutant. For zero both readings give the
+  // same result, because -0n is 0n in bigint arithmetic.
   const negative = value.units < 0n;
   const magnitude = negative ? -value.units : value.units;
   const remainder = magnitude % step;
@@ -119,11 +121,14 @@ export function compare(a: Decimal, b: Decimal): -1 | 0 | 1 {
 
 /** The greater of two values. */
 export function max(a: Decimal, b: Decimal): Decimal {
+  // Stryker disable next-line EqualityOperator: equivalent mutant. When the two are equal it does
+  // not matter which one comes back: a Decimal is a value, and both hold the same units.
   return compare(a, b) >= 0 ? a : b;
 }
 
 /** The smaller of two values. */
 export function min(a: Decimal, b: Decimal): Decimal {
+  // Stryker disable next-line EqualityOperator: equivalent mutant, as in max.
   return compare(a, b) <= 0 ? a : b;
 }
 
@@ -148,6 +153,8 @@ export function toFixed(value: Decimal, places: number): string {
 }
 
 function render(value: Decimal, places: number): string {
+  // Stryker disable next-line EqualityOperator: equivalent mutant. For zero both readings give the
+  // same result, because -0n is 0n in bigint arithmetic.
   const negative = value.units < 0n;
   const digits = (negative ? -value.units : value.units).toString().padStart(SCALE + 1, '0');
   const whole = digits.slice(0, digits.length - SCALE);

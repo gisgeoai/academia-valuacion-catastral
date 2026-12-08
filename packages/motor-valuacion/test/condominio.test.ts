@@ -327,6 +327,41 @@ describe('valorCondominio · the unit and its common areas (RCAT art. 64)', () =
     expect(resultado.error).toMatchObject({ unidad: '101' });
   });
 
+  // A horizontal condominium can have no common land at all: every square metre is privative. The
+  // identity still holds, TC is 0.00 and VCTC is 0.00 for every unit. Mutation testing asked for
+  // this one: nothing distinguished «TC below zero» from «TC at zero or below».
+  it('accepts a condominium whose land is all privative, with TC of 0.00', () => {
+    const resultado = valorCondominio({ ...HORIZONTAL, superficieTerrenoM2: '300.00' }, VUS);
+
+    expect(resultado.ok).toBe(true);
+    if (!resultado.ok) return;
+    expect(toFixed(resultado.valor.areaComunTerrenoM2, 2)).toBe('0.00');
+    expect(toFixed(resultado.valor.unidades[0]?.areaComunTerrenoM2 ?? NADA, 2)).toBe('0.00');
+    expect(toFixed(resultado.valor.unidades[0]?.valorTerrenoComun ?? NADA, 2)).toBe('0.00');
+    expect(toFixed(resultado.valor.unidades[0]?.valorTerrenoPrivativo ?? NADA, 2)).toBe('100000.00');
+  });
+
+  it('accepts a declared private land area of zero, which is data and not an error', () => {
+    const resultado = valorCondominio(
+      {
+        modalidad: 'horizontal',
+        superficieTerrenoM2: '400.00',
+        unidades: [
+          { identificador: 'A', areaPrivativaTerrenoM2: '100.00' },
+          { identificador: 'B', areaPrivativaTerrenoM2: '0.00' },
+        ],
+      },
+      VUS,
+    );
+
+    expect(resultado.ok).toBe(true);
+    if (!resultado.ok) return;
+    // All of ΣTP is A's, so A takes the whole indiviso and B none of it.
+    expect(toFixed(resultado.valor.unidades[0]?.indiviso.porcentaje ?? NADA, 5)).toBe('100.00000');
+    expect(toFixed(resultado.valor.unidades[1]?.indiviso.porcentaje ?? NADA, 5)).toBe('0.00000');
+    expect(toFixed(resultado.valor.unidades[1]?.valorCatastral ?? NADA, 2)).toBe('0.00');
+  });
+
   it('refuses a condominium whose private land areas exceed its own surface', () => {
     const resultado = valorCondominio({ ...HORIZONTAL, superficieTerrenoM2: '250.00' }, VUS);
 

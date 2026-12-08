@@ -106,7 +106,9 @@ describe('ubicarVuc', () => {
 
     expect(resultado.ok).toBe(true);
     if (!resultado.ok) return;
-    expect(resultado.ubicacion.fuente).toBeUndefined();
+    // The property is absent, not present and undefined: with exactOptionalPropertyTypes those are
+    // different things, and a lesson that prints «page undefined» is a bug.
+    expect('fuente' in resultado.ubicacion).toBe(false);
   });
 
   it('refuses a typology the table does not list', () => {
