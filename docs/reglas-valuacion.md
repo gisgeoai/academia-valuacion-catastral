@@ -1,0 +1,446 @@
+# Reglas de valuación catastral · Estado de México
+**Versión 0.1 · 8 dic 2026** · Base normativa del paquete `packages/motor-valuacion`.
+
+> **Uso educativo.** Este documento resume las reglas de cálculo publicadas en la normatividad del
+> Estado de México para enseñar el procedimiento. No es un avalúo ni sustituye a la autoridad
+> catastral. Todos los predios de la Academia son **sintéticos** y toda cifra de ejemplo es
+> **inventada**: aquí no hay datos de ningún padrón, sistema o predio real.
+>
+> **Cómo leerlo.** Cada regla cita su fuente oficial (artículo o apartado, con fecha de publicación).
+> Lo que la norma no resuelve va marcado **criterio** y dice ante quién se confirma (§10). El motor de
+> cálculo implementa solo lo que está citado; nunca una cifra inferida.
+
+## 1. Fuentes y vigencia
+
+| Clave | Fuente | Publicación y reforma | Qué aporta |
+| --- | --- | --- | --- |
+| **CFEM** | Código Financiero del Estado de México y Municipios, Título Quinto «Del Catastro» | Gaceta del Gobierno 9-mar-1999; última reforma POGG 19-dic-2025 | Definiciones (área homogénea, banda, lote base), contenido de las tablas, calendario de actualización y vigencia, fórmula general del valor |
+| **RCAT** | Reglamento del Título Quinto del CFEM, «Del Catastro» | Gaceta del Gobierno 1-ene-2009; última reforma POGG 17-mar-2023 | Delimitación de áreas y bandas, método del lote base, códigos de banda, usos del suelo, tipologías, vida útil y CDA, condominios |
+| **Manual** | Manual Catastral del Estado de México (IGECEM) | Gaceta del Gobierno 29-may-2024, Sección Segunda, Tomo CCXVII No. 95, apartado IV | Secuencia de cálculo, fórmulas y ejemplos de los factores, redondeos, condominios |
+| **Decreto 386** | Tablas de Valores Unitarios de Suelo y Construcciones 2027 | Gaceta del Gobierno 2-dic-2026, Sección Segunda, Tomo CCXXII No. 101 | Valores unitarios y lote base por área y banda de los 125 municipios; tabla de construcciones |
+
+**Cotejo.** Las citas de este documento se verificaron el 8-dic-2026 contra el texto vigente de cada
+fuente (CFEM con reforma de 19-dic-2025 y RCAT con reforma de 17-mar-2023). Donde una regla aparece
+en dos fuentes con redacción distinta se citan ambas y se dice cuál aplica el motor.
+
+**Vigencia de la edición 2027.** Los valores unitarios aprobados inician su vigencia el **1 de enero**
+del año siguiente a su aprobación (CFEM art. 195 fr. III, último párrafo): el Decreto 386 rige desde
+el 1-ene-2027.
+
+## 2. Fórmula general
+
+```
+Valor catastral = VCT + VCC
+VCT = SP × VUS × (FFe × FFo × FI × FA × FT × FP × FR)
+VCC = Σ por unidad constructiva [ SC × VUC × (FEC × FGC × FN) ]
+```
+
+- **VCT**, valor catastral del terreno; **SP**, superficie total del terreno; **VUS**, valor unitario
+  de suelo del área homogénea o de la banda de valor (Manual IV, apartado IV.4.1; CFEM art. 199).
+- **VCC**, valor catastral de las construcciones; **SC**, cantidad de la unidad constructiva en la
+  unidad de medida de su tipología; **VUC**, valor unitario de construcción (Manual IV, apartado
+  IV.4.2; CFEM art. 200).
+- El valor del terreno se obtiene multiplicando superficie por valor unitario y aplicando los
+  factores de mérito o demérito de frente, fondo, irregularidad, área, topografía, restricción y
+  posición (CFEM art. 199). El de la construcción, por los factores de edad, grado de conservación y
+  número de niveles (CFEM art. 200).
+
+## 3. Valor del suelo
+
+### 3.1 Secuencia (Manual IV.4.1)
+
+1. **Ubicar.** Con la clave catastral a nivel **manzana** (zona + manzana) se identifica el **área
+   homogénea** y, en su caso, la **banda de valor**, por el nombre de la calle del **acceso
+   principal** (número oficial).
+2. **Obtener el VUS** de las tablas aprobadas, verificando que la zona y la manzana estén contenidas
+   en ellas. En banda, el VUS se obtiene en función de zona, manzana y calle.
+3. **Lote base.** Se toman frente base (FeB), fondo base (FoB) y área base (AB = FeB × FoB) del área
+   homogénea donde se ubica el inmueble.
+4. **Factores.** Se determina cada factor aplicable **por separado**, redondeado a 5 decimales.
+5. **Factor aplicable del predio** = producto de los factores, redondeado a 5 decimales.
+6. **Piso.** Si el factor aplicable es inferior a **0.50000**, se emplea 0.50000.
+7. **Valor unitario aplicable** = VUS × factor aplicable, a 2 decimales.
+8. **VCT** = valor unitario aplicable × SP, a 2 decimales.
+
+### 3.2 Área o banda
+
+- La **banda de valor** es un tramo de vialidad **dentro** de un área homogénea, con valor distinto
+  al del área que la contiene, delimitado por frentes completos de manzana (CFEM arts. 189 y 191).
+- Cuando un inmueble está afectado por **dos o más bandas** (esquina), se considera el VUS de la que
+  corresponde a su **acceso principal**, acreditado con la licencia de alineamiento y número oficial
+  (CFEM art. 191, segundo párrafo; Manual IV.4.1, paso SEGUNDO). Las bandas **no se combinan ni se
+  promedian** y no hay franja de profundidad: un solo VUS para toda la superficie del predio.
+- El **área homogénea** se integra por **manzanas completas** en polígonos cerrados (CFEM arts. 187 y
+  188), con un solo régimen jurídico y un solo uso del suelo predominante (RCAT art. 43).
+- **Manzana nueva** creada durante el ejercicio: se aplica el VUS del **área que la contenga** hasta
+  que se publiquen las tablas del ejercicio siguiente (CFEM art. 198 Bis). Si la manzana existía y no
+  aparece en la tabla, es un error u omisión de la publicación (§6).
+
+**En el motor.** Claves de búsqueda: área `(municipio, ejercicio, código)`; manzana → área
+`(municipio, ejercicio, zona, manzana)`; banda `(municipio, ejercicio, zona, manzana, código)`. Si la
+manzana no está en la tabla, el resultado es el error «manzana fuera de tabla», salvo que el predio
+sintético declare manzana nueva y su área contenedora.
+
+### 3.3 Lote base
+
+El área, frente y fondo base son la **superficie y dimensiones promedio preponderantes** de los
+predios del área homogénea y son la **referencia de comparación** para aplicar los factores (CFEM
+art. 190). El Manual lo llama prototipo del área, con **AB = FeB × FoB** (Manual IV.4.1, paso
+TERCERO). Se determina con el promedio de al menos el 50 % de los predios de posición intermedia (y
+al menos el 50 % de las manzanas, si el área tiene varias), con soporte estadístico (RCAT art. 45).
+
+Consecuencias de cálculo:
+
+- En el lote tipo, los factores de **fondo** y **área** valen 1.00000: el VUS publicado corresponde a
+  ese predio prototipo.
+- El **frente base no entra en ninguna fórmula**: el factor de frente se mide contra el mínimo fijo
+  de 3.50 m.
+- **criterio.** La tabla publica lote base por **área**, no por banda. Un predio en banda usa el lote
+  base del **área que contiene su manzana**, lectura coherente con que la banda esté delimitada
+  dentro de una sola área (RCAT art. 44 fr. I). Pendiente de confirmación (§10).
+
+### 3.4 Factores del terreno (Manual IV.4.1.1)
+
+Todos los resultados se obtienen con **cinco decimales** (Manual IV.4.1.1, encabezado).
+
+| Factor | Fórmula | Reglas y topes | Cita |
+| --- | --- | --- | --- |
+| **FFe** frente | `FFe = Fe / 3.50` | Fe ≥ 3.50 m → 1.00000; Fe de 0.01 a 1.75 m → 0.50000; nunca < 0.50000 | IV.4.1.1 núm. 1 |
+| **FFo** fondo | `FFo = 0.60 + ((FoB / Fo) × 0.40)` | Fo ≤ FoB → 1.00000; nunca < 0.60000; en manzanero, cabecero y frentes no contiguos se usa el **50 % del fondo** | IV.4.1.1 núm. 2 |
+| **FI** irregularidad | `FI = 0.50 + ((AI / 2) / SP)` | Forma regular → 1.00000; nunca < 0.50000. AI = área inscrita (fracción regular) | IV.4.1.1 núm. 3; IV.4.1.2 |
+| **FA** área | `FA = 0.70 + ((AB / SP) × 0.30)` | SP ≤ AB → 1.00000; el resultado **se topa en 1.00000**; nunca < 0.70000 | IV.4.1.1 núm. 4 |
+| **FT** topografía | `FT = 1.00 − ((H / 2) / Fo)` | A nivel, o pendiente longitudinal al acceso → 1.00000; nunca < 0.50000 | IV.4.1.1 núm. 5; IV.4.1.2 |
+| **FP** posición | tabla | Interior 0.50 · Intermedio 1.00 · Esquinero 1.10 · Frentes no contiguos 1.10 · Cabecero 1.20 · Manzanero 1.30 | IV.4.1.1 núm. 6 |
+| **FR** restricción | `FR = 0.50 + ((AA / 2) / SP)` | AA = área aprovechable (SP menos el área restringida, o la suma de fracciones libres); sin área aprovechable → 0.50; exige **documento oficial** de la autoridad competente | IV.4.1.1 núm. 7 |
+
+Reglas de interacción:
+
+- **Posición interior excluye** los factores de frente, fondo, irregularidad, área, topografía y
+  restricción: todos valen 1.00000 (Manual IV.4.1.1 núm. 6, párrafo final). El valor unitario
+  aplicable de un predio interior es exactamente el 50 % del VUS.
+- **Fondo al 50 %** en manzanero, cabecero y frentes no contiguos. El esquinero no tiene esa
+  reducción. Un cabecero con fondo del doble del fondo base llega a FFo = 1.00000.
+- El producto **no tiene tope expreso**: un manzanero sin deméritos llega a 1.30. Sí tiene **piso de
+  0.50000** (§3.1 paso 6).
+- Las **superficies restringidas** son las determinadas por autoridad federal, estatal o municipal:
+  colindancias con ríos, arroyos, fallas geológicas, líneas de conducción eléctrica, derechos de vía,
+  ductos y vías férreas, entre otras (Manual IV.4.1.1 núm. 7).
+
+**Qué viene ya incorporado en el VUS.** El valor unitario del área recoge régimen de propiedad, uso
+del suelo, servicios, infraestructura, equipamiento, nivel socioeconómico y tipo de construcción
+(CFEM art. 187); el de la banda recoge además circulación, actividades económicas, cambio de uso y
+peculiaridades físicas o **riesgos** del atlas municipal (CFEM art. 189; RCAT arts. 43 fr. III y 44
+fr. IV). **criterio:** por eso no se vuelve a demeritar un predio por «zona de riesgo» si ese riesgo
+ya motivó la banda; FR se aplica solo con dictamen oficial de restricción sobre el predio (§10).
+
+### 3.5 Insumos que son juicio del valuador
+
+El motor los recibe como **datos de entrada** del predio sintético y nunca los infiere: posición en
+la manzana, forma regular o irregular y trazo del área inscrita, altura H de topografía, grado de
+conservación, tipología (clase y categoría) y fecha de construcción o última remodelación. Dos
+insumos se acreditan **con documento**, no con juicio: el área de restricción (dictamen oficial) y el
+acceso principal (licencia de alineamiento y número oficial).
+
+## 4. Valor de la construcción
+
+### 4.1 Secuencia (Manual IV.4.2)
+
+Por **cada unidad constructiva** (edificación) adosada al inmueble:
+
+1. Identificar su **tipología** (uso, clase y categoría) y obtener su **VUC** de la tabla.
+2. Medir su **cantidad** en la unidad de medida que fija la tabla —m², m³ o ml— a 2 decimales.
+3. Determinar FEC, FGC y FN, cada uno a 5 decimales.
+4. **Factor aplicable de la construcción** = producto, a 5 decimales, con **piso de 0.40000**.
+5. **Valor unitario aplicable** = VUC × factor, a 2 decimales.
+6. **Valor de la unidad** = cantidad × valor unitario aplicable, a 2 decimales.
+7. **VCC** = suma de los valores individuales.
+
+### 4.2 Factores de la construcción
+
+| Factor | Fórmula | Reglas | Cita |
+| --- | --- | --- | --- |
+| **FEC** edad | `FEC = 1.00 − (ACI × CDA)` | ACI = años desde la construcción inicial o la última remodelación; CDA según la vida útil de la tipología; ACI > vida útil → **0.60000**; nunca < 0.60000 | Manual IV.4.2.1 núm. 1; RCAT art. 48 fr. I |
+| **FGC** conservación | tabla | 1 Bueno 1.00000 · 2 Normal 0.90000 · 3 Regular 0.75000 · 4 Malo 0.40000 · 5 Ruinoso 0.08000 | Manual IV.4.2.1 núm. 2; RCAT art. 48 fr. II |
+| **FN** niveles | `FN = 1.00 + ((NN − 2) × 0.002)` | 1 y 2 niveles → 1.00000; sin tope (10 niveles = 1.01600; 30 = 1.05600) | Manual IV.4.2.1 núm. 3; RCAT art. 48 fr. III |
+
+**Vida útil y coeficiente de demérito anual (RCAT art. 48 fr. I).** El cuadro está en el
+**Reglamento**, no en el Manual:
+
+| Años de vida útil | CDA | Tipologías |
+| ---: | --- | --- |
+| 15 | 0.02667 | HA1 HA2 HA3 · EB1 ED1 EG1 EL1 EM1 |
+| 20 | 0.02000 | IA1 IA2 IA3 IF1 · EC2 ED2 EG2 EE1 EF2 EL2 EN1 |
+| 40 | 0.01000 | HB1–HB3 HC1–HC3 · CA1–CA3 · IB1–IB3 IG2 II1 IJ2 IK3 · QA1 QA2 QE1 · EA1 EA2 EC3 EC4 EH3 EI1 EJ2 EL3 |
+| 60 | 0.00667 | HD1–HD3 · CB1–CB3 CF1–CF3 · IC1–IC3 IH3 IL1 · QB3 QC1–QC3 QD1–QD3 QE2 QF1 QF2 QG3 QH1–QH3 QJ1 QK2 · EH4 EK3 EK4 |
+| 70 | 0.00571 | HE1–HE3 · CC1–CC3 CF4 · ID1–ID3 IH4 IM2 · QI1–QI3 QD4 |
+| 80 | 0.00500 | HF1–HF3 HG1–HG3 · CD1–CD3 CE1–CE3 · QL1–QL3 |
+
+El CDA equivale a **0.40 / vida útil** redondeado a 5 decimales, lo que hace que al cumplir la vida
+útil el FEC caiga justo en su piso de 0.60000.
+
+Reglas de interacción:
+
+- **Malo o ruinoso anula edad y niveles:** FEC y FN valen 1.00000 y **no aplica el piso de 0.40000**;
+  se emplea el factor de la tabla (0.40000 u 0.08000) directamente (Manual IV.4.2.1, párrafo final;
+  RCAT art. 48, párrafo final). Una construcción ruinosa queda en 0.08000; la misma con conservación
+  regular tendría el piso de 0.40000.
+- **Varias tipologías:** cada una es una unidad constructiva que se valúa aparte y se suma. En un
+  edificio con bloques de tipologías distintas, a cada unidad se le aplica su VUC y su FN (Manual
+  IV.4.2.1, párrafo «Para determinar el valor catastral en un edificio…»). Si varios niveles tienen
+  usos distintos, cada parte es una unidad con su tipología.
+- **Edad.** El Reglamento cuenta los años «hasta la fecha en que se lleve a cabo el cálculo del valor
+  catastral» (RCAT art. 48 fr. I). **criterio:** se cuentan **años cumplidos enteros** y la Academia
+  usa como fecha de corte el **1 de enero del ejercicio** valuado, parametrizable (§10).
+
+**No confundir tablas.** El Manual trae, en su apartado de **homologación de valores unitarios de
+suelo** (Gaceta 29-may-2024, págs. 91–93), otra tabla de factores de edad por rangos y otra escala de
+conservación de seis grados que llega a 1.20. Esa tabla sirve para homologar valores de mercado en el
+estudio de las propuestas municipales, **no** para valuar: el motor usa únicamente FEC = 1 − (ACI ×
+CDA) y la escala de cinco grados de RCAT art. 48 y Manual IV.4.2.1.
+
+## 5. Redondeo, precisión y orden
+
+| Paso | Precisión | Cita |
+| --- | --- | --- |
+| Cada factor | 5 decimales | Manual IV.4.1.1 encabezado; IV.4.1 y IV.4.2, secuencias |
+| Producto de factores (factor aplicable) | 5 decimales | Manual IV.4.1 y IV.4.2, secuencias |
+| Valor unitario aplicable (suelo y construcción) | 2 decimales | Manual IV.4.1 y IV.4.2, secuencias |
+| Superficie construida | 2 decimales | Manual IV, expresión del VCC |
+| Valores (VCT, cada unidad, total) | 2 decimales, **pesos con centavos** | Manual IV.4.1 y IV.4.2, secuencias |
+
+- **Aritmética decimal exacta**, nunca punto flotante binario. El redondeo se aplica **solo** en esos
+  pasos y en ese orden; los cocientes intermedios no se redondean.
+- **criterio.** La norma dice «redondeado», no truncado, y no resuelve el 5 exacto. La Academia usa
+  **redondeo aritmético con la mitad alejándose del cero** (§10).
+- **Superficies y medidas de terreno:** el Manual precisa 2 decimales para la superficie construida y
+  no los precisa para el terreno. **criterio:** se normalizan a 2 decimales también el terreno, el
+  frente, el fondo y el área inscrita, por coherencia con las medidas del levantamiento.
+- **Sin mínimo de valor.** Las normas consultadas no fijan un valor catastral mínimo por predio; los
+  únicos mínimos son los pisos de los factores. La tarifa por rangos del impuesto predial (CFEM art.
+  109) es impuesto, no valor catastral.
+- **Valores de centavos.** Con un VUS simbólico el redondeo a 2 decimales puede dejar el valor
+  unitario aplicable en $0.00; es el resultado correcto de la secuencia y no se corrige (§6).
+
+### 5.1 Los ejemplos impresos del Manual no son todos reproducibles
+
+Se recalcularon los **30 ejemplos numéricos** de los factores (Manual IV.4.1.1 y IV.4.2.1) con
+aritmética decimal exacta y redondeo a 5 decimales:
+
+- **22** coinciden con el redondeo aritmético.
+- **6** coinciden solo si se **trunca** a 5 decimales: FFe con Fe = 1.80 (impreso 0.51428, calculado
+  0.51429), Fe = 2.25 (0.64285 / 0.64286), Fe = 2.50 (0.71428 / 0.71429); FI con SP = 551.70 y AI =
+  473.60 (0.92921 / 0.92922); FI con SP = 3,728.45 y AI = 74.55 (0.50999 / 0.51000); FA con SP =
+  197,418.55 y AB = 10,000.00 (0.71519 / 0.71520). En el mismo cuadro de FFe, los ejemplos de 2.00 y
+  2.42 m solo coinciden **redondeando**, así que el cuadro mezcla los dos métodos.
+- **2** no coinciden con ninguno de los dos: FFo con FoB = 20.00 y Fo = 63.35 (impreso 0.72623,
+  calculado 0.72628) y FT con Fo = 56.87 y H = 3.48 (impreso 0.96941, calculado 0.96940; además el
+  desarrollo impreso divide entre 56.83).
+
+**Consecuencia para el motor:** las pruebas toman como valor esperado el que resulta de la fórmula y
+el redondeo del texto normativo, no el dígito impreso en esos 8 ejemplos. Los 8 casos quedan
+documentados aquí para que el contenido educativo no reproduzca la diferencia sin explicarla, y la
+elección entre redondear y truncar se consulta ante el IGECEM (§10).
+
+## 6. La edición 2027 y lo que publica tal cual
+
+Los datos publicados **nunca se corrigen** en la Academia: lo anómalo se documenta y se etiqueta.
+Después de publicadas las tablas, cotejarlas y tramitar la **fe de erratas** corresponde a la
+autoridad catastral municipal, que informa al Delegado Regional del IGECEM (Manual IV, regla VCI004).
+
+| Caso en el Decreto 386 | Lectura normativa | Tratamiento |
+| --- | --- | --- |
+| **Un área con el mismo código en varias zonas** (834 renglones) | El área homogénea es un polígono de manzanas completas y la ley no la obliga a quedar dentro de una zona; la tabla imprime un renglón por zona y manzana (CFEM arts. 187, 188 y 194) | Es **una sola área** que cruza zonas: la zona es atributo de la manzana. Se conserva el renglón como se imprime; si algún atributo difiere entre zonas, es anomalía y no se consolida |
+| **Una banda repetida con el mismo valor** | La tabla tiene un renglón por manzana y la banda abarca frentes completos de varias manzanas | Normal. No se fusionan renglones |
+| **Una banda que toca manzanas de varios códigos de área** (18 casos) | Una banda debe estar delimitada **dentro de una sola** área homogénea, con un código y un valor por cada área que cruce la vialidad, y un código por cada clave de calle (RCAT art. 44 fr. I y II; art. 46) | **Anomalía de la publicación.** Se documenta sin corregir; clasificar cada caso exige el gráfico de bandas del municipio (§10) |
+| **Valor unitario impreso 0.0** en un área tipo `I 2` (Tultitlán, zona 01, COD 060, pág. 31) | Los valores simbólicos solo proceden en áreas de tipo **especial**: ruinas o sitios arqueológicos, cuerpos de agua y reservas naturales (CFEM art. 195 fr. I). Un tipo industrial no es especial | Posible error u omisión de la publicación. Se conserva **en cuarentena** con el motivo «valor cero publicado en área no especial»; no se carga al catálogo y no se valúa con él. Al 8-dic-2026 no se localizó fe de erratas publicada |
+| **Valores menores a $1.00** (52 registros) | En áreas **especiales (L)** el valor debe ser simbólico y no requiere actualización ni soportes (CFEM art. 195 fr. I). Para forestal (F), agrícola (A), eriazo (G) y agostadero (B) la norma no prevé valores simbólicos: son valores de decreto (RCAT art. 47; CFEM art. 186) | Se aceptan sin corregir. Las áreas L se etiquetan «valor simbólico (CFEM 195)»; los demás, «valor publicado bajo» (§10) |
+| **Valores atípicos** (> 3 desviaciones, 170 registros cargables) | Ninguna norma consultada fija un umbral estadístico. La revisión técnica de las propuestas existe y la hace el IGECEM en julio y agosto, con soportes que acrediten valores equiparables a los de mercado (CFEM art. 195 fr. I y II; art. 196) | La prueba de 3σ es **control editorial de la Academia**, rotulado como tal, nunca como norma |
+
+### 6.1 Estados de una edición de tablas
+
+La norma distingue: propuesta municipal con soportes (1 ene – 30 jun) → opinión técnica del IGECEM
+(jul–ago, enviada en los primeros 7 días de septiembre) → validación en cabildo e iniciativa a la
+Legislatura (a más tardar el 15 de octubre) → aprobación en la primera quincena de noviembre →
+publicación en la Gaceta → cotejo municipal y fe de erratas si procede → **vigencia el 1 de enero**
+(CFEM art. 195; Manual IV, regla VCI004).
+
+De ahí los tres estados del catálogo de la Academia:
+
+| Estado | Significado | El motor |
+| --- | --- | --- |
+| `draft` | Extraída del decreto, sin cotejo completo | No valúa |
+| `validated` | V1–V5 sin diferencias y cotejada contra la Gaceta | Valúa solo en **modo de práctica explícito** |
+| `in_force` | Publicada y con fecha ≥ 1 de enero del ejercicio | Valúa |
+
+Un valor publicado nunca se sustituye por uno no publicado. Cada ejercicio se valúa con **su** tabla:
+no hay transición ni promedio entre ediciones, y desde el 1 de enero el predio toma el área, el VUS y
+el lote base de la edición nueva (CFEM arts. 195, 196 y 198 Bis).
+
+## 7. Condominios
+
+### 7.1 Definiciones (RCAT art. 63)
+
+| Término | Qué es |
+| --- | --- |
+| **TP** área privativa de terreno | Superficie de terreno con derecho de propiedad y uso exclusivo del condómino. Solo determinable en condominio **horizontal** |
+| **CP** área privativa de construcción | Superficie de construcción con derecho de propiedad y uso exclusivo |
+| **PIN** indiviso | **Porcentaje** que representa, para cada unidad, las superficies comunes en copropiedad |
+| **TC** área común de terreno | `TC = TT − ΣTP` |
+| **CC** área común de construcción | `CC = CT − ΣCP` |
+
+### 7.2 El indiviso
+
+Orden de prelación (RCAT art. 63 fr. IV; Manual IV.4.3.4 núm. 1):
+
+- **a)** el de la memoria descriptiva o el reglamento interno, autorizados por autoridad competente;
+- **b)** el acordado por los condóminos en asamblea general, con acta;
+- **c)** a falta de los anteriores, lo determina la autoridad catastral:
+  - horizontal `PIN = (TP / ΣTP) × 100`;
+  - vertical `PIN = (CP / ΣCP) × 100`;
+  - mixto `PIN = (CP / ΣCP) × 100` si todas las unidades tienen construcción, o
+    `PIN = (TP o CP) / (ΣTP + ΣCP) × 100` cuando alguna no la tiene.
+
+La autoridad puede verificarlos con `PIN = (VCU / ΣVCU) × 100`. El indiviso elegido es **invariable**:
+solo cambia por ley o por acuerdo de los condóminos. **La suma de todos los indivisos debe ser igual
+al cien por ciento.**
+
+**criterio.** La norma no dice qué hacer si los indivisos de a) o b) no suman 100. El motor valida el
+cierre con una **tolerancia parametrizada**; si no cierra, marca «indivisos no cierran» y, en modo de
+práctica, permite el método c) con aviso (§10).
+
+### 7.3 Fórmulas de la unidad (RCAT art. 64; Manual IV.4.3.4)
+
+```
+Horizontal:  VCUH = VCTP + VCTC + VCCP + VCCC
+Vertical:    VCUV =         VCTC + VCCP + VCCC        (no existe área privativa de terreno)
+
+VCTP = TP × VUS
+VCTC = (TC × PIN) × VUS
+VCCP = CP × VUC × (FEC × FGC × FN)          por cada tipología privativa
+VCCC = (CC × PIN) × VUC × (FEC × FGC × FN)  por cada tipología común
+```
+
+- **Mixto:** cada unidad se valúa con la fórmula de su parte; primero las horizontales y después las
+  verticales (Manual IV.4.3.4 núm. 2 fr. VIII).
+- Las **áreas comunes se valúan aparte y se reparten por indiviso**; no están absorbidas en la unidad
+  privativa (RCAT art. 64).
+- `PIN` entra en las fórmulas como **fracción** del porcentaje (un indiviso de 2.5 % multiplica por
+  0.025).
+- Las modalidades son horizontal, vertical y mixto (Manual IV.4.3.2). **criterio:** una copropiedad
+  de hecho, sin la formalidad del régimen, se valúa **por analogía** como horizontal (§10).
+
+**criterio · contradicción entre fuentes.** El CFEM art. 199, último párrafo, manda obtener el valor
+del terreno de cada unidad con los factores de mérito o demérito, tomando la superficie privativa más
+la parte indivisa común. Las fórmulas del RCAT art. 64 y del Manual IV.4.3.4 escriben, en cambio,
+`VCTP = TP × VUS` y `VCTC = (TC × PIN) × VUS`, **sin factores de terreno**. El motor aplica por
+defecto la fórmula literal del Reglamento y del Manual, y expone un parámetro para aplicar los
+factores del predio matriz, rotulado «lectura del CFEM 199» (§10).
+
+**criterio · estacionamientos, bodegas y azoteas de uso exclusivo.** La norma no los trata
+expresamente. Se sigue la escritura constitutiva o la memoria descriptiva: si el elemento es
+propiedad exclusiva de la unidad, es **privativo**; si es común con asignación de uso exclusivo,
+sigue siendo **común** y entra por indiviso. Cada elemento del condominio sintético se declara
+`privativo` o `comun`; el motor no lo infiere (§10).
+
+## 8. Casos borde
+
+| Caso | Regla |
+| --- | --- |
+| **Predios rústicos** | Misma fórmula general. Los usos agrícola (A), agostadero (B), forestal (F) y eriazo (G) son tipos de área homogénea de la misma tabla, con su VUS en la unidad que esta fije y los mismos factores (CFEM arts. 192, 193 fr. I, 198 y 199; RCAT art. 47) |
+| **Tipos especiales** | **L** (ruinas o sitios arqueológicos, cuerpos de agua, reservas y áreas naturales protegidas) con valor **simbólico** obligatorio y sin actualización (CFEM art. 195 fr. I). G, B y F no tienen regla especial de valor |
+| **Predio sin acceso a calle** | Posición **interior**, FP = 0.50, que anula los demás factores del terreno (Manual IV.4.1.1 núm. 6) |
+| **Predio con restricción total** | Sin área aprovechable, FR = 0.50, con dictamen oficial (Manual IV.4.1.1 núm. 7) |
+| **Predio en dos áreas o dos zonas** | No debería ocurrir: las áreas se integran por manzanas completas y la clave catastral pertenece a una sola manzana (CFEM art. 188). **criterio:** se valúa con el área de la manzana de su clave; la superficie no se parte ni se promedia, y el caso se resuelve actualizando el padrón, no valuando (§10) |
+| **Predio con frente a más de una vialidad, sin banda** | Cambian la posición (esquinero 1.10, frentes no contiguos 1.10, cabecero 1.20, manzanero 1.30) y el fondo (50 % en manzanero, cabecero y frentes no contiguos). El VUS no cambia. Con dos o más frentes, el área inscrita es un solo rectángulo (Manual IV.4.1.1 núm. 2 y 6; IV.4.1.2) |
+| **Predios en litigio** | Sin tratamiento en las normas consultadas (§10) |
+| **Construcciones no manifestadas** | Los capítulos de manifestación catastral y actualización del padrón no se han cotejado; el motor valúa lo que el predio sintético declara (§10) |
+
+## 9. Resumen para el motor
+
+1. **Edición:** valuar solo con `in_force`, o con `validated` en modo de práctica. Los datos
+   publicados no se corrigen; las anomalías se etiquetan.
+2. **Claves:** área `(municipio, ejercicio, código)`; manzana → área `(municipio, ejercicio, zona,
+   manzana)`; banda `(municipio, ejercicio, zona, manzana, código)`; unicidad por `(municipio,
+   ejercicio, tipo de registro, código)`. Los códigos de banda son tres dígitos consecutivos desde
+   **300** (RCAT art. 46) y la norma no topa la numeración de las áreas, así que un municipio puede
+   tener áreas numeradas en 300 o más: el **tipo de registro nunca se infiere del número**.
+3. **Normalizar entradas:** superficies y medidas a 2 decimales, en aritmética decimal exacta.
+4. **Ubicar el VUS:** área de la manzana de la clave; si el acceso principal da a una calle con banda
+   en esa manzana, el VUS de la banda para **todo** el predio, sin franja.
+5. **Lote base:** fondo base y área base del área de la manzana, también en banda.
+6. **Factores del terreno:** cada uno a 5 decimales; con posición interior los demás valen 1; fondo
+   al 50 % en manzanero, cabecero y frentes no contiguos; FA topado en 1.00000.
+7. **Factor aplicable del terreno:** producto a 5 decimales con piso de 0.50000.
+8. **Suelo:** valor unitario aplicable = VUS × factor, a 2 decimales; **VCT** = valor unitario
+   aplicable × SP, a 2 decimales.
+9. **Por unidad constructiva:** cantidad a 2 decimales en la unidad de su tipología; FEC con piso de
+   0.60000; FGC; FN, que no se aplica con conservación mala o ruinosa; producto a 5 decimales con
+   piso de 0.40000 salvo malo o ruinoso; valor unitario aplicable y valor a 2 decimales.
+10. **VCC** = suma de las unidades. **Valor catastral** = VCT + VCC, en pesos con centavos, sin
+    mínimo.
+11. **Condominios:** modalidad declarada; PIN por prelación a), b), c) con cierre en 100 y tolerancia
+    parametrizada; `TC = TT − ΣTP`, `CC = CT − ΣCP`; `TCI` y `CCI` por indiviso; VCUH o VCUV con
+    componentes comunes explícitos; terreno sin factores por defecto, con parámetro para la lectura
+    del CFEM 199.
+12. **Nunca** se infieren insumos de juicio (§3.5), ni se calcula un valor con una edición que no
+    esté en el estado permitido.
+
+### 9.1 Casos de prueba iniciales
+
+Datos **inventados**, resultados calculados con la secuencia de este documento. Sirven como pruebas
+unitarias del motor junto con los ejemplos del Manual que sí son reproducibles (§5.1).
+
+| Caso | Entradas | Esperado |
+| --- | --- | --- |
+| Terreno intermedio, regular, a nivel | SP 250.00 m², VUS $1,800.00, Fe 8.00, Fo 31.25, FoB 25.00, AB 200.00 | FFe 1.00000 · FFo 0.92000 · FA 0.94000 · FI = FT = FP = FR 1.00000 · factor **0.86480** · valor unitario aplicable **$1,556.64** · **VCT $389,160.00** |
+| Construcción | 120.00 m², VUC $5,000.00, vida útil 40 años (CDA 0.01000), 20 años, conservación normal, 2 niveles | FEC 0.80000 · FGC 0.90000 · FN 1.00000 · factor **0.72000** · valor unitario aplicable **$3,600.00** · **VCC $432,000.00** |
+| Valor catastral del mismo predio | los dos anteriores | **$821,160.00** |
+| Predio interior | cualquier geometría, FP interior | factor **0.50000** exacto; valor unitario aplicable = 50 % del VUS |
+| Cabecero con fondo largo | Fo = 2 × FoB, FP cabecero | fondo al 50 % → FFo **1.00000**; factor **1.20000** (sin tope) |
+| Ruinosa en edificio alto | conservación ruinosa, 20 años, 8 niveles | FEC = FN = 1.00000, sin piso → factor **0.08000** |
+| Piso del terreno | producto de factores 0.41000 | factor aplicable **0.50000** |
+| Piso de construcción | FEC 0.60000 × FGC 0.75000 × FN 1.00000 = 0.45000 | **0.45000**; con FGC regular el piso de 0.40000 no se activa |
+| Valor de centavos | VUS $0.05, factor 0.86480, SP 10,000.00 m² | valor unitario aplicable **$0.04** · VCT **$400.00** |
+| Manzana fuera de tabla | manzana no publicada, sin declarar manzana nueva | error «manzana fuera de tabla», sin valor |
+| Renglón en cuarentena | área con valor publicado 0.0 | error «sin valor publicado», sin valor |
+
+## 10. Pendientes de confirmación
+
+El **IGECEM** es el órgano rector del catastro en el Estado de México: las consultas normativas y de
+criterio se dirigen a él, por conducto de la **autoridad catastral municipal** y del **Delegado
+Regional** que corresponda. Si este material se adapta a otra entidad, la consulta se dirige a su
+propio órgano rector: en Nuevo León, el **Instituto Registral y Catastral del Estado de Nuevo León
+(IRCNL)**. Lo marcado **criterio** en este documento no se publica
+como norma hasta que lo revise un **valuador certificado**; lo que requiere una interpretación
+oficial se consulta además ante el IGECEM.
+
+| # | Pendiente | Ante quién |
+| --- | --- | --- |
+| 1 | Redondear o truncar a 5 decimales, y el desempate del 5 exacto, a la luz de los 8 ejemplos no reproducibles del Manual (§5.1) | IGECEM |
+| 2 | Lote base de los predios en banda: usar el del área contenedora (§3.3) | Valuador certificado · IGECEM |
+| 3 | Unicidad del número de área por municipio en todas las ediciones (§9 núm. 2) | IGECEM |
+| 4 | Clasificación de las 18 bandas que tocan varios códigos de área: margen, error de impresión u otro; requiere el gráfico de bandas municipal (§6) | Valuador certificado · catastro municipal |
+| 5 | Valor que opera para el renglón con 0.0 y existencia de fe de erratas del Decreto 386 (§6) | Catastro municipal · IGECEM |
+| 6 | Si los valores F, A, G y B menores a $1.00 son intencionales (§6) | IGECEM · catastro municipal |
+| 7 | Si la revisión técnica del IGECEM usa algún umbral documentado para valores extremos (§6) | IGECEM |
+| 8 | No duplicar el demérito por riesgo cuando el riesgo ya motivó la banda (§3.4) | Valuador certificado |
+| 9 | Fecha de corte y conteo de la edad en años cumplidos (§4.2) | Valuador certificado |
+| 10 | Criterio para sótanos, entrepisos y azoteas como unidades constructivas, y conteo de niveles | Valuador certificado |
+| 11 | Tolerancia de cierre de los indivisos (§7.2) | Valuador certificado |
+| 12 | Qué lectura aplica al terreno en condominio: RCAT 64 y Manual IV.4.3.4 sin factores, o CFEM 199 con factores (§7.3) | Valuador certificado · IGECEM |
+| 13 | Elementos de uso exclusivo (cajones, bodegas, azoteas): privativo o común (§7.3) | Valuador certificado |
+| 14 | Criterio para predios que rebasan su manzana, fusionados o mal delimitados (§8) | Valuador certificado |
+| 15 | Tratamiento de predios en litigio (§8) | Área jurídica · IGECEM |
+| 16 | Manifestación catastral y efectos de la actualización de oficio de construcciones no manifestadas (§8) | Consultar CFEM y RCAT; IGECEM |
+| 17 | Reglas específicas del medio rural en apartados del Manual aún no cotejados (§8) | Manual Catastral; IGECEM |
+| 18 | Cuadro de vida útil y CDA: cotejar el listado de tipologías contra la Gaceta antes de cargarlo como catálogo (§4.2) | Cotejo documental |
+
+## 11. Trazabilidad
+
+- Las citas se verificaron contra el texto vigente de cada fuente el **8-dic-2026**; la copia de
+  respaldo de los PDF no se versiona en este repositorio (ver `data-pipeline/protocolo_validacion.md`).
+- Los datos del Decreto 386 cargados en la Academia pasaron las cinco capas de validación V1–V5
+  (`data-pipeline/protocolo_validacion.md`; evidencia en `data/land_values/2027/`).
+- Este documento no contiene datos de ningún sistema institucional, padrón ni predio real, ni
+  procedimientos internos de operación de ninguna dependencia: solo normas públicas y los criterios
+  que la Academia adopta de forma explícita.

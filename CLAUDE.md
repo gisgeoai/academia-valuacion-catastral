@@ -14,6 +14,7 @@ Work language with the user: Spanish. Code, commits and README: English.
 
 ## Read first
 - @docs/PLAN.md
+- @docs/reglas-valuacion.md
 - @data-pipeline/protocolo_validacion.md
 - DESIGN.md (pending, phase 0)
 
