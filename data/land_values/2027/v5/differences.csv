@@ -1,0 +1,9 @@
+sample_number,pdf_page,field,csv_value,first_reading,resolution,verified_on
+92,144,blocks,not listed,018 019,reader error: not printed on the page; CSV is correct,2026-12-08
+218,344,blocks,not listed,038,reader error: not printed on the page; CSV is correct,2026-12-08
+221,346,blocks,not listed,034 035,reader error: not printed on the page; CSV is correct,2026-12-08
+239,370,blocks,not listed,144 162,reader error: not printed on the page; CSV is correct,2026-12-08
+260,413,blocks,not listed,374,reader error: not printed on the page; CSV is correct,2026-12-08
+276,432,blocks,not listed,085,reader error: not printed on the page; CSV is correct,2026-12-08
+362,695,blocks,not listed,782 794,reader error: not printed on the page; CSV is correct,2026-12-08
+365,714,blocks,not listed,254 255,reader error: not printed on the page; CSV is correct,2026-12-08
