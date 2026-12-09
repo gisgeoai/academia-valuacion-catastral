@@ -1,0 +1,272 @@
+/*
+ * Design tokens of the academy. GENERATED from the front matter of DESIGN.md by
+ * scripts/build_tokens.py: do not edit by hand. Change DESIGN.md, run the script, and run
+ * scripts/check_contrast.py when a color changes (CLAUDE.md rule 8).
+ */
+
+:root {
+  color-scheme: light dark;
+  --color-fondo: #f8f7f4;
+  --color-superficie: #ffffff;
+  --color-superficie-hundida: #efede9;
+  --color-texto: #1f2328;
+  --color-texto-suave: #4a5058;
+  --color-texto-tenue: #5c6269;
+  --color-borde: #d6d3cc;
+  --color-borde-control: #6f757c;
+  --color-acento: #0b5d7a;
+  --color-acento-activo: #084a62;
+  --color-acento-lavado: #e2eef3;
+  --color-exito: #0f6b3c;
+  --color-error: #b3261e;
+  --color-criterio: #8a5a00;
+  --color-sobre-acento: #ffffff;
+
+  --tipo-display-familia: Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --tipo-display-tamano: 2.5rem;
+  --tipo-display-peso: 500;
+  --tipo-display-interlinea: 1.15;
+  --tipo-display-tracking: -0.02em;
+  --tipo-titulo-1-familia: Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --tipo-titulo-1-tamano: 2rem;
+  --tipo-titulo-1-peso: 500;
+  --tipo-titulo-1-interlinea: 1.2;
+  --tipo-titulo-1-tracking: -0.01em;
+  --tipo-titulo-2-familia: Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --tipo-titulo-2-tamano: 1.5rem;
+  --tipo-titulo-2-peso: 600;
+  --tipo-titulo-2-interlinea: 1.25;
+  --tipo-titulo-2-tracking: 0;
+  --tipo-titulo-3-familia: Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --tipo-titulo-3-tamano: 1.1875rem;
+  --tipo-titulo-3-peso: 600;
+  --tipo-titulo-3-interlinea: 1.35;
+  --tipo-titulo-3-tracking: 0;
+  --tipo-entrada-familia: Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --tipo-entrada-tamano: 1.1875rem;
+  --tipo-entrada-peso: 400;
+  --tipo-entrada-interlinea: 1.6;
+  --tipo-entrada-tracking: 0;
+  --tipo-cuerpo-familia: Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --tipo-cuerpo-tamano: 1.0625rem;
+  --tipo-cuerpo-peso: 400;
+  --tipo-cuerpo-interlinea: 1.6;
+  --tipo-cuerpo-tracking: 0;
+  --tipo-cuerpo-chico-familia: Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --tipo-cuerpo-chico-tamano: 0.9375rem;
+  --tipo-cuerpo-chico-peso: 400;
+  --tipo-cuerpo-chico-interlinea: 1.5;
+  --tipo-cuerpo-chico-tracking: 0;
+  --tipo-pie-familia: Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --tipo-pie-tamano: 0.8125rem;
+  --tipo-pie-peso: 400;
+  --tipo-pie-interlinea: 1.45;
+  --tipo-pie-tracking: 0;
+  --tipo-epigrafe-familia: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --tipo-epigrafe-tamano: 0.8125rem;
+  --tipo-epigrafe-peso: 600;
+  --tipo-epigrafe-interlinea: 1.3;
+  --tipo-epigrafe-tracking: 0.08em;
+  --tipo-etiqueta-campo-familia: Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --tipo-etiqueta-campo-tamano: 0.9375rem;
+  --tipo-etiqueta-campo-peso: 600;
+  --tipo-etiqueta-campo-interlinea: 1.3;
+  --tipo-etiqueta-campo-tracking: 0;
+  --tipo-boton-familia: Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --tipo-boton-tamano: 1rem;
+  --tipo-boton-peso: 500;
+  --tipo-boton-interlinea: 1.2;
+  --tipo-boton-tracking: 0;
+  --tipo-cifra-destacada-familia: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --tipo-cifra-destacada-tamano: 2rem;
+  --tipo-cifra-destacada-peso: 500;
+  --tipo-cifra-destacada-interlinea: 1.1;
+  --tipo-cifra-destacada-tracking: 0;
+  --tipo-cifra-familia: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --tipo-cifra-tamano: 1.0625rem;
+  --tipo-cifra-peso: 400;
+  --tipo-cifra-interlinea: 1.5;
+  --tipo-cifra-tracking: 0;
+  --tipo-factor-familia: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --tipo-factor-tamano: 0.9375rem;
+  --tipo-factor-peso: 400;
+  --tipo-factor-interlinea: 1.5;
+  --tipo-factor-tracking: 0;
+  --tipo-clave-familia: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --tipo-clave-tamano: 0.9375rem;
+  --tipo-clave-peso: 500;
+  --tipo-clave-interlinea: 1.5;
+  --tipo-clave-tracking: 0.03em;
+  --tipo-formula-familia: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --tipo-formula-tamano: 0.9375rem;
+  --tipo-formula-peso: 400;
+  --tipo-formula-interlinea: 1.7;
+  --tipo-formula-tracking: 0;
+
+  --radio-none: 0px;
+  --radio-xs: 2px;
+  --radio-sm: 4px;
+  --radio-md: 8px;
+
+  --espacio-xxs: 4px;
+  --espacio-xs: 8px;
+  --espacio-sm: 12px;
+  --espacio-md: 16px;
+  --espacio-lg: 24px;
+  --espacio-xl: 32px;
+  --espacio-xxl: 48px;
+  --espacio-seccion: 64px;
+  --espacio-seccion-amplia: 96px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-fondo: #14171a;
+    --color-superficie: #1c2024;
+    --color-superficie-hundida: #23282d;
+    --color-texto: #e8e6e1;
+    --color-texto-suave: #b4b8bd;
+    --color-texto-tenue: #9aa0a6;
+    --color-borde: #3a3f45;
+    --color-borde-control: #8b9298;
+    --color-acento: #7cc4dd;
+    --color-acento-activo: #a7d9ea;
+    --color-acento-lavado: #17303a;
+    --color-exito: #6fd79b;
+    --color-error: #f3a39d;
+    --color-criterio: #e3c070;
+    --color-sobre-acento: #14171a;
+  }
+}
+
+.tipo-display {
+  font-family: var(--tipo-display-familia);
+  font-size: var(--tipo-display-tamano);
+  font-weight: var(--tipo-display-peso);
+  line-height: var(--tipo-display-interlinea);
+  letter-spacing: var(--tipo-display-tracking);
+}
+
+.tipo-titulo-1 {
+  font-family: var(--tipo-titulo-1-familia);
+  font-size: var(--tipo-titulo-1-tamano);
+  font-weight: var(--tipo-titulo-1-peso);
+  line-height: var(--tipo-titulo-1-interlinea);
+  letter-spacing: var(--tipo-titulo-1-tracking);
+}
+
+.tipo-titulo-2 {
+  font-family: var(--tipo-titulo-2-familia);
+  font-size: var(--tipo-titulo-2-tamano);
+  font-weight: var(--tipo-titulo-2-peso);
+  line-height: var(--tipo-titulo-2-interlinea);
+  letter-spacing: var(--tipo-titulo-2-tracking);
+}
+
+.tipo-titulo-3 {
+  font-family: var(--tipo-titulo-3-familia);
+  font-size: var(--tipo-titulo-3-tamano);
+  font-weight: var(--tipo-titulo-3-peso);
+  line-height: var(--tipo-titulo-3-interlinea);
+  letter-spacing: var(--tipo-titulo-3-tracking);
+}
+
+.tipo-entrada {
+  font-family: var(--tipo-entrada-familia);
+  font-size: var(--tipo-entrada-tamano);
+  font-weight: var(--tipo-entrada-peso);
+  line-height: var(--tipo-entrada-interlinea);
+  letter-spacing: var(--tipo-entrada-tracking);
+}
+
+.tipo-cuerpo {
+  font-family: var(--tipo-cuerpo-familia);
+  font-size: var(--tipo-cuerpo-tamano);
+  font-weight: var(--tipo-cuerpo-peso);
+  line-height: var(--tipo-cuerpo-interlinea);
+  letter-spacing: var(--tipo-cuerpo-tracking);
+}
+
+.tipo-cuerpo-chico {
+  font-family: var(--tipo-cuerpo-chico-familia);
+  font-size: var(--tipo-cuerpo-chico-tamano);
+  font-weight: var(--tipo-cuerpo-chico-peso);
+  line-height: var(--tipo-cuerpo-chico-interlinea);
+  letter-spacing: var(--tipo-cuerpo-chico-tracking);
+}
+
+.tipo-pie {
+  font-family: var(--tipo-pie-familia);
+  font-size: var(--tipo-pie-tamano);
+  font-weight: var(--tipo-pie-peso);
+  line-height: var(--tipo-pie-interlinea);
+  letter-spacing: var(--tipo-pie-tracking);
+}
+
+.tipo-epigrafe {
+  font-family: var(--tipo-epigrafe-familia);
+  font-size: var(--tipo-epigrafe-tamano);
+  font-weight: var(--tipo-epigrafe-peso);
+  line-height: var(--tipo-epigrafe-interlinea);
+  letter-spacing: var(--tipo-epigrafe-tracking);
+  text-transform: uppercase;
+}
+
+.tipo-etiqueta-campo {
+  font-family: var(--tipo-etiqueta-campo-familia);
+  font-size: var(--tipo-etiqueta-campo-tamano);
+  font-weight: var(--tipo-etiqueta-campo-peso);
+  line-height: var(--tipo-etiqueta-campo-interlinea);
+  letter-spacing: var(--tipo-etiqueta-campo-tracking);
+}
+
+.tipo-boton {
+  font-family: var(--tipo-boton-familia);
+  font-size: var(--tipo-boton-tamano);
+  font-weight: var(--tipo-boton-peso);
+  line-height: var(--tipo-boton-interlinea);
+  letter-spacing: var(--tipo-boton-tracking);
+}
+
+.tipo-cifra-destacada {
+  font-family: var(--tipo-cifra-destacada-familia);
+  font-size: var(--tipo-cifra-destacada-tamano);
+  font-weight: var(--tipo-cifra-destacada-peso);
+  line-height: var(--tipo-cifra-destacada-interlinea);
+  letter-spacing: var(--tipo-cifra-destacada-tracking);
+  font-variant-numeric: tabular-nums;
+}
+
+.tipo-cifra {
+  font-family: var(--tipo-cifra-familia);
+  font-size: var(--tipo-cifra-tamano);
+  font-weight: var(--tipo-cifra-peso);
+  line-height: var(--tipo-cifra-interlinea);
+  letter-spacing: var(--tipo-cifra-tracking);
+  font-variant-numeric: tabular-nums;
+}
+
+.tipo-factor {
+  font-family: var(--tipo-factor-familia);
+  font-size: var(--tipo-factor-tamano);
+  font-weight: var(--tipo-factor-peso);
+  line-height: var(--tipo-factor-interlinea);
+  letter-spacing: var(--tipo-factor-tracking);
+  font-variant-numeric: tabular-nums;
+}
+
+.tipo-clave {
+  font-family: var(--tipo-clave-familia);
+  font-size: var(--tipo-clave-tamano);
+  font-weight: var(--tipo-clave-peso);
+  line-height: var(--tipo-clave-interlinea);
+  letter-spacing: var(--tipo-clave-tracking);
+}
+
+.tipo-formula {
+  font-family: var(--tipo-formula-familia);
+  font-size: var(--tipo-formula-tamano);
+  font-weight: var(--tipo-formula-peso);
+  line-height: var(--tipo-formula-interlinea);
+  letter-spacing: var(--tipo-formula-tracking);
+}

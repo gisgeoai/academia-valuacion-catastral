@@ -786,9 +786,14 @@ Reglas del tema oscuro:
 
 ## 14. Vacíos conocidos
 
-- **Nada está implementado todavía.** `packages/ui` no existe; `apps/web/src/styles/global.css` tiene
-  seis variables de la línea base de la fase 0 que este documento sustituye. La implementación de los
-  tokens es el primer PR de la fase 3.
+- **Los tokens ya están implementados; los componentes no.** `scripts/build_tokens.py` genera
+  `packages/ui/src/tokens.css` desde el encabezado de este archivo (colores de los dos temas, los 16
+  estilos tipográficos, radios y espacio) y el CI falla si el CSS no coincide con el documento. El
+  sitio lo consume desde `apps/web/src/styles/global.css`. Los 27 componentes se implementan con la
+  interfaz de la fase 3.
+- **Las fuentes aún no se sirven.** Inter e IBM Plex Mono encabezan las pilas tipográficas, pero
+  todavía no se alojan en el dominio (la CSP es `font-src 'self'`): mientras tanto se ven los
+  sustitutos del sistema de §4.
 - **Sin maquetas.** El plan (§5) pide *wireframes* de las 8 pantallas en Figma, que requieren un
   asiento de edición. Este documento describe el sistema, no las pantallas.
 - **Movimiento** sin especificar más allá de `prefers-reduced-motion`: no hay escala de duraciones ni
