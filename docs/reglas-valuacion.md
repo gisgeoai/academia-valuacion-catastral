@@ -493,7 +493,7 @@ sigue siendo **común** y entra por indiviso. Cada elemento del condominio sint�
 
 | Caso | Regla |
 | --- | --- |
-| **Predios rústicos** | Misma fórmula general. Los usos agrícola (A), agostadero (B), forestal (F) y eriazo (G) son tipos de área homogénea de la misma tabla, con su VUS en la unidad que esta fije y los mismos factores (CFEM arts. 192, 193 fr. I, 198 y 199; RCAT art. 47) |
+| **Predios rústicos** | Misma fórmula general. Los usos agrícola (A), agostadero (B), forestal (F) y eriazo (G) son tipos de área homogénea de la misma tabla, con su VUS en la unidad que esta fije y los mismos factores (CFEM arts. 192, 193 fr. I, 198 y 199; RCAT art. 47). El **Manual** tampoco trae una regla de valuación propia del predio rústico (§8.1) |
 | **Tipos especiales** | **L** (ruinas o sitios arqueológicos, cuerpos de agua, reservas y áreas naturales protegidas) con valor **simbólico** obligatorio y sin actualización (CFEM art. 195 fr. I). G, B y F no tienen regla especial de valor |
 | **Predio sin acceso a calle** | Posición **interior**, FP = 0.50, que anula los demás factores del terreno (Manual IV.4.1.1 núm. 6) |
 | **Predio con restricción total** | Sin área aprovechable, FR = 0.50, con dictamen oficial (Manual IV.4.1.1 núm. 7) |
@@ -501,6 +501,30 @@ sigue siendo **común** y entra por indiviso. Cada elemento del condominio sint�
 | **Predio con frente a más de una vialidad, sin banda** | Cambian la posición (esquinero 1.10, frentes no contiguos 1.10, cabecero 1.20, manzanero 1.30) y el fondo (50 % en manzanero, cabecero y frentes no contiguos). El VUS no cambia. Con dos o más frentes, el área inscrita es un solo rectángulo (Manual IV.4.1.1 núm. 2 y 6; IV.4.1.2) |
 | **Predios en litigio** | Sin tratamiento en las normas consultadas (§10) |
 | **Construcciones no manifestadas** | Los capítulos de manifestación catastral y actualización del padrón no se han cotejado; el motor valúa lo que el predio sintético declara (§10) |
+
+### 8.1 El medio rural en el Manual (pendiente núm. 17)
+
+Se cotejó el Manual completo el **09-12-2026**: la capa de texto de sus 174 páginas con los términos
+rústico, rural, agrícola, agostadero, forestal, eriazo, ejidal y hectárea, y **como imagen** las 23
+páginas que el texto no cubre (folios 56 y 59, los gráficos de terrenos, y folios 112 a 176, los
+formatos), siguiendo la lección del pendiente núm. 20. Resultado: **el apartado IV.4, que es el de la
+valuación (folios 44 a 76), no tiene ninguna regla para el predio rústico**. Sus factores, ejemplos y
+gráficos son los de §3.4, y la hoja de valuación catastral de los formatos (folio 170) solo trae esos
+mismos factores. Lo rural del Manual está en otros procedimientos:
+
+| Dónde | Qué dice | Para la Academia |
+| --- | --- | --- |
+| III.1.4.2 fr. VII inciso a) (folio 31) | Cómo se levantan las manzanas de poblaciones con áreas homogéneas rústicas, y las zonas de transición | Módulo 3 (levantamiento); no cambia ninguna cifra |
+| IV.4.3.3 (folios 66 y 67) | El croquis de localización de un predio rústico indica las poblaciones cercanas y las distancias a ellas y a los cruces de caminos | Módulo 7 (documentación del condominio) |
+| V.3, regla VUSYC017 (folios 79 y 80) | Cómo se describe un área homogénea rústica en su manifestación: servicios, accesos, distancia a poblados, uso, régimen y suelo (textura, capa superior, topografía) | Módulo 4: de dónde sale el VUS de un área rústica |
+| V.4 núm. 5 (folio 82) | El VUS propuesto de un área rústica puede sustentarse en **estudios de valuación por productividad del suelo**, con al menos cinco soportes por área | Módulo 4; el motor no lo usa: recibe el VUS ya publicado |
+| V.4 núm. 8 inciso d) (folios 83 y 84) | Un área rústica sin operaciones comerciales puede actualizarse con un factor de incremento **menor** al promedio, con una reducción del 20 % al 50 % que fija la autoridad municipal | Módulo 4; ídem |
+
+**Consecuencia para el motor: ninguna.** El predio rústico se valúa con la fórmula general, el VUS del
+área de su manzana y los mismos factores; lo que distingue al medio rural ya viene incorporado en el
+VUS publicado del área A, B, F o G (CFEM art. 187; RCAT art. 47). Si una lección necesita más, por
+ejemplo la valuación por productividad, se cita el apartado V como **procedimiento de la autoridad
+para proponer valores**, nunca como paso del cálculo del valor catastral.
 
 ## 9. Resumen para el motor
 
@@ -591,7 +615,7 @@ oficial se consulta además ante el IGECEM.
 | 14 | Criterio para predios que rebasan su manzana, fusionados o mal delimitados (§8) | Valuador certificado |
 | 15 | Tratamiento de predios en litigio (§8) | Área jurídica · IGECEM |
 | 16 | Manifestación catastral y efectos de la actualización de oficio de construcciones no manifestadas (§8) | Consultar CFEM y RCAT; IGECEM |
-| 17 | Reglas específicas del medio rural en apartados del Manual aún no cotejados (§8) | Manual Catastral; IGECEM |
+| 17 | ~~Reglas específicas del medio rural en apartados del Manual aún no cotejados (§8)~~ · **Resuelto el 09-12-2026 por cotejo documental**: el Manual completo, en texto y como imagen, no trae ninguna regla de valuación propia del predio rústico; lo rural está en el levantamiento, el croquis y el estudio de valores unitarios del apartado V (§8.1). El motor no cambia | Cotejo documental |
 | 18 | ~~Cuadro de vida útil y CDA: cotejar el listado de tipologías contra la Gaceta antes de cargarlo como catálogo (§4.2)~~ · **Resuelto el 08-12-2026**: las 110 tipologías coinciden con el texto del Reglamento y con los ejemplos del Manual; cargado en `src/vida-util.ts`. Lo que destapó está en el núm. 20 | Cotejo documental |
 | 19 | ~~Los 8 renglones de banda cuyo nombre de calle pierde una vocal acentuada en la capa de texto del PDF: cotejar contra la imagen de la página y registrarlos como excepción documentada de la fuente, sin corregir el dato extraído (§3.2)~~ · **Resuelto el 09-12-2026 por cotejo documental**: la imagen de las págs. 200, 390, 539, 563, 564 y 596 **imprime** la «Ã»; el dato extraído es el publicado, no se corrige ni se pone en cuarentena, y una prueba fija los 8 renglones (§3.2) | Cotejo documental (V5) |
 | 20 | ~~Qué vida útil opera para las **9 tipologías con valor publicado 2027 y sin vida útil en el RCAT art. 48 fr. I** (EQ1, EQ2, ER1, ER2, ES1, ES2, IK4, IQ2, QE3)~~ · **Resuelto el 09-12-2026 por cotejo documental**: el cuadro del Manual IV.4.2.1 núm. 1 (folio 61, Gaceta 29-may-2024), impreso como imagen, las incluye con vidas de 15, 20, 40 y 60 años, y coincide con el Reglamento en las otras 110; cargado en `src/vida-util.ts` (§4.2) | Cotejo documental |
