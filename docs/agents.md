@@ -28,7 +28,7 @@ Status as of **9 Dec 2026**.
 | Gisela | `gisela-gis` | GIS analyst and cartographer | Maps and synthetic cartography | — | Planned |
 | Dani | [`dani-datos`](../.claude/agents/dani-datos.md) | Data engineer, Python | `data-pipeline/`, `data/`, validation layers V1–V5 | notebooklm | **Defined** (#11) |
 | Quique | `quique-qa` | QA engineer, Playwright | `e2e/`, accessibility checks, Lighthouse ≥ 90 | Playwright | Planned |
-| Sebas | `sebas-seguridad` | DevOps and security engineer | `.github/`, security headers, Cloudflare, `docs/seguridad.md` | security-audit | Planned |
+| Sebas | [`sebas-seguridad`](../.claude/agents/sebas-seguridad.md) | DevOps and security engineer | `.github/`, security headers, Cloudflare, `docs/seguridad.md`, dependencies of every lockfile | security-audit | **Defined** (#52) |
 | Priscila | `priscila-privacidad` | Personal-data lawyer (LFPDPPP) | Privacy and educational-use notices, licenses | — | Planned |
 | Tere | `tere-textos` | Technical writer, es-MX | Lesson wording, docs clarity | — | Planned |
 | Rafa | `rafa-rag` | AI/RAG engineer (from 2028) | Link to the regulatory assistant. Never computes values | — | Planned |

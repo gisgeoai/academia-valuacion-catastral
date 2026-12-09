@@ -25,5 +25,13 @@
     "@vitest/coverage-v8": "^5.1.2",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@stryker-mutator/core": {
+      "minimatch": "^11.0.12"
+    },
+    "typed-rest-client": {
+      "qs": "^6.17.1"
+    }
   }
 }
