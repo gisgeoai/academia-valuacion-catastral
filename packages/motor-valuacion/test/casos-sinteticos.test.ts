@@ -62,6 +62,10 @@ const ENSENA: Readonly<Record<string, (r: ResultadoOk) => void>> = {
     expect(r.buildings[0]?.factors.age_and_levels_cancelled).toBe(true);
     expect(r.buildings[0]?.factors.applicable).toBe('0.40000');
   },
+  'useful-life-from-manual': (r) => {
+    expect(r.buildings.map((b) => b.useful_life_source)).toContain('solo-manual');
+    expect(r.buildings.map((b) => b.useful_life_source)).toContain('reglamento-y-manual');
+  },
   'ruinous-direct': (r) => {
     expect(r.buildings[0]?.factors.age_and_levels_cancelled).toBe(true);
     expect(r.buildings[0]?.factors.applicable).toBe('0.08000');

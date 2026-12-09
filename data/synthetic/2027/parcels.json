@@ -894,11 +894,13 @@
     },
     {
       "synthetic_key": "SYN-2027-P029",
-      "recipe": "tipologia-sin-vida-util",
+      "recipe": "tipologia-solo-en-manual",
       "difficulty": 4,
-      "educational_note": "Tipología con precio publicado pero sin vida útil en el Reglamento: el factor de edad no tiene sustento y el motor responde con error.",
-      "expected_outcome": "tipologia-sin-vida-util",
-      "teaches": [],
+      "educational_note": "Tipología que el cuadro del Reglamento no incluye: su vida útil sale del cuadro del Manual Catastral (IV.4.2.1 núm. 1).",
+      "expected_outcome": "ok",
+      "teaches": [
+        "useful-life-from-manual"
+      ],
       "location": {
         "municipality_code": "092",
         "municipality_name": "Tlalnepantla de Baz",

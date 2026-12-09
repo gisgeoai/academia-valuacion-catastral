@@ -28,6 +28,7 @@ import {
   vidaUtilDeTipologia,
   type Decimal,
   type EstadoEdicion,
+  type FuenteVidaUtil,
   type FormaDelPredio,
   type GradoConservacion,
   type Numeric,
@@ -126,6 +127,8 @@ export interface ResultadoConstruccion {
   readonly unit_value: string;
   readonly source_page: number | null;
   readonly useful_life_years: number;
+  /** Which published cuadro gives it: both, or the Manual alone (src/vida-util.ts). */
+  readonly useful_life_source: FuenteVidaUtil;
   readonly quantity: string;
   readonly factors: {
     readonly age: string;
@@ -278,7 +281,7 @@ export function valuarCaso(
   const avisos: Aviso[] = sinAvisoDeEdicion(ubicacion.avisos);
 
   const unidades: UnidadConstructiva[] = [];
-  const publicadas: { categoria: string; pagina: number | null }[] = [];
+  const publicadas: { categoria: string; pagina: number | null; fuenteVida: FuenteVidaUtil }[] = [];
   for (const c of caso.buildings) {
     const vuc = ubicarVuc({ ejercicio: edicion.ejercicio, tipologia: c.typology }, tablas, opciones);
     if (!vuc.ok) {
@@ -303,7 +306,11 @@ export function valuarCaso(
       niveles: c.levels,
       tipologia: vuc.ubicacion.tipologia,
     });
-    publicadas.push({ categoria: vuc.ubicacion.categoria, pagina: vuc.ubicacion.fuente?.pagina ?? null });
+    publicadas.push({
+      categoria: vuc.ubicacion.categoria,
+      pagina: vuc.ubicacion.fuente?.pagina ?? null,
+      fuenteVida: vida.fuente,
+    });
   }
 
   const valor = valorCatastral(predioDe(caso, ubicacion.loteBase), ubicacion.valorUnitarioSuelo, unidades);
@@ -343,7 +350,7 @@ export function valuarCaso(
     },
     buildings: valor.construccion.unidades.map((v, i) => {
       const unidad = unidades[i] as UnidadConstructiva;
-      const publicada = publicadas[i] as { categoria: string; pagina: number | null };
+      const publicada = publicadas[i] as { categoria: string; pagina: number | null; fuenteVida: FuenteVidaUtil };
       return {
         typology: unidad.tipologia ?? '',
         category: publicada.categoria,
@@ -351,6 +358,7 @@ export function valuarCaso(
         unit_value: dinero(numericoDe(unidad.valorUnitarioConstruccion)),
         source_page: publicada.pagina,
         useful_life_years: unidad.vidaUtilAnios,
+        useful_life_source: publicada.fuenteVida,
         quantity: dinero(v.cantidad),
         factors: {
           age: factor(v.factores.edad),
