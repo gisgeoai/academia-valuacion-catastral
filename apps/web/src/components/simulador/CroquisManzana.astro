@@ -1,0 +1,65 @@
+---
+/**
+ * Block sketch of the case page: where the parcel sits in its block (DESIGN.md section 7: synthetic
+ * parcels are drawn, never photographed). Rendered at build time as SVG: no script, no inline style,
+ * colors from the tokens through classes. Schematic and without measurements.
+ */
+import type { FormaDelPredio, PosicionEnManzana } from '../../../../../packages/motor-valuacion/src/terreno.ts';
+import { CROQUIS, DESCRIPCION_POSICION, NOMBRE_FORMA, NOMBRE_POSICION } from '../../content/simulador/croquis.ts';
+import { MANZANA, PLANTILLAS, VISTA, lado, marcaDeAcceso, puntosDelPredio } from './croquis.ts';
+
+interface Props {
+  posicion: PosicionEnManzana;
+  forma: FormaDelPredio;
+}
+const { posicion, forma } = Astro.props;
+const p = PLANTILLAS[posicion];
+const descripcion = DESCRIPCION_POSICION[posicion];
+const centro = { x: p.predio.x + p.predio.ancho / 2, y: p.predio.y + p.predio.alto / 2 };
+// Street names sit away from every access mark (north side at x 60-160, west side at mid height).
+const calles = [
+  { x: 240, y: 26 },
+  { x: 240, y: VISTA.alto - 14 },
+];
+const lateral = 170;
+---
+
+<figure class="croquis">
+  <svg
+    viewBox={`0 0 ${VISTA.ancho} ${VISTA.alto}`}
+    role="img"
+    aria-labelledby="croquis-titulo croquis-desc"
+    data-posicion={posicion}
+  >
+    <title id="croquis-titulo">{CROQUIS.titulo}: predio {NOMBRE_POSICION[posicion].toLowerCase()}</title>
+    <desc id="croquis-desc">{descripcion}</desc>
+    {calles.map((c) => <text x={c.x} y={c.y} class="croquis-calle" text-anchor="middle">{CROQUIS.calle}</text>)}
+    <text x="14" y={lateral} class="croquis-calle" text-anchor="middle" transform={`rotate(-90 14 ${lateral})`}>{CROQUIS.calle}</text>
+    <text x={VISTA.ancho - 14} y={lateral} class="croquis-calle" text-anchor="middle" transform={`rotate(90 ${VISTA.ancho - 14} ${lateral})`}>{CROQUIS.calle}</text>
+    <rect class="croquis-manzana" x={MANZANA.x} y={MANZANA.y} width={MANZANA.ancho} height={MANZANA.alto} />
+    {p.vecinos.map((v) => <rect class="croquis-lote" x={v.x} y={v.y} width={v.ancho} height={v.alto} />)}
+    {p.paso && <rect class="croquis-paso" x={p.paso.x} y={p.paso.y} width={p.paso.ancho} height={p.paso.alto} />}
+    <polygon class="croquis-predio" points={puntosDelPredio(p.predio, forma, p.acceso)} />
+    {p.frentes.map((f) => {
+      const s = lado(p.predio, f);
+      return <line class="croquis-frente" x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} />;
+    })}
+    <polygon class="croquis-acceso" points={marcaDeAcceso(p)} />
+    {p.predio.ancho >= 60 && <text x={centro.x} y={centro.y + 4} class="croquis-rotulo" text-anchor="middle">{CROQUIS.predio}</text>}
+  </svg>
+  <figcaption id="croquis-pie">
+    <dl class="croquis-datos">
+      <dt>{CROQUIS.etiquetaPosicion}</dt>
+      <dd>{NOMBRE_POSICION[posicion]} <span class="croquis-cita">{CROQUIS.cita}</span></dd>
+      <dt>{CROQUIS.etiquetaForma}</dt>
+      <dd>{NOMBRE_FORMA[forma]}</dd>
+    </dl>
+    <p class="croquis-descripcion">{descripcion}</p>
+    <ul class="croquis-leyenda">
+      <li><svg viewBox="0 0 24 16" aria-hidden="true"><rect class="croquis-predio" x="2" y="2" width="20" height="12" /></svg>{CROQUIS.leyenda.predio}</li>
+      <li><svg viewBox="0 0 24 16" aria-hidden="true"><line class="croquis-frente" x1="2" y1="8" x2="22" y2="8" /></svg>{CROQUIS.leyenda.frente}</li>
+      <li><svg viewBox="0 0 24 16" aria-hidden="true"><polygon class="croquis-acceso" points="5,2 19,2 12,13" /></svg>{CROQUIS.leyenda.acceso}</li>
+    </ul>
+    <p class="pie">{CROQUIS.sinEscala}</p>
+  </figcaption>
+</figure>
