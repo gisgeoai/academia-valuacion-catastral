@@ -1,0 +1,33 @@
+import { expect, test } from './csp.ts';
+
+test('the home page and every case page lead to the glossary', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'glosario', exact: true }).click();
+  await expect(page).toHaveURL(/\/glosario\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Palabras de la valuación catastral');
+  await page.goto('/simulador/SYN-2027-P001/');
+  await expect(page.getByRole('region', { name: 'Normas que usa el paso 1' }).getByRole('link', { name: 'glosario' })).toHaveAttribute('href', '/glosario/');
+});
+
+test('a term shows its plain definition and, on request, the official text with its link', async ({ page }) => {
+  await page.goto('/glosario/#banda-de-valor');
+  const termino = page.locator('.glosario-termino').filter({ has: page.locator('#banda-de-valor') });
+  await expect(termino).toContainText('Un tramo de calle dentro de un área homogénea');
+  const cita = termino.locator('details');
+  await expect(cita.locator('blockquote')).toBeHidden();
+  await cita.locator('summary').click();
+  await expect(cita.locator('blockquote')).toContainText('Las bandas de valor son tramos de vialidad');
+  await expect(cita.getByRole('link')).toHaveAttribute('href', /\/pdf\/cod\/vig\/codvig007\.pdf$/);
+});
+
+test('the official text opens with the keyboard', async ({ page }) => {
+  await page.goto('/glosario/');
+  await page.locator('#indiviso ~ dd summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#indiviso ~ dd blockquote')).toContainText('Al porcentaje determinado para cada unidad condominal');
+});
+
+test('the glossary says it is a draft pending review', async ({ page }) => {
+  await page.goto('/glosario/');
+  await expect(page.locator('.aviso-borrador')).toContainText('pendientes de revisión por un valuador certificado');
+});

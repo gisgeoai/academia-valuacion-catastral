@@ -33,7 +33,7 @@ test('each case says its position, and the filter works with the keyboard alone'
 });
 
 test('no page glues a word to the fiscal year (a line break before an expression is dropped by Astro)', async ({ page }) => {
-  for (const ruta of ['/', '/simulador/', '/simulador/SYN-2027-P001/']) {
+  for (const ruta of ['/', '/simulador/', '/simulador/SYN-2027-P001/', '/glosario/']) {
     await page.goto(ruta);
     expect(await page.locator('body').innerText(), ruta).not.toMatch(/[a-záéíóúñ]{2,}20\d\d\b/);
   }

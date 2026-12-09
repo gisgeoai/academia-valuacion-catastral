@@ -14,7 +14,7 @@ test('every case page lists the official texts of the step, each with its offici
   await expect(normas.getByRole('link', { name: /Manual Catastral, apartado IV\.4\.1/ })).toHaveAttribute('href', OFICIALES.Manual);
   await expect(normas.getByRole('link', { name: /CFEM, arts\. 187, 189 y 191/ })).toHaveAttribute('href', OFICIALES.CFEM);
   await expect(normas.getByRole('link', { name: /Decreto 386/ })).toHaveAttribute('href', OFICIALES.Decreto);
-  for (const enlace of await normas.getByRole('link').all()) {
+  for (const enlace of await normas.getByRole('list').getByRole('link').all()) {
     await expect(enlace).toHaveAttribute('target', '_blank');
     await expect(enlace).toHaveAttribute('rel', 'noopener noreferrer');
     await expect(enlace).toHaveAccessibleName(/PDF oficial, abre en otra pestaña/);
