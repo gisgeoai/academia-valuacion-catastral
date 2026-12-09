@@ -45,6 +45,7 @@ test('the browser back button returns to the list with its filter', async ({ pag
   await expect(page).toHaveURL(/\/SYN-2027-P030\/\?posicion=esquinero$/);
   await page.goBack();
   await expect(page).toHaveURL(/\/simulador\/\?posicion=esquinero$/);
+  await page.waitForLoadState('load');
   await expect(filtro(page).getByRole('radio', { name: 'Esquinero (3)' })).toBeChecked();
   await expect(casosVisibles(page)).toHaveCount(3);
 });
@@ -79,7 +80,7 @@ test('previous crosses back to the last case of the previous position', async ({
   await expect(anterior).toHaveAccessibleName('Caso anterior SYN-2027-P032 pasa a Intermedio');
   await anterior.click();
   await expect(page).toHaveURL(/\/SYN-2027-P032\/\?posicion=intermedio$/);
-  await expect(vecinos(page)).toContainText('Intermedio · caso 26 de 26');
+  await conFiltro(page, 'Intermedio · caso 26 de 26');
   await expect(vecinos(page).locator('a[rel="next"]')).toHaveAttribute('href', '/simulador/SYN-2027-P006/?posicion=esquinero');
 });
 

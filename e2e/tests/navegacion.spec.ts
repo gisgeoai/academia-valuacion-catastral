@@ -85,6 +85,9 @@ for (const ancho of [320, 375]) {
     for (const ruta of ['/simulador/', '/simulador/SYN-2027-P001/', '/simulador/SYN-2027-P010/', '/simulador/SYN-2027-P033/', '/simulador/SYN-2027-P033/?posicion=esquinero', '/glosario/']) {
       test(`${ruta}: no horizontal overflow and 44 px targets`, async ({ page }) => {
         await page.goto(ruta);
+        // Measure the finished page (fonts, the step panel, the filtered nav), and never leave it
+        // with requests in flight: that trips the CSP fixture.
+        await page.waitForLoadState('load');
         const desborde = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         expect(desborde).toBe(0);
         const controles = page.locator('nav[aria-label="Volver"] a, nav[aria-label="Otros casos"] a').filter({ visible: true });
