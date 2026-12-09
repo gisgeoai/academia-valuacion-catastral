@@ -3,6 +3,7 @@
  * DESIGN.md (packages/ui/src/tokens.css): no hex and no font size is written here.
  */
 @import '../../../../packages/ui/src/tokens.css';
+@import './fonts.css';
 
 *,
 *::before,

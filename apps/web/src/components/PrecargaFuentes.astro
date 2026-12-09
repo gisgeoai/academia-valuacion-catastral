@@ -1,0 +1,13 @@
+---
+/**
+ * Preloads the two files every page needs first (DESIGN.md section 4): Inter, which sets all the
+ * text, and IBM Plex Mono 400, the weight of figures, factors and formulas. The other two weights of
+ * Plex Mono load when a page uses them. `?url` gives the same hashed file the @font-face rules in
+ * styles/fonts.css point to, so the preload is not a second download.
+ */
+import inter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import plexMono from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
+---
+
+<link rel="preload" href={inter} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={plexMono} as="font" type="font/woff2" crossorigin />
