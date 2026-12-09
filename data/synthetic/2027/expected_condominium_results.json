@@ -1,0 +1,2740 @@
+{
+  "schema_version": 1,
+  "fiscal_year": 2027,
+  "engine_version": "0.1.0",
+  "edition_state": "validated",
+  "practice_mode": true,
+  "generated_by": "packages/motor-valuacion/scripts/resultados-esperados.ts",
+  "results": [
+    {
+      "synthetic_key": "SYN-2027-C001",
+      "recipe": "horizontal-por-autoridad",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "629.00",
+        "origin": "area",
+        "area_code": "111",
+        "zone": "04",
+        "band_codes": [],
+        "band_street": null,
+        "source": {
+          "page": 72,
+          "line": 25
+        }
+      },
+      "modality": "horizontal",
+      "undivided": {
+        "origin": "autoridad-catastral",
+        "sum_pct": "100.00000"
+      },
+      "land_area_m2": "1005.84",
+      "private_land_sum_m2": "792.00",
+      "common_land_m2": "213.84",
+      "common_construction_m2": "0.00",
+      "common_buildings": [
+        {
+          "typology": "EC2",
+          "category": "MEDIA (Tabique o similar)",
+          "unit": "ML",
+          "unit_value": "2842.00",
+          "source_page": 724,
+          "useful_life_years": 20,
+          "useful_life_source": "reglamento-y-manual",
+          "quantity": "125.33",
+          "factors": {
+            "age": "0.80000",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.72000",
+            "applicable": "0.72000",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "2046.24",
+          "value": "256455.26"
+        }
+      ],
+      "units": [
+        {
+          "unit_code": "CASA-01",
+          "part": "horizontal",
+          "undivided_share_pct": "25.00000",
+          "private_land_m2": "198.00",
+          "common_land_m2": "53.46",
+          "private_land_value": "124542.00",
+          "common_land_value": "33626.34",
+          "land_value": "158168.34",
+          "private_buildings": [
+            {
+              "typology": "HB2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "5491.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "71.11",
+              "factors": {
+                "age": "0.87000",
+                "conservation": "0.90000",
+                "levels": "1.00000",
+                "age_and_levels_cancelled": false,
+                "product": "0.78300",
+                "applicable": "0.78300",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "4299.45",
+              "value": "305733.89"
+            }
+          ],
+          "private_construction_value": "305733.89",
+          "common_construction_shares": [
+            "64113.82"
+          ],
+          "common_construction_value": "64113.82",
+          "cadastral_value": "528016.05"
+        },
+        {
+          "unit_code": "CASA-02",
+          "part": "horizontal",
+          "undivided_share_pct": "25.00000",
+          "private_land_m2": "198.00",
+          "common_land_m2": "53.46",
+          "private_land_value": "124542.00",
+          "common_land_value": "33626.34",
+          "land_value": "158168.34",
+          "private_buildings": [
+            {
+              "typology": "HB2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "5491.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "71.11",
+              "factors": {
+                "age": "0.87000",
+                "conservation": "0.90000",
+                "levels": "1.00000",
+                "age_and_levels_cancelled": false,
+                "product": "0.78300",
+                "applicable": "0.78300",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "4299.45",
+              "value": "305733.89"
+            }
+          ],
+          "private_construction_value": "305733.89",
+          "common_construction_shares": [
+            "64113.82"
+          ],
+          "common_construction_value": "64113.82",
+          "cadastral_value": "528016.05"
+        },
+        {
+          "unit_code": "CASA-03",
+          "part": "horizontal",
+          "undivided_share_pct": "25.00000",
+          "private_land_m2": "198.00",
+          "common_land_m2": "53.46",
+          "private_land_value": "124542.00",
+          "common_land_value": "33626.34",
+          "land_value": "158168.34",
+          "private_buildings": [
+            {
+              "typology": "HB2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "5491.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "71.11",
+              "factors": {
+                "age": "0.87000",
+                "conservation": "0.90000",
+                "levels": "1.00000",
+                "age_and_levels_cancelled": false,
+                "product": "0.78300",
+                "applicable": "0.78300",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "4299.45",
+              "value": "305733.89"
+            }
+          ],
+          "private_construction_value": "305733.89",
+          "common_construction_shares": [
+            "64113.82"
+          ],
+          "common_construction_value": "64113.82",
+          "cadastral_value": "528016.05"
+        },
+        {
+          "unit_code": "CASA-04",
+          "part": "horizontal",
+          "undivided_share_pct": "25.00000",
+          "private_land_m2": "198.00",
+          "common_land_m2": "53.46",
+          "private_land_value": "124542.00",
+          "common_land_value": "33626.34",
+          "land_value": "158168.34",
+          "private_buildings": [
+            {
+              "typology": "HB2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "5491.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "71.11",
+              "factors": {
+                "age": "0.87000",
+                "conservation": "0.90000",
+                "levels": "1.00000",
+                "age_and_levels_cancelled": false,
+                "product": "0.78300",
+                "applicable": "0.78300",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "4299.45",
+              "value": "305733.89"
+            }
+          ],
+          "private_construction_value": "305733.89",
+          "common_construction_shares": [
+            "64113.82"
+          ],
+          "common_construction_value": "64113.82",
+          "cadastral_value": "528016.05"
+        }
+      ],
+      "cadastral_value": "2112064.20",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-C002",
+      "recipe": "horizontal-dos-prototipos",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "1902.00",
+        "origin": "area",
+        "area_code": "034",
+        "zone": "01",
+        "band_codes": [],
+        "band_street": null,
+        "source": {
+          "page": 212,
+          "line": 56
+        }
+      },
+      "modality": "horizontal",
+      "undivided": {
+        "origin": "autoridad-catastral",
+        "sum_pct": "99.99999"
+      },
+      "land_area_m2": "3492.00",
+      "private_land_sum_m2": "2793.60",
+      "common_land_m2": "698.40",
+      "common_construction_m2": "15.08",
+      "common_buildings": [
+        {
+          "typology": "EC2",
+          "category": "MEDIA (Tabique o similar)",
+          "unit": "ML",
+          "unit_value": "2842.00",
+          "source_page": 724,
+          "useful_life_years": 20,
+          "useful_life_source": "reglamento-y-manual",
+          "quantity": "142.89",
+          "factors": {
+            "age": "0.76000",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.68400",
+            "applicable": "0.68400",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "1943.93",
+          "value": "277768.16"
+        },
+        {
+          "typology": "HB2",
+          "category": "MEDIA",
+          "unit": "M2",
+          "unit_value": "5491.00",
+          "source_page": 722,
+          "useful_life_years": 40,
+          "useful_life_source": "reglamento-y-manual",
+          "quantity": "15.08",
+          "factors": {
+            "age": "0.88000",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.79200",
+            "applicable": "0.79200",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "4348.87",
+          "value": "65580.96"
+        }
+      ],
+      "units": [
+        {
+          "unit_code": "CASA-01",
+          "part": "horizontal",
+          "undivided_share_pct": "15.12027",
+          "private_land_m2": "422.40",
+          "common_land_m2": "105.60",
+          "private_land_value": "803404.80",
+          "common_land_value": "200851.20",
+          "land_value": "1004256.00",
+          "private_buildings": [
+            {
+              "typology": "HC1",
+              "category": "BAJA",
+              "unit": "M2",
+              "unit_value": "6330.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "126.26",
+              "factors": {
+                "age": "0.95000",
+                "conservation": "0.90000",
+                "levels": "1.00000",
+                "age_and_levels_cancelled": false,
+                "product": "0.85500",
+                "applicable": "0.85500",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "5412.15",
+              "value": "683338.06"
+            }
+          ],
+          "private_construction_value": "683338.06",
+          "common_construction_shares": [
+            "41999.30",
+            "9916.02"
+          ],
+          "common_construction_value": "51915.32",
+          "cadastral_value": "1739509.38"
+        },
+        {
+          "unit_code": "CASA-02",
+          "part": "horizontal",
+          "undivided_share_pct": "15.12027",
+          "private_land_m2": "422.40",
+          "common_land_m2": "105.60",
+          "private_land_value": "803404.80",
+          "common_land_value": "200851.20",
+          "land_value": "1004256.00",
+          "private_buildings": [
+            {
+              "typology": "HC1",
+              "category": "BAJA",
+              "unit": "M2",
+              "unit_value": "6330.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "126.26",
+              "factors": {
+                "age": "0.95000",
+                "conservation": "0.90000",
+                "levels": "1.00000",
+                "age_and_levels_cancelled": false,
+                "product": "0.85500",
+                "applicable": "0.85500",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "5412.15",
+              "value": "683338.06"
+            }
+          ],
+          "private_construction_value": "683338.06",
+          "common_construction_shares": [
+            "41999.30",
+            "9916.02"
+          ],
+          "common_construction_value": "51915.32",
+          "cadastral_value": "1739509.38"
+        },
+        {
+          "unit_code": "CASA-03",
+          "part": "horizontal",
+          "undivided_share_pct": "15.12027",
+          "private_land_m2": "422.40",
+          "common_land_m2": "105.60",
+          "private_land_value": "803404.80",
+          "common_land_value": "200851.20",
+          "land_value": "1004256.00",
+          "private_buildings": [
+            {
+              "typology": "HC1",
+              "category": "BAJA",
+              "unit": "M2",
+              "unit_value": "6330.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "126.26",
+              "factors": {
+                "age": "0.95000",
+                "conservation": "0.90000",
+                "levels": "1.00000",
+                "age_and_levels_cancelled": false,
+                "product": "0.85500",
+                "applicable": "0.85500",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "5412.15",
+              "value": "683338.06"
+            }
+          ],
+          "private_construction_value": "683338.06",
+          "common_construction_shares": [
+            "41999.30",
+            "9916.02"
+          ],
+          "common_construction_value": "51915.32",
+          "cadastral_value": "1739509.38"
+        },
+        {
+          "unit_code": "CASA-G-01",
+          "part": "horizontal",
+          "undivided_share_pct": "27.31959",
+          "private_land_m2": "763.20",
+          "common_land_m2": "190.80",
+          "private_land_value": "1451606.40",
+          "common_land_value": "362901.60",
+          "land_value": "1814508.00",
+          "private_buildings": [
+            {
+              "typology": "HC2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "7851.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "170.86",
+              "factors": {
+                "age": "0.85000",
+                "conservation": "1.00000",
+                "levels": "1.00000",
+                "age_and_levels_cancelled": false,
+                "product": "0.85000",
+                "applicable": "0.85000",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "6673.35",
+              "value": "1140208.58"
+            }
+          ],
+          "private_construction_value": "1140208.58",
+          "common_construction_shares": [
+            "75885.12",
+            "17916.45"
+          ],
+          "common_construction_value": "93801.57",
+          "cadastral_value": "3048518.15"
+        },
+        {
+          "unit_code": "CASA-G-02",
+          "part": "horizontal",
+          "undivided_share_pct": "27.31959",
+          "private_land_m2": "763.20",
+          "common_land_m2": "190.80",
+          "private_land_value": "1451606.40",
+          "common_land_value": "362901.60",
+          "land_value": "1814508.00",
+          "private_buildings": [
+            {
+              "typology": "HC2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "7851.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "170.86",
+              "factors": {
+                "age": "0.85000",
+                "conservation": "1.00000",
+                "levels": "1.00000",
+                "age_and_levels_cancelled": false,
+                "product": "0.85000",
+                "applicable": "0.85000",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "6673.35",
+              "value": "1140208.58"
+            }
+          ],
+          "private_construction_value": "1140208.58",
+          "common_construction_shares": [
+            "75885.12",
+            "17916.45"
+          ],
+          "common_construction_value": "93801.57",
+          "cadastral_value": "3048518.15"
+        }
+      ],
+      "cadastral_value": "11315564.44",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-C003",
+      "recipe": "vertical-por-autoridad",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "2458.00",
+        "origin": "area",
+        "area_code": "003",
+        "zone": "05",
+        "band_codes": [],
+        "band_street": null,
+        "source": {
+          "page": 410,
+          "line": 20
+        }
+      },
+      "modality": "vertical",
+      "undivided": {
+        "origin": "autoridad-catastral",
+        "sum_pct": "100.00002"
+      },
+      "land_area_m2": "511.02",
+      "private_land_sum_m2": "0.00",
+      "common_land_m2": "511.02",
+      "common_construction_m2": "14.66",
+      "common_buildings": [
+        {
+          "typology": "II1",
+          "category": "BAJA (Cisterna)",
+          "unit": "M3",
+          "unit_value": "8043.00",
+          "source_page": 723,
+          "useful_life_years": 40,
+          "useful_life_source": "reglamento-y-manual",
+          "quantity": "37.13",
+          "factors": {
+            "age": "0.92000",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.82800",
+            "applicable": "0.82800",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "6659.60",
+          "value": "247270.95"
+        },
+        {
+          "typology": "HB1",
+          "category": "BAJA",
+          "unit": "M2",
+          "unit_value": "4533.00",
+          "source_page": 722,
+          "useful_life_years": 40,
+          "useful_life_source": "reglamento-y-manual",
+          "quantity": "14.66",
+          "factors": {
+            "age": "0.80000",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.72000",
+            "applicable": "0.72000",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "3263.76",
+          "value": "47846.72"
+        }
+      ],
+      "units": [
+        {
+          "unit_code": "DEPTO-101",
+          "part": "vertical",
+          "undivided_share_pct": "16.66667",
+          "private_land_m2": "0.00",
+          "common_land_m2": "85.17",
+          "private_land_value": "0.00",
+          "common_land_value": "209347.86",
+          "land_value": "209347.86",
+          "private_buildings": [
+            {
+              "typology": "HC1",
+              "category": "BAJA",
+              "unit": "M2",
+              "unit_value": "6330.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "90.51",
+              "factors": {
+                "age": "0.81000",
+                "conservation": "0.90000",
+                "levels": "1.00600",
+                "age_and_levels_cancelled": false,
+                "product": "0.73337",
+                "applicable": "0.73337",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "4642.23",
+              "value": "420168.24"
+            }
+          ],
+          "private_construction_value": "420168.24",
+          "common_construction_shares": [
+            "41211.83",
+            "7974.45"
+          ],
+          "common_construction_value": "49186.28",
+          "cadastral_value": "678702.38"
+        },
+        {
+          "unit_code": "DEPTO-102",
+          "part": "vertical",
+          "undivided_share_pct": "16.66667",
+          "private_land_m2": "0.00",
+          "common_land_m2": "85.17",
+          "private_land_value": "0.00",
+          "common_land_value": "209347.86",
+          "land_value": "209347.86",
+          "private_buildings": [
+            {
+              "typology": "HC1",
+              "category": "BAJA",
+              "unit": "M2",
+              "unit_value": "6330.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "90.51",
+              "factors": {
+                "age": "0.81000",
+                "conservation": "0.90000",
+                "levels": "1.00600",
+                "age_and_levels_cancelled": false,
+                "product": "0.73337",
+                "applicable": "0.73337",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "4642.23",
+              "value": "420168.24"
+            }
+          ],
+          "private_construction_value": "420168.24",
+          "common_construction_shares": [
+            "41211.83",
+            "7974.45"
+          ],
+          "common_construction_value": "49186.28",
+          "cadastral_value": "678702.38"
+        },
+        {
+          "unit_code": "DEPTO-103",
+          "part": "vertical",
+          "undivided_share_pct": "16.66667",
+          "private_land_m2": "0.00",
+          "common_land_m2": "85.17",
+          "private_land_value": "0.00",
+          "common_land_value": "209347.86",
+          "land_value": "209347.86",
+          "private_buildings": [
+            {
+              "typology": "HC1",
+              "category": "BAJA",
+              "unit": "M2",
+              "unit_value": "6330.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "90.51",
+              "factors": {
+                "age": "0.81000",
+                "conservation": "0.90000",
+                "levels": "1.00600",
+                "age_and_levels_cancelled": false,
+                "product": "0.73337",
+                "applicable": "0.73337",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "4642.23",
+              "value": "420168.24"
+            }
+          ],
+          "private_construction_value": "420168.24",
+          "common_construction_shares": [
+            "41211.83",
+            "7974.45"
+          ],
+          "common_construction_value": "49186.28",
+          "cadastral_value": "678702.38"
+        },
+        {
+          "unit_code": "DEPTO-104",
+          "part": "vertical",
+          "undivided_share_pct": "16.66667",
+          "private_land_m2": "0.00",
+          "common_land_m2": "85.17",
+          "private_land_value": "0.00",
+          "common_land_value": "209347.86",
+          "land_value": "209347.86",
+          "private_buildings": [
+            {
+              "typology": "HC1",
+              "category": "BAJA",
+              "unit": "M2",
+              "unit_value": "6330.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "90.51",
+              "factors": {
+                "age": "0.81000",
+                "conservation": "0.90000",
+                "levels": "1.00600",
+                "age_and_levels_cancelled": false,
+                "product": "0.73337",
+                "applicable": "0.73337",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "4642.23",
+              "value": "420168.24"
+            }
+          ],
+          "private_construction_value": "420168.24",
+          "common_construction_shares": [
+            "41211.83",
+            "7974.45"
+          ],
+          "common_construction_value": "49186.28",
+          "cadastral_value": "678702.38"
+        },
+        {
+          "unit_code": "DEPTO-105",
+          "part": "vertical",
+          "undivided_share_pct": "16.66667",
+          "private_land_m2": "0.00",
+          "common_land_m2": "85.17",
+          "private_land_value": "0.00",
+          "common_land_value": "209347.86",
+          "land_value": "209347.86",
+          "private_buildings": [
+            {
+              "typology": "HC1",
+              "category": "BAJA",
+              "unit": "M2",
+              "unit_value": "6330.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "90.51",
+              "factors": {
+                "age": "0.81000",
+                "conservation": "0.90000",
+                "levels": "1.00600",
+                "age_and_levels_cancelled": false,
+                "product": "0.73337",
+                "applicable": "0.73337",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "4642.23",
+              "value": "420168.24"
+            }
+          ],
+          "private_construction_value": "420168.24",
+          "common_construction_shares": [
+            "41211.83",
+            "7974.45"
+          ],
+          "common_construction_value": "49186.28",
+          "cadastral_value": "678702.38"
+        },
+        {
+          "unit_code": "DEPTO-106",
+          "part": "vertical",
+          "undivided_share_pct": "16.66667",
+          "private_land_m2": "0.00",
+          "common_land_m2": "85.17",
+          "private_land_value": "0.00",
+          "common_land_value": "209347.86",
+          "land_value": "209347.86",
+          "private_buildings": [
+            {
+              "typology": "HC1",
+              "category": "BAJA",
+              "unit": "M2",
+              "unit_value": "6330.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "90.51",
+              "factors": {
+                "age": "0.81000",
+                "conservation": "0.90000",
+                "levels": "1.00600",
+                "age_and_levels_cancelled": false,
+                "product": "0.73337",
+                "applicable": "0.73337",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "4642.23",
+              "value": "420168.24"
+            }
+          ],
+          "private_construction_value": "420168.24",
+          "common_construction_shares": [
+            "41211.83",
+            "7974.45"
+          ],
+          "common_construction_value": "49186.28",
+          "cadastral_value": "678702.38"
+        }
+      ],
+      "cadastral_value": "4072214.28",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-C004",
+      "recipe": "horizontal-memoria-descriptiva",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "731.36",
+        "origin": "area",
+        "area_code": "003",
+        "zone": "01",
+        "band_codes": [],
+        "band_street": null,
+        "source": {
+          "page": 66,
+          "line": 19
+        }
+      },
+      "modality": "horizontal",
+      "undivided": {
+        "origin": "memoria-descriptiva",
+        "sum_pct": "100.00000"
+      },
+      "land_area_m2": "967.20",
+      "private_land_sum_m2": "744.00",
+      "common_land_m2": "223.20",
+      "common_construction_m2": "0.00",
+      "common_buildings": [
+        {
+          "typology": "EC2",
+          "category": "MEDIA (Tabique o similar)",
+          "unit": "ML",
+          "unit_value": "2842.00",
+          "source_page": 724,
+          "useful_life_years": 20,
+          "useful_life_source": "reglamento-y-manual",
+          "quantity": "156.32",
+          "factors": {
+            "age": "0.86000",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.77400",
+            "applicable": "0.77400",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "2199.71",
+          "value": "343858.67"
+        }
+      ],
+      "units": [
+        {
+          "unit_code": "CASA-01",
+          "part": "horizontal",
+          "undivided_share_pct": "25.00000",
+          "private_land_m2": "186.00",
+          "common_land_m2": "55.80",
+          "private_land_value": "136032.96",
+          "common_land_value": "40809.89",
+          "land_value": "176842.85",
+          "private_buildings": [
+            {
+              "typology": "HC1",
+              "category": "BAJA",
+              "unit": "M2",
+              "unit_value": "6330.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "101.60",
+              "factors": {
+                "age": "0.95000",
+                "conservation": "0.90000",
+                "levels": "1.00000",
+                "age_and_levels_cancelled": false,
+                "product": "0.85500",
+                "applicable": "0.85500",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "5412.15",
+              "value": "549874.44"
+            }
+          ],
+          "private_construction_value": "549874.44",
+          "common_construction_shares": [
+            "85964.67"
+          ],
+          "common_construction_value": "85964.67",
+          "cadastral_value": "812681.96"
+        },
+        {
+          "unit_code": "CASA-02",
+          "part": "horizontal",
+          "undivided_share_pct": "25.00000",
+          "private_land_m2": "186.00",
+          "common_land_m2": "55.80",
+          "private_land_value": "136032.96",
+          "common_land_value": "40809.89",
+          "land_value": "176842.85",
+          "private_buildings": [
+            {
+              "typology": "HC1",
+              "category": "BAJA",
+              "unit": "M2",
+              "unit_value": "6330.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "101.60",
+              "factors": {
+                "age": "0.95000",
+                "conservation": "0.90000",
+                "levels": "1.00000",
+                "age_and_levels_cancelled": false,
+                "product": "0.85500",
+                "applicable": "0.85500",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "5412.15",
+              "value": "549874.44"
+            }
+          ],
+          "private_construction_value": "549874.44",
+          "common_construction_shares": [
+            "85964.67"
+          ],
+          "common_construction_value": "85964.67",
+          "cadastral_value": "812681.96"
+        },
+        {
+          "unit_code": "CASA-03",
+          "part": "horizontal",
+          "undivided_share_pct": "25.00000",
+          "private_land_m2": "186.00",
+          "common_land_m2": "55.80",
+          "private_land_value": "136032.96",
+          "common_land_value": "40809.89",
+          "land_value": "176842.85",
+          "private_buildings": [
+            {
+              "typology": "HC1",
+              "category": "BAJA",
+              "unit": "M2",
+              "unit_value": "6330.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "101.60",
+              "factors": {
+                "age": "0.95000",
+                "conservation": "0.90000",
+                "levels": "1.00000",
+                "age_and_levels_cancelled": false,
+                "product": "0.85500",
+                "applicable": "0.85500",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "5412.15",
+              "value": "549874.44"
+            }
+          ],
+          "private_construction_value": "549874.44",
+          "common_construction_shares": [
+            "85964.67"
+          ],
+          "common_construction_value": "85964.67",
+          "cadastral_value": "812681.96"
+        },
+        {
+          "unit_code": "CASA-04",
+          "part": "horizontal",
+          "undivided_share_pct": "25.00000",
+          "private_land_m2": "186.00",
+          "common_land_m2": "55.80",
+          "private_land_value": "136032.96",
+          "common_land_value": "40809.89",
+          "land_value": "176842.85",
+          "private_buildings": [
+            {
+              "typology": "HC1",
+              "category": "BAJA",
+              "unit": "M2",
+              "unit_value": "6330.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "101.60",
+              "factors": {
+                "age": "0.95000",
+                "conservation": "0.90000",
+                "levels": "1.00000",
+                "age_and_levels_cancelled": false,
+                "product": "0.85500",
+                "applicable": "0.85500",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "5412.15",
+              "value": "549874.44"
+            }
+          ],
+          "private_construction_value": "549874.44",
+          "common_construction_shares": [
+            "85964.67"
+          ],
+          "common_construction_value": "85964.67",
+          "cadastral_value": "812681.96"
+        }
+      ],
+      "cadastral_value": "3250727.84",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-C005",
+      "recipe": "vertical-asamblea",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "5600.00",
+        "origin": "area",
+        "area_code": "154",
+        "zone": "03",
+        "band_codes": [],
+        "band_street": null,
+        "source": {
+          "page": 537,
+          "line": 60
+        }
+      },
+      "modality": "vertical",
+      "undivided": {
+        "origin": "asamblea",
+        "sum_pct": "100.00000"
+      },
+      "land_area_m2": "842.50",
+      "private_land_sum_m2": "0.00",
+      "common_land_m2": "842.50",
+      "common_construction_m2": "0.00",
+      "common_buildings": [
+        {
+          "typology": "II1",
+          "category": "BAJA (Cisterna)",
+          "unit": "M3",
+          "unit_value": "8043.00",
+          "source_page": 723,
+          "useful_life_years": 40,
+          "useful_life_source": "reglamento-y-manual",
+          "quantity": "16.75",
+          "factors": {
+            "age": "0.86000",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.77400",
+            "applicable": "0.77400",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "6225.28",
+          "value": "104273.44"
+        }
+      ],
+      "units": [
+        {
+          "unit_code": "DEPTO-101",
+          "part": "vertical",
+          "undivided_share_pct": "14.28572",
+          "private_land_m2": "0.00",
+          "common_land_m2": "120.36",
+          "private_land_value": "0.00",
+          "common_land_value": "674016.00",
+          "land_value": "674016.00",
+          "private_buildings": [
+            {
+              "typology": "HD1",
+              "category": "BAJA",
+              "unit": "M2",
+              "unit_value": "9529.00",
+              "source_page": 722,
+              "useful_life_years": 60,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "77.96",
+              "factors": {
+                "age": "0.85993",
+                "conservation": "0.90000",
+                "levels": "1.00600",
+                "age_and_levels_cancelled": false,
+                "product": "0.77858",
+                "applicable": "0.77858",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "7419.09",
+              "value": "578392.26"
+            }
+          ],
+          "private_construction_value": "578392.26",
+          "common_construction_shares": [
+            "14896.21"
+          ],
+          "common_construction_value": "14896.21",
+          "cadastral_value": "1267304.47"
+        },
+        {
+          "unit_code": "DEPTO-102",
+          "part": "vertical",
+          "undivided_share_pct": "14.28572",
+          "private_land_m2": "0.00",
+          "common_land_m2": "120.36",
+          "private_land_value": "0.00",
+          "common_land_value": "674016.00",
+          "land_value": "674016.00",
+          "private_buildings": [
+            {
+              "typology": "HD1",
+              "category": "BAJA",
+              "unit": "M2",
+              "unit_value": "9529.00",
+              "source_page": 722,
+              "useful_life_years": 60,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "77.96",
+              "factors": {
+                "age": "0.85993",
+                "conservation": "0.90000",
+                "levels": "1.00600",
+                "age_and_levels_cancelled": false,
+                "product": "0.77858",
+                "applicable": "0.77858",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "7419.09",
+              "value": "578392.26"
+            }
+          ],
+          "private_construction_value": "578392.26",
+          "common_construction_shares": [
+            "14896.21"
+          ],
+          "common_construction_value": "14896.21",
+          "cadastral_value": "1267304.47"
+        },
+        {
+          "unit_code": "DEPTO-103",
+          "part": "vertical",
+          "undivided_share_pct": "14.28572",
+          "private_land_m2": "0.00",
+          "common_land_m2": "120.36",
+          "private_land_value": "0.00",
+          "common_land_value": "674016.00",
+          "land_value": "674016.00",
+          "private_buildings": [
+            {
+              "typology": "HD1",
+              "category": "BAJA",
+              "unit": "M2",
+              "unit_value": "9529.00",
+              "source_page": 722,
+              "useful_life_years": 60,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "77.96",
+              "factors": {
+                "age": "0.85993",
+                "conservation": "0.90000",
+                "levels": "1.00600",
+                "age_and_levels_cancelled": false,
+                "product": "0.77858",
+                "applicable": "0.77858",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "7419.09",
+              "value": "578392.26"
+            }
+          ],
+          "private_construction_value": "578392.26",
+          "common_construction_shares": [
+            "14896.21"
+          ],
+          "common_construction_value": "14896.21",
+          "cadastral_value": "1267304.47"
+        },
+        {
+          "unit_code": "DEPTO-104",
+          "part": "vertical",
+          "undivided_share_pct": "14.28571",
+          "private_land_m2": "0.00",
+          "common_land_m2": "120.36",
+          "private_land_value": "0.00",
+          "common_land_value": "674016.00",
+          "land_value": "674016.00",
+          "private_buildings": [
+            {
+              "typology": "HD1",
+              "category": "BAJA",
+              "unit": "M2",
+              "unit_value": "9529.00",
+              "source_page": 722,
+              "useful_life_years": 60,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "77.96",
+              "factors": {
+                "age": "0.85993",
+                "conservation": "0.90000",
+                "levels": "1.00600",
+                "age_and_levels_cancelled": false,
+                "product": "0.77858",
+                "applicable": "0.77858",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "7419.09",
+              "value": "578392.26"
+            }
+          ],
+          "private_construction_value": "578392.26",
+          "common_construction_shares": [
+            "14896.20"
+          ],
+          "common_construction_value": "14896.20",
+          "cadastral_value": "1267304.46"
+        },
+        {
+          "unit_code": "DEPTO-105",
+          "part": "vertical",
+          "undivided_share_pct": "14.28571",
+          "private_land_m2": "0.00",
+          "common_land_m2": "120.36",
+          "private_land_value": "0.00",
+          "common_land_value": "674016.00",
+          "land_value": "674016.00",
+          "private_buildings": [
+            {
+              "typology": "HD1",
+              "category": "BAJA",
+              "unit": "M2",
+              "unit_value": "9529.00",
+              "source_page": 722,
+              "useful_life_years": 60,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "77.96",
+              "factors": {
+                "age": "0.85993",
+                "conservation": "0.90000",
+                "levels": "1.00600",
+                "age_and_levels_cancelled": false,
+                "product": "0.77858",
+                "applicable": "0.77858",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "7419.09",
+              "value": "578392.26"
+            }
+          ],
+          "private_construction_value": "578392.26",
+          "common_construction_shares": [
+            "14896.20"
+          ],
+          "common_construction_value": "14896.20",
+          "cadastral_value": "1267304.46"
+        },
+        {
+          "unit_code": "PH-101",
+          "part": "vertical",
+          "undivided_share_pct": "28.57142",
+          "private_land_m2": "0.00",
+          "common_land_m2": "240.71",
+          "private_land_value": "0.00",
+          "common_land_value": "1347976.00",
+          "land_value": "1347976.00",
+          "private_buildings": [
+            {
+              "typology": "HC1",
+              "category": "BAJA",
+              "unit": "M2",
+              "unit_value": "6330.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "75.10",
+              "factors": {
+                "age": "0.88000",
+                "conservation": "0.90000",
+                "levels": "1.00400",
+                "age_and_levels_cancelled": false,
+                "product": "0.79517",
+                "applicable": "0.79517",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "5033.43",
+              "value": "378010.59"
+            }
+          ],
+          "private_construction_value": "378010.59",
+          "common_construction_shares": [
+            "29792.40"
+          ],
+          "common_construction_value": "29792.40",
+          "cadastral_value": "1755778.99"
+        }
+      ],
+      "cadastral_value": "8092301.32",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-C006",
+      "recipe": "mixto-formula-del-reglamento",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "424.00",
+        "origin": "area",
+        "area_code": "024",
+        "zone": "04",
+        "band_codes": [],
+        "band_street": null,
+        "source": {
+          "page": 24,
+          "line": 20
+        }
+      },
+      "modality": "mixto",
+      "undivided": {
+        "origin": "autoridad-catastral",
+        "sum_pct": "99.99999"
+      },
+      "land_area_m2": "5376.60",
+      "private_land_sum_m2": "3090.00",
+      "common_land_m2": "2286.60",
+      "common_construction_m2": "0.00",
+      "common_buildings": [
+        {
+          "typology": "EC2",
+          "category": "MEDIA (Tabique o similar)",
+          "unit": "ML",
+          "unit_value": "2842.00",
+          "source_page": 724,
+          "useful_life_years": 20,
+          "useful_life_source": "reglamento-y-manual",
+          "quantity": "114.88",
+          "factors": {
+            "age": "0.60000",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.54000",
+            "applicable": "0.54000",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "1534.68",
+          "value": "176304.04"
+        },
+        {
+          "typology": "II1",
+          "category": "BAJA (Cisterna)",
+          "unit": "M3",
+          "unit_value": "8043.00",
+          "source_page": 723,
+          "useful_life_years": 40,
+          "useful_life_source": "reglamento-y-manual",
+          "quantity": "32.54",
+          "factors": {
+            "age": "0.83000",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.74700",
+            "applicable": "0.74700",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "6008.12",
+          "value": "195504.22"
+        }
+      ],
+      "units": [
+        {
+          "unit_code": "CASA-01",
+          "part": "horizontal",
+          "undivided_share_pct": "29.14149",
+          "private_land_m2": "1030.00",
+          "common_land_m2": "666.35",
+          "private_land_value": "436720.00",
+          "common_land_value": "282532.40",
+          "land_value": "719252.40",
+          "private_buildings": [
+            {
+              "typology": "HC2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "7851.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "79.91",
+              "factors": {
+                "age": "0.93000",
+                "conservation": "0.90000",
+                "levels": "1.00000",
+                "age_and_levels_cancelled": false,
+                "product": "0.83700",
+                "applicable": "0.83700",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "6571.29",
+              "value": "525111.78"
+            }
+          ],
+          "private_construction_value": "525111.78",
+          "common_construction_shares": [
+            "51377.62",
+            "56972.84"
+          ],
+          "common_construction_value": "108350.46",
+          "cadastral_value": "1352714.64"
+        },
+        {
+          "unit_code": "CASA-02",
+          "part": "horizontal",
+          "undivided_share_pct": "29.14149",
+          "private_land_m2": "1030.00",
+          "common_land_m2": "666.35",
+          "private_land_value": "436720.00",
+          "common_land_value": "282532.40",
+          "land_value": "719252.40",
+          "private_buildings": [
+            {
+              "typology": "HC2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "7851.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "79.91",
+              "factors": {
+                "age": "0.93000",
+                "conservation": "0.90000",
+                "levels": "1.00000",
+                "age_and_levels_cancelled": false,
+                "product": "0.83700",
+                "applicable": "0.83700",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "6571.29",
+              "value": "525111.78"
+            }
+          ],
+          "private_construction_value": "525111.78",
+          "common_construction_shares": [
+            "51377.62",
+            "56972.84"
+          ],
+          "common_construction_value": "108350.46",
+          "cadastral_value": "1352714.64"
+        },
+        {
+          "unit_code": "CASA-03",
+          "part": "horizontal",
+          "undivided_share_pct": "29.14149",
+          "private_land_m2": "1030.00",
+          "common_land_m2": "666.35",
+          "private_land_value": "436720.00",
+          "common_land_value": "282532.40",
+          "land_value": "719252.40",
+          "private_buildings": [
+            {
+              "typology": "HC2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "7851.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "79.91",
+              "factors": {
+                "age": "0.93000",
+                "conservation": "0.90000",
+                "levels": "1.00000",
+                "age_and_levels_cancelled": false,
+                "product": "0.83700",
+                "applicable": "0.83700",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "6571.29",
+              "value": "525111.78"
+            }
+          ],
+          "private_construction_value": "525111.78",
+          "common_construction_shares": [
+            "51377.62",
+            "56972.84"
+          ],
+          "common_construction_value": "108350.46",
+          "cadastral_value": "1352714.64"
+        },
+        {
+          "unit_code": "DEPTO-101",
+          "part": "vertical",
+          "undivided_share_pct": "1.57194",
+          "private_land_m2": "0.00",
+          "common_land_m2": "35.94",
+          "private_land_value": "0.00",
+          "common_land_value": "15238.56",
+          "land_value": "15238.56",
+          "private_buildings": [
+            {
+              "typology": "HC2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "7851.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "55.56",
+              "factors": {
+                "age": "0.91000",
+                "conservation": "0.90000",
+                "levels": "1.00400",
+                "age_and_levels_cancelled": false,
+                "product": "0.82228",
+                "applicable": "0.82228",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "6455.72",
+              "value": "358679.80"
+            }
+          ],
+          "private_construction_value": "358679.80",
+          "common_construction_shares": [
+            "2771.39",
+            "3073.21"
+          ],
+          "common_construction_value": "5844.60",
+          "cadastral_value": "379762.96"
+        },
+        {
+          "unit_code": "DEPTO-102",
+          "part": "vertical",
+          "undivided_share_pct": "1.57194",
+          "private_land_m2": "0.00",
+          "common_land_m2": "35.94",
+          "private_land_value": "0.00",
+          "common_land_value": "15238.56",
+          "land_value": "15238.56",
+          "private_buildings": [
+            {
+              "typology": "HC2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "7851.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "55.56",
+              "factors": {
+                "age": "0.91000",
+                "conservation": "0.90000",
+                "levels": "1.00400",
+                "age_and_levels_cancelled": false,
+                "product": "0.82228",
+                "applicable": "0.82228",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "6455.72",
+              "value": "358679.80"
+            }
+          ],
+          "private_construction_value": "358679.80",
+          "common_construction_shares": [
+            "2771.39",
+            "3073.21"
+          ],
+          "common_construction_value": "5844.60",
+          "cadastral_value": "379762.96"
+        },
+        {
+          "unit_code": "DEPTO-103",
+          "part": "vertical",
+          "undivided_share_pct": "1.57194",
+          "private_land_m2": "0.00",
+          "common_land_m2": "35.94",
+          "private_land_value": "0.00",
+          "common_land_value": "15238.56",
+          "land_value": "15238.56",
+          "private_buildings": [
+            {
+              "typology": "HC2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "7851.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "55.56",
+              "factors": {
+                "age": "0.91000",
+                "conservation": "0.90000",
+                "levels": "1.00400",
+                "age_and_levels_cancelled": false,
+                "product": "0.82228",
+                "applicable": "0.82228",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "6455.72",
+              "value": "358679.80"
+            }
+          ],
+          "private_construction_value": "358679.80",
+          "common_construction_shares": [
+            "2771.39",
+            "3073.21"
+          ],
+          "common_construction_value": "5844.60",
+          "cadastral_value": "379762.96"
+        },
+        {
+          "unit_code": "DEPTO-104",
+          "part": "vertical",
+          "undivided_share_pct": "1.57194",
+          "private_land_m2": "0.00",
+          "common_land_m2": "35.94",
+          "private_land_value": "0.00",
+          "common_land_value": "15238.56",
+          "land_value": "15238.56",
+          "private_buildings": [
+            {
+              "typology": "HC2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "7851.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "55.56",
+              "factors": {
+                "age": "0.91000",
+                "conservation": "0.90000",
+                "levels": "1.00400",
+                "age_and_levels_cancelled": false,
+                "product": "0.82228",
+                "applicable": "0.82228",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "6455.72",
+              "value": "358679.80"
+            }
+          ],
+          "private_construction_value": "358679.80",
+          "common_construction_shares": [
+            "2771.39",
+            "3073.21"
+          ],
+          "common_construction_value": "5844.60",
+          "cadastral_value": "379762.96"
+        },
+        {
+          "unit_code": "DEPTO-105",
+          "part": "vertical",
+          "undivided_share_pct": "1.57194",
+          "private_land_m2": "0.00",
+          "common_land_m2": "35.94",
+          "private_land_value": "0.00",
+          "common_land_value": "15238.56",
+          "land_value": "15238.56",
+          "private_buildings": [
+            {
+              "typology": "HC2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "7851.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "55.56",
+              "factors": {
+                "age": "0.91000",
+                "conservation": "0.90000",
+                "levels": "1.00400",
+                "age_and_levels_cancelled": false,
+                "product": "0.82228",
+                "applicable": "0.82228",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "6455.72",
+              "value": "358679.80"
+            }
+          ],
+          "private_construction_value": "358679.80",
+          "common_construction_shares": [
+            "2771.39",
+            "3073.21"
+          ],
+          "common_construction_value": "5844.60",
+          "cadastral_value": "379762.96"
+        },
+        {
+          "unit_code": "DEPTO-106",
+          "part": "vertical",
+          "undivided_share_pct": "1.57194",
+          "private_land_m2": "0.00",
+          "common_land_m2": "35.94",
+          "private_land_value": "0.00",
+          "common_land_value": "15238.56",
+          "land_value": "15238.56",
+          "private_buildings": [
+            {
+              "typology": "HC2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "7851.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "55.56",
+              "factors": {
+                "age": "0.91000",
+                "conservation": "0.90000",
+                "levels": "1.00400",
+                "age_and_levels_cancelled": false,
+                "product": "0.82228",
+                "applicable": "0.82228",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "6455.72",
+              "value": "358679.80"
+            }
+          ],
+          "private_construction_value": "358679.80",
+          "common_construction_shares": [
+            "2771.39",
+            "3073.21"
+          ],
+          "common_construction_value": "5844.60",
+          "cadastral_value": "379762.96"
+        },
+        {
+          "unit_code": "DEPTO-107",
+          "part": "vertical",
+          "undivided_share_pct": "1.57194",
+          "private_land_m2": "0.00",
+          "common_land_m2": "35.94",
+          "private_land_value": "0.00",
+          "common_land_value": "15238.56",
+          "land_value": "15238.56",
+          "private_buildings": [
+            {
+              "typology": "HC2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "7851.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "55.56",
+              "factors": {
+                "age": "0.91000",
+                "conservation": "0.90000",
+                "levels": "1.00400",
+                "age_and_levels_cancelled": false,
+                "product": "0.82228",
+                "applicable": "0.82228",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "6455.72",
+              "value": "358679.80"
+            }
+          ],
+          "private_construction_value": "358679.80",
+          "common_construction_shares": [
+            "2771.39",
+            "3073.21"
+          ],
+          "common_construction_value": "5844.60",
+          "cadastral_value": "379762.96"
+        },
+        {
+          "unit_code": "DEPTO-108",
+          "part": "vertical",
+          "undivided_share_pct": "1.57194",
+          "private_land_m2": "0.00",
+          "common_land_m2": "35.94",
+          "private_land_value": "0.00",
+          "common_land_value": "15238.56",
+          "land_value": "15238.56",
+          "private_buildings": [
+            {
+              "typology": "HC2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "7851.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "55.56",
+              "factors": {
+                "age": "0.91000",
+                "conservation": "0.90000",
+                "levels": "1.00400",
+                "age_and_levels_cancelled": false,
+                "product": "0.82228",
+                "applicable": "0.82228",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "6455.72",
+              "value": "358679.80"
+            }
+          ],
+          "private_construction_value": "358679.80",
+          "common_construction_shares": [
+            "2771.39",
+            "3073.21"
+          ],
+          "common_construction_value": "5844.60",
+          "cadastral_value": "379762.96"
+        }
+      ],
+      "cadastral_value": "7096247.60",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-C007",
+      "recipe": "indivisos-no-cierran",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "2181.10",
+        "origin": "area",
+        "area_code": "022",
+        "zone": "50",
+        "band_codes": [],
+        "band_street": null,
+        "source": {
+          "page": 248,
+          "line": 25
+        }
+      },
+      "modality": "horizontal",
+      "undivided": {
+        "origin": "autoridad-catastral",
+        "sum_pct": "100.00000"
+      },
+      "land_area_m2": "1681.75",
+      "private_land_sum_m2": "1303.68",
+      "common_land_m2": "378.07",
+      "common_construction_m2": "0.00",
+      "common_buildings": [
+        {
+          "typology": "EC2",
+          "category": "MEDIA (Tabique o similar)",
+          "unit": "ML",
+          "unit_value": "2842.00",
+          "source_page": 724,
+          "useful_life_years": 20,
+          "useful_life_source": "reglamento-y-manual",
+          "quantity": "159.45",
+          "factors": {
+            "age": "0.90000",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.81000",
+            "applicable": "0.81000",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "2302.02",
+          "value": "367057.09"
+        }
+      ],
+      "units": [
+        {
+          "unit_code": "CASA-01",
+          "part": "horizontal",
+          "undivided_share_pct": "25.00000",
+          "private_land_m2": "325.92",
+          "common_land_m2": "94.52",
+          "private_land_value": "710864.11",
+          "common_land_value": "206157.57",
+          "land_value": "917021.68",
+          "private_buildings": [
+            {
+              "typology": "HC1",
+              "category": "BAJA",
+              "unit": "M2",
+              "unit_value": "6330.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "85.20",
+              "factors": {
+                "age": "0.82000",
+                "conservation": "0.90000",
+                "levels": "1.00000",
+                "age_and_levels_cancelled": false,
+                "product": "0.73800",
+                "applicable": "0.73800",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "4671.54",
+              "value": "398015.21"
+            }
+          ],
+          "private_construction_value": "398015.21",
+          "common_construction_shares": [
+            "91764.27"
+          ],
+          "common_construction_value": "91764.27",
+          "cadastral_value": "1406801.16"
+        },
+        {
+          "unit_code": "CASA-02",
+          "part": "horizontal",
+          "undivided_share_pct": "25.00000",
+          "private_land_m2": "325.92",
+          "common_land_m2": "94.52",
+          "private_land_value": "710864.11",
+          "common_land_value": "206157.57",
+          "land_value": "917021.68",
+          "private_buildings": [
+            {
+              "typology": "HC1",
+              "category": "BAJA",
+              "unit": "M2",
+              "unit_value": "6330.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "85.20",
+              "factors": {
+                "age": "0.82000",
+                "conservation": "0.90000",
+                "levels": "1.00000",
+                "age_and_levels_cancelled": false,
+                "product": "0.73800",
+                "applicable": "0.73800",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "4671.54",
+              "value": "398015.21"
+            }
+          ],
+          "private_construction_value": "398015.21",
+          "common_construction_shares": [
+            "91764.27"
+          ],
+          "common_construction_value": "91764.27",
+          "cadastral_value": "1406801.16"
+        },
+        {
+          "unit_code": "CASA-03",
+          "part": "horizontal",
+          "undivided_share_pct": "25.00000",
+          "private_land_m2": "325.92",
+          "common_land_m2": "94.52",
+          "private_land_value": "710864.11",
+          "common_land_value": "206157.57",
+          "land_value": "917021.68",
+          "private_buildings": [
+            {
+              "typology": "HC1",
+              "category": "BAJA",
+              "unit": "M2",
+              "unit_value": "6330.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "85.20",
+              "factors": {
+                "age": "0.82000",
+                "conservation": "0.90000",
+                "levels": "1.00000",
+                "age_and_levels_cancelled": false,
+                "product": "0.73800",
+                "applicable": "0.73800",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "4671.54",
+              "value": "398015.21"
+            }
+          ],
+          "private_construction_value": "398015.21",
+          "common_construction_shares": [
+            "91764.27"
+          ],
+          "common_construction_value": "91764.27",
+          "cadastral_value": "1406801.16"
+        },
+        {
+          "unit_code": "CASA-04",
+          "part": "horizontal",
+          "undivided_share_pct": "25.00000",
+          "private_land_m2": "325.92",
+          "common_land_m2": "94.52",
+          "private_land_value": "710864.11",
+          "common_land_value": "206157.57",
+          "land_value": "917021.68",
+          "private_buildings": [
+            {
+              "typology": "HC1",
+              "category": "BAJA",
+              "unit": "M2",
+              "unit_value": "6330.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "85.20",
+              "factors": {
+                "age": "0.82000",
+                "conservation": "0.90000",
+                "levels": "1.00000",
+                "age_and_levels_cancelled": false,
+                "product": "0.73800",
+                "applicable": "0.73800",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "4671.54",
+              "value": "398015.21"
+            }
+          ],
+          "private_construction_value": "398015.21",
+          "common_construction_shares": [
+            "91764.27"
+          ],
+          "common_construction_value": "91764.27",
+          "cadastral_value": "1406801.16"
+        }
+      ],
+      "cadastral_value": "5627204.64",
+      "warnings": [
+        {
+          "codigo": "indivisos-recalculados",
+          "mensaje": "the declared indivisos do not close at 100 %, so method c) of RCAT art. 63 fr. IV was applied in practice mode; outside practice this is an error"
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-C008",
+      "recipe": "indivisos-incompletos",
+      "outcome": "indivisos-incompletos",
+      "failed_step": "condominium",
+      "error": {
+        "codigo": "indivisos-incompletos",
+        "unidad": "CASA-04",
+        "mensaje": "unit CASA-04 declares no indiviso while others do; the indiviso of every unit comes from the same source (RCAT art. 63 fr. IV)"
+      },
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-C009",
+      "recipe": "terreno-comun-negativo",
+      "outcome": "area-comun-terreno-negativa",
+      "failed_step": "condominium",
+      "error": {
+        "codigo": "area-comun-terreno-negativa",
+        "superficieTerrenoM2": "2120.64",
+        "sumaAreasPrivativasM2": "2256.00",
+        "mensaje": "the private land areas add up to 2256.00 m2, more than the 2120.64 m2 of the condominium, so TC = TT - ΣTP would be negative (RCAT art. 63)"
+      },
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-C010",
+      "recipe": "construccion-comun-no-cuadra",
+      "outcome": "area-comun-construccion-no-cuadra",
+      "failed_step": "condominium",
+      "error": {
+        "codigo": "area-comun-construccion-no-cuadra",
+        "declarada": "12.04",
+        "esperada": "17.04",
+        "mensaje": "the common constructions add up to 12.04 m2 and CT - ΣCP gives 17.04 m2; the identity CC = CT - ΣCP of RCAT art. 63 does not hold"
+      },
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-C011",
+      "recipe": "integrador-condominio",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "3503.00",
+        "origin": "banda",
+        "area_code": "086",
+        "zone": "06",
+        "band_codes": [
+          "333"
+        ],
+        "band_street": "AVENIDA MANUEL J. CLOUTHIER",
+        "source": {
+          "page": 599,
+          "line": 67
+        }
+      },
+      "modality": "mixto",
+      "undivided": {
+        "origin": "autoridad-catastral",
+        "sum_pct": "99.99998"
+      },
+      "land_area_m2": "1190.16",
+      "private_land_sum_m2": "684.00",
+      "common_land_m2": "506.16",
+      "common_construction_m2": "16.43",
+      "common_buildings": [
+        {
+          "typology": "EC2",
+          "category": "MEDIA (Tabique o similar)",
+          "unit": "ML",
+          "unit_value": "2842.00",
+          "source_page": 724,
+          "useful_life_years": 20,
+          "useful_life_source": "reglamento-y-manual",
+          "quantity": "101.75",
+          "factors": {
+            "age": "0.72000",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.64800",
+            "applicable": "0.64800",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "1841.62",
+          "value": "187384.84"
+        },
+        {
+          "typology": "II1",
+          "category": "BAJA (Cisterna)",
+          "unit": "M3",
+          "unit_value": "8043.00",
+          "source_page": 723,
+          "useful_life_years": 40,
+          "useful_life_source": "reglamento-y-manual",
+          "quantity": "16.19",
+          "factors": {
+            "age": "0.92000",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.82800",
+            "applicable": "0.82800",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "6659.60",
+          "value": "107818.92"
+        },
+        {
+          "typology": "HB2",
+          "category": "MEDIA",
+          "unit": "M2",
+          "unit_value": "5491.00",
+          "source_page": 722,
+          "useful_life_years": 40,
+          "useful_life_source": "reglamento-y-manual",
+          "quantity": "16.43",
+          "factors": {
+            "age": "0.93000",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.83700",
+            "applicable": "0.83700",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "4595.97",
+          "value": "75511.79"
+        }
+      ],
+      "units": [
+        {
+          "unit_code": "CASA-01",
+          "part": "horizontal",
+          "undivided_share_pct": "12.38592",
+          "private_land_m2": "171.00",
+          "common_land_m2": "62.69",
+          "private_land_value": "599013.00",
+          "common_land_value": "219603.07",
+          "land_value": "818616.07",
+          "private_buildings": [
+            {
+              "typology": "HB2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "5491.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "102.20",
+              "factors": {
+                "age": "0.88000",
+                "conservation": "0.90000",
+                "levels": "1.00000",
+                "age_and_levels_cancelled": false,
+                "product": "0.79200",
+                "applicable": "0.79200",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "4348.87",
+              "value": "444454.51"
+            }
+          ],
+          "private_construction_value": "444454.51",
+          "common_construction_shares": [
+            "23209.34",
+            "13354.37",
+            "9352.83"
+          ],
+          "common_construction_value": "45916.54",
+          "cadastral_value": "1308987.12"
+        },
+        {
+          "unit_code": "CASA-02",
+          "part": "horizontal",
+          "undivided_share_pct": "12.38592",
+          "private_land_m2": "171.00",
+          "common_land_m2": "62.69",
+          "private_land_value": "599013.00",
+          "common_land_value": "219603.07",
+          "land_value": "818616.07",
+          "private_buildings": [
+            {
+              "typology": "HB2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "5491.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "102.20",
+              "factors": {
+                "age": "0.88000",
+                "conservation": "0.90000",
+                "levels": "1.00000",
+                "age_and_levels_cancelled": false,
+                "product": "0.79200",
+                "applicable": "0.79200",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "4348.87",
+              "value": "444454.51"
+            }
+          ],
+          "private_construction_value": "444454.51",
+          "common_construction_shares": [
+            "23209.34",
+            "13354.37",
+            "9352.83"
+          ],
+          "common_construction_value": "45916.54",
+          "cadastral_value": "1308987.12"
+        },
+        {
+          "unit_code": "CASA-03",
+          "part": "horizontal",
+          "undivided_share_pct": "12.38592",
+          "private_land_m2": "171.00",
+          "common_land_m2": "62.69",
+          "private_land_value": "599013.00",
+          "common_land_value": "219603.07",
+          "land_value": "818616.07",
+          "private_buildings": [
+            {
+              "typology": "HB2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "5491.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "102.20",
+              "factors": {
+                "age": "0.88000",
+                "conservation": "0.90000",
+                "levels": "1.00000",
+                "age_and_levels_cancelled": false,
+                "product": "0.79200",
+                "applicable": "0.79200",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "4348.87",
+              "value": "444454.51"
+            }
+          ],
+          "private_construction_value": "444454.51",
+          "common_construction_shares": [
+            "23209.34",
+            "13354.37",
+            "9352.83"
+          ],
+          "common_construction_value": "45916.54",
+          "cadastral_value": "1308987.12"
+        },
+        {
+          "unit_code": "CASA-04",
+          "part": "horizontal",
+          "undivided_share_pct": "12.38592",
+          "private_land_m2": "171.00",
+          "common_land_m2": "62.69",
+          "private_land_value": "599013.00",
+          "common_land_value": "219603.07",
+          "land_value": "818616.07",
+          "private_buildings": [
+            {
+              "typology": "HB2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "5491.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "102.20",
+              "factors": {
+                "age": "0.88000",
+                "conservation": "0.90000",
+                "levels": "1.00000",
+                "age_and_levels_cancelled": false,
+                "product": "0.79200",
+                "applicable": "0.79200",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "4348.87",
+              "value": "444454.51"
+            }
+          ],
+          "private_construction_value": "444454.51",
+          "common_construction_shares": [
+            "23209.34",
+            "13354.37",
+            "9352.83"
+          ],
+          "common_construction_value": "45916.54",
+          "cadastral_value": "1308987.12"
+        },
+        {
+          "unit_code": "DEPTO-101",
+          "part": "vertical",
+          "undivided_share_pct": "5.04563",
+          "private_land_m2": "0.00",
+          "common_land_m2": "25.54",
+          "private_land_value": "0.00",
+          "common_land_value": "89466.62",
+          "land_value": "89466.62",
+          "private_buildings": [
+            {
+              "typology": "HC2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "7851.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "69.66",
+              "factors": {
+                "age": "0.77000",
+                "conservation": "0.90000",
+                "levels": "1.00400",
+                "age_and_levels_cancelled": false,
+                "product": "0.69577",
+                "applicable": "0.69577",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "5462.49",
+              "value": "380517.05"
+            }
+          ],
+          "private_construction_value": "380517.05",
+          "common_construction_shares": [
+            "9454.75",
+            "5440.14",
+            "3810.05"
+          ],
+          "common_construction_value": "18704.94",
+          "cadastral_value": "488688.61"
+        },
+        {
+          "unit_code": "DEPTO-102",
+          "part": "vertical",
+          "undivided_share_pct": "5.04563",
+          "private_land_m2": "0.00",
+          "common_land_m2": "25.54",
+          "private_land_value": "0.00",
+          "common_land_value": "89466.62",
+          "land_value": "89466.62",
+          "private_buildings": [
+            {
+              "typology": "HC2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "7851.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "69.66",
+              "factors": {
+                "age": "0.77000",
+                "conservation": "0.90000",
+                "levels": "1.00400",
+                "age_and_levels_cancelled": false,
+                "product": "0.69577",
+                "applicable": "0.69577",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "5462.49",
+              "value": "380517.05"
+            }
+          ],
+          "private_construction_value": "380517.05",
+          "common_construction_shares": [
+            "9454.75",
+            "5440.14",
+            "3810.05"
+          ],
+          "common_construction_value": "18704.94",
+          "cadastral_value": "488688.61"
+        },
+        {
+          "unit_code": "DEPTO-103",
+          "part": "vertical",
+          "undivided_share_pct": "5.04563",
+          "private_land_m2": "0.00",
+          "common_land_m2": "25.54",
+          "private_land_value": "0.00",
+          "common_land_value": "89466.62",
+          "land_value": "89466.62",
+          "private_buildings": [
+            {
+              "typology": "HC2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "7851.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "69.66",
+              "factors": {
+                "age": "0.77000",
+                "conservation": "0.90000",
+                "levels": "1.00400",
+                "age_and_levels_cancelled": false,
+                "product": "0.69577",
+                "applicable": "0.69577",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "5462.49",
+              "value": "380517.05"
+            }
+          ],
+          "private_construction_value": "380517.05",
+          "common_construction_shares": [
+            "9454.75",
+            "5440.14",
+            "3810.05"
+          ],
+          "common_construction_value": "18704.94",
+          "cadastral_value": "488688.61"
+        },
+        {
+          "unit_code": "DEPTO-104",
+          "part": "vertical",
+          "undivided_share_pct": "5.04563",
+          "private_land_m2": "0.00",
+          "common_land_m2": "25.54",
+          "private_land_value": "0.00",
+          "common_land_value": "89466.62",
+          "land_value": "89466.62",
+          "private_buildings": [
+            {
+              "typology": "HC2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "7851.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "69.66",
+              "factors": {
+                "age": "0.77000",
+                "conservation": "0.90000",
+                "levels": "1.00400",
+                "age_and_levels_cancelled": false,
+                "product": "0.69577",
+                "applicable": "0.69577",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "5462.49",
+              "value": "380517.05"
+            }
+          ],
+          "private_construction_value": "380517.05",
+          "common_construction_shares": [
+            "9454.75",
+            "5440.14",
+            "3810.05"
+          ],
+          "common_construction_value": "18704.94",
+          "cadastral_value": "488688.61"
+        },
+        {
+          "unit_code": "DEPTO-105",
+          "part": "vertical",
+          "undivided_share_pct": "5.04563",
+          "private_land_m2": "0.00",
+          "common_land_m2": "25.54",
+          "private_land_value": "0.00",
+          "common_land_value": "89466.62",
+          "land_value": "89466.62",
+          "private_buildings": [
+            {
+              "typology": "HC2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "7851.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "69.66",
+              "factors": {
+                "age": "0.77000",
+                "conservation": "0.90000",
+                "levels": "1.00400",
+                "age_and_levels_cancelled": false,
+                "product": "0.69577",
+                "applicable": "0.69577",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "5462.49",
+              "value": "380517.05"
+            }
+          ],
+          "private_construction_value": "380517.05",
+          "common_construction_shares": [
+            "9454.75",
+            "5440.14",
+            "3810.05"
+          ],
+          "common_construction_value": "18704.94",
+          "cadastral_value": "488688.61"
+        },
+        {
+          "unit_code": "DEPTO-106",
+          "part": "vertical",
+          "undivided_share_pct": "5.04563",
+          "private_land_m2": "0.00",
+          "common_land_m2": "25.54",
+          "private_land_value": "0.00",
+          "common_land_value": "89466.62",
+          "land_value": "89466.62",
+          "private_buildings": [
+            {
+              "typology": "HC2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "7851.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "69.66",
+              "factors": {
+                "age": "0.77000",
+                "conservation": "0.90000",
+                "levels": "1.00400",
+                "age_and_levels_cancelled": false,
+                "product": "0.69577",
+                "applicable": "0.69577",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "5462.49",
+              "value": "380517.05"
+            }
+          ],
+          "private_construction_value": "380517.05",
+          "common_construction_shares": [
+            "9454.75",
+            "5440.14",
+            "3810.05"
+          ],
+          "common_construction_value": "18704.94",
+          "cadastral_value": "488688.61"
+        },
+        {
+          "unit_code": "DEPTO-107",
+          "part": "vertical",
+          "undivided_share_pct": "5.04563",
+          "private_land_m2": "0.00",
+          "common_land_m2": "25.54",
+          "private_land_value": "0.00",
+          "common_land_value": "89466.62",
+          "land_value": "89466.62",
+          "private_buildings": [
+            {
+              "typology": "HC2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "7851.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "69.66",
+              "factors": {
+                "age": "0.77000",
+                "conservation": "0.90000",
+                "levels": "1.00400",
+                "age_and_levels_cancelled": false,
+                "product": "0.69577",
+                "applicable": "0.69577",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "5462.49",
+              "value": "380517.05"
+            }
+          ],
+          "private_construction_value": "380517.05",
+          "common_construction_shares": [
+            "9454.75",
+            "5440.14",
+            "3810.05"
+          ],
+          "common_construction_value": "18704.94",
+          "cadastral_value": "488688.61"
+        },
+        {
+          "unit_code": "DEPTO-108",
+          "part": "vertical",
+          "undivided_share_pct": "5.04563",
+          "private_land_m2": "0.00",
+          "common_land_m2": "25.54",
+          "private_land_value": "0.00",
+          "common_land_value": "89466.62",
+          "land_value": "89466.62",
+          "private_buildings": [
+            {
+              "typology": "HC2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "7851.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "69.66",
+              "factors": {
+                "age": "0.77000",
+                "conservation": "0.90000",
+                "levels": "1.00400",
+                "age_and_levels_cancelled": false,
+                "product": "0.69577",
+                "applicable": "0.69577",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "5462.49",
+              "value": "380517.05"
+            }
+          ],
+          "private_construction_value": "380517.05",
+          "common_construction_shares": [
+            "9454.75",
+            "5440.14",
+            "3810.05"
+          ],
+          "common_construction_value": "18704.94",
+          "cadastral_value": "488688.61"
+        },
+        {
+          "unit_code": "DEPTO-109",
+          "part": "vertical",
+          "undivided_share_pct": "5.04563",
+          "private_land_m2": "0.00",
+          "common_land_m2": "25.54",
+          "private_land_value": "0.00",
+          "common_land_value": "89466.62",
+          "land_value": "89466.62",
+          "private_buildings": [
+            {
+              "typology": "HC2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "7851.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "69.66",
+              "factors": {
+                "age": "0.77000",
+                "conservation": "0.90000",
+                "levels": "1.00400",
+                "age_and_levels_cancelled": false,
+                "product": "0.69577",
+                "applicable": "0.69577",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "5462.49",
+              "value": "380517.05"
+            }
+          ],
+          "private_construction_value": "380517.05",
+          "common_construction_shares": [
+            "9454.75",
+            "5440.14",
+            "3810.05"
+          ],
+          "common_construction_value": "18704.94",
+          "cadastral_value": "488688.61"
+        },
+        {
+          "unit_code": "DEPTO-110",
+          "part": "vertical",
+          "undivided_share_pct": "5.04563",
+          "private_land_m2": "0.00",
+          "common_land_m2": "25.54",
+          "private_land_value": "0.00",
+          "common_land_value": "89466.62",
+          "land_value": "89466.62",
+          "private_buildings": [
+            {
+              "typology": "HC2",
+              "category": "MEDIA",
+              "unit": "M2",
+              "unit_value": "7851.00",
+              "source_page": 722,
+              "useful_life_years": 40,
+              "useful_life_source": "reglamento-y-manual",
+              "quantity": "69.66",
+              "factors": {
+                "age": "0.77000",
+                "conservation": "0.90000",
+                "levels": "1.00400",
+                "age_and_levels_cancelled": false,
+                "product": "0.69577",
+                "applicable": "0.69577",
+                "floor_applied": false
+              },
+              "applicable_unit_value": "5462.49",
+              "value": "380517.05"
+            }
+          ],
+          "private_construction_value": "380517.05",
+          "common_construction_shares": [
+            "9454.75",
+            "5440.14",
+            "3810.05"
+          ],
+          "common_construction_value": "18704.94",
+          "cadastral_value": "488688.61"
+        }
+      ],
+      "cadastral_value": "10122834.58",
+      "warnings": []
+    }
+  ]
+}

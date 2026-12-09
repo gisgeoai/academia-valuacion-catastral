@@ -222,7 +222,7 @@ npm run typecheck
 npm run test:mutation # Stryker; the gate is a mutation score of 80 %, about two minutes
 ```
 
-## Expected results of the synthetic parcels
+## Expected results of the synthetic parcels and condominiums
 
 `scripts/casos-sinteticos.ts` appraises every parcel of `data/synthetic/<year>/parcels.json` with
 the public surface of this package (locate the VUS, each VUC and its useful life, then
@@ -234,6 +234,14 @@ the public surface of this package (locate the VUS, each VUC and its useful life
 today, when a parcel does not end the way its recipe says, or when a result does not show what its
 recipe claims to teach. It reads `data/`, so, like `tablas-publicadas.test.ts`, it is left out of
 the mutation run.
+
+`scripts/casos-condominios.ts` does the same for `condominiums.json`: it locates the VUS of the
+matrix parcel and each VUC and useful life with the same helpers, calls `valorCondominio`, and
+writes `expected_condominium_results.json`. The same `npm run casos` writes both files, and
+`test/casos-condominios.test.ts` holds the same three promises for the condominiums. In practice
+mode — the 2027 edition is `validated` — the indivisos of a memoria that do not close are recomputed
+by method c) with a warning, as section 7.2 of the rules says; an incomplete declaration is still an
+error.
 
 ## The two gates
 
