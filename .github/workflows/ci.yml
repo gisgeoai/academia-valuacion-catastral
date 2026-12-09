@@ -137,6 +137,15 @@ jobs:
           state=$(PGDATABASE=academia psql -X -tA -c "SELECT status FROM catalog.value_table_edition WHERE jurisdiction = 'MX-MEX' AND year = 2027")
           test "$state" = draft
 
+      - name: Load synthetic parcels with their expected results
+        run: PGDATABASE=academia python3 data-pipeline/load_synthetic_parcels.py
+      - name: Load synthetic parcels again (idempotent)
+        run: |
+          PGDATABASE=academia python3 data-pipeline/load_synthetic_parcels.py
+          counts=$(PGDATABASE=academia psql -X -tA -F ' ' -c "SELECT (SELECT count(*) FROM synthetic.parcel), (SELECT count(*) FROM synthetic.building), (SELECT count(*) FROM synthetic.learning_case)")
+          expected=$(python3 -c "import json; p = json.load(open('data/synthetic/2027/parcels.json'))['parcels']; print(len(p), sum(len(x['buildings']) for x in p), len(p))")
+          test "$counts" = "$expected" || { echo "database holds $counts, files say $expected"; exit 1; }
+
       # Runs after the load on purpose: tests must pass on a database that holds real catalogs.
       - name: SQL tests
         run: PGDATABASE=academia bash db/tests/run.sh

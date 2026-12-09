@@ -58,6 +58,30 @@ resultado y la prueba del motor lo comprueba.
 - **Insumos de criterio declarados.** Posición, forma, área inscrita, altura, conservación, edad y
   tipología se declaran en el predio, porque el motor nunca los infiere
   (`docs/reglas-valuacion.md` §3.5).
-- **Fuera por ahora:** condominios (siguiente tanda), construcciones no manifestadas (pendiente núm.
-  16) y la carga a la base de datos, que necesita la migración 0011 para guardar manzana, posición,
-  forma y acceso principal.
+- **Fuera por ahora:** condominios (siguiente tanda) y construcciones no manifestadas (pendiente
+  núm. 16).
+
+## Carga a la base de datos
+
+La base es una copia desechable de estos archivos (ADR-09): se puede borrar y volver a cargar, y la
+fuente de verdad sigue siendo el JSON versionado.
+
+```bash
+python3 data-pipeline/load_synthetic_parcels.py --check-only   # valida los dos archivos, sin base
+python3 data-pipeline/load_synthetic_parcels.py                # valida y carga en una transacción
+```
+
+Antes de abrir una conexión comprueba que los dos archivos describan **los mismos predios en el
+mismo orden y con la misma receta**, y que cada insumo tenga la forma que acepta el esquema
+`synthetic` (migración `0011_synthetic_parcel_inputs`). Si un resultado esperado no corresponde a su
+predio, pide regenerarlo con `npm run casos`; nunca lo recalcula. Necesita cargados antes los
+catálogos y los valores de suelo de 2027, porque cada predio apunta a una zona publicada.
+
+| Archivo | Tabla |
+| --- | --- |
+| `parcels.json`, ubicación y terreno | `synthetic.parcel`: zona, manzana, acceso principal, código de banda, área de la manzana nueva, posición (`block_position`), forma, medidas |
+| `parcels.json`, construcciones | `synthetic.building`, en el orden del archivo (`ordinal`), con la cantidad en la unidad publicada de su tipología |
+| `expected_results.json` | `synthetic.learning_case.expected_result`, tal como lo escribió el motor, con su `engine_version` y su receta |
+
+Es idempotente: los predios y los casos se actualizan por su clave, y las construcciones de cada
+predio se reemplazan completas.
