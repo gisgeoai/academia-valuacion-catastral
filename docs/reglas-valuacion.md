@@ -86,12 +86,36 @@ sintético declare manzana nueva y su área contenedora. Implementado en `src/vu
 de 38 bytes y el tipo de vía en una de 7, así que el nombre llega abreviado y, cuando es largo,
 truncado: `CARRETE` por carretera, `BOULEVA` por boulevard, y 18 nombres de la edición 2027 cortados
 al límite (por ejemplo «CARRETE IXTLAHUACA-SAN BARTOLO OXTOTIT»). Además, en **8 renglones de banda**
-la capa de texto del PDF entrega una vocal acentuada mayúscula como una «Ã» suelta, es decir **pierde
-la letra**: «CALLE HERIBERTO ENRÃQUEZ» (Metepec, zona 04, COD 340, pág. 596), «CALLE NICOLÃS BRAVO
-NORTE», «CALLE MARÃA DEL REFUGIO ALEXANDER T» (4 renglones de Toluca), «PLAZA PLAZUELA FCA. MARÃA»
-(Otzolotepec) y «AVENIDA FERROCARRIL CANAL DE LA COMPAÃ» (Chimalhuacán, además truncada). No es un
-error del extractor: `pdftotext` devuelve esos mismos bytes, y la «Ñ» sí llega bien en 27 renglones.
-Queda como pendiente de cotejo (§10 núm. 19).
+una letra acentuada mayúscula aparece como una «Ã» suelta, es decir **se pierde la letra**:
+
+| Municipio | Zona | COD | Pág. | Nombre tal como se imprime |
+| --- | --- | --- | ---: | --- |
+| Otzolotepec | 02 | 317 | 200 | `PLAZA PLAZUELA FCA. MARÃA` |
+| Chimalhuacán | 05 | 361 | 390 | `AVENIDA FERROCARRIL CANAL DE LA COMPAÃ` |
+| Toluca | 04 | 692 | 539 | `CALLE NICOLÃS BRAVO NORTE` |
+| Toluca | 24 | 736 | 563 | `CALLE MARÃA DEL REFUGIO ALEXANDER T` |
+| Toluca | 25 | 733, 734 y 735 | 564 | `CALLE MARÃA DEL REFUGIO ALEXANDER T` (tres renglones) |
+| Metepec | 04 | 340 | 596 | `CALLE HERIBERTO ENRÃQUEZ` |
+
+**Así se publicó.** El 09-12-2026 se cotejaron los 8 renglones contra la **imagen** de cada página del
+PDF oficial (sha256 `98dffb15…9292`), con recortes a 200 y 600 ppp: la página **imprime** la «Ã», igual
+que la capa de texto. No es un error del extractor ni de la capa de texto. **Hipótesis no verificada**, consistente con lo impreso: el nombre ocupa los
+**30 bytes** que dejan los 38 de la vialidad después del tipo de vía y su espacio (el nombre truncado
+del ejemplo, «IXTLAHUACA-SAN BARTOLO OXTOTIT», mide justo 30), se escribe en UTF-8 y se imprime leído
+como Latin-1, donde «Í», «Á» y «Ñ» ocupan dos bytes
+(`C3 8D`, `C3 81`, `C3 91`); el primero se ve como «Ã» y el segundo es un carácter de control
+invisible. Lo apoyan dos detalles: la calle sin acento se imprime «MARIA DEL
+REFUGIO ALEXANDER TA» (30 bytes) y con acento termina en «T» (también 30 bytes), y «COMPAÃ» es justo el
+corte en 30 bytes que deja solo el primer byte de la «Ñ». Lo que la hipótesis **no** explica: en
+otros 27 renglones la capa de texto trae la «Ñ» completa (esos no se cotejaron contra la imagen); quizá
+se capturaron con otra codificación. Por eso queda como hipótesis y no como causa.
+
+**Tratamiento.** El dato extraído es idéntico al publicado, así que no se corrige ni va a cuarentena
+(V1 no lo marca como error y `source_exceptions.csv` es para valores que una regla rechaza). La prueba
+`data-pipeline/tests/test_printed_street_names.py` fija que son exactamente estos 8 renglones: si una
+extracción o una edición futura trae otra «Ã», falla y el renglón se coteja contra su imagen antes de
+aceptarlo. La interfaz los muestra tal cual, con un chip de nota (`DESIGN.md` §5). Pendiente núm. 19
+resuelto por cotejo documental (§10).
 
 Los datos publicados no se corrigen, así que el motor compara el nombre **tal como está impreso**, sin
 distinguir mayúsculas, acentos ni espacios repetidos, y **no expande abreviaturas**: expandirlas sería
@@ -469,7 +493,7 @@ sigue siendo **común** y entra por indiviso. Cada elemento del condominio sint�
 
 | Caso | Regla |
 | --- | --- |
-| **Predios rústicos** | Misma fórmula general. Los usos agrícola (A), agostadero (B), forestal (F) y eriazo (G) son tipos de área homogénea de la misma tabla, con su VUS en la unidad que esta fije y los mismos factores (CFEM arts. 192, 193 fr. I, 198 y 199; RCAT art. 47) |
+| **Predios rústicos** | Misma fórmula general. Los usos agrícola (A), agostadero (B), forestal (F) y eriazo (G) son tipos de área homogénea de la misma tabla, con su VUS en la unidad que esta fije y los mismos factores (CFEM arts. 192, 193 fr. I, 198 y 199; RCAT art. 47). El **Manual** tampoco trae una regla de valuación propia del predio rústico (§8.1) |
 | **Tipos especiales** | **L** (ruinas o sitios arqueológicos, cuerpos de agua, reservas y áreas naturales protegidas) con valor **simbólico** obligatorio y sin actualización (CFEM art. 195 fr. I). G, B y F no tienen regla especial de valor |
 | **Predio sin acceso a calle** | Posición **interior**, FP = 0.50, que anula los demás factores del terreno (Manual IV.4.1.1 núm. 6) |
 | **Predio con restricción total** | Sin área aprovechable, FR = 0.50, con dictamen oficial (Manual IV.4.1.1 núm. 7) |
@@ -477,6 +501,30 @@ sigue siendo **común** y entra por indiviso. Cada elemento del condominio sint�
 | **Predio con frente a más de una vialidad, sin banda** | Cambian la posición (esquinero 1.10, frentes no contiguos 1.10, cabecero 1.20, manzanero 1.30) y el fondo (50 % en manzanero, cabecero y frentes no contiguos). El VUS no cambia. Con dos o más frentes, el área inscrita es un solo rectángulo (Manual IV.4.1.1 núm. 2 y 6; IV.4.1.2) |
 | **Predios en litigio** | Sin tratamiento en las normas consultadas (§10) |
 | **Construcciones no manifestadas** | Los capítulos de manifestación catastral y actualización del padrón no se han cotejado; el motor valúa lo que el predio sintético declara (§10) |
+
+### 8.1 El medio rural en el Manual (pendiente núm. 17)
+
+Se cotejó el Manual completo el **09-12-2026**: la capa de texto de sus 174 páginas con los términos
+rústico, rural, agrícola, agostadero, forestal, eriazo, ejidal y hectárea, y **como imagen** las 23
+páginas que el texto no cubre (folios 56 y 59, los gráficos de terrenos, y folios 112 a 176, los
+formatos), siguiendo la lección del pendiente núm. 20. Resultado: **el apartado IV.4, que es el de la
+valuación (folios 44 a 76), no tiene ninguna regla para el predio rústico**. Sus factores, ejemplos y
+gráficos son los de §3.4, y la hoja de valuación catastral de los formatos (folio 170) solo trae esos
+mismos factores. Lo rural del Manual está en otros procedimientos:
+
+| Dónde | Qué dice | Para la Academia |
+| --- | --- | --- |
+| III.1.4.2 fr. VII inciso a) (folio 31) | Cómo se levantan las manzanas de poblaciones con áreas homogéneas rústicas, y las zonas de transición | Módulo 3 (levantamiento); no cambia ninguna cifra |
+| IV.4.3.3 (folios 66 y 67) | El croquis de localización de un predio rústico indica las poblaciones cercanas y las distancias a ellas y a los cruces de caminos | Módulo 7 (documentación del condominio) |
+| V.3, regla VUSYC017 (folios 79 y 80) | Cómo se describe un área homogénea rústica en su manifestación: servicios, accesos, distancia a poblados, uso, régimen y suelo (textura, capa superior, topografía) | Módulo 4: de dónde sale el VUS de un área rústica |
+| V.4 núm. 5 (folio 82) | El VUS propuesto de un área rústica puede sustentarse en **estudios de valuación por productividad del suelo**, con al menos cinco soportes por área | Módulo 4; el motor no lo usa: recibe el VUS ya publicado |
+| V.4 núm. 8 inciso d) (folios 83 y 84) | Un área rústica sin operaciones comerciales puede actualizarse con un factor de incremento **menor** al promedio, con una reducción del 20 % al 50 % que fija la autoridad municipal | Módulo 4; ídem |
+
+**Consecuencia para el motor: ninguna.** El predio rústico se valúa con la fórmula general, el VUS del
+área de su manzana y los mismos factores; lo que distingue al medio rural ya viene incorporado en el
+VUS publicado del área A, B, F o G (CFEM art. 187; RCAT art. 47). Si una lección necesita más, por
+ejemplo la valuación por productividad, se cita el apartado V como **procedimiento de la autoridad
+para proponer valores**, nunca como paso del cálculo del valor catastral.
 
 ## 9. Resumen para el motor
 
@@ -567,9 +615,9 @@ oficial se consulta además ante el IGECEM.
 | 14 | Criterio para predios que rebasan su manzana, fusionados o mal delimitados (§8) | Valuador certificado |
 | 15 | Tratamiento de predios en litigio (§8) | Área jurídica · IGECEM |
 | 16 | Manifestación catastral y efectos de la actualización de oficio de construcciones no manifestadas (§8) | Consultar CFEM y RCAT; IGECEM |
-| 17 | Reglas específicas del medio rural en apartados del Manual aún no cotejados (§8) | Manual Catastral; IGECEM |
+| 17 | ~~Reglas específicas del medio rural en apartados del Manual aún no cotejados (§8)~~ · **Resuelto el 09-12-2026 por cotejo documental**: el Manual completo, en texto y como imagen, no trae ninguna regla de valuación propia del predio rústico; lo rural está en el levantamiento, el croquis y el estudio de valores unitarios del apartado V (§8.1). El motor no cambia | Cotejo documental |
 | 18 | ~~Cuadro de vida útil y CDA: cotejar el listado de tipologías contra la Gaceta antes de cargarlo como catálogo (§4.2)~~ · **Resuelto el 08-12-2026**: las 110 tipologías coinciden con el texto del Reglamento y con los ejemplos del Manual; cargado en `src/vida-util.ts`. Lo que destapó está en el núm. 20 | Cotejo documental |
-| 19 | Los 8 renglones de banda cuyo nombre de calle pierde una vocal acentuada en la capa de texto del PDF: cotejar contra la imagen de la página y registrarlos como excepción documentada de la fuente, sin corregir el dato extraído (§3.2) | Cotejo documental (V5) |
+| 19 | ~~Los 8 renglones de banda cuyo nombre de calle pierde una vocal acentuada en la capa de texto del PDF: cotejar contra la imagen de la página y registrarlos como excepción documentada de la fuente, sin corregir el dato extraído (§3.2)~~ · **Resuelto el 09-12-2026 por cotejo documental**: la imagen de las págs. 200, 390, 539, 563, 564 y 596 **imprime** la «Ã»; el dato extraído es el publicado, no se corrige ni se pone en cuarentena, y una prueba fija los 8 renglones (§3.2) | Cotejo documental (V5) |
 | 20 | ~~Qué vida útil opera para las **9 tipologías con valor publicado 2027 y sin vida útil en el RCAT art. 48 fr. I** (EQ1, EQ2, ER1, ER2, ES1, ES2, IK4, IQ2, QE3)~~ · **Resuelto el 09-12-2026 por cotejo documental**: el cuadro del Manual IV.4.2.1 núm. 1 (folio 61, Gaceta 29-may-2024), impreso como imagen, las incluye con vidas de 15, 20, 40 y 60 años, y coincide con el Reglamento en las otras 110; cargado en `src/vida-util.ts` (§4.2) | Cotejo documental |
 | 21 | Qué fórmula opera para el indiviso de un condominio **mixto cuyas unidades todas tienen construcción**: la del Reglamento, `(TP o CP) / (ΣTP + ΣCP)`, que es la que aplica el ejemplo resuelto del Manual, o la fr. III del Manual, `CP / ΣCP`, que daría otro indiviso para las mismas superficies (§7.2) | **IGECEM** · valuador certificado |
 | 22 | Quién absorbe el **residuo del redondeo** de las áreas comunes repartidas por indiviso: las superficies por unidad, redondeadas a 2 decimales, no suman TC (en el ejemplo del Manual faltan 0.05 m², es decir **500 cm²**, que el cuadro impreso carga a las casas: 5 casas × 0.01 m²). Lo mismo aplica a los valores (§5.1) | Valuador certificado · IGECEM |
