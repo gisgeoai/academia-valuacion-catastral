@@ -1,0 +1,10 @@
+{
+  "name": "@academia/ui",
+  "version": "0.1.0",
+  "description": "Design tokens of the academy, generated from DESIGN.md.",
+  "private": true,
+  "license": "MIT",
+  "exports": {
+    "./tokens.css": "./src/tokens.css"
+  }
+}

@@ -70,6 +70,9 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: apps/web/package-lock.json
+      - name: Design tokens match DESIGN.md
+        run: python3 scripts/build_tokens.py --check
+        working-directory: .
       - run: npm ci
       - run: npm run build
       - name: Security files are published

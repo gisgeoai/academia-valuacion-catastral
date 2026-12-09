@@ -1,23 +1,8 @@
-:root {
-  --fondo: #f8f7f4;
-  --texto: #1f2328;
-  --texto-suave: #4a5058;
-  --acento: #0b5d7a;
-  --borde: #d6d3cc;
-  --aviso-fondo: #ffffff;
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fondo: #14171a;
-    --texto: #e8e6e1;
-    --texto-suave: #b4b8bd;
-    --acento: #7cc4dd;
-    --borde: #3a3f45;
-    --aviso-fondo: #1c2024;
-  }
-}
+/*
+ * Base styles of the site. Every color, size, radius and space comes from the tokens generated from
+ * DESIGN.md (packages/ui/src/tokens.css): no hex and no font size is written here.
+ */
+@import '../../../../packages/ui/src/tokens.css';
 
 *,
 *::before,
@@ -27,62 +12,93 @@
 
 body {
   margin: 0;
-  background: var(--fondo);
-  color: var(--texto);
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--tipo-cuerpo-familia);
+  font-size: var(--tipo-cuerpo-tamano);
+  font-weight: var(--tipo-cuerpo-peso);
+  line-height: var(--tipo-cuerpo-interlinea);
 }
 
+/* Reading column (DESIGN.md section 6): about 68 characters, not centered text. */
 main {
-  max-width: 42rem;
+  max-width: calc(640px + 2 * var(--espacio-lg));
   margin: 0 auto;
-  padding: 4rem 1rem;
+  padding: var(--espacio-seccion) var(--espacio-lg);
 }
 
+@media (max-width: 767px) {
+  main {
+    padding-inline: var(--espacio-md);
+  }
+}
+
+/* Epigraph: taxonomy in mono upper case (DESIGN.md section 4). */
 .etiqueta {
   margin: 0;
-  color: var(--acento);
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  color: var(--color-acento);
+  font-family: var(--tipo-epigrafe-familia);
+  font-size: var(--tipo-epigrafe-tamano);
+  font-weight: var(--tipo-epigrafe-peso);
+  line-height: var(--tipo-epigrafe-interlinea);
+  letter-spacing: var(--tipo-epigrafe-tracking);
   text-transform: uppercase;
-  font-size: 0.875rem;
 }
 
 h1 {
-  margin: 0.25rem 0 1rem;
-  font-size: clamp(1.75rem, 5vw, 2.5rem);
-  line-height: 1.2;
+  margin: var(--espacio-xxs) 0 var(--espacio-md);
+  font-family: var(--tipo-display-familia);
+  font-size: var(--tipo-titulo-1-tamano);
+  font-weight: var(--tipo-display-peso);
+  line-height: var(--tipo-display-interlinea);
+  letter-spacing: var(--tipo-display-tracking);
+}
+
+@media (min-width: 768px) {
+  h1 {
+    font-size: var(--tipo-display-tamano);
+  }
 }
 
 .resumen {
-  color: var(--texto-suave);
+  color: var(--color-texto-suave);
 }
 
+/* aviso-uso-educativo (DESIGN.md section 8). */
 .aviso {
-  margin: 2rem 0;
-  padding: 1.25rem 1.5rem;
-  background: var(--aviso-fondo);
-  border: 1px solid var(--borde);
-  border-radius: 0.5rem;
+  margin: var(--espacio-xl) 0;
+  padding: var(--espacio-sm) var(--espacio-md);
+  background: var(--color-superficie-hundida);
+  color: var(--color-texto-suave);
+  border-radius: var(--radio-none);
+  font-size: var(--tipo-cuerpo-chico-tamano);
+  line-height: var(--tipo-cuerpo-chico-interlinea);
 }
 
 .aviso h2 {
-  margin: 0 0 0.5rem;
-  font-size: 1.125rem;
+  margin: 0 0 var(--espacio-xs);
+  color: var(--color-texto);
+  font-size: var(--tipo-titulo-3-tamano);
+  font-weight: var(--tipo-titulo-3-peso);
+  line-height: var(--tipo-titulo-3-interlinea);
 }
 
 .aviso ul {
   margin: 0;
-  padding-left: 1.25rem;
+  padding-left: var(--espacio-lg);
 }
 
 a {
-  color: var(--acento);
+  color: var(--color-acento);
   text-underline-offset: 0.15em;
 }
 
-a:focus-visible {
-  outline: 3px solid var(--acento);
+a:active {
+  color: var(--color-acento-activo);
+}
+
+/* Focus ring, level 4 of DESIGN.md section 7: 2 px of accent with 2 px of separation. */
+:focus-visible {
+  outline: 2px solid var(--color-acento);
   outline-offset: 2px;
 }
