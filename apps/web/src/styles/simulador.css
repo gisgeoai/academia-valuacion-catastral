@@ -1,0 +1,292 @@
+/*
+ * Parcel simulator (screen 3 of PLAN §5). Every value comes from the tokens of DESIGN.md
+ * (packages/ui/src/tokens.css): no hex, no font size written here.
+ */
+
+/* Work layout (DESIGN.md section 6): 1,200 px column, two panels, the steps on the right. */
+main.trabajo {
+  max-width: calc(1200px + 2 * var(--espacio-lg));
+}
+
+.paneles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-xl);
+  margin-top: var(--espacio-xl);
+}
+
+@media (min-width: 1024px) {
+  .paneles {
+    grid-template-columns: minmax(480px, 1fr) minmax(420px, 480px);
+  }
+}
+
+h2 {
+  margin: var(--espacio-xxs) 0 var(--espacio-sm);
+  font-family: var(--tipo-titulo-2-familia);
+  font-size: var(--tipo-titulo-2-tamano);
+  font-weight: var(--tipo-titulo-2-peso);
+  line-height: var(--tipo-titulo-2-interlinea);
+}
+
+/* Data looks like data (DESIGN.md section 4): codes and keys in mono, figures tabular. */
+.clave {
+  font-family: var(--tipo-clave-familia);
+  font-size: var(--tipo-clave-tamano);
+  font-weight: var(--tipo-clave-peso);
+}
+
+.cifra {
+  font-family: var(--tipo-cifra-familia);
+  font-size: var(--tipo-cifra-tamano);
+  font-weight: var(--tipo-cifra-peso);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-texto);
+}
+
+.pie,
+.nota,
+.migas,
+.avance {
+  color: var(--color-texto-tenue);
+  font-size: var(--tipo-pie-tamano);
+  line-height: var(--tipo-pie-interlinea);
+}
+
+/* aviso-modo-practica: only while the edition is validated and not in force. */
+.aviso-modo-practica {
+  margin: var(--espacio-md) 0;
+  padding: var(--espacio-sm) var(--espacio-md);
+  border: 1px solid var(--color-criterio);
+  border-radius: var(--radio-sm);
+  color: var(--color-texto-suave);
+  font-size: var(--tipo-cuerpo-chico-tamano);
+  line-height: var(--tipo-cuerpo-chico-interlinea);
+}
+
+.aviso-modo-practica strong {
+  color: var(--color-criterio);
+}
+
+/* Fact sheet of the parcel: stands where the map will go (modules 2 and 3). */
+.ficha {
+  padding: var(--espacio-lg);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-none);
+}
+
+.ficha dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--espacio-xs) var(--espacio-md);
+  margin: var(--espacio-md) 0;
+}
+
+.ficha dt {
+  color: var(--color-texto-suave);
+  font-size: var(--tipo-cuerpo-chico-tamano);
+}
+
+.ficha dd {
+  margin: 0;
+}
+
+/* Rail of steps, with the progress in words (DESIGN.md section 8, Flujo). */
+.rail-pasos {
+  display: grid;
+  gap: var(--espacio-xs);
+  margin: 0 0 var(--espacio-lg);
+  padding: 0;
+  list-style: none;
+}
+
+.rail-paso {
+  display: grid;
+  gap: var(--espacio-xxs);
+  padding: var(--espacio-xs) var(--espacio-sm);
+  border-left: 3px solid var(--color-borde);
+}
+
+.rail-titulo {
+  color: var(--color-texto);
+}
+
+.rail-nota {
+  color: var(--color-texto-tenue);
+  font-size: var(--tipo-pie-tamano);
+}
+
+.rail-paso.estado-en-curso { border-left-color: var(--color-acento); }
+.rail-paso.estado-valido { border-left-color: var(--color-exito); }
+.rail-paso.estado-error { border-left-color: var(--color-error); }
+.rail-paso.estado-bloqueado .rail-titulo { color: var(--color-texto-tenue); }
+
+/* A step and its states (DESIGN.md section 9): never by color alone, the epigraph says it too. */
+.paso {
+  padding: var(--espacio-md);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-left-width: 3px;
+  border-radius: var(--radio-md);
+}
+
+.paso.estado-en-curso { border-left-color: var(--color-acento); }
+.paso.estado-valido { border-left-color: var(--color-exito); }
+.paso.estado-error { border-left-color: var(--color-error); }
+
+.paso.estado-valido > .etiqueta { color: var(--color-exito); }
+.paso.estado-error > .etiqueta { color: var(--color-error); }
+
+.instruccion {
+  color: var(--color-texto-suave);
+}
+
+fieldset {
+  margin: 0 0 var(--espacio-md);
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: var(--espacio-sm);
+  font-family: var(--tipo-etiqueta-campo-familia);
+  font-size: var(--tipo-etiqueta-campo-tamano);
+  font-weight: var(--tipo-etiqueta-campo-peso);
+}
+
+/* Each option is a 44 px target (DESIGN.md section 10, 2.5.8). */
+.opcion {
+  display: flex;
+  gap: var(--espacio-sm);
+  align-items: flex-start;
+  min-height: 44px;
+  padding: var(--espacio-sm);
+  border: 1px solid var(--color-borde-control);
+  border-radius: var(--radio-md);
+  cursor: pointer;
+}
+
+.opcion + .opcion {
+  margin-top: var(--espacio-xs);
+}
+
+.opcion input {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--color-acento);
+}
+
+.opcion:has(input:checked) {
+  background: var(--color-acento-lavado);
+}
+
+.opcion-texto {
+  display: grid;
+  gap: var(--espacio-xxs);
+}
+
+.opcion-dato {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-xs);
+  align-items: baseline;
+}
+
+/* chip-fuente: edition, page and line of the published datum. */
+.chip-fuente {
+  display: inline-block;
+  padding: 0 var(--espacio-xs);
+  background: var(--color-acento-lavado);
+  color: var(--color-texto);
+  border-radius: var(--radio-xs);
+  font-family: var(--tipo-pie-familia);
+  font-size: var(--tipo-pie-tamano);
+  line-height: var(--tipo-pie-interlinea);
+}
+
+.cita-normativa,
+.etiqueta-criterio {
+  font-family: var(--tipo-clave-familia);
+  font-size: var(--tipo-cuerpo-chico-tamano);
+}
+
+.etiqueta-criterio {
+  color: var(--color-criterio);
+}
+
+/* error-explicado: what happened, the rule, what to do, the candidates. */
+.error-explicado {
+  margin: 0 0 var(--espacio-md);
+  padding: var(--espacio-sm) var(--espacio-md);
+  border-left: 3px solid var(--color-error);
+  background: var(--color-superficie-hundida);
+}
+
+.error-explicado > .etiqueta {
+  color: var(--color-error);
+}
+
+.error-explicado p {
+  margin: var(--espacio-xs) 0;
+}
+
+.aviso-campo {
+  color: var(--color-error);
+}
+
+.resultado:focus-visible {
+  outline-offset: 4px;
+}
+
+/* boton-primario: one per view, the next step. */
+.boton-primario {
+  min-height: 44px;
+  padding: var(--espacio-sm) var(--espacio-lg);
+  background: var(--color-acento);
+  color: var(--color-sobre-acento);
+  border: 0;
+  border-radius: var(--radio-md);
+  font-family: var(--tipo-boton-familia);
+  font-size: var(--tipo-boton-tamano);
+  font-weight: var(--tipo-boton-peso);
+  cursor: pointer;
+}
+
+.boton-primario:active {
+  background: var(--color-acento-activo);
+}
+
+.boton-primario:focus-visible {
+  outline-color: var(--color-acento);
+}
+
+/* Case list. */
+.lista-casos {
+  display: grid;
+  gap: var(--espacio-sm);
+  padding: 0;
+  list-style: none;
+}
+
+.lista-casos li {
+  display: grid;
+  gap: var(--espacio-xxs);
+  padding: var(--espacio-sm) 0;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.dificultad {
+  color: var(--color-texto-tenue);
+  font-size: var(--tipo-pie-tamano);
+}
+
+.aviso-uso-educativo {
+  max-width: calc(1200px + 2 * var(--espacio-lg));
+  margin: 0 auto;
+  padding: var(--espacio-lg);
+  color: var(--color-texto-tenue);
+  font-size: var(--tipo-pie-tamano);
+  border-top: 1px solid var(--color-borde);
+}

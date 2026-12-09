@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/simulador.css';
+import { SIMULADOR } from '../../lib/casos.ts';
+---
+
+<Base titulo="Simulador de predio" descripcion="Casos ficticios para practicar la valuación catastral de un predio, paso a paso.">
+  <main class="lectura">
+    <p class="etiqueta">Simulador de predio</p>
+    <h1>Elige un caso</h1>
+    <p class="resumen">
+      Cada caso es un predio ficticio ubicado en una manzana publicada en las Tablas de valores
+      {SIMULADOR.fiscal_year}. Por ahora el simulador tiene el paso 1: ubicar el valor unitario de suelo.
+    </p>
+    {SIMULADOR.practice_mode ? (
+      <p class="aviso-modo-practica">
+        <strong>Modo de práctica.</strong> La edición {SIMULADOR.fiscal_year} de las tablas está validada y
+        entra en vigor el 1 de enero de {SIMULADOR.fiscal_year}: los resultados son práctica, no valuación vigente.
+      </p>
+    ) : null}
+    <ol class="lista-casos">
+      {SIMULADOR.cases.map((caso) => (
+        <li>
+          <a href={`/simulador/${caso.synthetic_key}/`} class="clave">{caso.synthetic_key}</a>
+          <span class="dificultad">Dificultad {caso.difficulty} de 5</span>
+          <span class="nota">{caso.educational_note}</span>
+        </li>
+      ))}
+    </ol>
+  </main>
+</Base>

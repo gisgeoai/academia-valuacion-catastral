@@ -1,0 +1,31 @@
+---
+import '../styles/global.css';
+import PrecargaFuentes from '../components/PrecargaFuentes.astro';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+}
+const { titulo, descripcion } = Astro.props;
+---
+
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={descripcion} />
+    <PrecargaFuentes />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{titulo} · Academia de Valuación Catastral</title>
+  </head>
+  <body>
+    <slot />
+    <footer class="aviso-uso-educativo">
+      <p>
+        Uso educativo. Los predios son ficticios y los valores no son avalúos ni valores catastrales
+        oficiales. Las tablas citadas son públicas (Decreto 386, Gaceta del Gobierno, 2-dic-2026).
+      </p>
+    </footer>
+  </body>
+</html>
