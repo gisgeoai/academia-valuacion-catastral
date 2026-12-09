@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { POSICIONES_CON_CASOS, SIMULADOR, vecinosConFiltro, vecinosDelCaso } from './casos.ts';
+import { CONTEO_POR_POSICION, POSICIONES_CON_CASOS, SIMULADOR, vecinosConFiltro, vecinosDelCaso } from './casos.ts';
 
 const claves = SIMULADOR.cases.map((c) => c.synthetic_key);
 
@@ -64,4 +64,16 @@ test('walking next from the first case visits every case once, position by posit
   }
   assert.equal(visto.length, SIMULADOR.cases.length);
   assert.deepEqual(visto.slice(25, 30), ['SYN-2027-P032', 'SYN-2027-P006', 'SYN-2027-P030', 'SYN-2027-P033', 'SYN-2027-P007']);
+});
+
+test('each position of the filter carries how many cases it has, and they add up to the list', () => {
+  assert.deepEqual(CONTEO_POR_POSICION.map((x) => [x.posicion, x.casos]), [
+    ['intermedio', 26],
+    ['esquinero', 3],
+    ['cabecero', 1],
+    ['manzanero', 1],
+    ['frentes-no-contiguos', 1],
+    ['interior', 1],
+  ]);
+  assert.equal(CONTEO_POR_POSICION.reduce((n, x) => n + x.casos, 0), SIMULADOR.cases.length);
 });

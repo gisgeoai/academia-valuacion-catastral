@@ -86,6 +86,11 @@ export const POSICIONES_CON_CASOS: readonly PosicionEnManzana[] = ORDEN_POSICION
   SIMULADOR.cases.some((c) => c.sketch.position === p),
 );
 
+/** How many cases each position of the filter has, for the filter and the case menu. */
+export const CONTEO_POR_POSICION: readonly { readonly posicion: PosicionEnManzana; readonly casos: number }[] = POSICIONES_CON_CASOS.map(
+  (posicion) => ({ posicion, casos: SIMULADOR.cases.filter((c) => c.sketch.position === posicion).length }),
+);
+
 export interface CasoVecino {
   readonly clave: string;
   readonly posicion: PosicionEnManzana;
