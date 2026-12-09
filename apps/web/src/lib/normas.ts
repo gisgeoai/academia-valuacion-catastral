@@ -11,7 +11,6 @@
 import type { Cita } from '../../../../packages/motor-valuacion/src/ejercicio-ubicar.ts';
 
 const LEGISLACION = 'https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf';
-const REPOSITORIO = 'https://github.com/gisgeoai/academia-valuacion-catastral/blob/main';
 
 export type ClaveNorma = 'CFEM' | 'RCAT' | 'Manual' | 'Decreto386';
 
@@ -55,9 +54,9 @@ export const NORMAS: Readonly<Record<ClaveNorma, Norma>> = {
   },
 };
 
-/** The official link of a citation of the engine; a "criterio" goes to the open question it belongs to. */
-export function enlaceDeCita(c: Cita): string {
-  if (c.fuente === 'criterio') return `${REPOSITORIO}/docs/reglas-valuacion.md#10-pendientes-de-confirmación`;
+/** The official link of a citation of the engine; a "criterio" has none: the page says who confirms it. */
+export function enlaceDeCita(c: Cita): string | null {
+  if (c.fuente === 'criterio') return null;
   return NORMAS[c.fuente].url;
 }
 
