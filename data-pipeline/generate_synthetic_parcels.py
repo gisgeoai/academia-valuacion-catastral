@@ -417,10 +417,13 @@ def cents(value: Decimal) -> Decimal:
 
 
 def between(rng: random.Random, low: str | Decimal, high: str | Decimal) -> Decimal:
-    """A measurement with two decimals, drawn uniformly in whole cents."""
+    """A measurement with two decimals, drawn uniformly in whole cents.
+
+    scaleb keeps the exponent at -2, so 101.60 stays 101.60; dividing by 100 would give 101.6.
+    """
     lo = int(Decimal(low) * 100)
     hi = int(Decimal(high) * 100)
-    return Decimal(rng.randint(lo, hi)) / 100
+    return Decimal(rng.randint(lo, hi)).scaleb(-2)
 
 
 def scaled(rng: random.Random, base: Decimal, low: str, high: str) -> Decimal:
