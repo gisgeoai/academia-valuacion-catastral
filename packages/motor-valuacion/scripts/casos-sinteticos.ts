@@ -230,7 +230,12 @@ export function leerCasos(ejercicio: number, raiz: string = RAIZ_DATOS): Archivo
 
 export const dinero = (valor: Decimal): string => toFixed(valor, 2);
 export const factor = (valor: Decimal): string => toFixed(valor, 5);
-const medida = (valor: Numeric): string => (typeof valor === 'string' ? valor : String(valor));
+/**
+ * A measurement of the published lot base, to two decimals. The tables print it in whole metres, so
+ * this pads (26 -> 26.00) and never rounds a published figure. `String()` of a Decimal would write
+ * «[object Object]».
+ */
+const medida = (valor: Decimal): string => toFixed(valor, 2);
 
 /** The practice-mode notice repeats on every lookup; the file states the mode once instead. */
 export function sinAvisoDeEdicion(avisos: readonly { readonly codigo: string }[]): Aviso[] {
