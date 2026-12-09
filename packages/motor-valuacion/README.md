@@ -18,7 +18,7 @@ nothing else: it never infers a judgment input and never invents a factor.
 | `src/vus.ts` | Locating the VUS: the homogeneous area of a block, the band of the main access, the lot base and the state of the edition |
 | `src/construccion.ts` | The three construction factors, the applicable factor with its floor, the value of each constructive unit and the VCC |
 | `src/vuc.ts` | Locating the VUC: the published value of a typology and the unit its quantity is measured in |
-| `src/vida-util.ts` | The cuadro of RCAT art. 48 fr. I: the useful life of each typology, and a refusal for the nine it leaves out |
+| `src/vida-util.ts` | The cuadro of RCAT art. 48 fr. I and the nine typologies the Manual's cuadro adds: the useful life of each of the 119 priced typologies, with its source |
 | `src/catastral.ts` | The total cadastral value: `VCT + VCC`, in pesos with cents and with no minimum |
 | `src/condominio.ts` | Condominiums: the indiviso of each unit by the order of precedence, and VCUH or VCUV with the common areas shared out |
 | `src/edicion.ts` | One rule for the whole engine: which state of an edition may appraise |
@@ -146,12 +146,13 @@ Three things the norm says that are worth knowing:
 - **That 0.40000 floor never binds with the published tables.** Age floors at 0.60000, the lowest
   grade outside the two excluded ones is 0.75000 and levels are never below 1.00000, so the lowest
   reachable product is 0.45000. It is implemented because the norm states it.
-- **The useful life comes from the typology**, through `vidaUtilDeTipologia`. The cuadro is in the
-  Reglamento (RCAT art. 48 fr. I), not in the Manual, which only says to look the CDA up «en el
-  cuadro de tipologías de construcción». It covers **110** typologies and the 2027 tables price
-  **119**: for the nine it leaves out — EQ1, EQ2, ER1, ER2, ES1, ES2, IK4, IQ2, QE3 — the factor of
-  age has no basis in the norm, so the lookup answers with an error rather than a number (pending
-  num. 20, for the IGECEM). The age of the construction is still a judgment input of the parcel.
+- **The useful life comes from the typology**, through `vidaUtilDeTipologia`. The cuadro of the
+  Reglamento (RCAT art. 48 fr. I) covers **110** typologies; the cuadro of the Manual (IV.4.2.1
+  num. 1, folio 61, printed as an image) has the same 110 with the same lives plus nine more — EQ1,
+  EQ2, ER1, ER2, ES1, ES2, IK4, IQ2, QE3 — which makes exactly the **119** the 2027 tables price.
+  The result says which source gave the life (`fuente: 'reglamento-y-manual' | 'solo-manual'`), and
+  a code that is in neither still gets an error, not a number. The age of the construction is still
+  a judgment input of the parcel.
 
 ## Condominiums
 
@@ -256,5 +257,3 @@ Two kinds of survivor are left, and they mean different things:
 
 ## Not here yet
 
-- The typology → useful life catalogue for the nine typologies RCAT art. 48 fr. I leaves out, which
-  waits on pending num. 20.

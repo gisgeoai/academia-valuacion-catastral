@@ -103,8 +103,10 @@ export {
 } from './puertos/tablas-suelo.ts';
 export {
   TIPOLOGIAS_POR_VIDA_UTIL,
+  TIPOLOGIAS_SOLO_EN_MANUAL,
   vidaUtilDeTipologia,
   type ErrorVidaUtil,
+  type FuenteVidaUtil,
   type ResultadoVidaUtil,
 } from './vida-util.ts';
 export {
