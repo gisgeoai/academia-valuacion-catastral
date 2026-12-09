@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import '../../styles/simulador.css';
 import { SIMULADOR, type CasoSimulador } from '../../lib/casos.ts';
+import CroquisManzana from '../../components/simulador/CroquisManzana.astro';
 
 export function getStaticPaths() {
   return SIMULADOR.cases.map((caso) => ({ params: { clave: caso.synthetic_key }, props: { caso } }));
@@ -53,9 +54,9 @@ const sinDato = '—';
             </>
           )}
         </dl>
+        <CroquisManzana posicion={caso.sketch.position} forma={caso.sketch.shape} />
         <p class="pie">
           Predio ficticio. La calle se muestra tal como la imprime la tabla, sin completar abreviaturas.
-          El croquis del lote llega con el paso 2 (medir).
         </p>
       </section>
 

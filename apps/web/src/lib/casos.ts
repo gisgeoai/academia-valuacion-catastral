@@ -5,6 +5,7 @@
  */
 
 import type { UbicacionEsperada } from '../../../../packages/motor-valuacion/src/ejercicio-ubicar.ts';
+import type { FormaDelPredio, PosicionEnManzana } from '../../../../packages/motor-valuacion/src/terreno.ts';
 import archivo from '../../../../data/synthetic/2027/simulator_cases.json';
 
 export interface Fuente {
@@ -39,6 +40,11 @@ export interface CasoSimulador {
     readonly main_access_street: string | null;
     readonly band_code: string | null;
     readonly new_block_containing_area: string | null;
+  };
+  /** Where the parcel sits in its block, for the sketch. No measurement: those are step 2. */
+  readonly sketch: {
+    readonly position: PosicionEnManzana;
+    readonly shape: FormaDelPredio;
   };
   readonly locate: {
     readonly area: RegistroArea | null;

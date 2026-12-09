@@ -20,6 +20,10 @@
         "band_code": null,
         "new_block_containing_area": null
       },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "regular"
+      },
       "locate": {
         "area": {
           "code": "111",
@@ -50,6 +54,10 @@
         "main_access_street": null,
         "band_code": null,
         "new_block_containing_area": null
+      },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "regular"
       },
       "locate": {
         "area": {
@@ -82,6 +90,10 @@
         "band_code": null,
         "new_block_containing_area": null
       },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "regular"
+      },
       "locate": {
         "area": {
           "code": "011",
@@ -112,6 +124,10 @@
         "main_access_street": null,
         "band_code": null,
         "new_block_containing_area": null
+      },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "regular"
       },
       "locate": {
         "area": {
@@ -144,6 +160,10 @@
         "band_code": null,
         "new_block_containing_area": null
       },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "regular"
+      },
       "locate": {
         "area": {
           "code": "034",
@@ -174,6 +194,10 @@
         "main_access_street": null,
         "band_code": null,
         "new_block_containing_area": null
+      },
+      "sketch": {
+        "position": "esquinero",
+        "shape": "regular"
       },
       "locate": {
         "area": {
@@ -206,6 +230,10 @@
         "band_code": null,
         "new_block_containing_area": null
       },
+      "sketch": {
+        "position": "cabecero",
+        "shape": "regular"
+      },
       "locate": {
         "area": {
           "code": "138",
@@ -236,6 +264,10 @@
         "main_access_street": null,
         "band_code": null,
         "new_block_containing_area": null
+      },
+      "sketch": {
+        "position": "manzanero",
+        "shape": "regular"
       },
       "locate": {
         "area": {
@@ -268,6 +300,10 @@
         "band_code": null,
         "new_block_containing_area": null
       },
+      "sketch": {
+        "position": "frentes-no-contiguos",
+        "shape": "regular"
+      },
       "locate": {
         "area": {
           "code": "142",
@@ -298,6 +334,10 @@
         "main_access_street": null,
         "band_code": null,
         "new_block_containing_area": null
+      },
+      "sketch": {
+        "position": "interior",
+        "shape": "regular"
       },
       "locate": {
         "area": {
@@ -330,6 +370,10 @@
         "band_code": null,
         "new_block_containing_area": null
       },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "irregular"
+      },
       "locate": {
         "area": {
           "code": "010",
@@ -360,6 +404,10 @@
         "main_access_street": null,
         "band_code": null,
         "new_block_containing_area": null
+      },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "regular"
       },
       "locate": {
         "area": {
@@ -392,6 +440,10 @@
         "band_code": null,
         "new_block_containing_area": null
       },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "regular"
+      },
       "locate": {
         "area": {
           "code": "094",
@@ -422,6 +474,10 @@
         "main_access_street": null,
         "band_code": null,
         "new_block_containing_area": null
+      },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "regular"
       },
       "locate": {
         "area": {
@@ -454,6 +510,10 @@
         "band_code": null,
         "new_block_containing_area": null
       },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "irregular"
+      },
       "locate": {
         "area": {
           "code": "080",
@@ -484,6 +544,10 @@
         "main_access_street": "CALLE HIDALGO ORIENTE",
         "band_code": null,
         "new_block_containing_area": null
+      },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "regular"
       },
       "locate": {
         "area": {
@@ -527,6 +591,10 @@
         "main_access_street": "JARDIN MADERO",
         "band_code": null,
         "new_block_containing_area": null
+      },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "regular"
       },
       "locate": {
         "area": {
@@ -590,6 +658,10 @@
         "band_code": null,
         "new_block_containing_area": null
       },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "regular"
+      },
       "locate": {
         "area": {
           "code": "029",
@@ -631,6 +703,10 @@
         "band_code": null,
         "new_block_containing_area": null
       },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "regular"
+      },
       "locate": {
         "area": {
           "code": "001",
@@ -671,6 +747,10 @@
         "main_access_street": "CALLE SALVADOR DIAZ MIRON",
         "band_code": null,
         "new_block_containing_area": null
+      },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "regular"
       },
       "locate": {
         "area": {
@@ -724,6 +804,10 @@
         "main_access_street": "AVENIDA INSURGENTES",
         "band_code": "300",
         "new_block_containing_area": null
+      },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "regular"
       },
       "locate": {
         "area": {
@@ -795,6 +879,10 @@
         "band_code": null,
         "new_block_containing_area": "043"
       },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "regular"
+      },
       "locate": {
         "area": {
           "code": "043",
@@ -826,6 +914,10 @@
         "band_code": null,
         "new_block_containing_area": null
       },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "regular"
+      },
       "locate": {
         "area": null,
         "bands": [],
@@ -847,6 +939,10 @@
         "main_access_street": null,
         "band_code": null,
         "new_block_containing_area": null
+      },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "regular"
       },
       "locate": {
         "area": {
@@ -879,6 +975,10 @@
         "band_code": null,
         "new_block_containing_area": null
       },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "regular"
+      },
       "locate": {
         "area": {
           "code": "031",
@@ -909,6 +1009,10 @@
         "main_access_street": null,
         "band_code": null,
         "new_block_containing_area": null
+      },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "regular"
       },
       "locate": {
         "area": {
@@ -941,6 +1045,10 @@
         "band_code": null,
         "new_block_containing_area": null
       },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "regular"
+      },
       "locate": {
         "area": {
           "code": "002",
@@ -971,6 +1079,10 @@
         "main_access_street": null,
         "band_code": null,
         "new_block_containing_area": null
+      },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "regular"
       },
       "locate": {
         "area": {
@@ -1003,6 +1115,10 @@
         "band_code": null,
         "new_block_containing_area": null
       },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "regular"
+      },
       "locate": {
         "area": {
           "code": "081",
@@ -1033,6 +1149,10 @@
         "main_access_street": null,
         "band_code": null,
         "new_block_containing_area": null
+      },
+      "sketch": {
+        "position": "esquinero",
+        "shape": "regular"
       },
       "locate": {
         "area": {
@@ -1065,6 +1185,10 @@
         "band_code": null,
         "new_block_containing_area": null
       },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "regular"
+      },
       "locate": {
         "area": {
           "code": "012",
@@ -1096,6 +1220,10 @@
         "band_code": null,
         "new_block_containing_area": null
       },
+      "sketch": {
+        "position": "intermedio",
+        "shape": "regular"
+      },
       "locate": {
         "area": {
           "code": "064",
@@ -1126,6 +1254,10 @@
         "main_access_street": "CARRETE MEXICO TEXCOCO",
         "band_code": null,
         "new_block_containing_area": null
+      },
+      "sketch": {
+        "position": "esquinero",
+        "shape": "irregular"
       },
       "locate": {
         "area": {
