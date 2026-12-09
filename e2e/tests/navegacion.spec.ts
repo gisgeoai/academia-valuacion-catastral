@@ -8,7 +8,8 @@ test('the first case has a next case and the list, but no previous case', async 
   await page.goto('/simulador/SYN-2027-P001/');
   const nav = vecinos(page);
   await expect(nav.locator('a[rel="prev"]')).toHaveCount(0);
-  await expect(nav.getByRole('link', { name: 'Todos los casos' })).toHaveAttribute('href', '/simulador/');
+  await expect(nav.locator('summary')).toHaveText('Casos');
+  await expect(nav.locator('.menu-casos a', { hasText: 'Todos (33)' })).toHaveAttribute('href', '/simulador/');
   const siguiente = nav.locator('a[rel="next"]');
   await expect(siguiente).toHaveAccessibleName('Caso siguiente SYN-2027-P002');
   await siguiente.click();
@@ -33,7 +34,7 @@ test('the last case has a previous case and the list, but no next case', async (
   const nav = vecinos(page);
   await expect(nav.locator('a[rel="next"]')).toHaveCount(0);
   await expect(nav.locator('a[rel="prev"]')).toHaveAccessibleName('Caso anterior SYN-2027-P032');
-  await expect(nav.getByRole('link', { name: 'Todos los casos' })).toBeVisible();
+  await expect(nav.locator('summary')).toBeVisible();
 });
 
 for (const [ruta, nombre, destino] of [
@@ -52,15 +53,14 @@ for (const [ruta, nombre, destino] of [
   });
 }
 
-test('the keyboard reaches previous, list and next in visual order, and Enter follows the link', async ({ page }) => {
+test('the keyboard reaches previous, the case menu and next in visual order, and Enter follows the link', async ({ page }) => {
   await page.goto('/simulador/SYN-2027-P010/');
   const nav = vecinos(page);
-  const enlaces = nav.getByRole('link');
-  await expect(enlaces).toHaveCount(3);
-  await enlaces.first().focus();
-  await expect(nav.locator('a[rel="prev"]')).toBeFocused();
+  // The options of the closed menu are not in the tab order.
+  await expect(nav.getByRole('link')).toHaveCount(2);
+  await nav.locator('a[rel="prev"]').focus();
   await page.keyboard.press('Tab');
-  await expect(nav.getByRole('link', { name: 'Todos los casos' })).toBeFocused();
+  await expect(nav.locator('summary')).toBeFocused();
   await page.keyboard.press('Tab');
   const siguiente = nav.locator('a[rel="next"]');
   await expect(siguiente).toBeFocused();

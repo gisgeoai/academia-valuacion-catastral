@@ -65,7 +65,8 @@ test('next walks the cases of the position, then crosses to the next position an
   await expect(page).toHaveURL(/\/SYN-2027-P007\/\?posicion=cabecero$/);
   await conFiltro(page, 'Cabecero · caso 1 de 1');
   await expect(page.getByRole('navigation', { name: 'Volver' }).getByRole('link')).toHaveAttribute('href', '/simulador/?posicion=cabecero');
-  await vecinos(page).getByRole('link', { name: 'Todos los casos' }).click();
+  await vecinos(page).locator('summary').click();
+  await vecinos(page).getByRole('link', { name: 'Cabecero (1)' }).click();
   await expect(page).toHaveURL(/\/simulador\/\?posicion=cabecero$/);
   await expect(filtro(page).getByRole('radio', { name: 'Cabecero (1)' })).toBeChecked();
   await expect(casosVisibles(page)).toHaveCount(1);
@@ -104,7 +105,7 @@ test('without the parameter the case page is the one built for «Todas»', async
   await page.goto('/simulador/SYN-2027-P033/');
   await expect(vecinos(page)).toHaveCount(1);
   await expect(vecinos(page).locator('a[rel="next"]')).toHaveCount(0);
-  await expect(vecinos(page).getByRole('link', { name: 'Todos los casos' })).toHaveAttribute('href', '/simulador/');
+  await expect(vecinos(page).locator('.menu-casos a[aria-current="true"]')).toHaveText('Todos (33)');
 });
 
 test('the filtered walk works with the keyboard alone', async ({ page }) => {
@@ -113,7 +114,7 @@ test('the filtered walk works with the keyboard alone', async ({ page }) => {
   const nav = vecinos(page);
   await nav.locator('a[rel="prev"]').focus();
   await page.keyboard.press('Tab');
-  await expect(nav.getByRole('link', { name: 'Todos los casos' })).toBeFocused();
+  await expect(nav.locator('summary')).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(nav.locator('a[rel="next"]')).toBeFocused();
   await page.keyboard.press('Enter');
