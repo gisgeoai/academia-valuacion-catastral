@@ -1,0 +1,96 @@
+import { expect, test } from './csp.ts';
+
+/** Previous / next between cases, and a way back to the parent page (prev-next navigation). */
+
+const vecinos = (page: import('@playwright/test').Page) => page.getByRole('navigation', { name: 'Otros casos' });
+
+test('the first case has a next case and the list, but no previous case', async ({ page }) => {
+  await page.goto('/simulador/SYN-2027-P001/');
+  const nav = vecinos(page);
+  await expect(nav.locator('a[rel="prev"]')).toHaveCount(0);
+  await expect(nav.getByRole('link', { name: 'Todos los casos' })).toHaveAttribute('href', '/simulador/');
+  const siguiente = nav.locator('a[rel="next"]');
+  await expect(siguiente).toHaveAccessibleName('Caso siguiente SYN-2027-P002');
+  await siguiente.click();
+  await expect(page).toHaveURL(/\/simulador\/SYN-2027-P002\/$/);
+});
+
+test('a middle case links to the cases before and after it', async ({ page }) => {
+  await page.goto('/simulador/SYN-2027-P010/');
+  const nav = vecinos(page);
+  await expect(nav.locator('a[rel="prev"]')).toHaveAttribute('href', '/simulador/SYN-2027-P009/');
+  await expect(nav.locator('a[rel="prev"]')).toHaveAccessibleName('Caso anterior SYN-2027-P009');
+  await expect(nav.locator('a[rel="next"]')).toHaveAttribute('href', '/simulador/SYN-2027-P011/');
+  await nav.locator('a[rel="prev"]').click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('SYN-2027-P009');
+});
+
+test('the last case has a previous case and the list, but no next case', async ({ page }) => {
+  await page.goto('/simulador/SYN-2027-P033/');
+  const nav = vecinos(page);
+  await expect(nav.locator('a[rel="next"]')).toHaveCount(0);
+  await expect(nav.locator('a[rel="prev"]')).toHaveAccessibleName('Caso anterior SYN-2027-P032');
+  await expect(nav.getByRole('link', { name: 'Todos los casos' })).toBeVisible();
+});
+
+for (const [ruta, nombre, destino] of [
+  ['/simulador/', 'Volver al inicio', '/'],
+  ['/simulador/SYN-2027-P010/', 'Volver a todos los casos', '/simulador/'],
+  ['/glosario/', 'Volver al inicio', '/'],
+] as const) {
+  test(`${ruta} leads back to its parent page`, async ({ page }) => {
+    await page.goto(ruta);
+    const volver = page.getByRole('navigation', { name: 'Volver' }).getByRole('link');
+    await expect(volver).toHaveAccessibleName(nombre);
+    await expect(volver).toHaveAttribute('href', destino);
+    // It is the first thing the keyboard reaches.
+    await page.keyboard.press('Tab');
+    await expect(volver).toBeFocused();
+  });
+}
+
+test('the keyboard reaches previous, list and next in visual order, and Enter follows the link', async ({ page }) => {
+  await page.goto('/simulador/SYN-2027-P010/');
+  const nav = vecinos(page);
+  const enlaces = nav.getByRole('link');
+  await expect(enlaces).toHaveCount(3);
+  await enlaces.first().focus();
+  await expect(nav.locator('a[rel="prev"]')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(nav.getByRole('link', { name: 'Todos los casos' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  const siguiente = nav.locator('a[rel="next"]');
+  await expect(siguiente).toBeFocused();
+  // The focus ring is drawn (DESIGN.md section 7, level 4).
+  expect(await siguiente.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('solid');
+  const caja = await siguiente.boundingBox();
+  const vista = page.viewportSize()!;
+  expect(caja!.y + caja!.height).toBeLessThanOrEqual(vista.height);
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/simulador\/SYN-2027-P011\/$/);
+  // The new page starts at its way back, not in the middle of the old one.
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('navigation', { name: 'Volver' }).getByRole('link')).toBeFocused();
+});
+
+for (const ancho of [320, 375]) {
+  test.describe(`phone ${ancho} px wide`, () => {
+    test.use({ viewport: { width: ancho, height: 740 } });
+
+    for (const ruta of ['/simulador/', '/simulador/SYN-2027-P001/', '/simulador/SYN-2027-P010/', '/simulador/SYN-2027-P033/', '/glosario/']) {
+      test(`${ruta}: no horizontal overflow and 44 px targets`, async ({ page }) => {
+        await page.goto(ruta);
+        const desborde = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        expect(desborde).toBe(0);
+        const controles = page.locator('nav[aria-label="Volver"] a, nav[aria-label="Otros casos"] a');
+        expect(await controles.count()).toBeGreaterThan(0);
+        for (const caja of await controles.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON() as DOMRect))) {
+          expect(caja.width).toBeGreaterThanOrEqual(44);
+          expect(caja.height).toBeGreaterThanOrEqual(44);
+          expect(caja.left).toBeGreaterThanOrEqual(0);
+          expect(caja.right).toBeLessThanOrEqual(ancho);
+        }
+      });
+    }
+  });
+}
