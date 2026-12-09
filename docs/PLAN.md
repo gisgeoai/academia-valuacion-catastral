@@ -63,6 +63,7 @@ flowchart LR
 | ADR-07 | Pipeline P0 se integra en `data-pipeline/` de este repo | Las tablas reales alimentan el simulador | Repo separado |
 | ADR-08 | **Desarrollo en Ubuntu (WSL2)**, repo en `~/dev/proyectos/` y Claude Code instalado en Ubuntu ([detalle](adr/ADR-08-entorno-ubuntu-wsl.md)) | Mismo entorno Linux que GitHub Actions y Cloudflare Pages; herramientas del plan en bash; sin fallas de PowerShell 5.1; más rápido que `/mnt/c` | Windows nativo; Dev Container |
 | ADR-09 | **Base de datos:** copia derivada y desechable de `data/` en fases 1–2; esquemas en inglés (`catalog`, `synthetic`, `app`); ningún cálculo en SQL; `app` con RLS solo en fase 3; PostgreSQL+PostGIS provisional para producción ([detalle](adr/ADR-09-database-design.md)) | Valida las tablas con consultas sin romper ADR-04; privacidad por defecto | Backend y datos personales desde el día 1; D1 sin RLS ni PostGIS |
+| ADR-10 | **React sin código en línea:** los componentes interactivos se montan desde un módulo externo que Astro empaqueta, no como islas `client:*` ([detalle](adr/ADR-10-react-without-inline-scripts.md)) | La isla inyecta `<script>` y `<style>` en línea que la CSP `script-src 'self'; style-src 'self'` bloquea; así la CSP no cambia | `'unsafe-inline'`; *hashes* de los bloques de Astro |
 
 ### Estructura del repo
 
