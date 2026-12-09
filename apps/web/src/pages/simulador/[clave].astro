@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/simulador.css';
+import { SIMULADOR, type CasoSimulador } from '../../lib/casos.ts';
+
+export function getStaticPaths() {
+  return SIMULADOR.cases.map((caso) => ({ params: { clave: caso.synthetic_key }, props: { caso } }));
+}
+
+interface Props {
+  caso: CasoSimulador;
+}
+const { caso } = Astro.props;
+const u = caso.location;
+const sinDato = '—';
+---
+
+<Base titulo={`Caso ${caso.synthetic_key}`} descripcion="Simulador de predio: ubicar el valor unitario de suelo de un predio ficticio.">
+  <main class="trabajo">
+    <p class="migas"><a href="/simulador/">Todos los casos</a></p>
+    <p class="etiqueta">Simulador de predio</p>
+    <h1>Caso <span class="clave">{caso.synthetic_key}</span></h1>
+    {SIMULADOR.practice_mode ? (
+      <p class="aviso-modo-practica">
+        <strong>Modo de práctica.</strong> Edición {SIMULADOR.fiscal_year} validada, en vigor desde el 1 de enero de
+        {SIMULADOR.fiscal_year}: el resultado es práctica, no valuación vigente.
+      </p>
+    ) : null}
+
+    <div class="paneles">
+      <section class="ficha" aria-labelledby="ficha-titulo">
+        <h2 id="ficha-titulo">Ficha del predio</h2>
+        <p class="nota">{caso.educational_note}</p>
+        <dl>
+          <dt>Municipio</dt>
+          <dd><span class="clave">{u.municipality_code}</span> {u.municipality_name}</dd>
+          <dt>Zona</dt>
+          <dd class="clave">{u.zone}</dd>
+          <dt>Manzana</dt>
+          <dd class="clave">{u.block}</dd>
+          <dt>Calle del acceso principal</dt>
+          <dd>{u.main_access_street ?? sinDato}</dd>
+          {u.band_code === null ? null : (
+            <>
+              <dt>Código de banda acreditado</dt>
+              <dd class="clave">{u.band_code}</dd>
+            </>
+          )}
+          {u.new_block_containing_area === null ? null : (
+            <>
+              <dt>Manzana creada durante el año; área que la contiene</dt>
+              <dd class="clave">{u.new_block_containing_area}</dd>
+            </>
+          )}
+        </dl>
+        <p class="pie">
+          Predio ficticio. La calle se muestra tal como la imprime la tabla, sin completar abreviaturas.
+          El croquis del lote llega con el paso 2 (medir).
+        </p>
+      </section>
+
+      <div class="panel-pasos" data-simulador data-caso={JSON.stringify(caso)} data-ejercicio={SIMULADOR.fiscal_year}>
+        <noscript>
+          <p>El simulador necesita JavaScript para comprobar cada paso.</p>
+        </noscript>
+      </div>
+    </div>
+  </main>
+  <script>
+    import '../../components/simulador/montar.tsx';
+  </script>
+</Base>

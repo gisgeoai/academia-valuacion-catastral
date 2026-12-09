@@ -1,6 +1,7 @@
 /**
  * Writes or checks the expected results of the synthetic exercises of 2027:
- * `data/synthetic/2027/expected_results.json` (parcels) and `expected_condominium_results.json`.
+ * `data/synthetic/2027/expected_results.json` (parcels), `expected_condominium_results.json`, and
+ * `simulator_cases.json`, the cases of the parcel simulator built from the first one.
  *
  *   npm run casos            # write the expected results of every synthetic parcel and condominium
  *   npm run casos -- --check # fail if a committed file is not what the engine computes today
@@ -13,6 +14,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 import { leerCondominios, resultadosCondominios, rutaResultadosCondominios } from './casos-condominios.ts';
+import { casosDelSimulador, rutaCasosDelSimulador } from './casos-simulador.ts';
 import {
   EDICION_2027,
   leerCasos,
@@ -25,10 +27,16 @@ import {
 
 const tablas = tablasPublicadas(EDICION_2027);
 const version = versionDelMotor();
+const casos = leerCasos(EDICION_2027.ejercicio);
+const resultados = resultadosEsperados(casos, tablas, EDICION_2027, version);
 const archivos: readonly { readonly ruta: string; readonly texto: string }[] = [
   {
     ruta: rutaResultados(EDICION_2027.ejercicio),
-    texto: renderizar(resultadosEsperados(leerCasos(EDICION_2027.ejercicio), tablas, EDICION_2027, version)),
+    texto: renderizar(resultados),
+  },
+  {
+    ruta: rutaCasosDelSimulador(EDICION_2027.ejercicio),
+    texto: renderizar(casosDelSimulador(casos, resultados, tablas)),
   },
   {
     ruta: rutaResultadosCondominios(EDICION_2027.ejercicio),
