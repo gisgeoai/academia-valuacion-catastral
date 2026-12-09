@@ -2,9 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import '../../styles/glosario.css';
 import { GLOSARIO } from '../../lib/glosario.ts';
-import { NORMAS, enlaceDeCita } from '../../lib/normas.ts';
+import { NORMAS } from '../../lib/normas.ts';
+import { QUIEN_CONFIRMA_EN_GENERAL } from '../../content/criterio.ts';
 
-const criterio = enlaceDeCita({ fuente: 'criterio', referencia: '§10' });
 ---
 
 <Base titulo="Glosario" descripcion="Los términos de la valuación catastral del Estado de México, en palabras sencillas y con el texto oficial que los define.">
@@ -34,18 +34,20 @@ const criterio = enlaceDeCita({ fuente: 'criterio', referencia: '§10' });
         <dl class="glosario-lista">
           {g.terminos.map((t) => {
             const norma = t.cita.norma === 'criterio' ? null : NORMAS[t.cita.norma];
-            const ref = norma === null ? `criterio · ${t.cita.referencia}` : `${norma.corto}, ${t.cita.referencia}`;
-            const href = norma === null ? criterio : norma.url;
+            const ref = norma === null ? '' : `${norma.corto}, ${t.cita.referencia}`;
+            const href = norma === null ? '' : norma.url;
             return (
               <div class="glosario-termino">
                 <dt id={t.id}>{t.termino}</dt>
                 <dd>
                   <p>{t.sencillo}</p>
-                  {t.cita.texto === null ? (
+                  {norma === null ? (
+                    <p class="glosario-fuente">{QUIEN_CONFIRMA_EN_GENERAL}</p>
+                  ) : t.cita.texto === null ? (
                     <p class="glosario-fuente">
                       <a href={href} target="_blank" rel="noopener noreferrer">
                         {ref}
-                        <span class="solo-lector">{norma === null ? ' (pendiente abierto, abre en otra pestaña)' : ' (PDF oficial, abre en otra pestaña)'}</span>
+                        <span class="solo-lector"> (PDF oficial, abre en otra pestaña)</span>
                       </a>
                       {t.cita.nota === undefined ? null : <span> · {t.cita.nota}</span>}
                     </p>
