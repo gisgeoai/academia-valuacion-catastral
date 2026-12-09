@@ -406,3 +406,47 @@ a.boton-primario {
   width: 24px;
   height: 16px;
 }
+
+/*
+ * Filter of the case list by the position of the parcel in its block. Native radio buttons and :has(),
+ * no script: nothing for the CSP to refuse, and the keyboard and screen readers get a real radio group.
+ */
+.filtro-casos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-xs) var(--espacio-md);
+  margin: var(--espacio-lg) 0 var(--espacio-md);
+  padding: var(--espacio-sm) var(--espacio-md);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+}
+
+.filtro-casos legend {
+  padding: 0 var(--espacio-xxs);
+  font-size: var(--tipo-etiqueta-campo-tamano);
+  font-weight: var(--tipo-etiqueta-campo-peso);
+}
+
+.filtro-casos label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-xxs);
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.filtro-casos input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-acento);
+}
+
+main:has(#filtro-intermedio:checked) .lista-casos li:not([data-posicion='intermedio']),
+main:has(#filtro-esquinero:checked) .lista-casos li:not([data-posicion='esquinero']),
+main:has(#filtro-cabecero:checked) .lista-casos li:not([data-posicion='cabecero']),
+main:has(#filtro-manzanero:checked) .lista-casos li:not([data-posicion='manzanero']),
+main:has(#filtro-frentes-no-contiguos:checked) .lista-casos li:not([data-posicion='frentes-no-contiguos']),
+main:has(#filtro-interior:checked) .lista-casos li:not([data-posicion='interior']) {
+  display: none;
+}
