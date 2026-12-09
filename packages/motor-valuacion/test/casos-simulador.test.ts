@@ -55,6 +55,18 @@ describe('the cases of the parcel simulator', () => {
     for (const caso of simulador.cases) expect(caso.location).not.toHaveProperty('area_code');
   });
 
+  it('carries the position and shape of each parcel for the block sketch, exactly as the exercise declares them', () => {
+    const porClave = new Map(casos.parcels.map((p) => [p.synthetic_key, p.land]));
+    for (const caso of simulador.cases) {
+      const terreno = porClave.get(caso.synthetic_key);
+      expect(caso.sketch).toEqual({ position: terreno?.position, shape: terreno?.shape });
+    }
+  });
+
+  it('gives the sketch no measurement: frontage, depth and area belong to step 2', () => {
+    for (const caso of simulador.cases) expect(Object.keys(caso.sketch).sort()).toEqual(['position', 'shape']);
+  });
+
   it('writes every published figure as text', () => {
     expect(renderizar(simulador)).not.toContain('[object ');
   });

@@ -16,6 +16,8 @@ import { join } from 'node:path';
 
 import {
   numeric,
+  type FormaDelPredio,
+  type PosicionEnManzana,
   opcionesDeUbicacion,
   toText,
   type Numeric,
@@ -68,6 +70,14 @@ export interface CasoSimulador {
     readonly main_access_street: string | null;
     readonly band_code: string | null;
     readonly new_block_containing_area: string | null;
+  };
+  /**
+   * What the block sketch of the case page draws: where the parcel sits in its block and whether it
+   * is regular, as the exercise declares them. No measurement: frontage, depth and area are step 2.
+   */
+  readonly sketch: {
+    readonly position: PosicionEnManzana;
+    readonly shape: FormaDelPredio;
   };
   readonly locate: {
     readonly area: RegistroAreaCaso | null;
@@ -134,6 +144,7 @@ function casoDelSimulador(caso: CasoSintetico, resultado: ResultadoCaso, tablas:
       band_code: u.band_code,
       new_block_containing_area: u.new_block_containing_area,
     },
+    sketch: { position: caso.land.position, shape: caso.land.shape },
     locate: {
       area:
         area === undefined
