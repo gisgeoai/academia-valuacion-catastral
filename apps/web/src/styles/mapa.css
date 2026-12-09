@@ -1,0 +1,108 @@
+/*
+ * State of Mexico map of the home page. Neutral tokens for the outlines (D-03, the map symbology, is
+ * still open); the chosen municipality takes the accent, as the result of the student's action.
+ */
+.mapa-estado {
+  margin: var(--espacio-seccion) 0 0;
+}
+
+.mapa-entrada {
+  color: var(--color-texto-suave);
+}
+
+.mapa-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: var(--espacio-md) 0;
+}
+
+.mapa-municipio {
+  fill: var(--color-superficie);
+  stroke: var(--color-borde-control);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+  cursor: pointer;
+}
+
+.mapa-municipio:hover {
+  fill: var(--color-superficie-hundida);
+}
+
+.mapa-municipio.mapa-elegido {
+  fill: var(--color-acento-lavado);
+  stroke: var(--color-acento);
+  stroke-width: 1.5;
+}
+
+.mapa-etiqueta {
+  display: block;
+  margin-bottom: var(--espacio-xxs);
+  font-size: var(--tipo-etiqueta-campo-tamano);
+  font-weight: var(--tipo-etiqueta-campo-peso);
+}
+
+.mapa-lista {
+  min-height: 44px;
+  width: 100%;
+  max-width: 360px;
+  padding: 0 var(--espacio-sm);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde-control);
+  border-radius: var(--radio-md);
+  font: inherit;
+}
+
+.mapa-resultado {
+  margin-top: var(--espacio-md);
+}
+
+.mapa-vacio {
+  color: var(--color-texto-tenue);
+}
+
+.mapa-ficha {
+  padding: var(--espacio-md);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-left: 3px solid var(--color-acento);
+}
+
+.mapa-ficha h3 {
+  margin: 0 0 var(--espacio-sm);
+  font-size: var(--tipo-titulo-3-tamano);
+  font-weight: var(--tipo-titulo-3-peso);
+}
+
+.mapa-ficha dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--espacio-xs) var(--espacio-md);
+  margin: 0 0 var(--espacio-sm);
+}
+
+.mapa-ficha dt {
+  color: var(--color-texto-suave);
+  font-size: var(--tipo-cuerpo-chico-tamano);
+}
+
+.mapa-ficha dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--espacio-xs);
+  margin: 0;
+}
+
+.mapa-creditos {
+  margin-top: var(--espacio-md);
+  color: var(--color-texto-tenue);
+  font-size: var(--tipo-pie-tamano);
+}
+
+@media (max-width: 767px) {
+  .mapa-ficha dl {
+    grid-template-columns: 1fr;
+  }
+}

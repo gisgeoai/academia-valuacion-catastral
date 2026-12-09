@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import '../styles/simulador.css';
 import '../styles/glosario.css';
+import '../styles/mapa.css';
+import MapaEstado from '../components/mapa/MapaEstado.astro';
 import PrecargaFuentes from '../components/PrecargaFuentes.astro';
 import { SIMULADOR } from '../lib/casos.ts';
 import { TITULOS_PASOS } from '../components/simulador/maquina.ts';
@@ -32,6 +34,8 @@ const casos = SIMULADOR.cases.length;
         Aprende a valuar un predio del Estado de México practicando con casos ficticios. Cada respuesta
         se compara con la norma publicada y, si te equivocas, ves la regla que no se cumplió y su cita.
       </p>
+
+      <MapaEstado />
 
       <section aria-labelledby="simulador-titulo" class="portada-simulador">
         <h2 id="simulador-titulo">Simulador de predio</h2>
