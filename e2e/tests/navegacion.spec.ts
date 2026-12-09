@@ -68,6 +68,8 @@ test('the keyboard reaches previous, list and next in visual order, and Enter fo
   expect(caja!.y + caja!.height).toBeLessThanOrEqual(vista.height);
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/simulador\/SYN-2027-P011\/$/);
+  // Wait for the new page to finish loading: a Tab sent earlier can land on the old document.
+  await page.waitForLoadState('load');
   // The new page starts at its way back, not in the middle of the old one.
   await page.keyboard.press('Tab');
   await expect(page.getByRole('navigation', { name: 'Volver' }).getByRole('link')).toBeFocused();
