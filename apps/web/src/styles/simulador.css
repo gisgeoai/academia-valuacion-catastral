@@ -450,3 +450,34 @@ main:has(#filtro-frentes-no-contiguos:checked) .lista-casos li:not([data-posicio
 main:has(#filtro-interior:checked) .lista-casos li:not([data-posicion='interior']) {
   display: none;
 }
+
+/* Official texts of the step: same place on every case page. */
+.normas-paso {
+  max-width: 720px;
+  margin-top: var(--espacio-seccion);
+  padding-top: var(--espacio-lg);
+  border-top: 1px solid var(--color-borde);
+}
+
+.normas-paso ul {
+  display: grid;
+  gap: var(--espacio-md);
+  margin: 0 0 var(--espacio-md);
+  padding: 0;
+  list-style: none;
+}
+
+.normas-paso li p {
+  margin: 0;
+  color: var(--color-texto-suave);
+}
+
+.normas-paso .normas-paso-ref {
+  margin-bottom: var(--espacio-xxs);
+  font-weight: 500;
+}
+
+a.chip-fuente,
+a.croquis-cita {
+  text-decoration-thickness: 1px;
+}

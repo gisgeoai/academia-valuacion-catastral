@@ -1,0 +1,37 @@
+---
+/**
+ * "Normas que usa este paso": each official text with the part that applies, what it settles in plain
+ * words, and its link to the official PDF. Same place on every case page (WCAG 3.2.6).
+ */
+import { NORMAS } from '../../lib/normas.ts';
+import type { NormaDelPaso } from '../../content/simulador/normas.ts';
+
+interface Props {
+  titulo: string;
+  normas: readonly NormaDelPaso[];
+}
+const { titulo, normas } = Astro.props;
+---
+
+<section class="normas-paso" aria-labelledby="normas-paso-titulo">
+  <h2 id="normas-paso-titulo">{titulo}</h2>
+  <ul>
+    {normas.map((n) => {
+      const norma = NORMAS[n.norma];
+      return (
+        <li>
+          <p class="normas-paso-ref">
+            <a href={norma.url} target="_blank" rel="noopener noreferrer">
+              {norma.corto}, {n.referencias}<span class="solo-lector"> (PDF oficial, abre en otra pestaña)</span>
+            </a>
+          </p>
+          <p>{n.paraQue}</p>
+        </li>
+      );
+    })}
+  </ul>
+  <p class="pie">
+    Los enlaces abren el PDF oficial del Poder Legislativo del Estado de México. Las normas citadas se cotejaron el
+    9 de diciembre de 2026.
+  </p>
+</section>

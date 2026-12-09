@@ -13,6 +13,7 @@ import { useEffect, useId, useRef } from 'react';
 import type { Cita, RespuestaUbicacion } from '../../../../../packages/motor-valuacion/src/ejercicio-ubicar.ts';
 import { ERRORES_UBICAR, PASO_UBICAR } from '../../content/simulador/ubicar.ts';
 import { textoFuente, type CasoSimulador, type Fuente } from '../../lib/casos.ts';
+import { enlaceAlDecreto, enlaceDeCita } from '../../lib/normas.ts';
 import { valorUnitario } from '../../lib/formato.ts';
 import { maquinaSimulador, pasosDelSimulador, type EstadoPaso } from './maquina.ts';
 
@@ -45,8 +46,18 @@ function textoCita(c: Cita): string {
   return c.fuente === 'criterio' ? `criterio · ${c.referencia}` : `${c.fuente} ${c.referencia}`;
 }
 
-function ChipFuente({ fuente, ejercicio }: { fuente: Fuente | undefined; ejercicio: number }) {
-  return <span className="chip-fuente">{textoFuente(fuente, ejercicio)}</span>;
+/**
+ * The source chip. A link to the decree at the record's page, except inside a radio option's label:
+ * a link there would add a tab stop between the choice and «Comprobar» and sit inside a label.
+ */
+function ChipFuente({ fuente, ejercicio, enlace = true }: { fuente: Fuente | undefined; ejercicio: number; enlace?: boolean }) {
+  if (!enlace) return <span className="chip-fuente">{textoFuente(fuente, ejercicio)}</span>;
+  return (
+    <a className="chip-fuente" href={enlaceAlDecreto(fuente?.page)} target="_blank" rel="noopener noreferrer">
+      {textoFuente(fuente, ejercicio)}
+      <span className="solo-lector"> (PDF oficial, abre en otra pestaña)</span>
+    </a>
+  );
 }
 
 export default function SimuladorPredio({ caso, ejercicio }: Props) {
@@ -148,7 +159,7 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
                       {o.valor === undefined ? null : (
                         <span className="opcion-dato">
                           <span className="cifra">{valorUnitario(o.valor)}</span>{' '}
-                          <ChipFuente fuente={o.fuente} ejercicio={ejercicio} />
+                          <ChipFuente fuente={o.fuente} ejercicio={ejercicio} enlace={false} />
                         </span>
                       )}
                     </span>
@@ -170,7 +181,12 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
                     {error.citas.map((c, i) => (
                       <span key={textoCita(c)} className={c.fuente === 'criterio' ? 'etiqueta-criterio' : 'cita-normativa'}>
                         {i > 0 ? '; ' : ''}
-                        {textoCita(c)}
+                        <a href={enlaceDeCita(c)} target="_blank" rel="noopener noreferrer">
+                          {textoCita(c)}
+                          <span className="solo-lector">
+                            {c.fuente === 'criterio' ? ' (pendiente abierto, abre en otra pestaña)' : ' (PDF oficial, abre en otra pestaña)'}
+                          </span>
+                        </a>
                       </span>
                     ))}
                   </p>
