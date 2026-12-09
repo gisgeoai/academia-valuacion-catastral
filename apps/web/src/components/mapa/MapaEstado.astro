@@ -43,7 +43,7 @@ const fuente = MAPA.outline_source;
         {municipios.map((m) => {
           const p = m.published;
           return (
-            <section class="mapa-ficha" data-ficha={m.cadastral_code} aria-label={m.name} hidden>
+            <section class="mapa-ficha" data-ficha={m.cadastral_code} aria-label={m.name} tabindex="-1" hidden>
               <h3>{m.name}</h3>
               <dl>
                 <dt>{T.areas}</dt>
