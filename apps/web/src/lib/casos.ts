@@ -77,3 +77,48 @@ export function vecinosDelCaso(clave: string): { anterior: string | null; siguie
   if (i === -1) throw new Error(`no simulator case ${clave}`);
   return { anterior: claves[i - 1] ?? null, siguiente: claves[i + 1] ?? null };
 }
+
+/** The positions of the case filter, in the order of the Manual (IV.4.1.1 num. 6). */
+export const ORDEN_POSICIONES: readonly PosicionEnManzana[] = ['intermedio', 'esquinero', 'cabecero', 'manzanero', 'frentes-no-contiguos', 'interior'];
+
+/** Only the positions that have cases: the filter shows these and the walk crosses these. */
+export const POSICIONES_CON_CASOS: readonly PosicionEnManzana[] = ORDEN_POSICIONES.filter((p) =>
+  SIMULADOR.cases.some((c) => c.sketch.position === p),
+);
+
+export interface CasoVecino {
+  readonly clave: string;
+  readonly posicion: PosicionEnManzana;
+}
+
+export interface VecinosConFiltro {
+  readonly posicion: PosicionEnManzana;
+  /** Place of the case within its position, from 1, and how many cases the position has. */
+  readonly numero: number;
+  readonly total: number;
+  readonly anterior: CasoVecino | null;
+  readonly siguiente: CasoVecino | null;
+}
+
+/**
+ * The neighbours of a case when the list is filtered by its own position: the cases of that position
+ * in the order of the list; past either end, the nearest case of the next (or previous) position with
+ * cases. Null only at the very first and very last case of the whole walk.
+ */
+export function vecinosConFiltro(clave: string): VecinosConFiltro {
+  const caso = SIMULADOR.cases.find((c) => c.synthetic_key === clave);
+  if (caso === undefined) throw new Error(`no simulator case ${clave}`);
+  const recorrido: CasoVecino[] = POSICIONES_CON_CASOS.flatMap((posicion) =>
+    SIMULADOR.cases.filter((c) => c.sketch.position === posicion).map((c) => ({ clave: c.synthetic_key, posicion })),
+  );
+  const i = recorrido.findIndex((v) => v.clave === clave);
+  const posicion = caso.sketch.position;
+  const dePosicion = recorrido.filter((v) => v.posicion === posicion);
+  return {
+    posicion,
+    numero: dePosicion.findIndex((v) => v.clave === clave) + 1,
+    total: dePosicion.length,
+    anterior: recorrido[i - 1] ?? null,
+    siguiente: recorrido[i + 1] ?? null,
+  };
+}
