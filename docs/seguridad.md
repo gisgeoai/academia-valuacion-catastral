@@ -28,6 +28,15 @@
 - [ ] Verificar en producción con `curl -sI` y securityheaders.com (T4/T5)
 - [ ] Renovar `security.txt` antes del 4 dic 2027 (campo `Expires`)
 
+### Lo que Cloudflare inyecta en el dominio propio (verificado el 9 dic 2026 con Chrome)
+Solo en `catastroabierto.org` y solo para navegadores; no en `*.pages.dev`. La CSP no se afloja: no hay `'unsafe-inline'` ni *hashes*.
+
+| Inyección | Qué hace con la CSP | Tratamiento |
+| --- | --- | --- |
+| **Web Analytics** (gratis en todos los planes; según Cloudflare no recopila datos personales) | Carga `https://static.cloudflareinsights.com/beacon.min.js/v<versión>` y envía las mediciones a `/cdn-cgi/rum` del propio dominio | Se permite solo ese archivo en `script-src`, con y sin la versión en la ruta (la documentación, [FAQ de Web Analytics](https://developers.cloudflare.com/web-analytics/faq/), da solo `beacon.min.js`; el script real lleva la versión detrás). `connect-src 'self'` ya cubre el envío |
+| **Email Address Obfuscation** | Reescribe el correo de la portada y lo decodifica con `/cdn-cgi/.../email-decode.min.js`, que la CSP permite por ser del propio dominio; sin JavaScript el alumno ve «[email protected]» | El correo va entre `<!--email_off-->` y `<!--/email_off-->` ([documentación](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/)) y la página no necesita el script |
+| **JavaScript detections** (`/cdn-cgi/challenge-platform/`) | Script en línea: la CSP lo bloquea y deja un aviso en la consola | Pendiente: decisión del mantenedor en el panel de Cloudflare (no afecta al sitio) |
+
 ## 5. Repositorio (GitHub)
 - [x] Secret scanning + push protection (3 dic 2026)
 - [x] Private vulnerability reporting (3 dic 2026)

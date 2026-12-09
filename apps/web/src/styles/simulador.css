@@ -254,6 +254,22 @@ legend {
   cursor: pointer;
 }
 
+/* The same button when it navigates (home page link to the simulator). */
+a.boton-primario {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+/* Simulator block of the home page: separated by air, not by a page color (DESIGN.md section 6). */
+.portada-simulador {
+  margin: var(--espacio-seccion) 0 var(--espacio-xl);
+}
+
+.portada-simulador > p {
+  color: var(--color-texto-suave);
+}
+
 .boton-primario:active {
   background: var(--color-acento-activo);
 }
