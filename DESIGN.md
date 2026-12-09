@@ -460,6 +460,15 @@ Las dos se **sirven desde el propio dominio** en `woff2` subconjunto (latín + e
 hay estilos en línea. Sustitutos si una fuente no carga: `system-ui, Segoe UI, Roboto, sans-serif` y
 `ui-monospace, SFMono-Regular, Menlo, monospace`.
 
+**Cómo se sirven.** Los archivos vienen de los paquetes npm `@fontsource-variable/inter` e
+`@fontsource/ibm-plex-mono` (SIL OFL 1.1, versión fijada en `apps/web/package-lock.json`) y el build
+los copia al dominio con nombre con hash: ningún archivo sale de terceros. Son cuatro `woff2` del
+subconjunto latino, que contiene todas las letras del español de México, el ² de m² y el signo de
+peso: Inter variable (un archivo para 400–600) e IBM Plex Mono 400, 500 y 600. Las reglas
+`@font-face` están en `apps/web/src/styles/fonts.css` y conservan los nombres de familia de los
+tokens. Se precargan Inter y Plex Mono 400, que son los que usa toda página; 500 y 600 llegan cuando
+una página los pide.
+
 Pesos: **400, 500 y 600**. Nada de 700 o más: la jerarquía la carga el tamaño.
 
 ### Escala
@@ -791,9 +800,6 @@ Reglas del tema oscuro:
   estilos tipográficos, radios y espacio) y el CI falla si el CSS no coincide con el documento. El
   sitio lo consume desde `apps/web/src/styles/global.css`. Los 27 componentes se implementan con la
   interfaz de la fase 3.
-- **Las fuentes aún no se sirven.** Inter e IBM Plex Mono encabezan las pilas tipográficas, pero
-  todavía no se alojan en el dominio (la CSP es `font-src 'self'`): mientras tanto se ven los
-  sustitutos del sistema de §4.
 - **Sin maquetas.** El plan (§5) pide *wireframes* de las 8 pantallas en Figma, que requieren un
   asiento de edición. Este documento describe el sistema, no las pantallas.
 - **Movimiento** sin especificar más allá de `prefers-reduced-motion`: no hay escala de duraciones ni

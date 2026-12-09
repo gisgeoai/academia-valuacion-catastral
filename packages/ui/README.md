@@ -18,5 +18,6 @@ python3 scripts/check_contrast.py         # after any color change (CLAUDE.md ru
 | `--espacio-<token>` | `spacing` |
 
 Components (`components:` in `DESIGN.md`) are implemented by the site and consume these properties.
-Inter and IBM Plex Mono are named first in the stacks but not yet served from the site's own domain
-(the CSP is `font-src 'self'`); until they are, the system fallbacks of `DESIGN.md` section 4 apply.
+Inter and IBM Plex Mono, named first in the stacks, are served from the site's own domain (the CSP
+is `font-src 'self'`): `apps/web/src/styles/fonts.css` declares them under the same family names from
+the woff2 files of `@fontsource-variable/inter` and `@fontsource/ibm-plex-mono` (DESIGN.md section 4).
