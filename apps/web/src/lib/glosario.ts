@@ -27,7 +27,19 @@ export interface GrupoGlosario {
   readonly terminos: readonly Termino[];
 }
 
-export const GLOSARIO = datos as { readonly status: string; readonly grupos: readonly GrupoGlosario[] };
+const fuente = datos as { readonly status: string; readonly grupos: readonly GrupoGlosario[] };
+
+/** Spanish alphabetical order: accents and case do not change the order («Área» goes with «A»). */
+const ALFABETICO = new Intl.Collator('es-MX', { sensitivity: 'base' });
+
+/** The topics keep their order; the terms inside each topic are sorted alphabetically, to find them fast. */
+export const GLOSARIO: { readonly status: string; readonly grupos: readonly GrupoGlosario[] } = {
+  status: fuente.status,
+  grupos: fuente.grupos.map((g) => ({
+    titulo: g.titulo,
+    terminos: [...g.terminos].sort((a, b) => ALFABETICO.compare(a.termino, b.termino)),
+  })),
+};
 
 export const TERMINOS: readonly Termino[] = GLOSARIO.grupos.flatMap((g) => g.terminos);
 

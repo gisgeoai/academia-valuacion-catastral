@@ -542,7 +542,7 @@ Toda cifra visible lleva **exactamente uno** de estos tres sellos:
 | --- | --- | --- | --- |
 | **Fuente publicada** | `chip-fuente` | Edición, página y renglón del dato | `Decreto 386 · 2027 · pág. 596` |
 | **Cita normativa** | `cita-normativa` | Artículo o apartado y fecha de publicación | `Manual IV.4.1.1 núm. 4 · 29-may-2024` |
-| **Criterio** | `etiqueta-criterio` | Que la norma no lo resuelve y ante quién se confirma | `criterio · §10 núm. 2` |
+| **Criterio** | `etiqueta-criterio` | Que la norma no lo resuelve y ante quién se confirma | `criterio: lo confirma un valuador certificado o el catastro de tu municipio` |
 
 Una cifra que el motor entrega **sin** procedencia es un error de programación, no un caso de
 interfaz: el componente de cifra falla en desarrollo y no renderiza. La vista nunca inventa la
@@ -647,8 +647,10 @@ Cada uno existe en el `components:` del encabezado; aquí va lo que el token no 
 - **`cita-normativa`** — `<details>`/`<summary>`: cerrada muestra la clave corta («CFEM art. 199»);
   abierta, el texto citado, la fuente y la fecha. Se abre con clic o Enter, **nunca al pasar el
   ratón**, y se cierra con Escape (WCAG 1.4.13).
-- **`etiqueta-criterio`** — marca lo que la norma no resuelve. Siempre enlaza al pendiente de §10 de
-  `docs/reglas-valuacion.md` que le corresponde.
+- **`etiqueta-criterio`** — marca lo que la norma no resuelve y dice **a quién acudir** para
+  confirmarlo (valuador certificado, autoridad catastral municipal, IGECEM), tomado de la columna
+  «Ante quién» del pendiente de §10 de `docs/reglas-valuacion.md`. La pantalla **nunca** muestra ni
+  enlaza archivos internos del repositorio: el texto sale de `apps/web/src/content/criterio.ts`.
 - **`chip-fuente`** — edición, página y renglón del dato publicado.
 - **`aviso-uso-educativo`** — en el pie de toda vista que muestre un cálculo y en cada página
   impresa.
