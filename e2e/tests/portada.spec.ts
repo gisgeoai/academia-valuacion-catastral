@@ -64,3 +64,8 @@ test('the CSP lets the Cloudflare Web Analytics beacon run, and nothing else fro
   expect(rechazos).toHaveLength(1);
   expect(rechazos[0]).toContain('otro.js');
 });
+
+test('the educational notice does not mention how visits are counted', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('region', { name: 'Aviso de uso educativo' })).not.toContainText('Cloudflare');
+});
