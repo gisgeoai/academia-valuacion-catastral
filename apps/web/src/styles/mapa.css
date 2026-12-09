@@ -63,6 +63,8 @@
 }
 
 .mapa-ficha {
+  /* Room above the panel when the page brings it into view after a click on the map. */
+  scroll-margin: var(--espacio-md);
   padding: var(--espacio-md);
   background: var(--color-superficie);
   border: 1px solid var(--color-borde);

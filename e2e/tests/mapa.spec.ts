@@ -43,3 +43,31 @@ test('the map credits INEGI, says what was changed and that the outlines are not
   await expect(creditos).toContainText('no es un producto de INEGI');
   await expect(creditos).toContainText('fuente oficial de la división político-administrativa');
 });
+
+test('on a phone, clicking the map brings the municipality panel into view and focuses it', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 700 });
+  await page.goto('/');
+  const mapa = page.getByRole('img', { name: /Mapa de los 125 municipios/ });
+  await mapa.scrollIntoViewIfNeeded();
+  const ficha = page.getByRole('region', { name: cuautitlan.name });
+  await page.locator('[data-municipio="001"]').click({ force: true });
+  await expect(ficha).toBeInViewport();
+  await expect(ficha).toBeFocused();
+});
+
+test('choosing in the list keeps the focus in the list', async ({ page }) => {
+  await page.goto('/');
+  const lista = page.getByLabel('Municipio', { exact: true });
+  await lista.focus();
+  await lista.selectOption('001');
+  await expect(lista).toBeFocused();
+});
+
+test('with reduced motion the panel still comes into view, without animation', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 375, height: 700 });
+  await page.goto('/');
+  await page.getByRole('img', { name: /Mapa de los 125 municipios/ }).scrollIntoViewIfNeeded();
+  await page.locator('[data-municipio="001"]').click({ force: true });
+  await expect(page.getByRole('region', { name: cuautitlan.name })).toBeInViewport();
+});
