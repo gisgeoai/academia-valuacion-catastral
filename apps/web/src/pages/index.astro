@@ -1,10 +1,17 @@
 ---
 import '../styles/global.css';
+import '../styles/simulador.css';
 import PrecargaFuentes from '../components/PrecargaFuentes.astro';
+import { SIMULADOR } from '../lib/casos.ts';
+import { TITULOS_PASOS } from '../components/simulador/maquina.ts';
 
 const titulo = 'Academia de Valuación Catastral';
 const descripcion =
-  'Plataforma educativa para aprender valuación catastral de predios y condominios en el Estado de México.';
+  'Practica la valuación catastral de predios del Estado de México con casos ficticios, paso a paso y con la norma citada.';
+
+// Only step 1 exists today; the rest are announced, never linked (DESIGN.md section 9: no silent state).
+const PASOS_DISPONIBLES = 1;
+const casos = SIMULADOR.cases.length;
 ---
 
 <html lang="es-MX">
@@ -15,16 +22,39 @@ const descripcion =
     <PrecargaFuentes />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
-    <title>{titulo} · Próximamente</title>
+    <title>{titulo}</title>
   </head>
   <body>
     <main>
-      <p class="etiqueta">Próximamente</p>
       <h1>{titulo}</h1>
       <p class="resumen">
-        Estamos preparando un curso interactivo, de punta a punta, para que las personas que
-        empiezan en la valuación catastral practiquen con casos de predios y condominios.
+        Aprende a valuar un predio del Estado de México practicando con casos ficticios. Cada respuesta
+        se compara con la norma publicada y, si te equivocas, ves la regla que no se cumplió y su cita.
       </p>
+
+      <section aria-labelledby="simulador-titulo" class="portada-simulador">
+        <h2 id="simulador-titulo">Simulador de predio</h2>
+        <p>
+          Un predio se valúa en cinco pasos. Hoy puedes practicar el primero con {casos} predios
+          ficticios; los demás llegan en las siguientes versiones.
+        </p>
+        <ol class="rail-pasos" aria-label="Pasos del simulador">
+          {TITULOS_PASOS.map((nombre, i) => (
+            <li class={`rail-paso ${i < PASOS_DISPONIBLES ? 'estado-en-curso' : 'estado-bloqueado'}`}>
+              <span class="rail-titulo">Paso {i + 1} · {nombre}</span>
+              <span class="rail-nota">{i < PASOS_DISPONIBLES ? 'Disponible' : 'En preparación'}</span>
+            </li>
+          ))}
+        </ol>
+        <a href="/simulador/" class="boton-primario">Abrir el simulador</a>
+        {SIMULADOR.practice_mode ? (
+          <p class="aviso-modo-practica">
+            <strong>Modo de práctica.</strong> La edición {SIMULADOR.fiscal_year} de las tablas está validada
+            y entra en vigor el 1 de enero de {SIMULADOR.fiscal_year}: los resultados son práctica, no
+            valuación vigente.
+          </p>
+        ) : null}
+      </section>
 
       <section aria-labelledby="aviso-titulo" class="aviso">
         <h2 id="aviso-titulo">Aviso de uso educativo</h2>
@@ -37,11 +67,15 @@ const descripcion =
           <li>
             Las normas y tablas de valores que citamos son públicas y se indica su fuente y fecha.
           </li>
+          <li>
+            Contamos las visitas con Cloudflare Web Analytics, que según Cloudflare no recopila datos
+            personales de quien visita el sitio.
+          </li>
         </ul>
       </section>
 
       <p class="contacto">
-        Contacto: <a href="mailto:contacto@catastroabierto.org">contacto@catastroabierto.org</a>
+        Contacto: <Fragment set:html={'<!--email_off--><a href="mailto:contacto@catastroabierto.org">contacto@catastroabierto.org</a><!--/email_off-->'} />
       </p>
     </main>
   </body>
