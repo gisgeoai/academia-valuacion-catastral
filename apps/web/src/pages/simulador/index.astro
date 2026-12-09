@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Volver from '../../components/navegacion/Volver.astro';
 import '../../styles/simulador.css';
 import { SIMULADOR } from '../../lib/casos.ts';
 import { NOMBRE_POSICION } from '../../content/simulador/croquis.ts';
@@ -12,6 +13,7 @@ const posiciones = ORDEN.map((p) => ({ p, casos: SIMULADOR.cases.filter((c) => c
 
 <Base titulo="Simulador de predio" descripcion="Casos ficticios para practicar la valuación catastral de un predio, paso a paso.">
   <main class="lectura">
+    <Volver href="/" texto="Volver al inicio" />
     <p class="etiqueta">Simulador de predio</p>
     <h1>Elige un caso</h1>
     <p class="resumen">
