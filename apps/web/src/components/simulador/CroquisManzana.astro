@@ -6,6 +6,7 @@
  */
 import type { FormaDelPredio, PosicionEnManzana } from '../../../../../packages/motor-valuacion/src/terreno.ts';
 import { CROQUIS, DESCRIPCION_POSICION, NOMBRE_FORMA, NOMBRE_POSICION } from '../../content/simulador/croquis.ts';
+import { NORMAS } from '../../lib/normas.ts';
 import { MANZANA, PLANTILLAS, VISTA, lado, marcaDeAcceso, puntosDelPredio } from './croquis.ts';
 
 interface Props {
@@ -50,7 +51,7 @@ const lateral = 170;
   <figcaption id="croquis-pie">
     <dl class="croquis-datos">
       <dt>{CROQUIS.etiquetaPosicion}</dt>
-      <dd>{NOMBRE_POSICION[posicion]} <span class="croquis-cita">{CROQUIS.cita}</span></dd>
+      <dd>{NOMBRE_POSICION[posicion]} <a class="croquis-cita" href={NORMAS.Manual.url} target="_blank" rel="noopener noreferrer">{CROQUIS.cita}<span class="solo-lector"> (PDF oficial, abre en otra pestaña)</span></a></dd>
       <dt>{CROQUIS.etiquetaForma}</dt>
       <dd>{NOMBRE_FORMA[forma]}</dd>
     </dl>

@@ -2,6 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import '../../styles/simulador.css';
 import { SIMULADOR } from '../../lib/casos.ts';
+import { NOMBRE_POSICION } from '../../content/simulador/croquis.ts';
+import type { PosicionEnManzana } from '../../../../../packages/motor-valuacion/src/terreno.ts';
+
+// The filter shows only the positions that have cases, in the order of the Manual (IV.4.1.1 num. 6).
+const ORDEN: readonly PosicionEnManzana[] = ['intermedio', 'esquinero', 'cabecero', 'manzanero', 'frentes-no-contiguos', 'interior'];
+const posiciones = ORDEN.map((p) => ({ p, casos: SIMULADOR.cases.filter((c) => c.sketch.position === p).length })).filter((x) => x.casos > 0);
 ---
 
 <Base titulo="Simulador de predio" descripcion="Casos ficticios para practicar la valuación catastral de un predio, paso a paso.">
@@ -9,8 +15,8 @@ import { SIMULADOR } from '../../lib/casos.ts';
     <p class="etiqueta">Simulador de predio</p>
     <h1>Elige un caso</h1>
     <p class="resumen">
-      Cada caso es un predio ficticio ubicado en una manzana publicada en las Tablas de valores
-      {SIMULADOR.fiscal_year}. Por ahora el simulador tiene el paso 1: ubicar el valor unitario de suelo.
+      Cada caso es un predio ficticio ubicado en una manzana publicada en las Tablas de valores {SIMULADOR.fiscal_year}.
+      Por ahora el simulador tiene el paso 1: ubicar el valor unitario de suelo.
     </p>
     {SIMULADOR.practice_mode ? (
       <p class="aviso-modo-practica">
@@ -18,11 +24,18 @@ import { SIMULADOR } from '../../lib/casos.ts';
         entra en vigor el 1 de enero de {SIMULADOR.fiscal_year}: los resultados son práctica, no valuación vigente.
       </p>
     ) : null}
+    <fieldset class="filtro-casos">
+      <legend>Mostrar los casos por posición del predio en la manzana</legend>
+      <label><input type="radio" name="posicion" id="filtro-todas" checked /> Todas ({SIMULADOR.cases.length})</label>
+      {posiciones.map(({ p, casos }) => (
+        <label><input type="radio" name="posicion" id={`filtro-${p}`} /> {NOMBRE_POSICION[p]} ({casos})</label>
+      ))}
+    </fieldset>
     <ol class="lista-casos">
       {SIMULADOR.cases.map((caso) => (
-        <li>
+        <li data-posicion={caso.sketch.position}>
           <a href={`/simulador/${caso.synthetic_key}/`} class="clave">{caso.synthetic_key}</a>
-          <span class="dificultad">Dificultad {caso.difficulty} de 5</span>
+          <span class="dificultad">Dificultad {caso.difficulty} de 5 · {NOMBRE_POSICION[caso.sketch.position]}</span>
           <span class="nota">{caso.educational_note}</span>
         </li>
       ))}

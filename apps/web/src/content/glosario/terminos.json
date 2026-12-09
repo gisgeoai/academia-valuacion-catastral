@@ -1,0 +1,163 @@
+{
+ "schema_version": 1,
+ "status": "Borrador de la sesión 10, pendiente de revisión técnica (vale-valuadora) y de redacción (ines-instruccional, tere-textos), y de un valuador certificado.",
+ "grupos": [
+  {
+   "titulo": "El territorio y el inmueble",
+   "terminos": [
+    {
+     "id": "catastro",
+     "termino": "Catastro",
+     "sencillo": "El registro de todos los terrenos y construcciones de un estado o municipio: dónde están, cómo son y cuánto valen para efectos fiscales.",
+     "cita": { "norma": "CFEM", "referencia": "art. 168", "texto": "Catastro es el sistema de información territorial, cuyo propósito es integrar, conservar y mantener actualizados el padrón catastral estatal y los padrones municipales de la Entidad." }
+    },
+    {
+     "id": "padron-catastral",
+     "termino": "Padrón catastral",
+     "sencillo": "La lista con los datos técnicos y administrativos de cada inmueble inscrito.",
+     "cita": { "norma": "CFEM", "referencia": "art. 168", "texto": "El padrón catastral es el inventario analítico que contiene los datos técnicos y administrativos de los inmuebles" }
+    },
+    {
+     "id": "clave-catastral",
+     "termino": "Clave catastral",
+     "sencillo": "El número que identifica a cada inmueble. Se lee por partes: municipio, zona, manzana, predio y, en condominios, edificio y departamento.",
+     "cita": { "norma": "CFEM", "referencia": "art. 179, fr. I", "texto": "El código alfanumérico único e irrepetible y está compuesto de dieciséis caracteres, que se asigna para efectos de localización geográfica, identificación, inscripción, control y registro de los inmuebles" }
+    },
+    {
+     "id": "zona-catastral",
+     "termino": "Zona catastral",
+     "sencillo": "Una parte del municipio que agrupa varias manzanas. Son los dígitos cuarto y quinto de la clave.",
+     "cita": { "norma": "CFEM", "referencia": "art. 179, fr. III", "texto": "La delimitación del territorio del municipio para efectos de administración y control catastral, en polígonos cerrados y contínuos que agrupan a todas las manzanas catastrales que existen en el municipio" }
+    },
+    {
+     "id": "manzana-catastral",
+     "termino": "Manzana catastral",
+     "sencillo": "Un conjunto de predios rodeado por calles u otros límites físicos. Son los dígitos sexto a octavo de la clave.",
+     "cita": { "norma": "CFEM", "referencia": "art. 179, fr. IV", "texto": "La delimitación del terreno por vialidades y límites físicos, en polígono cerrado, conforme al número y dimensión de los predios que se localizan en ella" }
+    },
+    {
+     "id": "predio",
+     "termino": "Predio",
+     "sencillo": "Un terreno, con o sin construcciones, dentro de una manzana. Son los dígitos noveno y décimo de la clave.",
+     "cita": { "norma": "CFEM", "referencia": "art. 179, fr. V", "texto": "El inmueble urbano o rústico con o sin construcciones, integrante de una manzana catastral, cuyos linderos forman un polígono cerrado" }
+    },
+    {
+     "id": "acceso-principal",
+     "termino": "Acceso principal",
+     "sencillo": "La entrada oficial del predio, la que marca su número oficial. Si el predio da a dos calles con valor distinto, manda la del acceso principal.",
+     "cita": { "norma": "CFEM", "referencia": "art. 191, segundo párrafo", "texto": "Cuando un inmueble esté afectado por dos o más bandas, para efectos de valuación catastral, deberá considerarse el valor unitario de suelo de aquella que corresponda a su acceso principal, de acuerdo a lo indicado en la licencia de alineamiento y número oficial, emitida por la autoridad competente." }
+    },
+    {
+     "id": "posicion-del-predio",
+     "termino": "Posición del predio en la manzana",
+     "sencillo": "Dónde está el predio dentro de su manzana: interior, intermedio, esquinero, con frentes no contiguos, cabecero o manzanero. Cambia el valor del terreno con un factor.",
+     "cita": { "norma": "Manual", "referencia": "apartado IV.4.1.1, núm. 6", "texto": null }
+    }
+   ]
+  },
+  {
+   "titulo": "Las tablas de valores",
+   "terminos": [
+    {
+     "id": "tablas-de-valores",
+     "termino": "Tablas de valores unitarios de suelo y construcciones",
+     "sencillo": "El decreto que aprueba cada año la Legislatura con el valor por metro cuadrado del suelo de cada zona y manzana, y el de cada tipo de construcción.",
+     "cita": { "norma": "CFEM", "referencia": "art. 186", "texto": "son el decreto emitido por la Legislatura del Estado, a iniciativa de los ayuntamientos y de las autoridades catastrales municipales, que contiene debidamente ordenada y relacionada geográficamente, la información de áreas homogéneas y bandas de valor con las manzanas catastrales que las conforman y los valores unitarios de suelo que corresponde a cada una de ellas" }
+    },
+    {
+     "id": "area-homogenea",
+     "termino": "Área homogénea",
+     "sencillo": "Un grupo de manzanas parecidas entre sí (uso, servicios, tipo de construcciones) que comparten un mismo valor del suelo.",
+     "cita": { "norma": "CFEM", "referencia": "art. 187", "texto": "El área homogénea es la delimitación constituida por un conjunto de manzanas que cualitativa y cuantitativamente tienen como características predominantes el régimen jurídico de la propiedad; uso del suelo; la existencia, calidad y disponibilidad de los servicios públicos, infraestructura y equipamiento; nivel socioeconómico de la población; tipo y calidad de las construcciones y valores unitarios de suelo." }
+    },
+    {
+     "id": "banda-de-valor",
+     "termino": "Banda de valor",
+     "sencillo": "Un tramo de calle dentro de un área homogénea que vale más o menos que el resto del área, por ejemplo una avenida comercial.",
+     "cita": { "norma": "CFEM", "referencia": "art. 189", "texto": "Las bandas de valor son tramos de vialidad identificados dentro de una área homogénea, que presentan una diferencia de valor positiva o negativa, respecto al valor del área en la que están contenidas" }
+    },
+    {
+     "id": "valor-unitario-de-suelo",
+     "termino": "Valor unitario de suelo (VUS)",
+     "sencillo": "Lo que vale un metro cuadrado de terreno en un área homogénea o en una banda de valor, según la tabla publicada. Es el punto de partida para valuar el terreno.",
+     "cita": { "norma": "CFEM", "referencia": "art. 186", "texto": null, "nota": "La norma no lo define en una sola frase: las tablas publican un valor unitario de suelo para cada área homogénea y cada banda de valor." }
+    },
+    {
+     "id": "lote-base",
+     "termino": "Lote base (área, frente y fondo base)",
+     "sencillo": "El tamaño típico de los terrenos de un área homogénea. Sirve de comparación: un predio más grande o más profundo que el lote base cambia de valor por metro cuadrado.",
+     "cita": { "norma": "CFEM", "referencia": "art. 190", "texto": "El área, frente y fondo bases, son la superficie y dimensiones promedio preponderantes, de los predios que integran a cada área homogénea y constituyen, la referencia de comparación para la determinación y aplicación de los factores correspondientes, en la valuación de un inmueble." }
+    }
+   ]
+  },
+  {
+   "titulo": "El valor",
+   "terminos": [
+    {
+     "id": "valor-catastral",
+     "termino": "Valor catastral",
+     "sencillo": "El valor que la autoridad asigna a un inmueble con las tablas y el procedimiento oficial. Es la suma del valor del terreno y el de las construcciones. No es un precio de venta.",
+     "cita": { "norma": "Manual", "referencia": "apartado IV.4", "texto": null, "nota": "La norma no lo define en una sola frase; el Manual lo obtiene sumando el valor catastral del terreno y el de las construcciones." }
+    },
+    {
+     "id": "avaluo-catastral",
+     "termino": "Avalúo catastral",
+     "sencillo": "El documento oficial que dice cuál es el valor catastral de un inmueble. Esta Academia no emite avalúos.",
+     "cita": { "norma": "RCAT", "referencia": "art. 2, fr. I", "texto": "Al documento en el que se establece el valor catastral de un inmueble determinado mediante la aplicación de las Tablas de Valores Unitarios de Suelo y Construcciones aprobadas por la Legislatura y de la normatividad y procedimientos establecidos en el presente Reglamento y el Manual Catastral." }
+    },
+    {
+     "id": "factores",
+     "termino": "Factores de mérito y demérito",
+     "sencillo": "Números que suben o bajan el valor por metro cuadrado según cómo es el predio (frente, fondo, forma, tamaño, pendiente, posición) o la construcción (edad, conservación, niveles).",
+     "cita": { "norma": "Manual", "referencia": "apartados IV.4.1.1 y IV.4.2.1", "texto": null }
+    },
+    {
+     "id": "tipologia",
+     "termino": "Tipología de construcción",
+     "sencillo": "La clase de construcción según su uso, su calidad y su categoría (por ejemplo, habitacional media). Cada tipología tiene su valor por unidad en la tabla.",
+     "cita": { "norma": "CFEM", "referencia": "art. 186", "texto": "los códigos de usos de suelo, clases y categorías que identifican a las tipologías de construcciones y los valores unitarios aplicables a cada tipología" }
+    }
+   ]
+  },
+  {
+   "titulo": "Condominios",
+   "terminos": [
+    {
+     "id": "area-privativa",
+     "termino": "Área privativa",
+     "sencillo": "La parte del terreno o de la construcción que es solo de un dueño: su casa, su departamento o su local.",
+     "cita": { "norma": "RCAT", "referencia": "art. 63, fr. III", "texto": "A la superficie de la construcción o construcciones sobre las cuáles cada condómino tiene derecho de propiedad y uso exclusivo." }
+    },
+    {
+     "id": "area-comun",
+     "termino": "Área común",
+     "sencillo": "La parte del condominio que comparten todos: andadores, jardines, estacionamiento común, cisterna.",
+     "cita": { "norma": "RCAT", "referencia": "art. 63, fr. V", "texto": "A la superficie de terreno del inmueble en condominio destinada al uso y servicio general de todos los condóminos" }
+    },
+    {
+     "id": "indiviso",
+     "termino": "Indiviso",
+     "sencillo": "El porcentaje de las áreas comunes que le corresponde a cada dueño del condominio. Todos los indivisos suman 100 %.",
+     "cita": { "norma": "RCAT", "referencia": "art. 63, fr. IV", "texto": "Al porcentaje determinado para cada unidad condominal que representa a las superficies de los terrenos, construcciones e instalaciones de uso común del inmueble en condominio, sobre las cuales cada condómino tiene obligaciones y derechos de copropiedad." }
+    }
+   ]
+  },
+  {
+   "titulo": "Cómo usa estas palabras la Academia",
+   "terminos": [
+    {
+     "id": "criterio",
+     "termino": "Criterio",
+     "sencillo": "Una decisión que la norma no resuelve y que toma el valuador. La Academia la marca como criterio, explica las opciones y dice ante quién se confirma.",
+     "cita": { "norma": "criterio", "referencia": "docs/reglas-valuacion.md, §10", "texto": null }
+    },
+    {
+     "id": "modo-de-practica",
+     "termino": "Modo de práctica",
+     "sencillo": "Aviso de que la tabla en uso ya se validó pero todavía no entra en vigor. Los resultados sirven para practicar, no son valuación vigente.",
+     "cita": { "norma": "CFEM", "referencia": "art. 195, fr. III, último párrafo", "texto": null, "nota": "Las tablas aprobadas entran en vigor el 1 de enero del año siguiente a su aprobación." }
+    }
+   ]
+  }
+ ]
+}

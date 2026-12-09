@@ -14,7 +14,7 @@
 
 | Clave | Fuente | Publicación y reforma | Qué aporta |
 | --- | --- | --- | --- |
-| **CFEM** | Código Financiero del Estado de México y Municipios, Título Quinto «Del Catastro» | Gaceta del Gobierno 9-mar-1999; última reforma POGG 19-dic-2025 | Definiciones (área homogénea, banda, lote base), contenido de las tablas, calendario de actualización y vigencia, fórmula general del valor |
+| **CFEM** | Código Financiero del Estado de México y Municipios, Título Quinto «Del Catastro» | Gaceta del Gobierno 9-mar-1999; última reforma POGG 1-oct-2026 (cotejada contra la de 19-dic-2025, ver abajo) | Definiciones (área homogénea, banda, lote base), contenido de las tablas, calendario de actualización y vigencia, fórmula general del valor |
 | **RCAT** | Reglamento del Título Quinto del CFEM, «Del Catastro» | Gaceta del Gobierno 1-ene-2009; última reforma POGG 17-mar-2023 | Delimitación de áreas y bandas, método del lote base, códigos de banda, usos del suelo, tipologías, vida útil y CDA, condominios |
 | **Manual** | Manual Catastral del Estado de México (IGECEM) | Gaceta del Gobierno 29-may-2024, Sección Segunda, Tomo CCXVII No. 95, apartado IV | Secuencia de cálculo, fórmulas y ejemplos de los factores, redondeos, condominios |
 | **Decreto 386** | Tablas de Valores Unitarios de Suelo y Construcciones 2027 | Gaceta del Gobierno 2-dic-2026, Sección Segunda, Tomo CCXXII No. 101 | Valores unitarios y lote base por área y banda de los 125 municipios; tabla de construcciones |
@@ -22,6 +22,13 @@
 **Cotejo.** Las citas de este documento se verificaron el 8-dic-2026 contra el texto vigente de cada
 fuente (CFEM con reforma de 19-dic-2025 y RCAT con reforma de 17-mar-2023). Donde una regla aparece
 en dos fuentes con redacción distinta se citan ambas y se dice cuál aplica el motor.
+
+**Reforma del CFEM de 1-oct-2026.** El 09-12-2026 el texto vigente publicado por el Poder Legislativo
+traía una reforma posterior (POGG 1-oct-2026). Se compararon los artículos **168 a 200** (Título
+Quinto, «Del Catastro») de las dos versiones, con los espacios normalizados: el texto es **idéntico**,
+así que ninguna cita de este documento cambia. Los enlaces oficiales del sitio están en
+`apps/web/src/lib/normas.ts`; el del Reglamento y el del Decreto 386 descargan el mismo archivo, byte por
+byte, que se cotejó.
 
 **Vigencia de la edición 2027.** Los valores unitarios aprobados inician su vigencia el **1 de enero**
 del año siguiente a su aprobación (CFEM art. 195 fr. III, último párrafo): el Decreto 386 rige desde

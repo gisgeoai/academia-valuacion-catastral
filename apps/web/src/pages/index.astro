@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/simulador.css';
+import '../styles/glosario.css';
 import '../styles/mapa.css';
 import MapaEstado from '../components/mapa/MapaEstado.astro';
 import PrecargaFuentes from '../components/PrecargaFuentes.astro';
@@ -51,6 +52,10 @@ const casos = SIMULADOR.cases.length;
           ))}
         </ol>
         <a href="/simulador/" class="boton-primario">Abrir el simulador</a>
+        <p class="portada-glosario">
+          ¿Es la primera vez que lees sobre catastro? El <a href="/glosario/">glosario</a> explica cada término en palabras
+          sencillas, con el texto oficial que lo define.
+        </p>
         {SIMULADOR.practice_mode ? (
           <p class="aviso-modo-practica">
             <strong>Modo de práctica.</strong> La edición {SIMULADOR.fiscal_year} de las tablas está validada

@@ -1,0 +1,79 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/glosario.css';
+import { GLOSARIO } from '../../lib/glosario.ts';
+import { NORMAS, enlaceDeCita } from '../../lib/normas.ts';
+
+const criterio = enlaceDeCita({ fuente: 'criterio', referencia: '§10' });
+---
+
+<Base titulo="Glosario" descripcion="Los términos de la valuación catastral del Estado de México, en palabras sencillas y con el texto oficial que los define.">
+  <main class="lectura glosario">
+    <p class="etiqueta">Glosario</p>
+    <h1>Palabras de la valuación catastral</h1>
+    <p class="resumen">
+      Cada término se explica primero en palabras sencillas. Debajo está el texto de la ley o del reglamento que lo define, tal
+      como se publicó, con el enlace al documento oficial.
+    </p>
+    <p class="aviso-borrador">
+      <strong>Borrador.</strong> Las definiciones sencillas están pendientes de revisión por un valuador certificado. Las citas
+      textuales sí se cotejaron palabra por palabra con el texto oficial.
+    </p>
+
+    <nav aria-label="Temas del glosario">
+      <ul class="glosario-temas">
+        {GLOSARIO.grupos.map((g, i) => (
+          <li><a href={`#tema-${i + 1}`}>{g.titulo}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    {GLOSARIO.grupos.map((g, i) => (
+      <section aria-labelledby={`tema-${i + 1}`}>
+        <h2 id={`tema-${i + 1}`}>{g.titulo}</h2>
+        <dl class="glosario-lista">
+          {g.terminos.map((t) => {
+            const norma = t.cita.norma === 'criterio' ? null : NORMAS[t.cita.norma];
+            const ref = norma === null ? `criterio · ${t.cita.referencia}` : `${norma.corto}, ${t.cita.referencia}`;
+            const href = norma === null ? criterio : norma.url;
+            return (
+              <div class="glosario-termino">
+                <dt id={t.id}>{t.termino}</dt>
+                <dd>
+                  <p>{t.sencillo}</p>
+                  {t.cita.texto === null ? (
+                    <p class="glosario-fuente">
+                      <a href={href} target="_blank" rel="noopener noreferrer">
+                        {ref}
+                        <span class="solo-lector">{norma === null ? ' (pendiente abierto, abre en otra pestaña)' : ' (PDF oficial, abre en otra pestaña)'}</span>
+                      </a>
+                      {t.cita.nota === undefined ? null : <span> · {t.cita.nota}</span>}
+                    </p>
+                  ) : (
+                    <details class="cita-normativa">
+                      <summary>Texto oficial · {ref}</summary>
+                      <blockquote>
+                        <p>«{t.cita.texto}»</p>
+                        <footer>
+                          <a href={href} target="_blank" rel="noopener noreferrer">
+                            {norma?.nombre}<span class="solo-lector"> (PDF oficial, abre en otra pestaña)</span>
+                          </a>
+                          , {t.cita.referencia}. {norma?.publicacion}.
+                        </footer>
+                      </blockquote>
+                    </details>
+                  )}
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+      </section>
+    ))}
+
+    <p class="pie">
+      Citas cotejadas el 9 de diciembre de 2026 contra los textos publicados por el Poder Legislativo del Estado de México. Este
+      glosario no sustituye a la norma: ante cualquier diferencia, manda el texto oficial.
+    </p>
+  </main>
+</Base>
