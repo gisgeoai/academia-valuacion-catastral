@@ -45,6 +45,9 @@ Solo en `catastroabierto.org` y solo para navegadores; no en `*.pages.dev`. La C
 - [x] Protección de `main`: sin force push ni borrado (3 dic 2026)
 - [ ] Protección de `main`: PR obligatorio y CI en verde — activar cuando exista `ci.yml`
 
+### Alertas atendidas
+- **9 dic 2026** · Dependabot #1, #4, #5 y #6 (severidad media), solo en `packages/motor-valuacion`, de desarrollo: no llegan al sitio. `qs` 6.15.1 (DoS en `stringify` con `arrayFormat: 'comma'`) por `typed-rest-client`, y `minimatch` 10.2.6 (`escape()` y DoS por *globparts*) por `@stryker-mutator/core`. Arreglo: `overrides` acotados a esos dos paquetes, `qs` → 6.17.1 y `minimatch` → 11.0.12 (**salto mayor**: no hay parche en la serie 10). Pruebas del motor (461) y prueba de mutación en verde; `npm audit` sin hallazgos en los tres lockfiles. Retirar los `overrides` cuando Stryker publique una versión con dependencias corregidas.
+
 ## 6. Rutina
 - Semanal: Security → Events en Cloudflare; alertas de Dependabot.
 - Antes de cada release pública: skill `security-audit` + revisión de encabezados (securityheaders.com / Mozilla Observatory).
