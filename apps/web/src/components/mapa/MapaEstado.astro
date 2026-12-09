@@ -1,0 +1,78 @@
+---
+/**
+ * State of Mexico map of the home page (the hook: pick your municipality, see what the tables publish).
+ * The SVG and one panel per municipality are rendered at build time; the external module mapa.ts
+ * only shows the chosen panel (ADR-10: no inline script or style). Every figure carries its source
+ * chip (DESIGN.md section 5). The list is the keyboard path to the same content (WCAG 2.1.1).
+ */
+import { MAPA, porNombre } from '../../lib/mapa.ts';
+import { textoFuente } from '../../lib/casos.ts';
+import { valorUnitario } from '../../lib/formato.ts';
+import { MAPA_TEXTOS as T } from '../../content/portada/mapa.ts';
+
+const EJERCICIO = 2027;
+const municipios = MAPA.municipalities;
+const lista = porNombre(municipios);
+const fuente = MAPA.outline_source;
+---
+
+<section class="mapa-estado" aria-labelledby="mapa-titulo" data-mapa>
+  <h2 id="mapa-titulo">{T.titulo}</h2>
+  <p class="mapa-entrada">{T.entrada}</p>
+
+  <div class="mapa-consulta">
+    <svg class="mapa-svg" viewBox={MAPA.view_box.join(' ')} role="img" aria-labelledby="mapa-svg-titulo mapa-svg-desc">
+      <title id="mapa-svg-titulo">{T.tituloMapa}</title>
+      <desc id="mapa-svg-desc">{T.descMapa}</desc>
+      {municipios.map((m) => (
+        <path class="mapa-municipio" d={m.path} data-municipio={m.cadastral_code}>
+          <title>{m.name}</title>
+        </path>
+      ))}
+    </svg>
+
+    <div class="mapa-panel">
+      <label for="mapa-lista" class="mapa-etiqueta">{T.etiquetaLista}</label>
+      <select id="mapa-lista" class="mapa-lista" data-mapa-lista>
+        <option value="">{T.opcionVacia}</option>
+        {lista.map((m) => <option value={m.cadastral_code}>{m.name}</option>)}
+      </select>
+
+      <div class="mapa-resultado" aria-live="polite">
+        <p class="mapa-vacio" data-mapa-vacio>{T.sinSeleccion}</p>
+        {municipios.map((m) => {
+          const p = m.published;
+          return (
+            <section class="mapa-ficha" data-ficha={m.cadastral_code} aria-label={m.name} hidden>
+              <h3>{m.name}</h3>
+              <dl>
+                <dt>{T.areas}</dt>
+                <dd class="cifra">{p.homogeneous_areas}</dd>
+                <dt>{T.bandas}</dt>
+                <dd class="cifra">{p.value_bands}</dd>
+                <dt>{T.masBajo}</dt>
+                <dd>
+                  <span class="cifra">{valorUnitario(p.lowest.value_per_m2)}</span>
+                  <span class="chip-fuente">{textoFuente(p.lowest.source, EJERCICIO)}</span>
+                </dd>
+                <dt>{T.masAlto}</dt>
+                <dd>
+                  <span class="cifra">{valorUnitario(p.highest.value_per_m2)}</span>
+                  <span class="chip-fuente">{textoFuente(p.highest.source, EJERCICIO)}</span>
+                </dd>
+              </dl>
+              <p><a href="/simulador/">{T.practicar}</a></p>
+            </section>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+
+  <p class="mapa-creditos">
+    {fuente.credit}. {fuente.transformation} {fuente.not_official_boundaries}
+  </p>
+</section>
+<script>
+  import './mapa.ts';
+</script>
