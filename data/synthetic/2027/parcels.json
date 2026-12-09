@@ -1,0 +1,1082 @@
+{
+  "schema_version": 1,
+  "fiscal_year": 2027,
+  "seed": 2027,
+  "generator": "data-pipeline/generate_synthetic_parcels.py",
+  "notice": "Predios ficticios para capacitación. No son inmuebles reales ni avalúos. Se ubican en manzanas publicadas en las Tablas de valores 2027 (Decreto 386) para practicar con datos públicos; los resultados esperados los calcula packages/motor-valuacion.",
+  "parcels": [
+    {
+      "synthetic_key": "SYN-2027-P001",
+      "recipe": "lote-tipo",
+      "difficulty": 1,
+      "educational_note": "El predio mide lo mismo que el lote base de su área: todos los factores del terreno valen 1.00000.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "land-factor-one"
+      ],
+      "location": {
+        "municipality_code": "015",
+        "municipality_name": "Ixtapaluca",
+        "zone": "04",
+        "block": "700",
+        "area_code": "111",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "regular",
+        "frontage_m": "10.00",
+        "depth_m": "20.00",
+        "area_m2": "200.00"
+      },
+      "buildings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P002",
+      "recipe": "casa-intermedia",
+      "difficulty": 1,
+      "educational_note": "Predio intermedio con una casa: valor del suelo más valor de la construcción.",
+      "expected_outcome": "ok",
+      "teaches": [],
+      "location": {
+        "municipality_code": "094",
+        "municipality_name": "Ecatepec de Morelos",
+        "zone": "08",
+        "block": "226",
+        "area_code": "036",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "regular",
+        "frontage_m": "6.44",
+        "depth_m": "14.40",
+        "area_m2": "92.74"
+      },
+      "buildings": [
+        {
+          "typology": "HC1",
+          "unit": "M2",
+          "quantity": "111.28",
+          "age_years": 30,
+          "conservation": "normal",
+          "levels": 2
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-P003",
+      "recipe": "fondo-excedente",
+      "difficulty": 1,
+      "educational_note": "El fondo medido supera el fondo base: el factor de fondo baja de 1.00000.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "depth-below-one"
+      ],
+      "location": {
+        "municipality_code": "043",
+        "municipality_name": "Otumba",
+        "zone": "43",
+        "block": "009",
+        "area_code": "011",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "regular",
+        "frontage_m": "18.36",
+        "depth_m": "42.30",
+        "area_m2": "776.63"
+      },
+      "buildings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P004",
+      "recipe": "frente-angosto",
+      "difficulty": 1,
+      "educational_note": "Frente menor de 3.50 m: el factor de frente es Fe / 3.50.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "frontage-below-one"
+      ],
+      "location": {
+        "municipality_code": "085",
+        "municipality_name": "Chimalhuacán",
+        "zone": "08",
+        "block": "362",
+        "area_code": "008",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "regular",
+        "frontage_m": "3.26",
+        "depth_m": "20.00",
+        "area_m2": "65.20"
+      },
+      "buildings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P005",
+      "recipe": "superficie-excedente",
+      "difficulty": 1,
+      "educational_note": "La superficie supera el área base: el factor de área baja de 1.00000.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "area-below-one"
+      ],
+      "location": {
+        "municipality_code": "042",
+        "municipality_name": "Xonacatlán",
+        "zone": "01",
+        "block": "240",
+        "area_code": "034",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "regular",
+        "frontage_m": "33.40",
+        "depth_m": "40.32",
+        "area_m2": "1346.69"
+      },
+      "buildings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P006",
+      "recipe": "esquinero",
+      "difficulty": 2,
+      "educational_note": "Predio en esquina: factor de posición 1.10.",
+      "expected_outcome": "ok",
+      "teaches": [],
+      "location": {
+        "municipality_code": "101",
+        "municipality_name": "Toluca",
+        "zone": "33",
+        "block": "150",
+        "area_code": "311",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "esquinero",
+        "shape": "regular",
+        "frontage_m": "9.81",
+        "depth_m": "10.66",
+        "area_m2": "104.57"
+      },
+      "buildings": [
+        {
+          "typology": "HC1",
+          "unit": "M2",
+          "quantity": "87.84",
+          "age_years": 13,
+          "conservation": "normal",
+          "levels": 2
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-P007",
+      "recipe": "cabecero-fondo-doble",
+      "difficulty": 2,
+      "educational_note": "Cabecero con el doble del fondo base: el fondo se mide al 50 % y el factor de fondo vale 1.00000.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "depth-halved-one"
+      ],
+      "location": {
+        "municipality_code": "121",
+        "municipality_name": "Cuautitlán Izcalli",
+        "zone": "05",
+        "block": "001",
+        "area_code": "138",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "cabecero",
+        "shape": "regular",
+        "frontage_m": "10.00",
+        "depth_m": "40.00",
+        "area_m2": "400.00"
+      },
+      "buildings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P008",
+      "recipe": "manzanero",
+      "difficulty": 2,
+      "educational_note": "Predio que ocupa toda la manzana: factor de posición 1.30 y fondo al 50 %.",
+      "expected_outcome": "ok",
+      "teaches": [],
+      "location": {
+        "municipality_code": "101",
+        "municipality_name": "Toluca",
+        "zone": "08",
+        "block": "333",
+        "area_code": "084",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "manzanero",
+        "shape": "regular",
+        "frontage_m": "33.20",
+        "depth_m": "70.80",
+        "area_m2": "2350.56"
+      },
+      "buildings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P009",
+      "recipe": "frentes-no-contiguos",
+      "difficulty": 2,
+      "educational_note": "Frentes a dos calles no contiguas: factor de posición 1.10 y fondo al 50 %.",
+      "expected_outcome": "ok",
+      "teaches": [],
+      "location": {
+        "municipality_code": "094",
+        "municipality_name": "Ecatepec de Morelos",
+        "zone": "25",
+        "block": "338",
+        "area_code": "142",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "frentes-no-contiguos",
+        "shape": "regular",
+        "frontage_m": "10.67",
+        "depth_m": "42.00",
+        "area_m2": "448.14"
+      },
+      "buildings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P010",
+      "recipe": "interior",
+      "difficulty": 2,
+      "educational_note": "Predio interior, sin frente a la calle: factor 0.50 exacto, que anula los demás factores del terreno.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "interior-half"
+      ],
+      "location": {
+        "municipality_code": "117",
+        "municipality_name": "Hueypoxtla",
+        "zone": "21",
+        "block": "005",
+        "area_code": "103",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "interior",
+        "shape": "regular",
+        "frontage_m": "2.06",
+        "depth_m": "31.85",
+        "area_m2": "609.00"
+      },
+      "buildings": [
+        {
+          "typology": "HC2",
+          "unit": "M2",
+          "quantity": "633.36",
+          "age_years": 10,
+          "conservation": "normal",
+          "levels": 2
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-P011",
+      "recipe": "irregular",
+      "difficulty": 3,
+      "educational_note": "Predio irregular: el factor de irregularidad usa el área inscrita (criterio del valuador).",
+      "expected_outcome": "ok",
+      "teaches": [
+        "irregular-below-one"
+      ],
+      "location": {
+        "municipality_code": "122",
+        "municipality_name": "Valle de Chalco Solidaridad",
+        "zone": "07",
+        "block": "781",
+        "area_code": "010",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "irregular",
+        "frontage_m": "10.40",
+        "depth_m": "17.29",
+        "area_m2": "224.78",
+        "inscribed_area_m2": "179.82"
+      },
+      "buildings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P012",
+      "recipe": "pendiente",
+      "difficulty": 3,
+      "educational_note": "Predio con desnivel respecto a la calle: factor de topografía con la altura H.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "slope-below-one"
+      ],
+      "location": {
+        "municipality_code": "100",
+        "municipality_name": "Atizapán de Zaragoza",
+        "zone": "01",
+        "block": "083",
+        "area_code": "016",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "regular",
+        "frontage_m": "8.12",
+        "depth_m": "14.11",
+        "area_m2": "114.57",
+        "slope_height_m": "3.47"
+      },
+      "buildings": [
+        {
+          "typology": "HB2",
+          "unit": "M2",
+          "quantity": "57.29",
+          "age_years": 20,
+          "conservation": "normal",
+          "levels": 1
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-P013",
+      "recipe": "restriccion-parcial",
+      "difficulty": 3,
+      "educational_note": "Parte del predio está restringida por dictamen oficial: factor de restricción con el área aprovechable.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "restriction-below-one"
+      ],
+      "location": {
+        "municipality_code": "069",
+        "municipality_name": "Calimaya",
+        "zone": "27",
+        "block": "349",
+        "area_code": "094",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "regular",
+        "frontage_m": "6.36",
+        "depth_m": "16.60",
+        "area_m2": "105.58",
+        "usable_area_m2": "61.24"
+      },
+      "buildings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P014",
+      "recipe": "restriccion-total",
+      "difficulty": 3,
+      "educational_note": "El dictamen oficial no deja área aprovechable: factor de restricción 0.50.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "restriction-half"
+      ],
+      "location": {
+        "municipality_code": "121",
+        "municipality_name": "Cuautitlán Izcalli",
+        "zone": "10",
+        "block": "031",
+        "area_code": "152",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "regular",
+        "frontage_m": "10.30",
+        "depth_m": "18.40",
+        "area_m2": "189.52",
+        "usable_area_m2": "0.00"
+      },
+      "buildings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P015",
+      "recipe": "piso-del-terreno",
+      "difficulty": 3,
+      "educational_note": "Varios deméritos juntos llevan el producto por debajo de 0.50000: se aplica el piso.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "land-floor"
+      ],
+      "location": {
+        "municipality_code": "098",
+        "municipality_name": "Naucalpan de Juárez",
+        "zone": "05",
+        "block": "326",
+        "area_code": "080",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "irregular",
+        "frontage_m": "2.05",
+        "depth_m": "77.48",
+        "area_m2": "271.60",
+        "inscribed_area_m2": "158.83",
+        "slope_height_m": "2.19"
+      },
+      "buildings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P016",
+      "recipe": "banda",
+      "difficulty": 2,
+      "educational_note": "El acceso principal da a una calle con banda de valor: el VUS de la banda aplica a todo el predio.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "from-band"
+      ],
+      "location": {
+        "municipality_code": "009",
+        "municipality_name": "Chalco",
+        "zone": "67",
+        "block": "006",
+        "area_code": "030",
+        "main_access_street": "CALLE HIDALGO ORIENTE",
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "regular",
+        "frontage_m": "11.04",
+        "depth_m": "25.00",
+        "area_m2": "276.00"
+      },
+      "buildings": [
+        {
+          "typology": "HC2",
+          "unit": "M2",
+          "quantity": "151.80",
+          "age_years": 12,
+          "conservation": "normal",
+          "levels": 1
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-P017",
+      "recipe": "banda-repetida",
+      "difficulty": 3,
+      "educational_note": "El decreto publica la calle en dos bandas con el mismo valor: se usa ese valor y se avisa.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "from-band",
+        "warning:banda-repetida"
+      ],
+      "location": {
+        "municipality_code": "022",
+        "municipality_name": "El Oro",
+        "zone": "01",
+        "block": "002",
+        "area_code": "001",
+        "main_access_street": "JARDIN MADERO",
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "regular",
+        "frontage_m": "10.92",
+        "depth_m": "24.90",
+        "area_m2": "271.91"
+      },
+      "buildings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P018",
+      "recipe": "acceso-no-declarado",
+      "difficulty": 3,
+      "educational_note": "La manzana tiene bandas pero no se declaró el acceso principal: se usa el área y se avisa qué calles tienen banda.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "from-area",
+        "warning:acceso-no-declarado"
+      ],
+      "location": {
+        "municipality_code": "079",
+        "municipality_name": "Texcoco",
+        "zone": "49",
+        "block": "076",
+        "area_code": "029",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "regular",
+        "frontage_m": "10.80",
+        "depth_m": "30.00",
+        "area_m2": "324.00"
+      },
+      "buildings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P019",
+      "recipe": "calle-sin-banda",
+      "difficulty": 3,
+      "educational_note": "El acceso principal da a una calle sin banda en esa manzana: se usa el área de la manzana.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "from-area",
+        "warning:calle-sin-banda"
+      ],
+      "location": {
+        "municipality_code": "119",
+        "municipality_name": "Nextlalpan",
+        "zone": "01",
+        "block": "082",
+        "area_code": "001",
+        "main_access_street": "CALLE SINTETICA SIN BANDA",
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "regular",
+        "frontage_m": "15.90",
+        "depth_m": "16.40",
+        "area_m2": "260.76"
+      },
+      "buildings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P020",
+      "recipe": "banda-ambigua",
+      "difficulty": 4,
+      "educational_note": "La misma calle aparece en dos bandas con valores distintos: el motor no elige y pide la banda.",
+      "expected_outcome": "banda-ambigua",
+      "teaches": [],
+      "location": {
+        "municipality_code": "101",
+        "municipality_name": "Toluca",
+        "zone": "08",
+        "block": "521",
+        "area_code": "054",
+        "main_access_street": "CALLE SALVADOR DIAZ MIRON",
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "regular",
+        "frontage_m": "13.50",
+        "depth_m": "19.60",
+        "area_m2": "264.60"
+      },
+      "buildings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P021",
+      "recipe": "banda-ambigua-elegida",
+      "difficulty": 4,
+      "educational_note": "La banda ambigua, resuelta: el valuador declara el código de la banda que corresponde al predio.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "from-band"
+      ],
+      "location": {
+        "municipality_code": "006",
+        "municipality_name": "Tepotzotlán",
+        "zone": "01",
+        "block": "005",
+        "area_code": "001",
+        "main_access_street": "AVENIDA INSURGENTES",
+        "band_code": "300",
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "regular",
+        "frontage_m": "16.35",
+        "depth_m": "25.20",
+        "area_m2": "412.02"
+      },
+      "buildings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P022",
+      "recipe": "manzana-nueva",
+      "difficulty": 4,
+      "educational_note": "Manzana creada durante el ejercicio: toma el VUS del área que la contiene (CFEM art. 198 Bis).",
+      "expected_outcome": "ok",
+      "teaches": [
+        "warning:manzana-nueva"
+      ],
+      "location": {
+        "municipality_code": "079",
+        "municipality_name": "Texcoco",
+        "zone": "52",
+        "block": "999",
+        "area_code": "043",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": "043"
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "regular",
+        "frontage_m": "15.60",
+        "depth_m": "20.00",
+        "area_m2": "312.00"
+      },
+      "buildings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P023",
+      "recipe": "manzana-fuera-de-tabla",
+      "difficulty": 4,
+      "educational_note": "La manzana no está publicada y no se declaró manzana nueva: no hay valor.",
+      "expected_outcome": "manzana-fuera-de-tabla",
+      "teaches": [],
+      "location": {
+        "municipality_code": "035",
+        "municipality_name": "Soyaniquilpan de Juárez",
+        "zone": "04",
+        "block": "999",
+        "area_code": "018",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "regular",
+        "frontage_m": "13.50",
+        "depth_m": "16.00",
+        "area_m2": "216.00"
+      },
+      "buildings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P024",
+      "recipe": "unidades-de-medida",
+      "difficulty": 3,
+      "educational_note": "Tres unidades constructivas, cada una medida en la unidad de su tipología: casa en m², barda en m y cisterna en m³.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "units-m2-ml-m3"
+      ],
+      "location": {
+        "municipality_code": "100",
+        "municipality_name": "Atizapán de Zaragoza",
+        "zone": "08",
+        "block": "032",
+        "area_code": "075",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "regular",
+        "frontage_m": "15.00",
+        "depth_m": "40.00",
+        "area_m2": "600.00"
+      },
+      "buildings": [
+        {
+          "typology": "HC1",
+          "unit": "M2",
+          "quantity": "672.00",
+          "age_years": 17,
+          "conservation": "normal",
+          "levels": 2
+        },
+        {
+          "typology": "EC2",
+          "unit": "ML",
+          "quantity": "28.41",
+          "age_years": 9,
+          "conservation": "normal",
+          "levels": 1
+        },
+        {
+          "typology": "EA1",
+          "unit": "M3",
+          "quantity": "14.22",
+          "age_years": 10,
+          "conservation": "normal",
+          "levels": 1
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-P025",
+      "recipe": "edad-mayor-a-vida-util",
+      "difficulty": 3,
+      "educational_note": "Construcción con más años que su vida útil: el factor de edad se queda en el piso de 0.60000.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "age-floor"
+      ],
+      "location": {
+        "municipality_code": "078",
+        "municipality_name": "Tianguistenco",
+        "zone": "01",
+        "block": "197",
+        "area_code": "031",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "regular",
+        "frontage_m": "14.55",
+        "depth_m": "19.80",
+        "area_m2": "288.09"
+      },
+      "buildings": [
+        {
+          "typology": "HA1",
+          "unit": "M2",
+          "quantity": "178.62",
+          "age_years": 33,
+          "conservation": "regular",
+          "levels": 1
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-P026",
+      "recipe": "edificio-de-niveles",
+      "difficulty": 3,
+      "educational_note": "Edificio de varios niveles en buen estado: el factor de niveles crece 0.002 por nivel sobre dos.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "levels-above-one"
+      ],
+      "location": {
+        "municipality_code": "100",
+        "municipality_name": "Atizapán de Zaragoza",
+        "zone": "15",
+        "block": "039",
+        "area_code": "067",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "regular",
+        "frontage_m": "11.10",
+        "depth_m": "19.60",
+        "area_m2": "217.56"
+      },
+      "buildings": [
+        {
+          "typology": "CC2",
+          "unit": "M2",
+          "quantity": "776.72",
+          "age_years": 12,
+          "conservation": "bueno",
+          "levels": 7
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-P027",
+      "recipe": "conservacion-mala",
+      "difficulty": 3,
+      "educational_note": "Conservación mala: edad y niveles valen 1.00000 y se aplica directo el 0.40 de la tabla.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "bad-grade-direct"
+      ],
+      "location": {
+        "municipality_code": "012",
+        "municipality_name": "Ayapango",
+        "zone": "01",
+        "block": "070",
+        "area_code": "002",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "regular",
+        "frontage_m": "23.00",
+        "depth_m": "24.60",
+        "area_m2": "565.80"
+      },
+      "buildings": [
+        {
+          "typology": "HC1",
+          "unit": "M2",
+          "quantity": "899.61",
+          "age_years": 34,
+          "conservation": "malo",
+          "levels": 3
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-P028",
+      "recipe": "ruinosa",
+      "difficulty": 4,
+      "educational_note": "Construcción ruinosa de varios niveles: el factor es 0.08000 sin piso.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "ruinous-direct"
+      ],
+      "location": {
+        "municipality_code": "101",
+        "municipality_name": "Toluca",
+        "zone": "15",
+        "block": "037",
+        "area_code": "280",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "regular",
+        "frontage_m": "8.82",
+        "depth_m": "14.10",
+        "area_m2": "124.36"
+      },
+      "buildings": [
+        {
+          "typology": "HC2",
+          "unit": "M2",
+          "quantity": "539.70",
+          "age_years": 39,
+          "conservation": "ruinoso",
+          "levels": 7
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-P029",
+      "recipe": "tipologia-sin-vida-util",
+      "difficulty": 4,
+      "educational_note": "Tipología con precio publicado pero sin vida útil en el Reglamento: el factor de edad no tiene sustento y el motor responde con error.",
+      "expected_outcome": "tipologia-sin-vida-util",
+      "teaches": [],
+      "location": {
+        "municipality_code": "092",
+        "municipality_name": "Tlalnepantla de Baz",
+        "zone": "18",
+        "block": "558",
+        "area_code": "081",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "regular",
+        "frontage_m": "9.80",
+        "depth_m": "18.20",
+        "area_m2": "178.36"
+      },
+      "buildings": [
+        {
+          "typology": "HB2",
+          "unit": "M2",
+          "quantity": "235.44",
+          "age_years": 25,
+          "conservation": "normal",
+          "levels": 2
+        },
+        {
+          "typology": "EQ1",
+          "unit": "M2",
+          "quantity": "96.31",
+          "age_years": 7,
+          "conservation": "normal",
+          "levels": 1
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-P030",
+      "recipe": "comercial",
+      "difficulty": 2,
+      "educational_note": "Local comercial en un área de uso comercial.",
+      "expected_outcome": "ok",
+      "teaches": [],
+      "location": {
+        "municipality_code": "103",
+        "municipality_name": "Metepec",
+        "zone": "05",
+        "block": "388",
+        "area_code": "279",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "esquinero",
+        "shape": "regular",
+        "frontage_m": "32.76",
+        "depth_m": "38.25",
+        "area_m2": "1253.07"
+      },
+      "buildings": [
+        {
+          "typology": "CA2",
+          "unit": "M2",
+          "quantity": "1453.56",
+          "age_years": 14,
+          "conservation": "normal",
+          "levels": 2
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-P031",
+      "recipe": "industrial",
+      "difficulty": 2,
+      "educational_note": "Nave industrial en un área de uso industrial.",
+      "expected_outcome": "ok",
+      "teaches": [],
+      "location": {
+        "municipality_code": "026",
+        "municipality_name": "Ixtlahuaca",
+        "zone": "01",
+        "block": "189",
+        "area_code": "012",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "regular",
+        "frontage_m": "49.00",
+        "depth_m": "91.00",
+        "area_m2": "4459.00"
+      },
+      "buildings": [
+        {
+          "typology": "IC1",
+          "unit": "M2",
+          "quantity": "2630.81",
+          "age_years": 17,
+          "conservation": "normal",
+          "levels": 1
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-P032",
+      "recipe": "rustico",
+      "difficulty": 2,
+      "educational_note": "Predio rústico de uso agrícola: misma fórmula general, sin construcción.",
+      "expected_outcome": "ok",
+      "teaches": [],
+      "location": {
+        "municipality_code": "032",
+        "municipality_name": "Aculco",
+        "zone": "29",
+        "block": "004",
+        "area_code": "064",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "intermedio",
+        "shape": "regular",
+        "frontage_m": "49.00",
+        "depth_m": "228.00",
+        "area_m2": "11172.00"
+      },
+      "buildings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P033",
+      "recipe": "integrador",
+      "difficulty": 5,
+      "educational_note": "Caso integrador: banda de valor, esquina, forma irregular, desnivel y dos construcciones.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "from-band"
+      ],
+      "location": {
+        "municipality_code": "083",
+        "municipality_name": "Chicoloapan",
+        "zone": "11",
+        "block": "026",
+        "area_code": "004",
+        "main_access_street": "CARRETE MEXICO TEXCOCO",
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "land": {
+        "position": "esquinero",
+        "shape": "irregular",
+        "frontage_m": "9.30",
+        "depth_m": "14.94",
+        "area_m2": "169.51",
+        "inscribed_area_m2": "138.94",
+        "slope_height_m": "2.14"
+      },
+      "buildings": [
+        {
+          "typology": "HC2",
+          "unit": "M2",
+          "quantity": "67.80",
+          "age_years": 19,
+          "conservation": "normal",
+          "levels": 1
+        },
+        {
+          "typology": "EC3",
+          "unit": "ML",
+          "quantity": "15.51",
+          "age_years": 17,
+          "conservation": "regular",
+          "levels": 1
+        }
+      ]
+    }
+  ]
+}

@@ -221,6 +221,19 @@ npm run typecheck
 npm run test:mutation # Stryker; the gate is a mutation score of 80 %, about two minutes
 ```
 
+## Expected results of the synthetic parcels
+
+`scripts/casos-sinteticos.ts` appraises every parcel of `data/synthetic/<year>/parcels.json` with
+the public surface of this package (locate the VUS, each VUC and its useful life, then
+`valorCatastral`) and writes `expected_results.json` next to it: `npm run casos`, or
+`npm run casos -- --check`. It composes and serializes; it computes nothing of its own. It lives in
+`scripts/` because it reads files, which `src/` never does.
+
+`test/casos-sinteticos.test.ts` fails when the committed file differs from what the engine computes
+today, when a parcel does not end the way its recipe says, or when a result does not show what its
+recipe claims to teach. It reads `data/`, so, like `tablas-publicadas.test.ts`, it is left out of
+the mutation run.
+
 ## The two gates
 
 Coverage says a line ran. **Mutation testing says a test would have noticed if that line were

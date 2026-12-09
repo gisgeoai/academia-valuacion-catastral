@@ -1,0 +1,1599 @@
+{
+  "schema_version": 1,
+  "fiscal_year": 2027,
+  "engine_version": "0.1.0",
+  "edition_state": "validated",
+  "practice_mode": true,
+  "generated_by": "packages/motor-valuacion/scripts/resultados-esperados.ts",
+  "results": [
+    {
+      "synthetic_key": "SYN-2027-P001",
+      "recipe": "lote-tipo",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "629.00",
+        "origin": "area",
+        "area_code": "111",
+        "zone": "04",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 72,
+          "line": 25
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "1.00000",
+          "area": "1.00000",
+          "topography": "1.00000",
+          "position": "1.00000",
+          "restriction": "1.00000",
+          "product": "1.00000",
+          "applicable": "1.00000",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "629.00",
+        "value": "125800.00"
+      },
+      "buildings": [],
+      "construction_value": "0.00",
+      "cadastral_value": "125800.00",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P002",
+      "recipe": "casa-intermedia",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "1603.00",
+        "origin": "area",
+        "area_code": "036",
+        "zone": "08",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 460,
+          "line": 54
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "1.00000",
+          "area": "1.00000",
+          "topography": "1.00000",
+          "position": "1.00000",
+          "restriction": "1.00000",
+          "product": "1.00000",
+          "applicable": "1.00000",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "1603.00",
+        "value": "148662.22"
+      },
+      "buildings": [
+        {
+          "typology": "HC1",
+          "category": "BAJA",
+          "unit": "M2",
+          "unit_value": "6330.00",
+          "source_page": 722,
+          "useful_life_years": 40,
+          "quantity": "111.28",
+          "factors": {
+            "age": "0.70000",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.63000",
+            "applicable": "0.63000",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "3987.90",
+          "value": "443773.51"
+        }
+      ],
+      "construction_value": "443773.51",
+      "cadastral_value": "592435.73",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P003",
+      "recipe": "fondo-excedente",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "361.00",
+        "origin": "area",
+        "area_code": "011",
+        "zone": "43",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 219,
+          "line": 36
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "0.88369",
+          "irregularity": "1.00000",
+          "area": "0.90859",
+          "topography": "1.00000",
+          "position": "1.00000",
+          "restriction": "1.00000",
+          "product": "0.80291",
+          "applicable": "0.80291",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "289.85",
+        "value": "225106.21"
+      },
+      "buildings": [],
+      "construction_value": "0.00",
+      "cadastral_value": "225106.21",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P004",
+      "recipe": "frente-angosto",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "2963.00",
+        "origin": "area",
+        "area_code": "008",
+        "zone": "08",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 394,
+          "line": 50
+        },
+        "factors": {
+          "frontage": "0.93143",
+          "depth": "1.00000",
+          "irregularity": "1.00000",
+          "area": "1.00000",
+          "topography": "1.00000",
+          "position": "1.00000",
+          "restriction": "1.00000",
+          "product": "0.93143",
+          "applicable": "0.93143",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "2759.83",
+        "value": "179940.92"
+      },
+      "buildings": [],
+      "construction_value": "0.00",
+      "cadastral_value": "179940.92",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P005",
+      "recipe": "superficie-excedente",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "1902.00",
+        "origin": "area",
+        "area_code": "034",
+        "zone": "01",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 212,
+          "line": 56
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "0.83810",
+          "irregularity": "1.00000",
+          "area": "0.80693",
+          "topography": "1.00000",
+          "position": "1.00000",
+          "restriction": "1.00000",
+          "product": "0.67629",
+          "applicable": "0.67629",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "1286.30",
+        "value": "1732247.35"
+      },
+      "buildings": [],
+      "construction_value": "0.00",
+      "cadastral_value": "1732247.35",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P006",
+      "recipe": "esquinero",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "1617.00",
+        "origin": "area",
+        "area_code": "311",
+        "zone": "33",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 569,
+          "line": 14
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "1.00000",
+          "area": "1.00000",
+          "topography": "1.00000",
+          "position": "1.10000",
+          "restriction": "1.00000",
+          "product": "1.10000",
+          "applicable": "1.10000",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "1778.70",
+        "value": "185998.66"
+      },
+      "buildings": [
+        {
+          "typology": "HC1",
+          "category": "BAJA",
+          "unit": "M2",
+          "unit_value": "6330.00",
+          "source_page": 722,
+          "useful_life_years": 40,
+          "quantity": "87.84",
+          "factors": {
+            "age": "0.87000",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.78300",
+            "applicable": "0.78300",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "4956.39",
+          "value": "435369.30"
+        }
+      ],
+      "construction_value": "435369.30",
+      "cadastral_value": "621367.96",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P007",
+      "recipe": "cabecero-fondo-doble",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "1471.00",
+        "origin": "area",
+        "area_code": "138",
+        "zone": "05",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 697,
+          "line": 39
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "1.00000",
+          "area": "0.85000",
+          "topography": "1.00000",
+          "position": "1.20000",
+          "restriction": "1.00000",
+          "product": "1.02000",
+          "applicable": "1.02000",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "1500.42",
+        "value": "600168.00"
+      },
+      "buildings": [],
+      "construction_value": "0.00",
+      "cadastral_value": "600168.00",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P008",
+      "recipe": "manzanero",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "2608.00",
+        "origin": "area",
+        "area_code": "084",
+        "zone": "08",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 545,
+          "line": 55
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "1.00000",
+          "area": "0.80210",
+          "topography": "1.00000",
+          "position": "1.30000",
+          "restriction": "1.00000",
+          "product": "1.04273",
+          "applicable": "1.04273",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "2719.44",
+        "value": "6392206.89"
+      },
+      "buildings": [],
+      "construction_value": "0.00",
+      "cadastral_value": "6392206.89",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P009",
+      "recipe": "frentes-no-contiguos",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "1873.00",
+        "origin": "area",
+        "area_code": "142",
+        "zone": "25",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 472,
+          "line": 59
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "1.00000",
+          "area": "0.92091",
+          "topography": "1.00000",
+          "position": "1.10000",
+          "restriction": "1.00000",
+          "product": "1.01300",
+          "applicable": "1.01300",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "1897.35",
+        "value": "850278.43"
+      },
+      "buildings": [],
+      "construction_value": "0.00",
+      "cadastral_value": "850278.43",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P010",
+      "recipe": "interior",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "245.00",
+        "origin": "area",
+        "area_code": "103",
+        "zone": "21",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 684,
+          "line": 25
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "1.00000",
+          "area": "1.00000",
+          "topography": "1.00000",
+          "position": "0.50000",
+          "restriction": "1.00000",
+          "product": "0.50000",
+          "applicable": "0.50000",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "122.50",
+        "value": "74602.50"
+      },
+      "buildings": [
+        {
+          "typology": "HC2",
+          "category": "MEDIA",
+          "unit": "M2",
+          "unit_value": "7851.00",
+          "source_page": 722,
+          "useful_life_years": 40,
+          "quantity": "633.36",
+          "factors": {
+            "age": "0.90000",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.81000",
+            "applicable": "0.81000",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "6359.31",
+          "value": "4027732.58"
+        }
+      ],
+      "construction_value": "4027732.58",
+      "cadastral_value": "4102335.08",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P011",
+      "recipe": "irregular",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "1724.00",
+        "origin": "area",
+        "area_code": "010",
+        "zone": "07",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 711,
+          "line": 21
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "0.89999",
+          "area": "0.95358",
+          "topography": "1.00000",
+          "position": "1.00000",
+          "restriction": "1.00000",
+          "product": "0.85821",
+          "applicable": "0.85821",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "1479.55",
+        "value": "332573.25"
+      },
+      "buildings": [],
+      "construction_value": "0.00",
+      "cadastral_value": "332573.25",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P012",
+      "recipe": "pendiente",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "4586.00",
+        "origin": "area",
+        "area_code": "016",
+        "zone": "01",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 518,
+          "line": 58
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "1.00000",
+          "area": "1.00000",
+          "topography": "0.87704",
+          "position": "1.00000",
+          "restriction": "1.00000",
+          "product": "0.87704",
+          "applicable": "0.87704",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "4022.11",
+        "value": "460813.14"
+      },
+      "buildings": [
+        {
+          "typology": "HB2",
+          "category": "MEDIA",
+          "unit": "M2",
+          "unit_value": "5491.00",
+          "source_page": 722,
+          "useful_life_years": 40,
+          "quantity": "57.29",
+          "factors": {
+            "age": "0.80000",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.72000",
+            "applicable": "0.72000",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "3953.52",
+          "value": "226497.16"
+        }
+      ],
+      "construction_value": "226497.16",
+      "cadastral_value": "687310.30",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P013",
+      "recipe": "restriccion-parcial",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "2084.40",
+        "origin": "area",
+        "area_code": "094",
+        "zone": "27",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 338,
+          "line": 17
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "1.00000",
+          "area": "1.00000",
+          "topography": "1.00000",
+          "position": "1.00000",
+          "restriction": "0.79002",
+          "product": "0.79002",
+          "applicable": "0.79002",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "1646.72",
+        "value": "173860.70"
+      },
+      "buildings": [],
+      "construction_value": "0.00",
+      "cadastral_value": "173860.70",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P014",
+      "recipe": "restriccion-total",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "1437.00",
+        "origin": "area",
+        "area_code": "152",
+        "zone": "10",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 701,
+          "line": 37
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "1.00000",
+          "area": "1.00000",
+          "topography": "1.00000",
+          "position": "1.00000",
+          "restriction": "0.50000",
+          "product": "0.50000",
+          "applicable": "0.50000",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "718.50",
+        "value": "136170.12"
+      },
+      "buildings": [],
+      "construction_value": "0.00",
+      "cadastral_value": "136170.12",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P015",
+      "recipe": "piso-del-terreno",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "4360.00",
+        "origin": "area",
+        "area_code": "080",
+        "zone": "05",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 499,
+          "line": 42
+        },
+        "factors": {
+          "frontage": "0.58571",
+          "depth": "0.73423",
+          "irregularity": "0.79240",
+          "area": "0.98719",
+          "topography": "0.98587",
+          "position": "1.00000",
+          "restriction": "1.00000",
+          "product": "0.33165",
+          "applicable": "0.50000",
+          "floor_applied": true
+        },
+        "applicable_unit_value": "2180.00",
+        "value": "592088.00"
+      },
+      "buildings": [],
+      "construction_value": "0.00",
+      "cadastral_value": "592088.00",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P016",
+      "recipe": "banda",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "891.00",
+        "origin": "banda",
+        "area_code": "030",
+        "zone": "67",
+        "band_codes": [
+          "388"
+        ],
+        "band_street": "CALLE HIDALGO ORIENTE",
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 52,
+          "line": 54
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "1.00000",
+          "area": "1.00000",
+          "topography": "1.00000",
+          "position": "1.00000",
+          "restriction": "1.00000",
+          "product": "1.00000",
+          "applicable": "1.00000",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "891.00",
+        "value": "245916.00"
+      },
+      "buildings": [
+        {
+          "typology": "HC2",
+          "category": "MEDIA",
+          "unit": "M2",
+          "unit_value": "7851.00",
+          "source_page": 722,
+          "useful_life_years": 40,
+          "quantity": "151.80",
+          "factors": {
+            "age": "0.88000",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.79200",
+            "applicable": "0.79200",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "6217.99",
+          "value": "943890.88"
+        }
+      ],
+      "construction_value": "943890.88",
+      "cadastral_value": "1189806.88",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P017",
+      "recipe": "banda-repetida",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "980.00",
+        "origin": "banda",
+        "area_code": "001",
+        "zone": "01",
+        "band_codes": [
+          "301",
+          "308"
+        ],
+        "band_street": "JARDIN MADERO",
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 94,
+          "line": 55
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "1.00000",
+          "area": "1.00000",
+          "topography": "1.00000",
+          "position": "1.00000",
+          "restriction": "1.00000",
+          "product": "1.00000",
+          "applicable": "1.00000",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "980.00",
+        "value": "266471.80"
+      },
+      "buildings": [],
+      "construction_value": "0.00",
+      "cadastral_value": "266471.80",
+      "warnings": [
+        {
+          "codigo": "banda-repetida",
+          "calle": "JARDIN MADERO",
+          "codigos": [
+            "301",
+            "308"
+          ]
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-P018",
+      "recipe": "acceso-no-declarado",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "1104.00",
+        "origin": "area",
+        "area_code": "029",
+        "zone": "49",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 367,
+          "line": 26
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "1.00000",
+          "area": "0.97778",
+          "topography": "1.00000",
+          "position": "1.00000",
+          "restriction": "1.00000",
+          "product": "0.97778",
+          "applicable": "0.97778",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "1079.47",
+        "value": "349748.28"
+      },
+      "buildings": [],
+      "construction_value": "0.00",
+      "cadastral_value": "349748.28",
+      "warnings": [
+        {
+          "codigo": "acceso-no-declarado",
+          "callesConBanda": [
+            "CALLE 16 DE SEPTIEMBRE"
+          ]
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-P019",
+      "recipe": "calle-sin-banda",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "456.83",
+        "origin": "area",
+        "area_code": "001",
+        "zone": "01",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 688,
+          "line": 45
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "1.00000",
+          "area": "1.00000",
+          "topography": "1.00000",
+          "position": "1.00000",
+          "restriction": "1.00000",
+          "product": "1.00000",
+          "applicable": "1.00000",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "456.83",
+        "value": "119122.99"
+      },
+      "buildings": [],
+      "construction_value": "0.00",
+      "cadastral_value": "119122.99",
+      "warnings": [
+        {
+          "codigo": "calle-sin-banda",
+          "calle": "CALLE SINTETICA SIN BANDA",
+          "callesConBanda": [
+            "AVENIDA JUAREZ ORIENTE"
+          ]
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-P020",
+      "recipe": "banda-ambigua",
+      "outcome": "banda-ambigua",
+      "failed_step": "land-unit-value",
+      "error": {
+        "codigo": "banda-ambigua",
+        "calle": "CALLE SALVADOR DIAZ MIRON",
+        "candidatos": [
+          {
+            "codigo": "711",
+            "valorUnitarioM2": "2332.00"
+          },
+          {
+            "codigo": "721",
+            "valorUnitarioM2": "5706.00"
+          }
+        ],
+        "mensaje": "the main access on CALLE SALVADOR DIAZ MIRON is reached by 2 bands with different published values: the band has to be picked"
+      },
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P021",
+      "recipe": "banda-ambigua-elegida",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "1790.00",
+        "origin": "banda",
+        "area_code": "001",
+        "zone": "01",
+        "band_codes": [
+          "300"
+        ],
+        "band_street": "AVENIDA INSURGENTES",
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 20,
+          "line": 36
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "1.00000",
+          "area": "1.00000",
+          "topography": "1.00000",
+          "position": "1.00000",
+          "restriction": "1.00000",
+          "product": "1.00000",
+          "applicable": "1.00000",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "1790.00",
+        "value": "737515.80"
+      },
+      "buildings": [],
+      "construction_value": "0.00",
+      "cadastral_value": "737515.80",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P022",
+      "recipe": "manzana-nueva",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "1467.00",
+        "origin": "area",
+        "area_code": "043",
+        "zone": "52",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 368,
+          "line": 11
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "1.00000",
+          "area": "1.00000",
+          "topography": "1.00000",
+          "position": "1.00000",
+          "restriction": "1.00000",
+          "product": "1.00000",
+          "applicable": "1.00000",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "1467.00",
+        "value": "457704.00"
+      },
+      "buildings": [],
+      "construction_value": "0.00",
+      "cadastral_value": "457704.00",
+      "warnings": [
+        {
+          "codigo": "manzana-nueva",
+          "codigoArea": "043"
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-P023",
+      "recipe": "manzana-fuera-de-tabla",
+      "outcome": "manzana-fuera-de-tabla",
+      "failed_step": "land-unit-value",
+      "error": {
+        "codigo": "manzana-fuera-de-tabla",
+        "municipio": "035",
+        "zona": "04",
+        "manzana": "999",
+        "mensaje": "block 999 of zone 04 is not published for municipality 035"
+      },
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P024",
+      "recipe": "unidades-de-medida",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "5322.00",
+        "origin": "area",
+        "area_code": "075",
+        "zone": "08",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 523,
+          "line": 48
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "1.00000",
+          "area": "1.00000",
+          "topography": "1.00000",
+          "position": "1.00000",
+          "restriction": "1.00000",
+          "product": "1.00000",
+          "applicable": "1.00000",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "5322.00",
+        "value": "3193200.00"
+      },
+      "buildings": [
+        {
+          "typology": "HC1",
+          "category": "BAJA",
+          "unit": "M2",
+          "unit_value": "6330.00",
+          "source_page": 722,
+          "useful_life_years": 40,
+          "quantity": "672.00",
+          "factors": {
+            "age": "0.83000",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.74700",
+            "applicable": "0.74700",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "4728.51",
+          "value": "3177558.72"
+        },
+        {
+          "typology": "EC2",
+          "category": "MEDIA (Tabique o similar)",
+          "unit": "ML",
+          "unit_value": "2842.00",
+          "source_page": 724,
+          "useful_life_years": 20,
+          "quantity": "28.41",
+          "factors": {
+            "age": "0.82000",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.73800",
+            "applicable": "0.73800",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "2097.40",
+          "value": "59587.13"
+        },
+        {
+          "typology": "EA1",
+          "category": "BAJA (Sencilla)",
+          "unit": "M3",
+          "unit_value": "7402.00",
+          "source_page": 724,
+          "useful_life_years": 40,
+          "quantity": "14.22",
+          "factors": {
+            "age": "0.90000",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.81000",
+            "applicable": "0.81000",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "5995.62",
+          "value": "85257.72"
+        }
+      ],
+      "construction_value": "3322403.57",
+      "cadastral_value": "6515603.57",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P025",
+      "recipe": "edad-mayor-a-vida-util",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "583.00",
+        "origin": "area",
+        "area_code": "031",
+        "zone": "01",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 353,
+          "line": 30
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "1.00000",
+          "area": "1.00000",
+          "topography": "1.00000",
+          "position": "1.00000",
+          "restriction": "1.00000",
+          "product": "1.00000",
+          "applicable": "1.00000",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "583.00",
+        "value": "167956.47"
+      },
+      "buildings": [
+        {
+          "typology": "HA1",
+          "category": "BAJA",
+          "unit": "M2",
+          "unit_value": "1475.00",
+          "source_page": 722,
+          "useful_life_years": 15,
+          "quantity": "178.62",
+          "factors": {
+            "age": "0.60000",
+            "conservation": "0.75000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.45000",
+            "applicable": "0.45000",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "663.75",
+          "value": "118559.03"
+        }
+      ],
+      "construction_value": "118559.03",
+      "cadastral_value": "286515.50",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P026",
+      "recipe": "edificio-de-niveles",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "1700.00",
+        "origin": "area",
+        "area_code": "067",
+        "zone": "15",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 525,
+          "line": 41
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "1.00000",
+          "area": "0.97579",
+          "topography": "1.00000",
+          "position": "1.00000",
+          "restriction": "1.00000",
+          "product": "0.97579",
+          "applicable": "0.97579",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "1658.84",
+        "value": "360897.23"
+      },
+      "buildings": [
+        {
+          "typology": "CC2",
+          "category": "MEDIA",
+          "unit": "M2",
+          "unit_value": "15011.00",
+          "source_page": 722,
+          "useful_life_years": 70,
+          "quantity": "776.72",
+          "factors": {
+            "age": "0.93148",
+            "conservation": "1.00000",
+            "levels": "1.01000",
+            "age_and_levels_cancelled": false,
+            "product": "0.94079",
+            "applicable": "0.94079",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "14122.20",
+          "value": "10968995.18"
+        }
+      ],
+      "construction_value": "10968995.18",
+      "cadastral_value": "11329892.41",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P027",
+      "recipe": "conservacion-mala",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "366.00",
+        "origin": "area",
+        "area_code": "002",
+        "zone": "01",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 64,
+          "line": 20
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "1.00000",
+          "area": "1.00000",
+          "topography": "1.00000",
+          "position": "1.00000",
+          "restriction": "1.00000",
+          "product": "1.00000",
+          "applicable": "1.00000",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "366.00",
+        "value": "207082.80"
+      },
+      "buildings": [
+        {
+          "typology": "HC1",
+          "category": "BAJA",
+          "unit": "M2",
+          "unit_value": "6330.00",
+          "source_page": 722,
+          "useful_life_years": 40,
+          "quantity": "899.61",
+          "factors": {
+            "age": "1.00000",
+            "conservation": "0.40000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": true,
+            "product": "0.40000",
+            "applicable": "0.40000",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "2532.00",
+          "value": "2277812.52"
+        }
+      ],
+      "construction_value": "2277812.52",
+      "cadastral_value": "2484895.32",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P028",
+      "recipe": "ruinosa",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "2331.00",
+        "origin": "area",
+        "area_code": "280",
+        "zone": "15",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 555,
+          "line": 26
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "1.00000",
+          "area": "1.00000",
+          "topography": "1.00000",
+          "position": "1.00000",
+          "restriction": "1.00000",
+          "product": "1.00000",
+          "applicable": "1.00000",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "2331.00",
+        "value": "289883.16"
+      },
+      "buildings": [
+        {
+          "typology": "HC2",
+          "category": "MEDIA",
+          "unit": "M2",
+          "unit_value": "7851.00",
+          "source_page": 722,
+          "useful_life_years": 40,
+          "quantity": "539.70",
+          "factors": {
+            "age": "1.00000",
+            "conservation": "0.08000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": true,
+            "product": "0.08000",
+            "applicable": "0.08000",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "628.08",
+          "value": "338974.78"
+        }
+      ],
+      "construction_value": "338974.78",
+      "cadastral_value": "628857.94",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P029",
+      "recipe": "tipologia-sin-vida-util",
+      "outcome": "tipologia-sin-vida-util",
+      "failed_step": "useful-life",
+      "error": {
+        "codigo": "tipologia-sin-vida-util",
+        "tipologia": "EQ1",
+        "mensaje": "RCAT art. 48 fr. I assigns no useful life to typology EQ1, so its factor of age cannot be computed"
+      },
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P030",
+      "recipe": "comercial",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "4947.00",
+        "origin": "area",
+        "area_code": "279",
+        "zone": "05",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 598,
+          "line": 38
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "1.00000",
+          "area": "1.00000",
+          "topography": "1.00000",
+          "position": "1.10000",
+          "restriction": "1.00000",
+          "product": "1.10000",
+          "applicable": "1.10000",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "5441.70",
+        "value": "6818831.02"
+      },
+      "buildings": [
+        {
+          "typology": "CA2",
+          "category": "MEDIA",
+          "unit": "M2",
+          "unit_value": "4601.00",
+          "source_page": 722,
+          "useful_life_years": 40,
+          "quantity": "1453.56",
+          "factors": {
+            "age": "0.86000",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.77400",
+            "applicable": "0.77400",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "3561.17",
+          "value": "5176374.27"
+        }
+      ],
+      "construction_value": "5176374.27",
+      "cadastral_value": "11995205.29",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P031",
+      "recipe": "industrial",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "140.00",
+        "origin": "area",
+        "area_code": "012",
+        "zone": "01",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 118,
+          "line": 53
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "1.00000",
+          "area": "1.00000",
+          "topography": "1.00000",
+          "position": "1.00000",
+          "restriction": "1.00000",
+          "product": "1.00000",
+          "applicable": "1.00000",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "140.00",
+        "value": "624260.00"
+      },
+      "buildings": [
+        {
+          "typology": "IC1",
+          "category": "BAJA",
+          "unit": "M2",
+          "unit_value": "7413.00",
+          "source_page": 723,
+          "useful_life_years": 60,
+          "quantity": "2630.81",
+          "factors": {
+            "age": "0.88661",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.79795",
+            "applicable": "0.79795",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "5915.20",
+          "value": "15561767.31"
+        }
+      ],
+      "construction_value": "15561767.31",
+      "cadastral_value": "16186027.31",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P032",
+      "recipe": "rustico",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "6.30",
+        "origin": "area",
+        "area_code": "064",
+        "zone": "29",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 159,
+          "line": 60
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "0.95088",
+          "irregularity": "1.00000",
+          "area": "0.96853",
+          "topography": "1.00000",
+          "position": "1.00000",
+          "restriction": "1.00000",
+          "product": "0.92096",
+          "applicable": "0.92096",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "5.80",
+        "value": "64797.60"
+      },
+      "buildings": [],
+      "construction_value": "0.00",
+      "cadastral_value": "64797.60",
+      "warnings": []
+    },
+    {
+      "synthetic_key": "SYN-2027-P033",
+      "recipe": "integrador",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "1775.36",
+        "origin": "banda",
+        "area_code": "004",
+        "zone": "11",
+        "band_codes": [
+          "300"
+        ],
+        "band_street": "CARRETE MEXICO TEXCOCO",
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 385,
+          "line": 12
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "0.90983",
+          "area": "1.00000",
+          "topography": "0.92838",
+          "position": "1.10000",
+          "restriction": "1.00000",
+          "product": "0.92913",
+          "applicable": "0.92913",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "1649.54",
+        "value": "279613.53"
+      },
+      "buildings": [
+        {
+          "typology": "HC2",
+          "category": "MEDIA",
+          "unit": "M2",
+          "unit_value": "7851.00",
+          "source_page": 722,
+          "useful_life_years": 40,
+          "quantity": "67.80",
+          "factors": {
+            "age": "0.81000",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.72900",
+            "applicable": "0.72900",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "5723.38",
+          "value": "388045.16"
+        },
+        {
+          "typology": "EC3",
+          "category": "ALTA (Piedra o similar)",
+          "unit": "ML",
+          "unit_value": "4812.00",
+          "source_page": 724,
+          "useful_life_years": 40,
+          "quantity": "15.51",
+          "factors": {
+            "age": "0.83000",
+            "conservation": "0.75000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.62250",
+            "applicable": "0.62250",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "2995.47",
+          "value": "46459.74"
+        }
+      ],
+      "construction_value": "434504.90",
+      "cadastral_value": "714118.43",
+      "warnings": []
+    }
+  ]
+}

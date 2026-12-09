@@ -3,8 +3,8 @@
  *
  * The engine is an environment-free package: `tsconfig.json` sets `"types": []` so that nothing in
  * `src/` can reach a file, a network or a clock even by accident (ADR-03, and the port in
- * `src/puertos/`). One test does read the published tables of `data/`, as the caller of the
- * adapters, and this declaration gives it exactly what it needs and nothing else.
+ * `src/puertos/`). Two tests and `scripts/` read `data/` as callers of the adapters, and this
+ * declaration gives them exactly what they need and nothing else.
  */
 
 declare module 'node:fs' {
@@ -19,3 +19,13 @@ declare module 'node:fs' {
 declare module 'node:path' {
   export function join(...segmentos: readonly string[]): string;
 }
+
+declare module 'node:fs' {
+  export function writeFileSync(path: string, data: string): void;
+}
+
+/** Only what `scripts/resultados-esperados.ts` reads: its flags, and where it reports failure. */
+declare const process: {
+  readonly argv: readonly string[];
+  exitCode: number | undefined;
+};
