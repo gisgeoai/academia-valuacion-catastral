@@ -23,8 +23,8 @@ Status as of **9 Dec 2026**.
 | Inés | `ines-instruccional` | Instructional designer | Lessons, quizzes, step feedback | — | Planned |
 | Arturo | `arturo-arquitecto` | Web software architect | Repo structure, ADRs, package boundaries | superpowers, archify | Planned |
 | Mateo | `mateo-motor` | Domain and calculation-engine engineer | `packages/motor-valuacion` (coverage ≥ 90 %, mutation ≥ 80 %) | ub-mode, superpowers | Planned |
-| Fede | [`fede-frontend`](../.claude/agents/fede-frontend.md) | Frontend developer, React/Astro/XState | `apps/web` components and simulators | frontend-design | **Defined** (#46) |
-| Ulises | [`ulises-ux`](../.claude/agents/ulises-ux.md) | UX/UI and accessibility designer | `DESIGN.md`, tokens, UI review on every PR. Reviews; does not edit | frontend-design | **Defined** (#46) |
+| Fede | [`fede-frontend`](../.claude/agents/fede-frontend.md) | Frontend developer, React/Astro/XState | `apps/web` components and simulators | frontend-design | **Defined** (#47) |
+| Ulises | [`ulises-ux`](../.claude/agents/ulises-ux.md) | UX/UI and accessibility designer | `DESIGN.md`, tokens, UI review on every PR. Reviews; does not edit | frontend-design | **Defined** (#47) |
 | Gisela | `gisela-gis` | GIS analyst and cartographer | Maps and synthetic cartography | — | Planned |
 | Dani | [`dani-datos`](../.claude/agents/dani-datos.md) | Data engineer, Python | `data-pipeline/`, `data/`, validation layers V1–V5 | notebooklm | **Defined** (#11) |
 | Quique | `quique-qa` | QA engineer, Playwright | `e2e/`, accessibility checks, Lighthouse ≥ 90 | Playwright | Planned |
