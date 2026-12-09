@@ -44,6 +44,19 @@ export {
   type Numeric,
 } from './decimal.ts';
 export {
+  evaluarUbicacion,
+  opcionesDeUbicacion,
+  type Cita,
+  type CodigoErrorUbicacion,
+  type ErrorUbicacion,
+  type EvaluacionUbicacion,
+  type OpcionArea,
+  type OpcionBanda,
+  type RegistrosDeLaManzana,
+  type RespuestaUbicacion,
+  type UbicacionEsperada,
+} from './ejercicio-ubicar.ts';
+export {
   factorArea,
   factorFondo,
   factorFrente,
