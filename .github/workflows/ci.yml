@@ -80,6 +80,11 @@ jobs:
           test -f dist/_headers
           test -f dist/.well-known/security.txt
           ! grep -qE '<(style|script)>' dist/index.html
+      - name: Fonts are served from the site's own domain
+        run: |
+          test "$(ls dist/_astro/*.woff2 | wc -l)" -eq 4
+          grep -q 'rel="preload" href="/_astro/inter-latin-wght-normal' dist/index.html
+          ! grep -rqE 'fonts\.(googleapis|gstatic)\.com|@import url\(https?:' dist
 
   db:
     name: Database migrations
