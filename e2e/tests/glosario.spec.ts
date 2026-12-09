@@ -31,3 +31,13 @@ test('the glossary says it is a draft pending review', async ({ page }) => {
   await page.goto('/glosario/');
   await expect(page.locator('.aviso-borrador')).toContainText('pendientes de revisión por un valuador certificado');
 });
+
+test('the terms of each topic are listed in alphabetical order', async ({ page }) => {
+  await page.goto('/glosario/');
+  const orden = new Intl.Collator('es-MX', { sensitivity: 'base' });
+  for (const seccion of await page.locator('main section').all()) {
+    const terminos = await seccion.locator('dt').allInnerTexts();
+    expect(terminos.length).toBeGreaterThan(0);
+    expect(terminos).toEqual([...terminos].sort((a, b) => orden.compare(a, b)));
+  }
+});
