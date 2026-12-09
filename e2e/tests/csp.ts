@@ -24,20 +24,37 @@ export function cspDelSitio(): string {
     .join('; ');
 }
 
+/**
+ * Errors Playwright raises when a page navigates away or a test ends while a routed request is
+ * still in flight: the request was abandoned, so there is nothing left to serve. Any other error
+ * still fails the test.
+ */
+const CIERRE = /disposed|has been closed|Target closed|Route is already handled/i;
+
+function esCierre(error: unknown): boolean {
+  return error instanceof Error && CIERRE.test(error.message);
+}
+
 export const test = base.extend<{ problemas: string[] }>({
   problemas: [
     async ({ page }, use) => {
       const csp = cspDelSitio();
       const problemas: string[] = [];
       await page.route('**/*', async (route) => {
-        const respuesta = await route.fetch();
-        await route.fulfill({ response: respuesta, headers: { ...respuesta.headers(), 'content-security-policy': csp } });
+        try {
+          const respuesta = await route.fetch();
+          await route.fulfill({ response: respuesta, headers: { ...respuesta.headers(), 'content-security-policy': csp } });
+        } catch (error) {
+          if (!esCierre(error)) throw error;
+        }
       });
       page.on('console', (m) => {
         if (/Content.Security.Policy|Refused to/i.test(m.text())) problemas.push(m.text());
       });
       page.on('pageerror', (e) => problemas.push(`page error: ${e.message}`));
       await use(problemas);
+      // Requests still in flight when the test ends are dropped instead of failing it.
+      await page.unrouteAll({ behavior: 'ignoreErrors' });
       expect(problemas, 'CSP violations or page errors').toEqual([]);
     },
     { auto: true },
