@@ -56,7 +56,8 @@ test('an ambiguous band: picking one shows both candidates and never picks for t
   const error = page.locator('.error-explicado');
   await expect(error).toContainText('Banda 711');
   await expect(error).toContainText('Banda 721');
-  await expect(error).toContainText('criterio · docs/reglas-valuacion.md §10 núm. 4');
+  await expect(error).toContainText('criterio: lo confirma un valuador certificado o el catastro de tu municipio');
+  await expect(error).not.toContainText('.md');
 });
 
 test('a block off the table: the right answer is to refuse', async ({ page }) => {

@@ -14,6 +14,7 @@ import type { Cita, RespuestaUbicacion } from '../../../../../packages/motor-val
 import { ERRORES_UBICAR, PASO_UBICAR } from '../../content/simulador/ubicar.ts';
 import { textoFuente, type CasoSimulador, type Fuente } from '../../lib/casos.ts';
 import { enlaceAlDecreto, enlaceDeCita } from '../../lib/normas.ts';
+import { quienConfirma } from '../../content/criterio.ts';
 import { valorUnitario } from '../../lib/formato.ts';
 import { maquinaSimulador, pasosDelSimulador, type EstadoPaso } from './maquina.ts';
 
@@ -43,7 +44,7 @@ function respuestaDe(valor: string): RespuestaUbicacion {
 }
 
 function textoCita(c: Cita): string {
-  return c.fuente === 'criterio' ? `criterio · ${c.referencia}` : `${c.fuente} ${c.referencia}`;
+  return c.fuente === 'criterio' ? `criterio: ${quienConfirma(c.referencia)}` : `${c.fuente} ${c.referencia}`;
 }
 
 /**
@@ -181,12 +182,14 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
                     {error.citas.map((c, i) => (
                       <span key={textoCita(c)} className={c.fuente === 'criterio' ? 'etiqueta-criterio' : 'cita-normativa'}>
                         {i > 0 ? '; ' : ''}
-                        <a href={enlaceDeCita(c)} target="_blank" rel="noopener noreferrer">
-                          {textoCita(c)}
-                          <span className="solo-lector">
-                            {c.fuente === 'criterio' ? ' (pendiente abierto, abre en otra pestaña)' : ' (PDF oficial, abre en otra pestaña)'}
-                          </span>
-                        </a>
+                        {c.fuente === 'criterio' ? (
+                          textoCita(c)
+                        ) : (
+                          <a href={enlaceDeCita(c) ?? undefined} target="_blank" rel="noopener noreferrer">
+                            {textoCita(c)}
+                            <span className="solo-lector"> (PDF oficial, abre en otra pestaña)</span>
+                          </a>
+                        )}
                       </span>
                     ))}
                   </p>
