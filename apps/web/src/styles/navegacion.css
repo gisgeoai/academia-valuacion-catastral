@@ -111,8 +111,8 @@
 }
 
 /*
- * The case menu in the middle: its summary is a boton-fantasma, quieter than the neighbours. On a phone
- * the panel opens in the flow, full width; from tableta up it floats under the summary (level 5).
+ * The case menu in the middle: its summary is a boton-fantasma, quieter than the neighbours. The panel
+ * opens in the flow (a card, level 1): full width on a phone, a bounded column from tableta up.
  */
 .menu-casos-boton {
   display: flex;
@@ -201,31 +201,25 @@
 }
 
 /* From tableta up: previous on the left, the list in the middle, next on the right. */
+/*
+ * From tableta up: previous on the left, the case menu in the middle, next on the right. The menu
+ * opens in the flow at every width and pushes the page down: it never covers a link (WCAG 2.5.8).
+ * Everything aligns to the top, so the summary sits on the first line of previous and next and they
+ * do not grow when the menu opens.
+ */
 @media (min-width: 768px) {
   .casos-vecinos {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: stretch;
+    grid-template-columns: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
+    align-items: start;
   }
 
   .vecino-anterior { grid-column: 1; justify-self: start; }
-  /*
-   * The panel hangs from the nav, not from the summary: it opens below the whole row, so a tall
-   * previous or next (with «pasa a …») is never covered. The middle column is centered in the nav.
-   */
-  .casos-vecinos { position: relative; }
-  .menu-casos { grid-column: 2; align-self: center; }
+  .menu-casos { grid-column: 2; }
   .vecino-siguiente { grid-column: 3; justify-self: end; }
 
-  /* Level 5 of DESIGN.md section 7: only what floats gets the shadow, with an 8 px radius. */
   .menu-casos-panel {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    z-index: 1;
     width: 17rem;
-    transform: translateX(-50%);
-    border-radius: var(--radio-md);
-    box-shadow: 0 4px 12px rgba(31, 35, 40, 0.16);
+    margin-inline: auto;
   }
 }
 
