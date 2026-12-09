@@ -41,7 +41,8 @@ Solo en `catastroabierto.org` y solo para navegadores; no en `*.pages.dev`. La C
 - [x] Secret scanning + push protection (3 dic 2026)
 - [x] Private vulnerability reporting (3 dic 2026)
 - [x] Dependency graph, Dependabot alerts, alertas de malware y security updates agrupadas (3 dic 2026)
-- [ ] CodeQL (code scanning) para TypeScript y Python — activar cuando exista código
+- [x] CodeQL (code scanning), configuración por defecto de GitHub, para GitHub Actions, JavaScript/TypeScript y Python (activo desde el 5 dic 2026; verificado el 9 dic 2026 con la API de code scanning). Corre en cada PR como check `CodeQL` y `Analyze (…)`
+- [x] Dependabot vigila los tres lockfiles de npm (`apps/web`, `packages/motor-valuacion` y `e2e`) y las GitHub Actions (`e2e` agregado el 9 dic 2026)
 - [x] Protección de `main`: sin force push ni borrado (3 dic 2026)
 - [ ] Protección de `main`: PR obligatorio y CI en verde — activar cuando exista `ci.yml`
 

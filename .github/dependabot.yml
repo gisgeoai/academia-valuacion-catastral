@@ -4,6 +4,7 @@ updates:
     directories:
       - /apps/web
       - /packages/motor-valuacion
+      - /e2e
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
