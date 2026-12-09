@@ -86,12 +86,36 @@ sintético declare manzana nueva y su área contenedora. Implementado en `src/vu
 de 38 bytes y el tipo de vía en una de 7, así que el nombre llega abreviado y, cuando es largo,
 truncado: `CARRETE` por carretera, `BOULEVA` por boulevard, y 18 nombres de la edición 2027 cortados
 al límite (por ejemplo «CARRETE IXTLAHUACA-SAN BARTOLO OXTOTIT»). Además, en **8 renglones de banda**
-la capa de texto del PDF entrega una vocal acentuada mayúscula como una «Ã» suelta, es decir **pierde
-la letra**: «CALLE HERIBERTO ENRÃQUEZ» (Metepec, zona 04, COD 340, pág. 596), «CALLE NICOLÃS BRAVO
-NORTE», «CALLE MARÃA DEL REFUGIO ALEXANDER T» (4 renglones de Toluca), «PLAZA PLAZUELA FCA. MARÃA»
-(Otzolotepec) y «AVENIDA FERROCARRIL CANAL DE LA COMPAÃ» (Chimalhuacán, además truncada). No es un
-error del extractor: `pdftotext` devuelve esos mismos bytes, y la «Ñ» sí llega bien en 27 renglones.
-Queda como pendiente de cotejo (§10 núm. 19).
+una letra acentuada mayúscula aparece como una «Ã» suelta, es decir **se pierde la letra**:
+
+| Municipio | Zona | COD | Pág. | Nombre tal como se imprime |
+| --- | --- | --- | ---: | --- |
+| Otzolotepec | 02 | 317 | 200 | `PLAZA PLAZUELA FCA. MARÃA` |
+| Chimalhuacán | 05 | 361 | 390 | `AVENIDA FERROCARRIL CANAL DE LA COMPAÃ` |
+| Toluca | 04 | 692 | 539 | `CALLE NICOLÃS BRAVO NORTE` |
+| Toluca | 24 | 736 | 563 | `CALLE MARÃA DEL REFUGIO ALEXANDER T` |
+| Toluca | 25 | 733, 734 y 735 | 564 | `CALLE MARÃA DEL REFUGIO ALEXANDER T` (tres renglones) |
+| Metepec | 04 | 340 | 596 | `CALLE HERIBERTO ENRÃQUEZ` |
+
+**Así se publicó.** El 09-12-2026 se cotejaron los 8 renglones contra la **imagen** de cada página del
+PDF oficial (sha256 `98dffb15…9292`), con recortes a 200 y 600 ppp: la página **imprime** la «Ã», igual
+que la capa de texto. No es un error del extractor ni de la capa de texto. **Hipótesis no verificada**, consistente con lo impreso: el nombre ocupa los
+**30 bytes** que dejan los 38 de la vialidad después del tipo de vía y su espacio (el nombre truncado
+del ejemplo, «IXTLAHUACA-SAN BARTOLO OXTOTIT», mide justo 30), se escribe en UTF-8 y se imprime leído
+como Latin-1, donde «Í», «Á» y «Ñ» ocupan dos bytes
+(`C3 8D`, `C3 81`, `C3 91`); el primero se ve como «Ã» y el segundo es un carácter de control
+invisible. Lo apoyan dos detalles: la calle sin acento se imprime «MARIA DEL
+REFUGIO ALEXANDER TA» (30 bytes) y con acento termina en «T» (también 30 bytes), y «COMPAÃ» es justo el
+corte en 30 bytes que deja solo el primer byte de la «Ñ». Lo que la hipótesis **no** explica: en
+otros 27 renglones la capa de texto trae la «Ñ» completa (esos no se cotejaron contra la imagen); quizá
+se capturaron con otra codificación. Por eso queda como hipótesis y no como causa.
+
+**Tratamiento.** El dato extraído es idéntico al publicado, así que no se corrige ni va a cuarentena
+(V1 no lo marca como error y `source_exceptions.csv` es para valores que una regla rechaza). La prueba
+`data-pipeline/tests/test_printed_street_names.py` fija que son exactamente estos 8 renglones: si una
+extracción o una edición futura trae otra «Ã», falla y el renglón se coteja contra su imagen antes de
+aceptarlo. La interfaz los muestra tal cual, con un chip de nota (`DESIGN.md` §5). Pendiente núm. 19
+resuelto por cotejo documental (§10).
 
 Los datos publicados no se corrigen, así que el motor compara el nombre **tal como está impreso**, sin
 distinguir mayúsculas, acentos ni espacios repetidos, y **no expande abreviaturas**: expandirlas sería
@@ -569,7 +593,7 @@ oficial se consulta además ante el IGECEM.
 | 16 | Manifestación catastral y efectos de la actualización de oficio de construcciones no manifestadas (§8) | Consultar CFEM y RCAT; IGECEM |
 | 17 | Reglas específicas del medio rural en apartados del Manual aún no cotejados (§8) | Manual Catastral; IGECEM |
 | 18 | ~~Cuadro de vida útil y CDA: cotejar el listado de tipologías contra la Gaceta antes de cargarlo como catálogo (§4.2)~~ · **Resuelto el 08-12-2026**: las 110 tipologías coinciden con el texto del Reglamento y con los ejemplos del Manual; cargado en `src/vida-util.ts`. Lo que destapó está en el núm. 20 | Cotejo documental |
-| 19 | Los 8 renglones de banda cuyo nombre de calle pierde una vocal acentuada en la capa de texto del PDF: cotejar contra la imagen de la página y registrarlos como excepción documentada de la fuente, sin corregir el dato extraído (§3.2) | Cotejo documental (V5) |
+| 19 | ~~Los 8 renglones de banda cuyo nombre de calle pierde una vocal acentuada en la capa de texto del PDF: cotejar contra la imagen de la página y registrarlos como excepción documentada de la fuente, sin corregir el dato extraído (§3.2)~~ · **Resuelto el 09-12-2026 por cotejo documental**: la imagen de las págs. 200, 390, 539, 563, 564 y 596 **imprime** la «Ã»; el dato extraído es el publicado, no se corrige ni se pone en cuarentena, y una prueba fija los 8 renglones (§3.2) | Cotejo documental (V5) |
 | 20 | ~~Qué vida útil opera para las **9 tipologías con valor publicado 2027 y sin vida útil en el RCAT art. 48 fr. I** (EQ1, EQ2, ER1, ER2, ES1, ES2, IK4, IQ2, QE3)~~ · **Resuelto el 09-12-2026 por cotejo documental**: el cuadro del Manual IV.4.2.1 núm. 1 (folio 61, Gaceta 29-may-2024), impreso como imagen, las incluye con vidas de 15, 20, 40 y 60 años, y coincide con el Reglamento en las otras 110; cargado en `src/vida-util.ts` (§4.2) | Cotejo documental |
 | 21 | Qué fórmula opera para el indiviso de un condominio **mixto cuyas unidades todas tienen construcción**: la del Reglamento, `(TP o CP) / (ΣTP + ΣCP)`, que es la que aplica el ejemplo resuelto del Manual, o la fr. III del Manual, `CP / ΣCP`, que daría otro indiviso para las mismas superficies (§7.2) | **IGECEM** · valuador certificado |
 | 22 | Quién absorbe el **residuo del redondeo** de las áreas comunes repartidas por indiviso: las superficies por unidad, redondeadas a 2 decimales, no suman TC (en el ejemplo del Manual faltan 0.05 m², es decir **500 cm²**, que el cuadro impreso carga a las casas: 5 casas × 0.01 m²). Lo mismo aplica a los valores (§5.1) | Valuador certificado · IGECEM |
