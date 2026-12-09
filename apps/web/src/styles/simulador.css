@@ -46,7 +46,6 @@ h2 {
 
 .pie,
 .nota,
-.migas,
 .avance {
   color: var(--color-texto-tenue);
   font-size: var(--tipo-pie-tamano);
@@ -90,6 +89,22 @@ h2 {
 
 .ficha dd {
   margin: 0;
+}
+
+/* Below 768 px the pairs stack, label over value (DESIGN.md section 6): nothing overflows at 320 px. */
+@media (max-width: 767px) {
+  .ficha {
+    padding: var(--espacio-md);
+  }
+
+  .ficha dl {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  .ficha dd + dt {
+    margin-top: var(--espacio-xs);
+  }
 }
 
 /* Rail of steps, with the progress in words (DESIGN.md section 8, Flujo). */
@@ -377,6 +392,13 @@ a.boton-primario {
   color: var(--color-texto-tenue);
   font-family: var(--tipo-clave-familia);
   font-size: var(--tipo-pie-tamano);
+}
+
+/* On a phone the citation wraps instead of pushing the page sideways (WCAG 1.4.10). */
+@media (max-width: 767px) {
+  .croquis-cita {
+    white-space: normal;
+  }
 }
 
 .croquis-descripcion {

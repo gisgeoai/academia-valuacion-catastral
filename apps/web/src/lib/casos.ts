@@ -6,7 +6,7 @@
 
 import type { UbicacionEsperada } from '../../../../packages/motor-valuacion/src/ejercicio-ubicar.ts';
 import type { FormaDelPredio, PosicionEnManzana } from '../../../../packages/motor-valuacion/src/terreno.ts';
-import archivo from '../../../../data/synthetic/2027/simulator_cases.json';
+import archivo from '../../../../data/synthetic/2027/simulator_cases.json' with { type: 'json' };
 
 export interface Fuente {
   readonly page: number;
@@ -68,4 +68,12 @@ export function textoFuente(fuente: Fuente | undefined, ejercicio: number): stri
   if (fuente === undefined) return `Decreto 386 · ${ejercicio}`;
   const renglon = fuente.line === undefined ? '' : `, renglón ${fuente.line}`;
   return `Decreto 386 · ${ejercicio} · pág. ${fuente.page}${renglon}`;
+}
+
+/** The cases before and after one, in the order of the list; null at either end. */
+export function vecinosDelCaso(clave: string): { anterior: string | null; siguiente: string | null } {
+  const claves = SIMULADOR.cases.map((c) => c.synthetic_key);
+  const i = claves.indexOf(clave);
+  if (i === -1) throw new Error(`no simulator case ${clave}`);
+  return { anterior: claves[i - 1] ?? null, siguiente: claves[i + 1] ?? null };
 }

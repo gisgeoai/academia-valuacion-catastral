@@ -4,6 +4,8 @@ import '../../styles/simulador.css';
 import { SIMULADOR, type CasoSimulador } from '../../lib/casos.ts';
 import CroquisManzana from '../../components/simulador/CroquisManzana.astro';
 import NormasDelPaso from '../../components/simulador/NormasDelPaso.astro';
+import Volver from '../../components/navegacion/Volver.astro';
+import CasosVecinos from '../../components/navegacion/CasosVecinos.astro';
 import { NORMAS_PASO_UBICAR } from '../../content/simulador/normas.ts';
 
 export function getStaticPaths() {
@@ -20,7 +22,7 @@ const sinDato = '—';
 
 <Base titulo={`Caso ${caso.synthetic_key}`} descripcion="Simulador de predio: ubicar el valor unitario de suelo de un predio ficticio.">
   <main class="trabajo">
-    <p class="migas"><a href="/simulador/">Todos los casos</a></p>
+    <Volver href="/simulador/" texto="Volver a todos los casos" />
     <p class="etiqueta">Simulador de predio</p>
     <h1>Caso <span class="clave">{caso.synthetic_key}</span></h1>
     {SIMULADOR.practice_mode ? (
@@ -67,6 +69,7 @@ const sinDato = '—';
         </noscript>
       </div>
     </div>
+    <CasosVecinos clave={caso.synthetic_key} />
     <NormasDelPaso titulo="Normas que usa el paso 1" normas={NORMAS_PASO_UBICAR} />
   </main>
   <script>
