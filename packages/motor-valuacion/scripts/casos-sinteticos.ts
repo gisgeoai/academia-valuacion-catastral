@@ -37,6 +37,9 @@ import {
   type TablasDeValores,
   type UnidadConstructiva,
   type UnidadDeMedida,
+  type ValorUnidadConstructiva,
+  type ConsultaVus,
+  type UbicacionVus,
 } from '../src/index.ts';
 
 const RAIZ_DATOS = '../../data';
@@ -225,12 +228,12 @@ export function leerCasos(ejercicio: number, raiz: string = RAIZ_DATOS): Archivo
 
 // --------------------------------------------------------------------------- appraising one case
 
-const dinero = (valor: Decimal): string => toFixed(valor, 2);
-const factor = (valor: Decimal): string => toFixed(valor, 5);
+export const dinero = (valor: Decimal): string => toFixed(valor, 2);
+export const factor = (valor: Decimal): string => toFixed(valor, 5);
 const medida = (valor: Numeric): string => (typeof valor === 'string' ? valor : String(valor));
 
 /** The practice-mode notice repeats on every lookup; the file states the mode once instead. */
-function sinAvisoDeEdicion(avisos: readonly { readonly codigo: string }[]): Aviso[] {
+export function sinAvisoDeEdicion(avisos: readonly { readonly codigo: string }[]): Aviso[] {
   return avisos.filter((aviso) => aviso.codigo !== 'edicion-en-practica').map((aviso) => ({ ...aviso }));
 }
 
@@ -249,52 +252,89 @@ function predioDe(caso: CasoSintetico, loteBase: { fondoBaseM: Decimal; areaBase
   };
 }
 
-/** Appraises one synthetic parcel, or says at which step and why the engine refused. */
-export function valuarCaso(
-  caso: CasoSintetico,
+/** The query that locates the VUS of a synthetic exercise: municipality, zone, block and main access. */
+export function consultaDeUbicacion(u: UbicacionCaso, edicion: EdicionDeLosCasos): ConsultaVus {
+  return {
+    municipio: u.municipality_code,
+    ejercicio: edicion.ejercicio,
+    zona: u.zone,
+    manzana: u.block,
+    ...(u.main_access_street === null ? {} : { calleAccesoPrincipal: u.main_access_street }),
+    ...(u.band_code === null ? {} : { codigoBanda: u.band_code }),
+    ...(u.new_block_containing_area === null
+      ? {}
+      : { manzanaNueva: { codigoArea: u.new_block_containing_area } }),
+  };
+}
+
+/** Where the VUS came from, as the results file records it for parcels and condominiums alike. */
+export interface OrigenDelSuelo {
+  readonly unit_value: string;
+  readonly origin: 'area' | 'banda';
+  readonly area_code: string;
+  readonly zone: string;
+  readonly band_codes: readonly string[];
+  readonly band_street: string | null;
+  readonly source: { readonly page: number; readonly line: number | null } | null;
+}
+
+export function origenDelSuelo(ubicacion: UbicacionVus): OrigenDelSuelo {
+  return {
+    unit_value: dinero(ubicacion.valorUnitarioSuelo),
+    origin: ubicacion.origen,
+    area_code: ubicacion.area.codigo,
+    zone: ubicacion.area.zona,
+    band_codes: ubicacion.banda?.codigos ?? [],
+    band_street: ubicacion.banda?.calle ?? null,
+    source:
+      ubicacion.fuente === undefined
+        ? null
+        : { page: ubicacion.fuente.pagina, line: ubicacion.fuente.linea ?? null },
+  };
+}
+
+/** What the published tables say about a construction, beyond what the engine values it with. */
+export interface ConstruccionPublicada {
+  readonly categoria: string;
+  readonly pagina: number | null;
+  readonly fuenteVida: FuenteVidaUtil;
+}
+
+/** The step of section 9 that refused, and the engine's error, as the results file records it. */
+export interface Fallo {
+  readonly outcome: string;
+  readonly failed_step: ResultadoError['failed_step'];
+  readonly error: Aviso;
+}
+
+/**
+ * Locates the VUC and the useful life of each construction, in the order they were declared.
+ * Shared by the parcels and the condominiums: the engine values both with the same unidad constructiva.
+ */
+export function ubicarConstrucciones(
+  clave: string,
+  construcciones: readonly ConstruccionCaso[],
   tablas: TablasDeValores,
   edicion: EdicionDeLosCasos,
-): ResultadoCaso {
+):
+  | { readonly ok: true; readonly unidades: UnidadConstructiva[]; readonly publicadas: ConstruccionPublicada[] }
+  | { readonly ok: false; readonly fallo: Fallo } {
   const opciones = { modoPractica: edicion.estado === 'validated' };
-  const u = caso.location;
-  const base = { synthetic_key: caso.synthetic_key, recipe: caso.recipe };
-
-  const vus = ubicarVus(
-    {
-      municipio: u.municipality_code,
-      ejercicio: edicion.ejercicio,
-      zona: u.zone,
-      manzana: u.block,
-      ...(u.main_access_street === null ? {} : { calleAccesoPrincipal: u.main_access_street }),
-      ...(u.band_code === null ? {} : { codigoBanda: u.band_code }),
-      ...(u.new_block_containing_area === null
-        ? {}
-        : { manzanaNueva: { codigoArea: u.new_block_containing_area } }),
-    },
-    tablas,
-    opciones,
-  );
-  if (!vus.ok) {
-    return { ...base, outcome: vus.error.codigo, failed_step: 'land-unit-value', error: { ...vus.error }, warnings: [] };
-  }
-  const ubicacion = vus.ubicacion;
-  const avisos: Aviso[] = sinAvisoDeEdicion(ubicacion.avisos);
-
   const unidades: UnidadConstructiva[] = [];
-  const publicadas: { categoria: string; pagina: number | null; fuenteVida: FuenteVidaUtil }[] = [];
-  for (const c of caso.buildings) {
+  const publicadas: ConstruccionPublicada[] = [];
+  for (const c of construcciones) {
     const vuc = ubicarVuc({ ejercicio: edicion.ejercicio, tipologia: c.typology }, tablas, opciones);
     if (!vuc.ok) {
-      return { ...base, outcome: vuc.error.codigo, failed_step: 'construction-unit-value', error: { ...vuc.error }, warnings: avisos };
+      return { ok: false, fallo: { outcome: vuc.error.codigo, failed_step: 'construction-unit-value', error: { ...vuc.error } } };
     }
     if (vuc.ubicacion.unidad !== c.unit) {
       throw new Error(
-        `${caso.synthetic_key}: ${c.typology} is published in ${vuc.ubicacion.unidad}, the case measures it in ${c.unit}`,
+        `${clave}: ${c.typology} is published in ${vuc.ubicacion.unidad}, the case measures it in ${c.unit}`,
       );
     }
     const vida = vidaUtilDeTipologia(c.typology);
     if (!vida.ok) {
-      return { ...base, outcome: vida.error.codigo, failed_step: 'useful-life', error: { ...vida.error }, warnings: avisos };
+      return { ok: false, fallo: { outcome: vida.error.codigo, failed_step: 'useful-life', error: { ...vida.error } } };
     }
     unidades.push({
       cantidad: c.quantity,
@@ -312,6 +352,58 @@ export function valuarCaso(
       fuenteVida: vida.fuente,
     });
   }
+  return { ok: true, unidades, publicadas };
+}
+
+/** One valued construction as the results file shows it. */
+export function resultadoConstruccion(
+  v: ValorUnidadConstructiva,
+  unidad: UnidadConstructiva,
+  publicada: ConstruccionPublicada,
+): ResultadoConstruccion {
+  return {
+    typology: unidad.tipologia ?? '',
+    category: publicada.categoria,
+    unit: v.unidadDeMedida,
+    unit_value: dinero(numericoDe(unidad.valorUnitarioConstruccion)),
+    source_page: publicada.pagina,
+    useful_life_years: unidad.vidaUtilAnios,
+    useful_life_source: publicada.fuenteVida,
+    quantity: dinero(v.cantidad),
+    factors: {
+      age: factor(v.factores.edad),
+      conservation: factor(v.factores.conservacion),
+      levels: factor(v.factores.niveles),
+      age_and_levels_cancelled: v.factores.sinEdadNiNiveles,
+      product: factor(v.factores.producto),
+      applicable: factor(v.factores.aplicable),
+      floor_applied: v.factores.pisoAplicado,
+    },
+    applicable_unit_value: dinero(v.valorUnitarioAplicable),
+    value: dinero(v.valor),
+  };
+}
+
+/** Appraises one synthetic parcel, or says at which step and why the engine refused. */
+export function valuarCaso(
+  caso: CasoSintetico,
+  tablas: TablasDeValores,
+  edicion: EdicionDeLosCasos,
+): ResultadoCaso {
+  const opciones = { modoPractica: edicion.estado === 'validated' };
+  const u = caso.location;
+  const base = { synthetic_key: caso.synthetic_key, recipe: caso.recipe };
+
+  const vus = ubicarVus(consultaDeUbicacion(caso.location, edicion), tablas, opciones);
+  if (!vus.ok) {
+    return { ...base, outcome: vus.error.codigo, failed_step: 'land-unit-value', error: { ...vus.error }, warnings: [] };
+  }
+  const ubicacion = vus.ubicacion;
+  const avisos: Aviso[] = sinAvisoDeEdicion(ubicacion.avisos);
+
+  const construcciones = ubicarConstrucciones(caso.synthetic_key, caso.buildings, tablas, edicion);
+  if (!construcciones.ok) return { ...base, ...construcciones.fallo, warnings: avisos };
+  const { unidades, publicadas } = construcciones;
 
   const valor = valorCatastral(predioDe(caso, ubicacion.loteBase), ubicacion.valorUnitarioSuelo, unidades);
   const f = valor.terreno.factores;
@@ -348,31 +440,9 @@ export function valuarCaso(
       applicable_unit_value: dinero(valor.terreno.valorUnitarioAplicable),
       value: dinero(valor.terreno.valorCatastralTerreno),
     },
-    buildings: valor.construccion.unidades.map((v, i) => {
-      const unidad = unidades[i] as UnidadConstructiva;
-      const publicada = publicadas[i] as { categoria: string; pagina: number | null; fuenteVida: FuenteVidaUtil };
-      return {
-        typology: unidad.tipologia ?? '',
-        category: publicada.categoria,
-        unit: v.unidadDeMedida,
-        unit_value: dinero(numericoDe(unidad.valorUnitarioConstruccion)),
-        source_page: publicada.pagina,
-        useful_life_years: unidad.vidaUtilAnios,
-        useful_life_source: publicada.fuenteVida,
-        quantity: dinero(v.cantidad),
-        factors: {
-          age: factor(v.factores.edad),
-          conservation: factor(v.factores.conservacion),
-          levels: factor(v.factores.niveles),
-          age_and_levels_cancelled: v.factores.sinEdadNiNiveles,
-          product: factor(v.factores.producto),
-          applicable: factor(v.factores.aplicable),
-          floor_applied: v.factores.pisoAplicado,
-        },
-        applicable_unit_value: dinero(v.valorUnitarioAplicable),
-        value: dinero(v.valor),
-      };
-    }),
+    buildings: valor.construccion.unidades.map((v, i) =>
+      resultadoConstruccion(v, unidades[i] as UnidadConstructiva, publicadas[i] as ConstruccionPublicada),
+    ),
     construction_value: dinero(valor.construccion.valorCatastralConstruccion),
     cadastral_value: dinero(valor.valorCatastral),
     warnings: avisos,
@@ -410,7 +480,7 @@ export function versionDelMotor(): string {
   return paquete.version;
 }
 
-export function renderizar(resultados: ArchivoDeResultados): string {
+export function renderizar(resultados: ArchivoDeResultados | object): string {
   return `${JSON.stringify(resultados, null, 2)}\n`;
 }
 

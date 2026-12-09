@@ -1,0 +1,1543 @@
+{
+  "schema_version": 1,
+  "fiscal_year": 2027,
+  "seed": 2027,
+  "generator": "data-pipeline/generate_synthetic_condominiums.py",
+  "notice": "Condominios ficticios para capacitación. No son inmuebles ni regímenes reales ni avalúos. Se ubican en manzanas publicadas en las Tablas de valores 2027 (Decreto 386) para practicar con datos públicos; los indivisos por autoridad, las áreas comunes y los valores los calcula packages/motor-valuacion.",
+  "condominiums": [
+    {
+      "synthetic_key": "SYN-2027-C001",
+      "recipe": "horizontal-por-autoridad",
+      "difficulty": 2,
+      "educational_note": "Cuatro casas iguales sin memoria descriptiva: la autoridad calcula el indiviso con TP / ΣTP y cada casa recibe la cuarta parte del terreno común y de la barda.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "undivided-by-authority",
+        "equal-undivided",
+        "common-areas-shared"
+      ],
+      "location": {
+        "municipality_code": "015",
+        "municipality_name": "Ixtapaluca",
+        "zone": "04",
+        "block": "700",
+        "area_code": "111",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "modality": "horizontal",
+      "land_area_m2": "1005.84",
+      "total_construction_m2": null,
+      "undivided_source": null,
+      "units": [
+        {
+          "unit_code": "CASA-01",
+          "part": "horizontal",
+          "private_land_m2": "198.00",
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HB2",
+              "unit": "M2",
+              "quantity": "71.11",
+              "age_years": 13,
+              "conservation": "normal",
+              "levels": 2
+            }
+          ]
+        },
+        {
+          "unit_code": "CASA-02",
+          "part": "horizontal",
+          "private_land_m2": "198.00",
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HB2",
+              "unit": "M2",
+              "quantity": "71.11",
+              "age_years": 13,
+              "conservation": "normal",
+              "levels": 2
+            }
+          ]
+        },
+        {
+          "unit_code": "CASA-03",
+          "part": "horizontal",
+          "private_land_m2": "198.00",
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HB2",
+              "unit": "M2",
+              "quantity": "71.11",
+              "age_years": 13,
+              "conservation": "normal",
+              "levels": 2
+            }
+          ]
+        },
+        {
+          "unit_code": "CASA-04",
+          "part": "horizontal",
+          "private_land_m2": "198.00",
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HB2",
+              "unit": "M2",
+              "quantity": "71.11",
+              "age_years": 13,
+              "conservation": "normal",
+              "levels": 2
+            }
+          ]
+        }
+      ],
+      "common_buildings": [
+        {
+          "typology": "EC2",
+          "unit": "ML",
+          "quantity": "125.33",
+          "age_years": 10,
+          "conservation": "normal",
+          "levels": 1
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-C002",
+      "recipe": "horizontal-dos-prototipos",
+      "difficulty": 3,
+      "educational_note": "Tres casas chicas y dos grandes: el indiviso sigue al terreno privativo de cada una, no al número de casas.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "undivided-by-authority",
+        "unequal-undivided",
+        "common-areas-shared"
+      ],
+      "location": {
+        "municipality_code": "042",
+        "municipality_name": "Xonacatlán",
+        "zone": "01",
+        "block": "240",
+        "area_code": "034",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "modality": "horizontal",
+      "land_area_m2": "3492.00",
+      "total_construction_m2": null,
+      "undivided_source": null,
+      "units": [
+        {
+          "unit_code": "CASA-01",
+          "part": "horizontal",
+          "private_land_m2": "422.40",
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "126.26",
+              "age_years": 5,
+              "conservation": "normal",
+              "levels": 2
+            }
+          ]
+        },
+        {
+          "unit_code": "CASA-02",
+          "part": "horizontal",
+          "private_land_m2": "422.40",
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "126.26",
+              "age_years": 5,
+              "conservation": "normal",
+              "levels": 2
+            }
+          ]
+        },
+        {
+          "unit_code": "CASA-03",
+          "part": "horizontal",
+          "private_land_m2": "422.40",
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "126.26",
+              "age_years": 5,
+              "conservation": "normal",
+              "levels": 2
+            }
+          ]
+        },
+        {
+          "unit_code": "CASA-G-01",
+          "part": "horizontal",
+          "private_land_m2": "763.20",
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "170.86",
+              "age_years": 15,
+              "conservation": "bueno",
+              "levels": 2
+            }
+          ]
+        },
+        {
+          "unit_code": "CASA-G-02",
+          "part": "horizontal",
+          "private_land_m2": "763.20",
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "170.86",
+              "age_years": 15,
+              "conservation": "bueno",
+              "levels": 2
+            }
+          ]
+        }
+      ],
+      "common_buildings": [
+        {
+          "typology": "EC2",
+          "unit": "ML",
+          "quantity": "142.89",
+          "age_years": 12,
+          "conservation": "normal",
+          "levels": 1
+        },
+        {
+          "typology": "HB2",
+          "unit": "M2",
+          "quantity": "15.08",
+          "age_years": 12,
+          "conservation": "normal",
+          "levels": 1
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-C003",
+      "recipe": "vertical-por-autoridad",
+      "difficulty": 3,
+      "educational_note": "Seis departamentos iguales: el indiviso es CP / ΣCP. A cinco decimales cada uno es 16.66667 % y suman 100.00002 %, dentro de la tolerancia de cierre.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "undivided-by-authority",
+        "equal-undivided",
+        "undivided-closes-within-tolerance",
+        "no-private-land"
+      ],
+      "location": {
+        "municipality_code": "087",
+        "municipality_name": "Nezahualcóyotl",
+        "zone": "05",
+        "block": "395",
+        "area_code": "003",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "modality": "vertical",
+      "land_area_m2": "511.02",
+      "total_construction_m2": null,
+      "undivided_source": null,
+      "units": [
+        {
+          "unit_code": "DEPTO-101",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "90.51",
+              "age_years": 19,
+              "conservation": "normal",
+              "levels": 5
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-102",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "90.51",
+              "age_years": 19,
+              "conservation": "normal",
+              "levels": 5
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-103",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "90.51",
+              "age_years": 19,
+              "conservation": "normal",
+              "levels": 5
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-104",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "90.51",
+              "age_years": 19,
+              "conservation": "normal",
+              "levels": 5
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-105",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "90.51",
+              "age_years": 19,
+              "conservation": "normal",
+              "levels": 5
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-106",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "90.51",
+              "age_years": 19,
+              "conservation": "normal",
+              "levels": 5
+            }
+          ]
+        }
+      ],
+      "common_buildings": [
+        {
+          "typology": "II1",
+          "unit": "M3",
+          "quantity": "37.13",
+          "age_years": 8,
+          "conservation": "normal",
+          "levels": 1
+        },
+        {
+          "typology": "HB1",
+          "unit": "M2",
+          "quantity": "14.66",
+          "age_years": 20,
+          "conservation": "normal",
+          "levels": 1
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-C004",
+      "recipe": "horizontal-memoria-descriptiva",
+      "difficulty": 2,
+      "educational_note": "Los indivisos vienen de la memoria descriptiva autorizada, inciso a): el motor los toma tal como se declaran y solo comprueba que sumen 100 %.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "declared-undivided-memoria",
+        "common-areas-shared"
+      ],
+      "location": {
+        "municipality_code": "013",
+        "municipality_name": "Cocotitlán",
+        "zone": "01",
+        "block": "158",
+        "area_code": "003",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "modality": "horizontal",
+      "land_area_m2": "967.20",
+      "total_construction_m2": null,
+      "undivided_source": "memoria-descriptiva",
+      "units": [
+        {
+          "unit_code": "CASA-01",
+          "part": "horizontal",
+          "private_land_m2": "186.00",
+          "undivided_share_pct": "25.00000",
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "101.6",
+              "age_years": 5,
+              "conservation": "normal",
+              "levels": 1
+            }
+          ]
+        },
+        {
+          "unit_code": "CASA-02",
+          "part": "horizontal",
+          "private_land_m2": "186.00",
+          "undivided_share_pct": "25.00000",
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "101.6",
+              "age_years": 5,
+              "conservation": "normal",
+              "levels": 1
+            }
+          ]
+        },
+        {
+          "unit_code": "CASA-03",
+          "part": "horizontal",
+          "private_land_m2": "186.00",
+          "undivided_share_pct": "25.00000",
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "101.6",
+              "age_years": 5,
+              "conservation": "normal",
+              "levels": 1
+            }
+          ]
+        },
+        {
+          "unit_code": "CASA-04",
+          "part": "horizontal",
+          "private_land_m2": "186.00",
+          "undivided_share_pct": "25.00000",
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "101.6",
+              "age_years": 5,
+              "conservation": "normal",
+              "levels": 1
+            }
+          ]
+        }
+      ],
+      "common_buildings": [
+        {
+          "typology": "EC2",
+          "unit": "ML",
+          "quantity": "156.32",
+          "age_years": 7,
+          "conservation": "normal",
+          "levels": 1
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-C005",
+      "recipe": "vertical-asamblea",
+      "difficulty": 3,
+      "educational_note": "La asamblea de condóminos acordó, con acta, un indiviso mayor para el departamento de la azotea, inciso b): pesa más que su superficie.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "declared-undivided-asamblea",
+        "unequal-undivided"
+      ],
+      "location": {
+        "municipality_code": "101",
+        "municipality_name": "Toluca",
+        "zone": "03",
+        "block": "063",
+        "area_code": "154",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "modality": "vertical",
+      "land_area_m2": "842.50",
+      "total_construction_m2": null,
+      "undivided_source": "asamblea",
+      "units": [
+        {
+          "unit_code": "DEPTO-101",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": "14.28572",
+          "buildings": [
+            {
+              "typology": "HD1",
+              "unit": "M2",
+              "quantity": "77.96",
+              "age_years": 21,
+              "conservation": "normal",
+              "levels": 5
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-102",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": "14.28572",
+          "buildings": [
+            {
+              "typology": "HD1",
+              "unit": "M2",
+              "quantity": "77.96",
+              "age_years": 21,
+              "conservation": "normal",
+              "levels": 5
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-103",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": "14.28572",
+          "buildings": [
+            {
+              "typology": "HD1",
+              "unit": "M2",
+              "quantity": "77.96",
+              "age_years": 21,
+              "conservation": "normal",
+              "levels": 5
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-104",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": "14.28571",
+          "buildings": [
+            {
+              "typology": "HD1",
+              "unit": "M2",
+              "quantity": "77.96",
+              "age_years": 21,
+              "conservation": "normal",
+              "levels": 5
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-105",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": "14.28571",
+          "buildings": [
+            {
+              "typology": "HD1",
+              "unit": "M2",
+              "quantity": "77.96",
+              "age_years": 21,
+              "conservation": "normal",
+              "levels": 5
+            }
+          ]
+        },
+        {
+          "unit_code": "PH-101",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": "28.57142",
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "75.1",
+              "age_years": 12,
+              "conservation": "normal",
+              "levels": 4
+            }
+          ]
+        }
+      ],
+      "common_buildings": [
+        {
+          "typology": "II1",
+          "unit": "M3",
+          "quantity": "16.75",
+          "age_years": 14,
+          "conservation": "normal",
+          "levels": 1
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-C006",
+      "recipe": "mixto-formula-del-reglamento",
+      "difficulty": 4,
+      "educational_note": "Tres casas con terreno privativo y ocho departamentos: el indiviso de las casas sale de su TP y el de los departamentos de su CP, sobre ΣTP + ΣCP (RCAT art. 63 fr. IV inciso c) núm. 3), como en el ejemplo resuelto del Manual. Primero se valúan las casas.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "undivided-by-authority",
+        "mixed-formula-reglamento",
+        "horizontal-first",
+        "common-areas-shared"
+      ],
+      "location": {
+        "municipality_code": "006",
+        "municipality_name": "Tepotzotlán",
+        "zone": "04",
+        "block": "148",
+        "area_code": "024",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "modality": "mixto",
+      "land_area_m2": "5376.60",
+      "total_construction_m2": null,
+      "undivided_source": null,
+      "units": [
+        {
+          "unit_code": "CASA-01",
+          "part": "horizontal",
+          "private_land_m2": "1030.00",
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "79.91",
+              "age_years": 7,
+              "conservation": "normal",
+              "levels": 2
+            }
+          ]
+        },
+        {
+          "unit_code": "CASA-02",
+          "part": "horizontal",
+          "private_land_m2": "1030.00",
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "79.91",
+              "age_years": 7,
+              "conservation": "normal",
+              "levels": 2
+            }
+          ]
+        },
+        {
+          "unit_code": "CASA-03",
+          "part": "horizontal",
+          "private_land_m2": "1030.00",
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "79.91",
+              "age_years": 7,
+              "conservation": "normal",
+              "levels": 2
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-101",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "55.56",
+              "age_years": 9,
+              "conservation": "normal",
+              "levels": 4
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-102",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "55.56",
+              "age_years": 9,
+              "conservation": "normal",
+              "levels": 4
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-103",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "55.56",
+              "age_years": 9,
+              "conservation": "normal",
+              "levels": 4
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-104",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "55.56",
+              "age_years": 9,
+              "conservation": "normal",
+              "levels": 4
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-105",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "55.56",
+              "age_years": 9,
+              "conservation": "normal",
+              "levels": 4
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-106",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "55.56",
+              "age_years": 9,
+              "conservation": "normal",
+              "levels": 4
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-107",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "55.56",
+              "age_years": 9,
+              "conservation": "normal",
+              "levels": 4
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-108",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "55.56",
+              "age_years": 9,
+              "conservation": "normal",
+              "levels": 4
+            }
+          ]
+        }
+      ],
+      "common_buildings": [
+        {
+          "typology": "EC2",
+          "unit": "ML",
+          "quantity": "114.88",
+          "age_years": 25,
+          "conservation": "normal",
+          "levels": 1
+        },
+        {
+          "typology": "II1",
+          "unit": "M3",
+          "quantity": "32.54",
+          "age_years": 17,
+          "conservation": "normal",
+          "levels": 1
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-C007",
+      "recipe": "indivisos-no-cierran",
+      "difficulty": 4,
+      "educational_note": "La memoria declara indivisos que suman 98 %. Fuera de práctica es un error; en modo de práctica el motor los recalcula por el método c) y lo avisa.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "undivided-recomputed"
+      ],
+      "location": {
+        "municipality_code": "047",
+        "municipality_name": "Tecámac",
+        "zone": "50",
+        "block": "076",
+        "area_code": "022",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "modality": "horizontal",
+      "land_area_m2": "1681.75",
+      "total_construction_m2": null,
+      "undivided_source": "memoria-descriptiva",
+      "units": [
+        {
+          "unit_code": "CASA-01",
+          "part": "horizontal",
+          "private_land_m2": "325.92",
+          "undivided_share_pct": "25.00000",
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "85.2",
+              "age_years": 18,
+              "conservation": "normal",
+              "levels": 2
+            }
+          ]
+        },
+        {
+          "unit_code": "CASA-02",
+          "part": "horizontal",
+          "private_land_m2": "325.92",
+          "undivided_share_pct": "25.00000",
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "85.2",
+              "age_years": 18,
+              "conservation": "normal",
+              "levels": 2
+            }
+          ]
+        },
+        {
+          "unit_code": "CASA-03",
+          "part": "horizontal",
+          "private_land_m2": "325.92",
+          "undivided_share_pct": "25.00000",
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "85.2",
+              "age_years": 18,
+              "conservation": "normal",
+              "levels": 2
+            }
+          ]
+        },
+        {
+          "unit_code": "CASA-04",
+          "part": "horizontal",
+          "private_land_m2": "325.92",
+          "undivided_share_pct": "23.00000",
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "85.2",
+              "age_years": 18,
+              "conservation": "normal",
+              "levels": 2
+            }
+          ]
+        }
+      ],
+      "common_buildings": [
+        {
+          "typology": "EC2",
+          "unit": "ML",
+          "quantity": "159.45",
+          "age_years": 5,
+          "conservation": "normal",
+          "levels": 1
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-C008",
+      "recipe": "indivisos-incompletos",
+      "difficulty": 3,
+      "educational_note": "Una casa no trae indiviso y las demás sí: el motor no inventa el que falta.",
+      "expected_outcome": "indivisos-incompletos",
+      "teaches": [],
+      "location": {
+        "municipality_code": "122",
+        "municipality_name": "Valle de Chalco Solidaridad",
+        "zone": "04",
+        "block": "268",
+        "area_code": "005",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "modality": "horizontal",
+      "land_area_m2": "967.20",
+      "total_construction_m2": null,
+      "undivided_source": "memoria-descriptiva",
+      "units": [
+        {
+          "unit_code": "CASA-01",
+          "part": "horizontal",
+          "private_land_m2": "186.00",
+          "undivided_share_pct": "25.00000",
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "124.59",
+              "age_years": 20,
+              "conservation": "normal",
+              "levels": 1
+            }
+          ]
+        },
+        {
+          "unit_code": "CASA-02",
+          "part": "horizontal",
+          "private_land_m2": "186.00",
+          "undivided_share_pct": "25.00000",
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "124.59",
+              "age_years": 20,
+              "conservation": "normal",
+              "levels": 1
+            }
+          ]
+        },
+        {
+          "unit_code": "CASA-03",
+          "part": "horizontal",
+          "private_land_m2": "186.00",
+          "undivided_share_pct": "25.00000",
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "124.59",
+              "age_years": 20,
+              "conservation": "normal",
+              "levels": 1
+            }
+          ]
+        },
+        {
+          "unit_code": "CASA-04",
+          "part": "horizontal",
+          "private_land_m2": "186.00",
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "124.59",
+              "age_years": 20,
+              "conservation": "normal",
+              "levels": 1
+            }
+          ]
+        }
+      ],
+      "common_buildings": [
+        {
+          "typology": "EC2",
+          "unit": "ML",
+          "quantity": "119.21",
+          "age_years": 12,
+          "conservation": "normal",
+          "levels": 1
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-C009",
+      "recipe": "terreno-comun-negativo",
+      "difficulty": 3,
+      "educational_note": "Las áreas privativas suman más que el terreno del condominio: TC = TT − ΣTP sería negativo y el levantamiento debe revisarse.",
+      "expected_outcome": "area-comun-terreno-negativa",
+      "teaches": [],
+      "location": {
+        "municipality_code": "010",
+        "municipality_name": "Amecameca",
+        "zone": "04",
+        "block": "034",
+        "area_code": "014",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "modality": "horizontal",
+      "land_area_m2": "2120.64",
+      "total_construction_m2": null,
+      "undivided_source": null,
+      "units": [
+        {
+          "unit_code": "CASA-01",
+          "part": "horizontal",
+          "private_land_m2": "564.00",
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "105.1",
+              "age_years": 7,
+              "conservation": "normal",
+              "levels": 2
+            }
+          ]
+        },
+        {
+          "unit_code": "CASA-02",
+          "part": "horizontal",
+          "private_land_m2": "564.00",
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "105.1",
+              "age_years": 7,
+              "conservation": "normal",
+              "levels": 2
+            }
+          ]
+        },
+        {
+          "unit_code": "CASA-03",
+          "part": "horizontal",
+          "private_land_m2": "564.00",
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "105.1",
+              "age_years": 7,
+              "conservation": "normal",
+              "levels": 2
+            }
+          ]
+        },
+        {
+          "unit_code": "CASA-04",
+          "part": "horizontal",
+          "private_land_m2": "564.00",
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "105.1",
+              "age_years": 7,
+              "conservation": "normal",
+              "levels": 2
+            }
+          ]
+        }
+      ],
+      "common_buildings": [
+        {
+          "typology": "EC2",
+          "unit": "ML",
+          "quantity": "82.16",
+          "age_years": 13,
+          "conservation": "normal",
+          "levels": 1
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-C010",
+      "recipe": "construccion-comun-no-cuadra",
+      "difficulty": 4,
+      "educational_note": "La superficie construida total declarada no cumple CC = CT − ΣCP con las construcciones comunes declaradas: una de las dos medidas está mal.",
+      "expected_outcome": "area-comun-construccion-no-cuadra",
+      "teaches": [],
+      "location": {
+        "municipality_code": "086",
+        "municipality_name": "La Paz",
+        "zone": "02",
+        "block": "399",
+        "area_code": "020",
+        "main_access_street": null,
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "modality": "vertical",
+      "land_area_m2": "328.80",
+      "total_construction_m2": "576.06",
+      "undivided_source": null,
+      "units": [
+        {
+          "unit_code": "DEPTO-101",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "93.17",
+              "age_years": 23,
+              "conservation": "normal",
+              "levels": 5
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-102",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "93.17",
+              "age_years": 23,
+              "conservation": "normal",
+              "levels": 5
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-103",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "93.17",
+              "age_years": 23,
+              "conservation": "normal",
+              "levels": 5
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-104",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "93.17",
+              "age_years": 23,
+              "conservation": "normal",
+              "levels": 5
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-105",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "93.17",
+              "age_years": 23,
+              "conservation": "normal",
+              "levels": 5
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-106",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC1",
+              "unit": "M2",
+              "quantity": "93.17",
+              "age_years": 23,
+              "conservation": "normal",
+              "levels": 5
+            }
+          ]
+        }
+      ],
+      "common_buildings": [
+        {
+          "typology": "HB1",
+          "unit": "M2",
+          "quantity": "12.04",
+          "age_years": 19,
+          "conservation": "normal",
+          "levels": 1
+        }
+      ]
+    },
+    {
+      "synthetic_key": "SYN-2027-C011",
+      "recipe": "integrador-condominio",
+      "difficulty": 5,
+      "educational_note": "Condominio mixto con acceso por una calle con banda de valor: VUS de la banda, indivisos por autoridad, superficie construida total que cuadra y tres construcciones comunes.",
+      "expected_outcome": "ok",
+      "teaches": [
+        "band-land-value",
+        "mixed-formula-reglamento",
+        "horizontal-first",
+        "construction-total-checked",
+        "common-areas-shared"
+      ],
+      "location": {
+        "municipality_code": "103",
+        "municipality_name": "Metepec",
+        "zone": "06",
+        "block": "422",
+        "area_code": "086",
+        "main_access_street": "AVENIDA MANUEL J. CLOUTHIER",
+        "band_code": null,
+        "new_block_containing_area": null
+      },
+      "modality": "mixto",
+      "land_area_m2": "1190.16",
+      "total_construction_m2": "1121.83",
+      "undivided_source": null,
+      "units": [
+        {
+          "unit_code": "CASA-01",
+          "part": "horizontal",
+          "private_land_m2": "171.00",
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HB2",
+              "unit": "M2",
+              "quantity": "102.2",
+              "age_years": 12,
+              "conservation": "normal",
+              "levels": 1
+            }
+          ]
+        },
+        {
+          "unit_code": "CASA-02",
+          "part": "horizontal",
+          "private_land_m2": "171.00",
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HB2",
+              "unit": "M2",
+              "quantity": "102.2",
+              "age_years": 12,
+              "conservation": "normal",
+              "levels": 1
+            }
+          ]
+        },
+        {
+          "unit_code": "CASA-03",
+          "part": "horizontal",
+          "private_land_m2": "171.00",
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HB2",
+              "unit": "M2",
+              "quantity": "102.2",
+              "age_years": 12,
+              "conservation": "normal",
+              "levels": 1
+            }
+          ]
+        },
+        {
+          "unit_code": "CASA-04",
+          "part": "horizontal",
+          "private_land_m2": "171.00",
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HB2",
+              "unit": "M2",
+              "quantity": "102.2",
+              "age_years": 12,
+              "conservation": "normal",
+              "levels": 1
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-101",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "69.66",
+              "age_years": 23,
+              "conservation": "normal",
+              "levels": 4
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-102",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "69.66",
+              "age_years": 23,
+              "conservation": "normal",
+              "levels": 4
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-103",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "69.66",
+              "age_years": 23,
+              "conservation": "normal",
+              "levels": 4
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-104",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "69.66",
+              "age_years": 23,
+              "conservation": "normal",
+              "levels": 4
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-105",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "69.66",
+              "age_years": 23,
+              "conservation": "normal",
+              "levels": 4
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-106",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "69.66",
+              "age_years": 23,
+              "conservation": "normal",
+              "levels": 4
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-107",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "69.66",
+              "age_years": 23,
+              "conservation": "normal",
+              "levels": 4
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-108",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "69.66",
+              "age_years": 23,
+              "conservation": "normal",
+              "levels": 4
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-109",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "69.66",
+              "age_years": 23,
+              "conservation": "normal",
+              "levels": 4
+            }
+          ]
+        },
+        {
+          "unit_code": "DEPTO-110",
+          "part": "vertical",
+          "private_land_m2": null,
+          "undivided_share_pct": null,
+          "buildings": [
+            {
+              "typology": "HC2",
+              "unit": "M2",
+              "quantity": "69.66",
+              "age_years": 23,
+              "conservation": "normal",
+              "levels": 4
+            }
+          ]
+        }
+      ],
+      "common_buildings": [
+        {
+          "typology": "EC2",
+          "unit": "ML",
+          "quantity": "101.75",
+          "age_years": 14,
+          "conservation": "normal",
+          "levels": 1
+        },
+        {
+          "typology": "II1",
+          "unit": "M3",
+          "quantity": "16.19",
+          "age_years": 8,
+          "conservation": "normal",
+          "levels": 1
+        },
+        {
+          "typology": "HB2",
+          "unit": "M2",
+          "quantity": "16.43",
+          "age_years": 7,
+          "conservation": "normal",
+          "levels": 1
+        }
+      ]
+    }
+  ]
+}

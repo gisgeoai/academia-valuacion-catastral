@@ -8,6 +8,8 @@ se confunda con una clave catastral real (migración `0002_synthetic`).
 | --- | --- | --- |
 | `parcels.json` | Los **insumos** de cada ejercicio: dónde está el predio, qué se midió y qué declaró el valuador | `data-pipeline/generate_synthetic_parcels.py` |
 | `expected_results.json` | El **resultado esperado** de cada predio, paso por paso, o el error con el que el motor se niega | `packages/motor-valuacion` (`npm run casos`) |
+| `condominiums.json` | Los **insumos** de cada condominio: modalidad, terreno, unidades con su parte y su terreno privativo, construcciones privativas y comunes, y los indivisos cuando los declara una memoria o una asamblea | `data-pipeline/generate_synthetic_condominiums.py` |
+| `expected_condominium_results.json` | El **resultado esperado** de cada condominio: indivisos, áreas comunes y valor de cada unidad, o el error | `packages/motor-valuacion` (`npm run casos`) |
 
 Ninguno se edita a mano. Una cifra de `expected_results.json` la calculó el motor y nadie más
 (regla 2 de `CLAUDE.md`).
@@ -21,8 +23,9 @@ le sirven— y las medidas dentro de los rangos que la receta fija. Misma semill
 archivo byte por byte.
 
 ```bash
-python3 -I data-pipeline/generate_synthetic_parcels.py           # insumos
-cd packages/motor-valuacion && npm run casos                      # resultados esperados
+python3 -I data-pipeline/generate_synthetic_parcels.py           # insumos de los predios
+python3 -I data-pipeline/generate_synthetic_condominiums.py      # insumos de los condominios
+cd packages/motor-valuacion && npm run casos                      # resultados esperados de los dos
 ```
 
 Los dos tienen modo `--check`, y las pruebas fallan si el archivo versionado no es el que se generaría
@@ -43,6 +46,33 @@ motor que mueva una cifra no entra a `main` sin regenerar los resultados.
 Están las seis posiciones de la manzana, las dos formas y los cinco grados de conservación. Las etiquetas `teaches` de cada predio dicen qué debe verse en su
 resultado y la prueba del motor lo comprueba.
 
+## Condominios (11)
+
+Mismo método: una receta por condominio y semilla fija. El generador reutiliza las tablas y la
+elección de manzana del generador de predios, siempre en un área habitacional publicada. Las unidades
+de un mismo prototipo comparten medidas, como en un desarrollo real; de ahí salen indivisos repetidos,
+como el 3.47826 % del ejemplo resuelto del Manual.
+
+| Dificultad | Recetas |
+| --- | --- |
+| 2 | Horizontal con indivisos por autoridad (TP / ΣTP); horizontal con indivisos de la memoria descriptiva |
+| 3 | Horizontal con dos prototipos de casa; vertical por autoridad (CP / ΣCP), cuya suma cierra en 100.00002 % dentro de la tolerancia; vertical con indivisos de asamblea; indivisos incompletos (error); terreno común negativo (error) |
+| 4 | Mixto con la fórmula del Reglamento, que es la del ejemplo del Manual (pendiente núm. 21); memoria cuyos indivisos suman 98 %; superficie construida total que no cuadra con CC = CT − ΣCP (error) |
+| 5 | Integrador: mixto con acceso por banda, CT que cuadra y tres construcciones comunes |
+
+- **Indivisos declarados, no calculados.** Los de la memoria descriptiva o de la asamblea son cifras
+  del documento del ejercicio (RCAT art. 63 fr. IV incisos a y b): el generador los reparte en partes
+  enteras de 0.00001 % que cierran exacto en 100. Los del método c) los calcula solo el motor.
+- **Modo de práctica.** Con la edición en `validated`, el motor recalcula por el método c), con aviso,
+  los indivisos de una memoria que no cierran (§7.2); fuera de práctica sería error. Un indiviso que
+  falta sigue siendo error: completarlo sería inventarlo.
+- **Lecturas por omisión.** Terreno sin factores (RCAT art. 64, pendiente núm. 12), fórmula del
+  Reglamento para el mixto (núm. 21) y áreas comunes repartidas por valor, la forma del ejemplo del
+  Manual (§7.3). Las otras lecturas existen en el motor como parámetros, pero no tienen ejercicio aquí.
+- **Superficie construida total (CT).** Solo se declara en los dos ejercicios que comprueban
+  CC = CT − ΣCP, y cuenta solo los m²: una cisterna en m³ o una barda en ml no son superficie.
+- La carga de los condominios a la base de datos llega en el siguiente PR.
+
 ## Decisiones
 
 - **Manzanas publicadas, predios inventados.** Para practicar con las tablas reales, cada predio se
@@ -58,8 +88,7 @@ resultado y la prueba del motor lo comprueba.
 - **Insumos de criterio declarados.** Posición, forma, área inscrita, altura, conservación, edad y
   tipología se declaran en el predio, porque el motor nunca los infiere
   (`docs/reglas-valuacion.md` §3.5).
-- **Fuera por ahora:** condominios (siguiente tanda) y construcciones no manifestadas (pendiente
-  núm. 16).
+- **Fuera por ahora:** construcciones no manifestadas (pendiente núm. 16).
 
 ## Carga a la base de datos
 
