@@ -117,11 +117,11 @@ class Measurements(unittest.TestCase):
             for building in parcel["buildings"]:
                 self.assertEqual(building["unit"], TABLES.typologies[building["typology"]].unit)
 
-    def test_only_its_own_recipe_uses_a_typology_without_useful_life(self):
+    def test_only_its_own_recipe_uses_a_typology_only_in_the_manual(self):
         for parcel in PARCELS:
             codes = {b["typology"] for b in parcel["buildings"]}
-            uses = bool(codes & gen.TYPOLOGIES_WITHOUT_USEFUL_LIFE)
-            self.assertEqual(uses, parcel["expected_outcome"] == "tipologia-sin-vida-util", parcel["synthetic_key"])
+            uses = bool(codes & gen.TYPOLOGIES_ONLY_IN_MANUAL)
+            self.assertEqual(uses, parcel["recipe"] == "tipologia-solo-en-manual", parcel["synthetic_key"])
 
     def test_profiles_and_ranges(self):
         with self.assertRaises(ValueError):

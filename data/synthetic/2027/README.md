@@ -37,7 +37,7 @@ motor que mueva una cifra no entra a `main` sin regenerar los resultados.
 | 1 | Lote tipo (todos los factores en 1.00000), casa intermedia, fondo excedente, frente angosto, superficie excedente |
 | 2 | Esquinero, cabecero con fondo doble, manzanero, frentes no contiguos, interior; banda de valor; comercial, industrial, rústico |
 | 3 | Irregular, pendiente, restricción parcial y total, piso del terreno; banda repetida, acceso no declarado, calle sin banda; unidades en m², ml y m³, edad mayor a la vida útil, edificio de niveles, conservación mala |
-| 4 | Banda ambigua (error) y la misma resuelta con el código de banda; manzana nueva; manzana fuera de tabla (error); ruinosa; tipología sin vida útil (error, pendiente núm. 20) |
+| 4 | Banda ambigua (error) y la misma resuelta con el código de banda; manzana nueva; manzana fuera de tabla (error); ruinosa; tipología cuya vida útil solo trae el Manual (EQ1) |
 | 5 | Integrador: banda, esquina, forma irregular, desnivel y dos construcciones |
 
 Están las seis posiciones de la manzana, las dos formas y los cinco grados de conservación. Las etiquetas `teaches` de cada predio dicen qué debe verse en su

@@ -46,10 +46,9 @@ SCHEMA_VERSION = 1
 
 CENT = Decimal("0.01")
 
-#: Priced typologies that RCAT art. 48 fr. I leaves without a useful life (docs/reglas-valuacion.md
-#: section 10, pending num. 20). The engine answers them with an error; only the recipe that teaches
-#: that error may use one.
-TYPOLOGIES_WITHOUT_USEFUL_LIFE = frozenset({"EQ1", "EQ2", "ER1", "ER2", "ES1", "ES2", "IK4", "IQ2", "QE3"})
+#: Priced typologies whose useful life only the Manual's cuadro gives (IV.4.2.1 num. 1, folio 61): the
+#: Reglamento's cuadro (RCAT art. 48 fr. I) leaves them out. Only the recipe that teaches it uses one.
+TYPOLOGIES_ONLY_IN_MANUAL = frozenset({"EQ1", "EQ2", "ER1", "ER2", "ES1", "ES2", "IK4", "IQ2", "QE3"})
 
 #: A street name that no published band carries, for the recipe whose main access has no band.
 STREET_WITHOUT_BAND = "CALLE SINTETICA SIN BANDA"
@@ -305,11 +304,11 @@ RECIPES: tuple[Recipe, ...] = (
            ("H",), "none", "typical", "intermedio",
            buildings=(BuildingSpec(("HC2", "HD1"), (20, 50), "ruinoso", (5, 8)),),
            teaches=("ruinous-direct",)),
-    Recipe("tipologia-sin-vida-util", 4,
-           "Tipología con precio publicado pero sin vida útil en el Reglamento: el factor de edad no tiene sustento y el motor responde con error.",
+    Recipe("tipologia-solo-en-manual", 4,
+           "Tipología que el cuadro del Reglamento no incluye: su vida útil sale del cuadro del Manual Catastral (IV.4.2.1 núm. 1).",
            ("H",), "none", "typical", "intermedio",
            buildings=(HOUSE, BuildingSpec(("EQ1",), (5, 15), "normal", (1, 1))),
-           expected_outcome="tipologia-sin-vida-util"),
+           teaches=("useful-life-from-manual",)),
     # Other land uses.
     Recipe("comercial", 2,
            "Local comercial en un área de uso comercial.",

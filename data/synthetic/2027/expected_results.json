@@ -87,6 +87,7 @@
           "unit_value": "6330.00",
           "source_page": 722,
           "useful_life_years": 40,
+          "useful_life_source": "reglamento-y-manual",
           "quantity": "111.28",
           "factors": {
             "age": "0.70000",
@@ -264,6 +265,7 @@
           "unit_value": "6330.00",
           "source_page": 722,
           "useful_life_years": 40,
+          "useful_life_source": "reglamento-y-manual",
           "quantity": "87.84",
           "factors": {
             "age": "0.87000",
@@ -441,6 +443,7 @@
           "unit_value": "7851.00",
           "source_page": 722,
           "useful_life_years": 40,
+          "useful_life_source": "reglamento-y-manual",
           "quantity": "633.36",
           "factors": {
             "age": "0.90000",
@@ -540,6 +543,7 @@
           "unit_value": "5491.00",
           "source_page": 722,
           "useful_life_years": 40,
+          "useful_life_source": "reglamento-y-manual",
           "quantity": "57.29",
           "factors": {
             "age": "0.80000",
@@ -719,6 +723,7 @@
           "unit_value": "7851.00",
           "source_page": 722,
           "useful_life_years": 40,
+          "useful_life_source": "reglamento-y-manual",
           "quantity": "151.80",
           "factors": {
             "age": "0.88000",
@@ -1044,6 +1049,7 @@
           "unit_value": "6330.00",
           "source_page": 722,
           "useful_life_years": 40,
+          "useful_life_source": "reglamento-y-manual",
           "quantity": "672.00",
           "factors": {
             "age": "0.83000",
@@ -1064,6 +1070,7 @@
           "unit_value": "2842.00",
           "source_page": 724,
           "useful_life_years": 20,
+          "useful_life_source": "reglamento-y-manual",
           "quantity": "28.41",
           "factors": {
             "age": "0.82000",
@@ -1084,6 +1091,7 @@
           "unit_value": "7402.00",
           "source_page": 724,
           "useful_life_years": 40,
+          "useful_life_source": "reglamento-y-manual",
           "quantity": "14.22",
           "factors": {
             "age": "0.90000",
@@ -1144,6 +1152,7 @@
           "unit_value": "1475.00",
           "source_page": 722,
           "useful_life_years": 15,
+          "useful_life_source": "reglamento-y-manual",
           "quantity": "178.62",
           "factors": {
             "age": "0.60000",
@@ -1204,6 +1213,7 @@
           "unit_value": "15011.00",
           "source_page": 722,
           "useful_life_years": 70,
+          "useful_life_source": "reglamento-y-manual",
           "quantity": "776.72",
           "factors": {
             "age": "0.93148",
@@ -1264,6 +1274,7 @@
           "unit_value": "6330.00",
           "source_page": 722,
           "useful_life_years": 40,
+          "useful_life_source": "reglamento-y-manual",
           "quantity": "899.61",
           "factors": {
             "age": "1.00000",
@@ -1324,6 +1335,7 @@
           "unit_value": "7851.00",
           "source_page": 722,
           "useful_life_years": 40,
+          "useful_life_source": "reglamento-y-manual",
           "quantity": "539.70",
           "factors": {
             "age": "1.00000",
@@ -1344,14 +1356,84 @@
     },
     {
       "synthetic_key": "SYN-2027-P029",
-      "recipe": "tipologia-sin-vida-util",
-      "outcome": "tipologia-sin-vida-util",
-      "failed_step": "useful-life",
-      "error": {
-        "codigo": "tipologia-sin-vida-util",
-        "tipologia": "EQ1",
-        "mensaje": "RCAT art. 48 fr. I assigns no useful life to typology EQ1, so its factor of age cannot be computed"
+      "recipe": "tipologia-solo-en-manual",
+      "outcome": "ok",
+      "land": {
+        "unit_value": "1550.00",
+        "origin": "area",
+        "area_code": "081",
+        "zone": "18",
+        "band_codes": [],
+        "band_street": null,
+        "lot_base": {
+          "depth_m": "[object Object]",
+          "area_m2": "[object Object]"
+        },
+        "source": {
+          "page": 445,
+          "line": 43
+        },
+        "factors": {
+          "frontage": "1.00000",
+          "depth": "1.00000",
+          "irregularity": "1.00000",
+          "area": "1.00000",
+          "topography": "1.00000",
+          "position": "1.00000",
+          "restriction": "1.00000",
+          "product": "1.00000",
+          "applicable": "1.00000",
+          "floor_applied": false
+        },
+        "applicable_unit_value": "1550.00",
+        "value": "276458.00"
       },
+      "buildings": [
+        {
+          "typology": "HB2",
+          "category": "MEDIA",
+          "unit": "M2",
+          "unit_value": "5491.00",
+          "source_page": 722,
+          "useful_life_years": 40,
+          "useful_life_source": "reglamento-y-manual",
+          "quantity": "235.44",
+          "factors": {
+            "age": "0.75000",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.67500",
+            "applicable": "0.67500",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "3706.43",
+          "value": "872641.88"
+        },
+        {
+          "typology": "EQ1",
+          "category": "BAJA",
+          "unit": "M2",
+          "unit_value": "2342.00",
+          "source_page": 724,
+          "useful_life_years": 40,
+          "useful_life_source": "solo-manual",
+          "quantity": "96.31",
+          "factors": {
+            "age": "0.93000",
+            "conservation": "0.90000",
+            "levels": "1.00000",
+            "age_and_levels_cancelled": false,
+            "product": "0.83700",
+            "applicable": "0.83700",
+            "floor_applied": false
+          },
+          "applicable_unit_value": "1960.25",
+          "value": "188791.68"
+        }
+      ],
+      "construction_value": "1061433.56",
+      "cadastral_value": "1337891.56",
       "warnings": []
     },
     {
@@ -1396,6 +1478,7 @@
           "unit_value": "4601.00",
           "source_page": 722,
           "useful_life_years": 40,
+          "useful_life_source": "reglamento-y-manual",
           "quantity": "1453.56",
           "factors": {
             "age": "0.86000",
@@ -1456,6 +1539,7 @@
           "unit_value": "7413.00",
           "source_page": 723,
           "useful_life_years": 60,
+          "useful_life_source": "reglamento-y-manual",
           "quantity": "2630.81",
           "factors": {
             "age": "0.88661",
@@ -1557,6 +1641,7 @@
           "unit_value": "7851.00",
           "source_page": 722,
           "useful_life_years": 40,
+          "useful_life_source": "reglamento-y-manual",
           "quantity": "67.80",
           "factors": {
             "age": "0.81000",
@@ -1577,6 +1662,7 @@
           "unit_value": "4812.00",
           "source_page": 724,
           "useful_life_years": 40,
+          "useful_life_source": "reglamento-y-manual",
           "quantity": "15.51",
           "factors": {
             "age": "0.83000",

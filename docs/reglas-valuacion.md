@@ -186,8 +186,9 @@ y manzana. Así que la clave de búsqueda es solo `(ejercicio, tipología)`: sin
 sin manzana. El puerto es `src/puertos/tablas-construccion.ts` y la búsqueda, `src/vuc.ts`. El puerto
 devuelve también la **unidad de medida** publicada de la tipología, que es la que debe usarse para
 medir la cantidad: así una cantidad en m³ no se multiplica por un valor publicado por m². La vida
-útil sí la resuelve el motor, en `src/vida-util.ts`, con el cuadro del RCAT art. 48 fr. I (§4.2);
-para las 9 tipologías que ese cuadro no incluye responde con un error, no con un número.
+útil sí la resuelve el motor, en `src/vida-util.ts`, con el cuadro del RCAT art. 48 fr. I y las 9
+tipologías que el cuadro del Manual le agrega (§4.2): las 119 tipologías con precio tienen vida útil
+publicada.
 
 ### 4.2 Factores de la construcción
 
@@ -197,12 +198,16 @@ para las 9 tipologías que ese cuadro no incluye responde con un error, no con u
 | **FGC** conservación | tabla | 1 Bueno 1.00000 · 2 Normal 0.90000 · 3 Regular 0.75000 · 4 Malo 0.40000 · 5 Ruinoso 0.08000 | Manual IV.4.2.1 núm. 2; RCAT art. 48 fr. II |
 | **FN** niveles | `FN = 1.00 + ((NN − 2) × 0.002)` | 1 y 2 niveles → 1.00000; sin tope (10 niveles = 1.01600; 30 = 1.05600) | Manual IV.4.2.1 núm. 3; RCAT art. 48 fr. III |
 
-**Vida útil y coeficiente de demérito anual (RCAT art. 48 fr. I).** El cuadro está en el
-**Reglamento**, no en el Manual. **Cotejado el 08-12-2026** contra el texto del Reglamento (Gaceta
-01-ene-2009, reforma 17-mar-2023): los **110** códigos del cuadro coinciden uno a uno y en el mismo
-orden con el listado de abajo, ninguno aparece en dos vidas útiles, y los cuatro pares
+**Vida útil y coeficiente de demérito anual (RCAT art. 48 fr. I; Manual IV.4.2.1 núm. 1).** El
+cuadro de tipologías está **en las dos fuentes**. El del **Reglamento** se cotejó el 08-12-2026
+contra su texto (Gaceta 01-ene-2009, reforma 17-mar-2023): los **110** códigos coinciden uno a uno y
+en el mismo orden con el listado de abajo, ninguno aparece en dos vidas útiles, y los cuatro pares
 tipología–vida útil que imprime el Manual en sus ejemplos de FEC (HB3 40, QG3 60, CA3 40, CE1 80)
-confirman la fila de cada uno. Está cargado en `packages/motor-valuacion/src/vida-util.ts`.
+confirman la fila de cada uno. El del **Manual** está en el folio 61 (Gaceta 29-may-2024), justo
+después de la secuencia de cálculo del FEC, **impreso como imagen**: por eso no apareció al buscar en
+la capa de texto del PDF el 08-12-2026. Se cotejó el **09-12-2026** contra la imagen de la página. Los
+dos están cargados en `packages/motor-valuacion/src/vida-util.ts`, con una prueba que transcribe el
+cuadro del Manual fila por fila.
 
 | Años de vida útil | CDA | Tipologías |
 | ---: | --- | --- |
@@ -213,14 +218,26 @@ confirman la fila de cada uno. Está cargado en `packages/motor-valuacion/src/vi
 | 70 | 0.00571 | HE1–HE3 · CC1–CC3 CF4 · ID1–ID3 IH4 IM2 · QI1–QI3 QD4 |
 | 80 | 0.00500 | HF1–HF3 HG1–HG3 · CD1–CD3 CE1–CE3 · QL1–QL3 |
 
-**Nueve tipologías con precio y sin vida útil.** El cuadro del RCAT asigna vida útil a **110**
+**Nueve tipologías que solo trae el Manual.** El cuadro del RCAT asigna vida útil a **110**
 tipologías y las tablas 2027 publican valor para **119**. Las nueve restantes —**EQ1, EQ2, ER1, ER2,
-ES1, ES2** (pág. 724), **IK4, IQ2, QE3** (pág. 723)— sí están **descritas** en el catálogo de
-tipologías del propio Reglamento (p. ej. IK4, «INDUSTRIAL PLANTA TRATADORA MUY ALTA»; EQ1, «ESPECIAL
-CONTENEDOR BAJA»), pero **no aparecen en el cuadro del art. 48 fr. I**, y tampoco en el Manual. Sin
-vida útil no hay CDA, y sin CDA no hay FEC: para esas nueve el factor de edad **no tiene sustento en
-la norma**. El motor responde con un error en lugar de inventar una vida útil. Pendiente núm. 20 de
-§10, ante el IGECEM.
+ES1, ES2** (pág. 724 del Decreto 386), **IK4, IQ2, QE3** (pág. 723)— están **descritas** en el
+catálogo de tipologías del Reglamento (p. ej. IK4, «INDUSTRIAL PLANTA TRATADORA MUY ALTA»; EQ1,
+«ESPECIAL CONTENEDOR BAJA») pero **no en el cuadro de su art. 48 fr. I**. El cuadro del **Manual**
+sí las incluye:
+
+| Años de vida útil | CDA | Tipologías que agrega el Manual |
+| ---: | --- | --- |
+| 15 | 0.02667 | ES1 |
+| 20 | 0.02000 | ER1 |
+| 40 | 0.01000 | IK4 IQ2 EQ1 EQ2 ER2 ES2 |
+| 60 | 0.00667 | QE3 |
+
+Con ellas, el cuadro del Manual tiene **119** códigos, sin repetidos, y son **exactamente** los 119
+que tienen precio en el Decreto 386. Las 110 del Reglamento están todas, cada una con la **misma**
+vida útil, así que las dos fuentes no se contradicen: el Manual completa al Reglamento. El motor toma
+la vida útil de esas nueve del Manual y lo dice en el resultado (`fuente: 'solo-manual'`), para que
+una lección pueda citar la fuente correcta. Con esto se cierra el pendiente núm. 20 por cotejo
+documental (§10).
 
 El CDA equivale a **0.40 / vida útil** redondeado a 5 decimales, de modo que al cumplirse la vida útil
 el FEC llega a su piso de 0.60000. Con decimal exacto, «llega» es exacto solo en las tres vidas que
@@ -503,8 +520,8 @@ ejemplos impresos de FEC, los tres de FN y el cuadro de niveles del Manual son p
 catastral total en `catastral.ts`. El VUC se ubica en `vuc.ts` sobre
 `puertos/tablas-construccion.ts`, con una prueba contra las **119 tipologías** publicadas. La
 compuerta del estado de la edición es una sola para todo el motor (`edicion.ts`). El cuadro de
-tipología → vida útil está en `vida-util.ts`, cotejado contra el texto del Reglamento (§4.2), con
-las 9 tipologías sin vida útil resueltas como error y elevadas al pendiente núm. 20. Los
+tipología → vida útil está en `vida-util.ts`, cotejado contra el texto del Reglamento y contra la
+imagen del cuadro del Manual, que agrega las 9 tipologías que el Reglamento omite (§4.2). Los
 **condominios** están en `condominio.ts`, con el ejemplo resuelto de 25 unidades del Manual como
 prueba (§5.1).
 
@@ -553,9 +570,9 @@ oficial se consulta además ante el IGECEM.
 | 17 | Reglas específicas del medio rural en apartados del Manual aún no cotejados (§8) | Manual Catastral; IGECEM |
 | 18 | ~~Cuadro de vida útil y CDA: cotejar el listado de tipologías contra la Gaceta antes de cargarlo como catálogo (§4.2)~~ · **Resuelto el 08-12-2026**: las 110 tipologías coinciden con el texto del Reglamento y con los ejemplos del Manual; cargado en `src/vida-util.ts`. Lo que destapó está en el núm. 20 | Cotejo documental |
 | 19 | Los 8 renglones de banda cuyo nombre de calle pierde una vocal acentuada en la capa de texto del PDF: cotejar contra la imagen de la página y registrarlos como excepción documentada de la fuente, sin corregir el dato extraído (§3.2) | Cotejo documental (V5) |
-| 20 | Qué vida útil opera para las **9 tipologías con valor publicado 2027 y sin vida útil en el RCAT art. 48 fr. I** (EQ1, EQ2, ER1, ER2, ES1, ES2, IK4, IQ2, QE3): el cuadro del Reglamento no las incluye y el Manual tampoco, así que su FEC no tiene sustento normativo (§4.2) | **IGECEM**, por conducto del catastro municipal · valuador certificado |
+| 20 | ~~Qué vida útil opera para las **9 tipologías con valor publicado 2027 y sin vida útil en el RCAT art. 48 fr. I** (EQ1, EQ2, ER1, ER2, ES1, ES2, IK4, IQ2, QE3)~~ · **Resuelto el 09-12-2026 por cotejo documental**: el cuadro del Manual IV.4.2.1 núm. 1 (folio 61, Gaceta 29-may-2024), impreso como imagen, las incluye con vidas de 15, 20, 40 y 60 años, y coincide con el Reglamento en las otras 110; cargado en `src/vida-util.ts` (§4.2) | Cotejo documental |
 | 21 | Qué fórmula opera para el indiviso de un condominio **mixto cuyas unidades todas tienen construcción**: la del Reglamento, `(TP o CP) / (ΣTP + ΣCP)`, que es la que aplica el ejemplo resuelto del Manual, o la fr. III del Manual, `CP / ΣCP`, que daría otro indiviso para las mismas superficies (§7.2) | **IGECEM** · valuador certificado |
-| 22 | Quién absorbe el **residuo del redondeo** de las áreas comunes repartidas por indiviso: las superficies por unidad, redondeadas a 2 decimales, no suman TC (en el ejemplo del Manual faltan 5 cm², que el cuadro impreso carga a las casas). Lo mismo aplica a los valores (§5.1) | Valuador certificado · IGECEM |
+| 22 | Quién absorbe el **residuo del redondeo** de las áreas comunes repartidas por indiviso: las superficies por unidad, redondeadas a 2 decimales, no suman TC (en el ejemplo del Manual faltan 0.05 m², es decir **500 cm²**, que el cuadro impreso carga a las casas: 5 casas × 0.01 m²). Lo mismo aplica a los valores (§5.1) | Valuador certificado · IGECEM |
 
 ## 11. Trazabilidad
 

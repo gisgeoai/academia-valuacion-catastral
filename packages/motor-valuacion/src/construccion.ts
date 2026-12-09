@@ -14,7 +14,7 @@
  * Everything here is a pure function on exact decimals. Judgment inputs (grade of conservation, age,
  * typology, number of levels) arrive as data: the engine never infers them (section 3.5). The useful
  * life of the typology arrives as data too, resolved by `src/vida-util.ts`, which holds the cuadro of
- * RCAT art. 48 fr. I and refuses the nine priced typologies that cuadro leaves out.
+ * RCAT art. 48 fr. I and the nine typologies the Manual's cuadro (IV.4.2.1 num. 1) adds to it.
  */
 
 import {

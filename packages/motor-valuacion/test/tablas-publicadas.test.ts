@@ -223,27 +223,29 @@ describe('the published table of construction values of the 2027 edition', () =>
     expect(resultado.ubicacion.fuente?.pagina).toBe(722);
   });
 
-  // The cuadro of RCAT art. 48 fr. I (reforma 17-mar-2023) assigns a useful life to 110 typologies,
-  // and the 2027 tables price 119. These nine are described in the Reglamento's catalogue of
-  // typologies but left out of that cuadro, so their factor of age has no basis in the norm.
-  it('prices nine typologies that RCAT art. 48 fr. I gives no useful life', () => {
-    const sinVidaUtil = valoresConstruccion
-      .filter((valor) => !vidaUtilDeTipologia(valor.tipologia).ok)
-      .map((valor) => valor.tipologia)
-      .toSorted();
-
-    expect(sinVidaUtil).toEqual(['EQ1', 'EQ2', 'ER1', 'ER2', 'ES1', 'ES2', 'IK4', 'IQ2', 'QE3']);
-    expect(valoresConstruccion).toHaveLength(119);
-  });
-
-  it('gives the other 110 priced typologies one of the six published useful lives', () => {
+  // The 2027 tables price 119 typologies. The cuadro of RCAT art. 48 fr. I gives a useful life to
+  // 110 of them; the cuadro of the Manual (IV.4.2.1 num. 1, folio 61) to all 119, adding nine.
+  it('gives every priced typology one of the six published useful lives', () => {
     for (const valor of valoresConstruccion) {
       const vida = vidaUtilDeTipologia(valor.tipologia);
+      expect(vida.ok, valor.tipologia).toBe(true);
       if (!vida.ok) continue;
       expect(UNIDADES_DE_MEDIDA).toContain(valor.unidad);
       expect(VIDAS_UTILES).toContain(vida.vidaUtilAnios);
     }
-    expect(valoresConstruccion.filter((v) => vidaUtilDeTipologia(v.tipologia).ok)).toHaveLength(110);
+    expect(valoresConstruccion).toHaveLength(119);
+  });
+
+  it('takes nine of them from the Manual alone, because the Reglamento leaves them out', () => {
+    const soloManual = valoresConstruccion
+      .filter((valor) => {
+        const vida = vidaUtilDeTipologia(valor.tipologia);
+        return vida.ok && vida.fuente === 'solo-manual';
+      })
+      .map((valor) => valor.tipologia)
+      .toSorted();
+
+    expect(soloManual).toEqual(['EQ1', 'EQ2', 'ER1', 'ER2', 'ES1', 'ES2', 'IK4', 'IQ2', 'QE3']);
   });
 
   it('locates EN1, the value the maintainer verified by hand on page 724', () => {
