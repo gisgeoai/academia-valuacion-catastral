@@ -11,7 +11,7 @@ async function sinViolacionesGraves(page: import('@playwright/test').Page) {
   expect(graves.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
 }
 
-for (const ruta of ['/', '/simulador/', '/simulador/SYN-2027-P001/', '/simulador/SYN-2027-P010/', '/simulador/SYN-2027-P020/', '/simulador/SYN-2027-P033/', '/glosario/']) {
+for (const ruta of ['/', '/simulador/', '/simulador/SYN-2027-P001/', '/simulador/SYN-2027-P010/', '/simulador/SYN-2027-P020/', '/simulador/SYN-2027-P033/', '/simulador/SYN-2027-P033/?posicion=esquinero', '/simulador/?posicion=esquinero', '/glosario/']) {
   test(`${ruta} has no serious or critical accessibility violations`, async ({ page }) => {
     await page.goto(ruta);
     await expect(page.locator('h1')).toHaveCount(1);

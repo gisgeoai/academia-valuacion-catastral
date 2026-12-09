@@ -22,7 +22,7 @@ const sinDato = '—';
 
 <Base titulo={`Caso ${caso.synthetic_key}`} descripcion="Simulador de predio: ubicar el valor unitario de suelo de un predio ficticio.">
   <main class="trabajo">
-    <Volver href="/simulador/" texto="Volver a todos los casos" />
+    <Volver href="/simulador/" texto="Volver a todos los casos" filtro={{ posicion: caso.sketch.position, href: `/simulador/?posicion=${caso.sketch.position}` }} />
     <p class="etiqueta">Simulador de predio</p>
     <h1>Caso <span class="clave">{caso.synthetic_key}</span></h1>
     {SIMULADOR.practice_mode ? (
@@ -74,5 +74,7 @@ const sinDato = '—';
   </main>
   <script>
     import '../../components/simulador/montar.tsx';
+    import '../../components/navegacion/filtro.ts';
+    import '../../components/navegacion/menu-casos.ts';
   </script>
 </Base>
