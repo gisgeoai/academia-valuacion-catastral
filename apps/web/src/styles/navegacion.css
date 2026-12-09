@@ -80,8 +80,7 @@
   border-color: var(--color-acento);
 }
 
-.vecino:hover .vecino-direccion,
-.vecino-lista:hover {
+.vecino:hover .vecino-direccion {
   text-decoration: underline;
 }
 
@@ -89,20 +88,143 @@
   color: var(--color-acento-activo);
 }
 
-/* boton-fantasma: the list, quieter than the neighbours. */
-.vecino-lista {
+/* The version of the filter stays out until filtro.ts asks for it: `hidden` must win over the grid. */
+.casos-vecinos[hidden] {
+  display: none;
+}
+
+/* Where the case stands within the filtered position: «Esquinero · caso 2 de 3». */
+.vecinos-contexto {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--color-texto-suave);
+  font-size: var(--tipo-cuerpo-chico-tamano);
+  line-height: var(--tipo-cuerpo-chico-interlinea);
+}
+
+/* Said in words when the next case belongs to another position: the filter changes with it. */
+.vecino-cambio {
+  color: var(--color-texto-suave);
+  font-family: var(--tipo-cuerpo-familia);
+  font-size: var(--tipo-cuerpo-chico-tamano);
+  font-weight: var(--tipo-cuerpo-peso);
+}
+
+/*
+ * The case menu in the middle: its summary is a boton-fantasma, quieter than the neighbours. The panel
+ * opens in the flow (a card, level 1): full width on a phone, a bounded column from tableta up.
+ */
+.menu-casos-boton {
+  display: flex;
   align-items: center;
-  text-align: center;
+  justify-content: center;
+  gap: var(--espacio-xs);
+  min-height: 44px;
+  padding: var(--espacio-sm) var(--espacio-md);
+  border-radius: var(--radio-sm);
+  color: var(--color-acento);
+  font-family: var(--tipo-boton-familia);
+  font-size: var(--tipo-boton-tamano);
+  font-weight: var(--tipo-boton-peso);
+  line-height: var(--tipo-boton-interlinea);
+  list-style: none;
+  cursor: pointer;
+}
+
+.menu-casos-boton::-webkit-details-marker {
+  display: none;
+}
+
+.menu-casos-boton:hover > span:first-child {
+  text-decoration: underline;
+}
+
+.menu-casos-flecha {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.menu-casos[open] .menu-casos-flecha {
+  transform: rotate(180deg);
+}
+
+.menu-casos-panel {
+  margin-top: var(--espacio-xxs);
+  padding: var(--espacio-xs) 0;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-sm);
+}
+
+.menu-casos-nota {
+  margin: 0;
+  padding: var(--espacio-xxs) var(--espacio-md) var(--espacio-xs);
+  color: var(--color-texto-suave);
+  font-size: var(--tipo-cuerpo-chico-tamano);
+  line-height: var(--tipo-cuerpo-chico-interlinea);
+}
+
+.menu-casos-panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-casos-panel a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--espacio-xs) var(--espacio-md);
+  border-left: 3px solid transparent;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.menu-casos-panel a:hover {
+  background: var(--color-superficie-hundida);
+  text-decoration: underline;
+}
+
+.menu-casos-panel a:focus-visible {
+  outline-offset: -2px;
+}
+
+/* The filter in use: accent rule and weight, not color alone (WCAG 1.4.1). */
+.menu-casos-panel a[aria-current='true'] {
+  border-left-color: var(--color-acento);
+  color: var(--color-texto);
+  font-weight: 600;
 }
 
 /* From tableta up: previous on the left, the list in the middle, next on the right. */
+/*
+ * From tableta up: previous on the left, the case menu in the middle, next on the right. The menu
+ * opens in the flow at every width and pushes the page down: it never covers a link (WCAG 2.5.8).
+ * Everything aligns to the top, so the summary sits on the first line of previous and next and they
+ * do not grow when the menu opens.
+ */
 @media (min-width: 768px) {
   .casos-vecinos {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: stretch;
+    grid-template-columns: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
+    align-items: start;
   }
 
   .vecino-anterior { grid-column: 1; justify-self: start; }
-  .vecino-lista { grid-column: 2; }
+  .menu-casos { grid-column: 2; }
   .vecino-siguiente { grid-column: 3; justify-self: end; }
+
+  .menu-casos-panel {
+    width: 17rem;
+    margin-inline: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu-casos-flecha {
+    transition: transform 120ms ease-out;
+  }
 }

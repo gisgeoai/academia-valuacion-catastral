@@ -1,30 +1,59 @@
 ---
 /**
- * Previous / next between the cases of the simulator, in the order of the list (boton-secundario).
- * At either end the missing direction is left out, not shown disabled: the link to the list is always
- * there, so a stand-in would only repeat it.
+ * Previous / next between the cases of the simulator (boton-secundario).
+ *
+ * Two versions are built, both as plain HTML:
+ * - «Todas»: every case in the order of the list. This is the one shown without script.
+ * - The filter of the case's own position (?posicion=<slug> in the URL): only the cases of that
+ *   position; past either end it crosses to the next (or previous) position and says so. It is
+ *   `hidden` until filtro.ts finds that position in the URL.
+ * At either end the missing direction is left out, not shown disabled: the case menu in the middle
+ * always leads back to the list, so a stand-in would only repeat it.
  */
 import '../../styles/navegacion.css';
-import { vecinosDelCaso } from '../../lib/casos.ts';
+import { vecinosConFiltro, vecinosDelCaso } from '../../lib/casos.ts';
+import { NOMBRE_POSICION } from '../../content/simulador/croquis.ts';
+import MenuCasos from './MenuCasos.astro';
 
 interface Props {
   clave: string;
 }
 const { anterior, siguiente } = vecinosDelCaso(Astro.props.clave);
+const f = vecinosConFiltro(Astro.props.clave);
+const conFiltro = (clave: string, posicion: string) => `/simulador/${clave}/?posicion=${posicion}`;
 ---
 
-<nav aria-label="Otros casos" class="casos-vecinos">
+<nav aria-label="Otros casos" class="casos-vecinos" data-vecinos="todas">
   {anterior === null ? null : (
     <a href={`/simulador/${anterior}/`} rel="prev" class="vecino vecino-anterior">
       <span class="vecino-direccion"><span aria-hidden="true">←</span> Caso anterior</span>
       <span class="vecino-clave">{anterior}</span>
     </a>
   )}
-  <a href="/simulador/" class="vecino vecino-lista">Todos los casos</a>
+  <MenuCasos activa={null} />
   {siguiente === null ? null : (
     <a href={`/simulador/${siguiente}/`} rel="next" class="vecino vecino-siguiente">
       <span class="vecino-direccion">Caso siguiente <span aria-hidden="true">→</span></span>
       <span class="vecino-clave">{siguiente}</span>
+    </a>
+  )}
+</nav>
+
+<nav aria-label="Otros casos" class="casos-vecinos" data-vecinos="posicion" data-posicion={f.posicion} hidden>
+  <p class="vecinos-contexto">{NOMBRE_POSICION[f.posicion]} · caso {f.numero} de {f.total}</p>
+  {f.anterior === null ? null : (
+    <a href={conFiltro(f.anterior.clave, f.anterior.posicion)} rel="prev" class="vecino vecino-anterior">
+      <span class="vecino-direccion"><span aria-hidden="true">←</span> Caso anterior</span>
+      <span class="vecino-clave">{f.anterior.clave}</span>
+      {f.anterior.posicion === f.posicion ? null : <span class="vecino-cambio">pasa a {NOMBRE_POSICION[f.anterior.posicion]}</span>}
+    </a>
+  )}
+  <MenuCasos activa={f.posicion} />
+  {f.siguiente === null ? null : (
+    <a href={conFiltro(f.siguiente.clave, f.siguiente.posicion)} rel="next" class="vecino vecino-siguiente">
+      <span class="vecino-direccion">Caso siguiente <span aria-hidden="true">→</span></span>
+      <span class="vecino-clave">{f.siguiente.clave}</span>
+      {f.siguiente.posicion === f.posicion ? null : <span class="vecino-cambio">pasa a {NOMBRE_POSICION[f.siguiente.posicion]}</span>}
     </a>
   )}
 </nav>
