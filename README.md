@@ -6,14 +6,23 @@ Interactive, hands-on training platform for **new cadastral appraisers** in the 
 
 ## Status
 
-Phase 0 — foundations. See the master plan (Spanish): [`docs/PLAN.md`](docs/PLAN.md).
+As of 9 Dec 2026: the data (phase 1) and the valuation engine (phase 2) are done, and phase 3 has
+started. The **parcel simulator** is live at [catastroabierto.org/simulador](https://catastroabierto.org/simulador/)
+with step 1 of 5.
 
-## Stack (planned)
+- **Data:** land values of the 2027 tables for the 125 municipalities, validated in five layers (V1–V5).
+- **Engine:** land, construction, total value and condominiums in exact decimal arithmetic; 459 tests.
+- **Web:** Astro + React under a strict Content-Security-Policy, with end-to-end and accessibility tests.
 
-- **Web:** Astro + React islands + TypeScript, MDX lessons, MapLibre GL.
+Who does what, and what each area has delivered: [`docs/agents.md`](docs/agents.md). Master plan
+(Spanish): [`docs/PLAN.md`](docs/PLAN.md).
+
+## Stack
+
+- **Web:** Astro + React (mounted from external modules, no inline scripts) + TypeScript, MDX lessons, MapLibre GL.
 - **Valuation engine:** pure, deterministic TypeScript package with tests (no LLM ever computes values).
 - **Data pipeline:** Python extraction of the 2027 tables with a 5-layer validation protocol ([`data-pipeline/protocolo_validacion.md`](data-pipeline/protocolo_validacion.md)).
-- **Hosting:** Cloudflare Pages at [catastroabierto.org](https://catastroabierto.org) (coming soon).
+- **Hosting:** Cloudflare Pages at [catastroabierto.org](https://catastroabierto.org).
 
 ## Development setup
 
