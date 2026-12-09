@@ -147,8 +147,16 @@ jobs:
       - name: Load synthetic parcels again (idempotent)
         run: |
           PGDATABASE=academia python3 data-pipeline/load_synthetic_parcels.py
-          counts=$(PGDATABASE=academia psql -X -tA -F ' ' -c "SELECT (SELECT count(*) FROM synthetic.parcel), (SELECT count(*) FROM synthetic.building), (SELECT count(*) FROM synthetic.learning_case)")
+          counts=$(PGDATABASE=academia psql -X -tA -F ' ' -c "SELECT (SELECT count(*) FROM synthetic.parcel WHERE kind = 'parcel'), (SELECT count(*) FROM synthetic.building), (SELECT count(*) FROM synthetic.learning_case WHERE kind = 'parcel')")
           expected=$(python3 -c "import json; p = json.load(open('data/synthetic/2027/parcels.json'))['parcels']; print(len(p), sum(len(x['buildings']) for x in p), len(p))")
+          test "$counts" = "$expected" || { echo "database holds $counts, files say $expected"; exit 1; }
+      - name: Load synthetic condominiums with their expected results
+        run: PGDATABASE=academia python3 data-pipeline/load_synthetic_condominiums.py
+      - name: Load synthetic condominiums again (idempotent)
+        run: |
+          PGDATABASE=academia python3 data-pipeline/load_synthetic_condominiums.py
+          counts=$(PGDATABASE=academia psql -X -tA -F ' ' -c "SELECT (SELECT count(*) FROM synthetic.condominium), (SELECT count(*) FROM synthetic.condominium_unit), (SELECT count(*) FROM synthetic.condominium_building WHERE unit_id IS NOT NULL), (SELECT count(*) FROM synthetic.condominium_building WHERE unit_id IS NULL), (SELECT count(*) FROM synthetic.learning_case WHERE kind = 'condominium')")
+          expected=$(python3 -c "import json; c = json.load(open('data/synthetic/2027/condominiums.json'))['condominiums']; print(len(c), sum(len(x['units']) for x in c), sum(len(u['buildings']) for x in c for u in x['units']), sum(len(x['common_buildings']) for x in c), len(c))")
           test "$counts" = "$expected" || { echo "database holds $counts, files say $expected"; exit 1; }
 
       # Runs after the load on purpose: tests must pass on a database that holds real catalogs.

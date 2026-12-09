@@ -100,70 +100,139 @@ SELECT public._test_expect_error(
               VALUES (%L, 1, 'HB2', 'M2', 80, -1, 'bueno', 1)$q$, :'parcel_id'),
     '23514', 'building age cannot be negative');
 
--- 3. Condominium units and undivided shares
-INSERT INTO synthetic.parcel (synthetic_key, edition_id, municipality_id, zone_code, block_code, block_position, shape, area_m2)
-VALUES ('SYN-C-0001', :'edition_id', :'mun_id', '01', '001', 'intermedio', 'regular', 600)
+-- 3. Condominiums (0002, 0006, 0012)
+-- A matrix parcel declares where it is and its TT, never the judgment inputs of a parcel.
+INSERT INTO synthetic.parcel (kind, synthetic_key, edition_id, municipality_id, zone_code, block_code, area_m2)
+VALUES ('condominium', 'SYN-C-0001', :'edition_id', :'mun_id', '01', '001', 600)
 RETURNING id AS condo_parcel_id \gset
-INSERT INTO synthetic.condominium (parcel_id, regime) VALUES (:'condo_parcel_id', 'Horizontal')
+SELECT public._test_assert(true, 'a matrix parcel has no position, shape or measures');
+
+SELECT public._test_expect_error(
+    format($q$INSERT INTO synthetic.parcel (kind, synthetic_key, edition_id, municipality_id, zone_code, block_code, block_position, area_m2)
+              VALUES ('condominium', 'SYN-C-0009', %L, %L, '01', '001', 'intermedio', 600)$q$, :'edition_id', :'mun_id'),
+    '23514', 'a matrix parcel does not declare a position in the block');
+SELECT public._test_expect_error(
+    format($q$INSERT INTO synthetic.parcel (kind, synthetic_key, edition_id, municipality_id, zone_code, block_code, frontage_m, area_m2)
+              VALUES ('condominium', 'SYN-C-0009', %L, %L, '01', '001', 12, 600)$q$, :'edition_id', :'mun_id'),
+    '23514', 'a matrix parcel does not declare a frontage');
+SELECT public._test_expect_error(
+    format($q$INSERT INTO synthetic.parcel (synthetic_key, edition_id, municipality_id, zone_code, block_code, shape, area_m2)
+              VALUES ('SYN-0009', %L, %L, '01', '001', 'regular', 100)$q$, :'edition_id', :'mun_id'),
+    '23514', 'a parcel still needs its position in the block');
+SELECT public._test_expect_error(
+    format($q$INSERT INTO synthetic.parcel (kind, synthetic_key, edition_id, municipality_id, zone_code, block_code, area_m2)
+              VALUES ('edificio', 'SYN-C-0009', %L, %L, '01', '001', 600)$q$, :'edition_id', :'mun_id'),
+    '23514', 'a parcel is a parcel or a matrix parcel');
+
+SELECT public._test_expect_error(
+    format($q$INSERT INTO synthetic.condominium (parcel_id, modality) VALUES (%L, 'horizontal')$q$, :'parcel_id'),
+    '23503', 'a condominium stands on a matrix parcel, not on a parcel');
+SELECT public._test_expect_error(
+    format($q$INSERT INTO synthetic.condominium (parcel_id, modality) VALUES (%L, 'Horizontal')$q$, :'condo_parcel_id'),
+    '23514', 'the modality is one of the three of RCAT art. 63');
+SELECT public._test_expect_error(
+    format($q$INSERT INTO synthetic.condominium (parcel_id, modality, undivided_source) VALUES (%L, 'horizontal', 'notario')$q$, :'condo_parcel_id'),
+    '23514', 'declared indivisos come from a memoria descriptiva or an assembly');
+SELECT public._test_expect_error(
+    format($q$INSERT INTO synthetic.condominium (parcel_id, modality, total_construction_m2) VALUES (%L, 'vertical', 0)$q$, :'condo_parcel_id'),
+    '23514', 'a declared CT is greater than zero');
+
+INSERT INTO synthetic.condominium (parcel_id, modality, undivided_source)
+VALUES (:'condo_parcel_id', 'horizontal', 'memoria-descriptiva')
 RETURNING id AS condo_id \gset
 
 SELECT public._test_expect_error(
-    format($q$INSERT INTO synthetic.condominium_unit (condominium_id, unit_code, kind, undivided_share_pct)
-              VALUES (%L, 'AC-1', 'common_area', 10)$q$, :'condo_id'),
-    '23514', 'common areas carry no undivided share');
-
+    format($q$INSERT INTO synthetic.condominium_unit (condominium_id, ordinal, unit_code, part, private_land_m2)
+              VALUES (%L, 9, 'DEPTO-9', 'vertical', 50)$q$, :'condo_id'),
+    '23514', 'a vertical unit has no private land (RCAT art. 63 fr. II)');
 SELECT public._test_expect_error(
-    format($q$INSERT INTO synthetic.condominium_unit (condominium_id, unit_code, kind)
-              VALUES (%L, 'U-9', 'private')$q$, :'condo_id'),
-    '23514', 'private units need an undivided share');
+    format($q$INSERT INTO synthetic.condominium_unit (condominium_id, ordinal, unit_code, part)
+              VALUES (%L, 9, 'U-9', 'comun')$q$, :'condo_id'),
+    '23514', 'a unit is of the horizontal or the vertical part');
+SELECT public._test_expect_error(
+    format($q$INSERT INTO synthetic.condominium_unit (condominium_id, ordinal, unit_code, part, undivided_share_pct)
+              VALUES (%L, 9, 'U-9', 'horizontal', 100.00001)$q$, :'condo_id'),
+    '23514', 'an indiviso is at most 100 %');
+SELECT public._test_expect_error(
+    format($q$INSERT INTO synthetic.condominium_unit (condominium_id, ordinal, unit_code, part, undivided_share_pct)
+              VALUES (%L, 9, 'U-9', 'horizontal', 0)$q$, :'condo_id'),
+    '23514', 'an indiviso is above zero');
 
--- Valid: three private units (33.33334 + 33.33333 + 33.33333 = 100 %) plus a common area.
-INSERT INTO synthetic.condominium_unit (condominium_id, unit_code, kind, undivided_share_pct) VALUES
-    (:'condo_id', 'U-1', 'private', 33.33334),
-    (:'condo_id', 'U-2', 'private', 33.33333),
-    (:'condo_id', 'U-3', 'private', 33.33333);
-INSERT INTO synthetic.condominium_unit (condominium_id, unit_code, kind) VALUES (:'condo_id', 'AC-1', 'common_area');
+INSERT INTO synthetic.condominium_unit (condominium_id, ordinal, unit_code, part, private_land_m2, undivided_share_pct) VALUES
+    (:'condo_id', 1, 'U-1', 'horizontal', 150, 33.33334),
+    (:'condo_id', 2, 'U-2', 'horizontal', 150, 33.33333),
+    (:'condo_id', 3, 'U-3', 'horizontal', 150, 33.33333);
 SET CONSTRAINTS ALL IMMEDIATE;
 SELECT public._test_assert(true, 'indivisos adding up to exactly 100 % are accepted');
 SET CONSTRAINTS ALL DEFERRED;
 
--- Invalid: indivisos changed so they add up to 99.99999 %. Checked at commit (forced here), then undone.
-SAVEPOINT shares_off;
-UPDATE synthetic.condominium_unit SET undivided_share_pct = 33.33332 WHERE condominium_id = :'condo_id' AND unit_code = 'U-3';
-SELECT public._test_expect_error('SET CONSTRAINTS ALL IMMEDIATE', '23514',
-    'indivisos adding up to 99.99999 % are rejected at commit');
-ROLLBACK TO SAVEPOINT shares_off;
-SET CONSTRAINTS ALL DEFERRED;
+SELECT public._test_expect_error(
+    format($q$INSERT INTO synthetic.condominium_unit (condominium_id, ordinal, unit_code, part) VALUES (%L, 1, 'U-4', 'horizontal')$q$, :'condo_id'),
+    '23505', 'two units of a condominium cannot share their order');
 
-SAVEPOINT shares_delete;
-DELETE FROM synthetic.condominium_unit WHERE condominium_id = :'condo_id' AND unit_code = 'U-1';
-SELECT public._test_expect_error('SET CONSTRAINTS ALL IMMEDIATE', '23514',
-    'removing a private unit without redistributing shares is rejected');
-ROLLBACK TO SAVEPOINT shares_delete;
-SET CONSTRAINTS ALL DEFERRED;
-
-SAVEPOINT condo_delete;
-DELETE FROM synthetic.condominium WHERE id = :'condo_id';
+-- The database stores the indivisos as the exercise declares them; whether they close is the
+-- engine's judgment (migration 0012).
+SAVEPOINT shares_as_declared;
+UPDATE synthetic.condominium_unit SET undivided_share_pct = 31.33333 WHERE condominium_id = :'condo_id' AND unit_code = 'U-3';
+UPDATE synthetic.condominium_unit SET undivided_share_pct = NULL WHERE condominium_id = :'condo_id' AND unit_code = 'U-2';
 SET CONSTRAINTS ALL IMMEDIATE;
 SELECT public._test_assert(
-    NOT EXISTS (SELECT 1 FROM synthetic.condominium_unit WHERE condominium_id = :'condo_id'),
-    'deleting a condominium removes its units without tripping the shares check');
-ROLLBACK TO SAVEPOINT condo_delete;
+    (SELECT sum(undivided_share_pct) FROM synthetic.condominium_unit WHERE condominium_id = :'condo_id') = 64.66667,
+    'indivisos that do not close, or are missing, are stored as declared');
+ROLLBACK TO SAVEPOINT shares_as_declared;
 SET CONSTRAINTS ALL DEFERRED;
+
+-- Constructions: private with their unit, common without one.
+SELECT id AS unit_1_id FROM synthetic.condominium_unit WHERE condominium_id = :'condo_id' AND unit_code = 'U-1' \gset
+SELECT id AS unit_2_id FROM synthetic.condominium_unit WHERE condominium_id = :'condo_id' AND unit_code = 'U-2' \gset
+INSERT INTO synthetic.condominium_building (condominium_id, unit_id, ordinal, typology, unit, quantity, age_years, conservation, levels) VALUES
+    (:'condo_id', :'unit_1_id', 1, 'HB2', 'M2', 71.11, 13, 'normal', 2),
+    (:'condo_id', :'unit_2_id', 1, 'HB2', 'M2', 71.11, 13, 'normal', 2),
+    (:'condo_id', NULL,         1, 'EC2', 'ML', 125.33, 10, 'normal', 1);
+SELECT public._test_assert(true, 'each unit and the common part keep their own order of constructions');
+SELECT public._test_expect_error(
+    format($q$INSERT INTO synthetic.condominium_building (condominium_id, unit_id, ordinal, typology, unit, quantity, age_years, conservation, levels)
+              VALUES (%L, NULL, 1, 'EA1', 'M2', 30, 5, 'bueno', 1)$q$, :'condo_id'),
+    '23505', 'two common constructions cannot share their order');
+SELECT public._test_expect_error(
+    format($q$INSERT INTO synthetic.condominium_building (condominium_id, unit_id, ordinal, typology, unit, quantity, age_years, conservation, levels)
+              VALUES (%L, %L, 2, 'Habitacional', 'M2', 30, 5, 'bueno', 1)$q$, :'condo_id', :'unit_1_id'),
+    '23514', 'a construction of a condominium has a published typology code');
+SELECT public._test_expect_error(
+    format($q$INSERT INTO synthetic.condominium_building (condominium_id, unit_id, ordinal, typology, unit, quantity, age_years, conservation, levels)
+              VALUES (%L, %L, 2, 'HB2', 'M2', 0, 5, 'bueno', 1)$q$, :'condo_id', :'unit_1_id'),
+    '23514', 'a construction of a condominium has a quantity greater than zero');
 
 -- Worked example of the Manual Catastral 2024 (PDF pp. 68-69): 25 units,
 -- 20 x 3.47826 % + 5 x 6.08696 % = 100.00000 %. Synthetic keys, same percentages.
-INSERT INTO synthetic.parcel (synthetic_key, edition_id, municipality_id, zone_code, block_code, block_position, shape, area_m2)
-VALUES ('SYN-C-0002', :'edition_id', :'mun_id', '01', '001', 'intermedio', 'regular', 3194.80)
+INSERT INTO synthetic.parcel (kind, synthetic_key, edition_id, municipality_id, zone_code, block_code, area_m2)
+VALUES ('condominium', 'SYN-C-0002', :'edition_id', :'mun_id', '01', '001', 3194.80)
 RETURNING id AS manual_parcel_id \gset
-INSERT INTO synthetic.condominium (parcel_id, regime) VALUES (:'manual_parcel_id', 'Mixto')
+INSERT INTO synthetic.condominium (parcel_id, modality, undivided_source)
+VALUES (:'manual_parcel_id', 'mixto', 'memoria-descriptiva')
 RETURNING id AS manual_condo_id \gset
-INSERT INTO synthetic.condominium_unit (condominium_id, unit_code, kind, undivided_share_pct)
-SELECT :'manual_condo_id', format('U-%s', n), 'private', CASE WHEN n <= 20 THEN 3.47826 ELSE 6.08696 END
+INSERT INTO synthetic.condominium_unit (condominium_id, ordinal, unit_code, part, undivided_share_pct)
+SELECT :'manual_condo_id', n, format('U-%s', n), CASE WHEN n <= 20 THEN 'vertical' ELSE 'horizontal' END,
+       CASE WHEN n <= 20 THEN 3.47826 ELSE 6.08696 END
 FROM generate_series(1, 25) AS n;
 SET CONSTRAINTS ALL IMMEDIATE;
-SELECT public._test_assert(true, 'Manual 2024 example: 20 x 3.47826 + 5 x 6.08696 = 100 % is accepted');
+SELECT public._test_assert(
+    (SELECT sum(undivided_share_pct) FROM synthetic.condominium_unit WHERE condominium_id = :'manual_condo_id') = 100,
+    'Manual 2024 example: 20 x 3.47826 + 5 x 6.08696 = 100 % is stored exactly');
 SET CONSTRAINTS ALL DEFERRED;
+
+SELECT public._test_expect_error(
+    format($q$INSERT INTO synthetic.condominium_building (condominium_id, unit_id, ordinal, typology, unit, quantity, age_years, conservation, levels)
+              VALUES (%L, %L, 5, 'HB2', 'M2', 30, 5, 'bueno', 1)$q$, :'manual_condo_id', :'unit_1_id'),
+    '23503', 'a private construction belongs to a unit of its own condominium');
+
+SAVEPOINT condo_delete;
+DELETE FROM synthetic.condominium WHERE id = :'condo_id';
+SELECT public._test_assert(
+    NOT EXISTS (SELECT 1 FROM synthetic.condominium_unit WHERE condominium_id = :'condo_id')
+    AND NOT EXISTS (SELECT 1 FROM synthetic.condominium_building WHERE condominium_id = :'condo_id'),
+    'deleting a condominium removes its units and constructions');
+ROLLBACK TO SAVEPOINT condo_delete;
 
 -- 4. Learning cases
 INSERT INTO synthetic.learning_case (kind, parcel_id, edition_id, difficulty, recipe, expected_result, engine_version)
@@ -172,8 +241,15 @@ SELECT public._test_assert(true, 'a learning case links a parcel with its own ed
 
 SELECT public._test_expect_error(
     format($q$INSERT INTO synthetic.learning_case (kind, parcel_id, edition_id, difficulty, recipe, expected_result, engine_version)
-              VALUES ('parcel', %L, %L, 1, 'lote-tipo', '{}', '0.1.0')$q$, :'manual_parcel_id', :'other_edition_id'),
+              VALUES ('condominium', %L, %L, 1, 'mixto-del-manual', '{}', '0.1.0')$q$, :'manual_parcel_id', :'other_edition_id'),
     '23503', 'a learning case cannot use an edition different from its parcel');
+SELECT public._test_expect_error(
+    format($q$INSERT INTO synthetic.learning_case (kind, parcel_id, edition_id, difficulty, recipe, expected_result, engine_version)
+              VALUES ('parcel', %L, %L, 1, 'mixto-del-manual', '{}', '0.1.0')$q$, :'manual_parcel_id', :'edition_id'),
+    '23503', 'the kind of a learning case is the kind of its parcel');
+INSERT INTO synthetic.learning_case (kind, parcel_id, edition_id, difficulty, recipe, expected_result, engine_version)
+VALUES ('condominium', :'manual_parcel_id', :'edition_id', 3, 'mixto-del-manual', '{"outcome": "ok"}', '0.1.0');
+SELECT public._test_assert(true, 'a condominium learning case links its matrix parcel');
 
 SELECT public._test_expect_error(
     format($q$INSERT INTO synthetic.learning_case (kind, parcel_id, edition_id, difficulty, recipe, expected_result, engine_version)
@@ -255,7 +331,7 @@ SELECT public._test_expect_error(
     '23505', 'a parcel has one learning case of each kind');
 SELECT public._test_expect_error(
     format($q$INSERT INTO synthetic.learning_case (kind, parcel_id, edition_id, difficulty, recipe, expected_result, engine_version)
-              VALUES ('parcel', %L, %L, 1, 'Lote Tipo', '{}', '0.1.0')$q$, :'condo_parcel_id', :'edition_id'),
+              VALUES ('condominium', %L, %L, 1, 'Lote Tipo', '{}', '0.1.0')$q$, :'condo_parcel_id', :'edition_id'),
     '23514', 'a recipe is lower-case words joined by hyphens');
 
 ROLLBACK;

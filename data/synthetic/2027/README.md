@@ -71,7 +71,7 @@ como el 3.47826 % del ejemplo resuelto del Manual.
   Manual (§7.3). Las otras lecturas existen en el motor como parámetros, pero no tienen ejercicio aquí.
 - **Superficie construida total (CT).** Solo se declara en los dos ejercicios que comprueban
   CC = CT − ΣCP, y cuenta solo los m²: una cisterna en m³ o una barda en ml no son superficie.
-- La carga de los condominios a la base de datos llega en el siguiente PR.
+- **En la base de datos** desde la migración 0012 (ver «Carga a la base de datos»).
 
 ## Decisiones
 
@@ -114,3 +114,32 @@ catálogos y los valores de suelo de 2027, porque cada predio apunta a una zona 
 
 Es idempotente: los predios y los casos se actualizan por su clave, y las construcciones de cada
 predio se reemplazan completas.
+
+### Condominios
+
+```bash
+python3 data-pipeline/load_synthetic_condominiums.py --check-only   # valida los dos archivos, sin base
+python3 data-pipeline/load_synthetic_condominiums.py                # valida y carga en una transacción
+```
+
+Mismo patrón que los predios, y se corre **después** de ellos. Además de emparejar los dos archivos
+condominio por condominio, comprueba que ninguna clave sea también un predio de `parcels.json`
+(los dos viven en `synthetic.parcel`), que la parte de cada unidad sea la modalidad fuera de un
+mixto, que una unidad vertical no declare terreno privativo (RCAT art. 63 fr. II) y que el origen
+de los indivisos se declare justo cuando alguna unidad trae el suyo.
+
+**Los indivisos se guardan como los declara el ejercicio** (migración
+`0012_synthetic_condominium_inputs`): ninguno cuando los calcula la autoridad, y también los que no
+suman 100 o están incompletos, porque tres ejercicios enseñan esas negativas. Si cierran, y con qué
+tolerancia, lo juzga el motor (pendiente núm. 11), no la base ni el cargador.
+
+| Archivo | Tabla |
+| --- | --- |
+| `condominiums.json`, ubicación y TT | `synthetic.parcel` con `kind = 'condominium'`: el predio matriz, sin posición, forma ni medidas, porque su terreno se valúa con el VUS sin factores (RCAT art. 64) |
+| `condominiums.json`, el condominio | `synthetic.condominium`: modalidad, CT declarada y origen de los indivisos |
+| `condominiums.json`, unidades | `synthetic.condominium_unit`, en el orden del archivo: parte, TP e indiviso declarado |
+| `condominiums.json`, construcciones | `synthetic.condominium_building`: las privativas con su unidad y las comunes sin unidad, íntegras |
+| `expected_condominium_results.json` | `synthetic.learning_case` con `kind = 'condominium'`, tal como lo escribió el motor |
+
+Es idempotente: predios matriz, condominios y casos se actualizan por su clave, y las unidades y
+construcciones de cada condominio se reemplazan completas.
