@@ -80,8 +80,7 @@
   border-color: var(--color-acento);
 }
 
-.vecino:hover .vecino-direccion,
-.vecino-lista:hover {
+.vecino:hover .vecino-direccion {
   text-decoration: underline;
 }
 
@@ -111,10 +110,94 @@
   font-weight: var(--tipo-cuerpo-peso);
 }
 
-/* boton-fantasma: the list, quieter than the neighbours. */
-.vecino-lista {
+/*
+ * The case menu in the middle: its summary is a boton-fantasma, quieter than the neighbours. On a phone
+ * the panel opens in the flow, full width; from tableta up it floats under the summary (level 5).
+ */
+.menu-casos-boton {
+  display: flex;
   align-items: center;
-  text-align: center;
+  justify-content: center;
+  gap: var(--espacio-xs);
+  min-height: 44px;
+  padding: var(--espacio-sm) var(--espacio-md);
+  border-radius: var(--radio-sm);
+  color: var(--color-acento);
+  font-family: var(--tipo-boton-familia);
+  font-size: var(--tipo-boton-tamano);
+  font-weight: var(--tipo-boton-peso);
+  line-height: var(--tipo-boton-interlinea);
+  list-style: none;
+  cursor: pointer;
+}
+
+.menu-casos-boton::-webkit-details-marker {
+  display: none;
+}
+
+.menu-casos-boton:hover > span:first-child {
+  text-decoration: underline;
+}
+
+.menu-casos-flecha {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.menu-casos[open] .menu-casos-flecha {
+  transform: rotate(180deg);
+}
+
+.menu-casos-panel {
+  margin-top: var(--espacio-xxs);
+  padding: var(--espacio-xs) 0;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-sm);
+}
+
+.menu-casos-nota {
+  margin: 0;
+  padding: var(--espacio-xxs) var(--espacio-md) var(--espacio-xs);
+  color: var(--color-texto-suave);
+  font-size: var(--tipo-cuerpo-chico-tamano);
+  line-height: var(--tipo-cuerpo-chico-interlinea);
+}
+
+.menu-casos-panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-casos-panel a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--espacio-xs) var(--espacio-md);
+  border-left: 3px solid transparent;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.menu-casos-panel a:hover {
+  background: var(--color-superficie-hundida);
+  text-decoration: underline;
+}
+
+.menu-casos-panel a:focus-visible {
+  outline-offset: -2px;
+}
+
+/* The filter in use: accent rule and weight, not color alone (WCAG 1.4.1). */
+.menu-casos-panel a[aria-current='true'] {
+  border-left-color: var(--color-acento);
+  color: var(--color-texto);
+  font-weight: 600;
 }
 
 /* From tableta up: previous on the left, the list in the middle, next on the right. */
@@ -125,6 +208,29 @@
   }
 
   .vecino-anterior { grid-column: 1; justify-self: start; }
-  .vecino-lista { grid-column: 2; }
+  /*
+   * The panel hangs from the nav, not from the summary: it opens below the whole row, so a tall
+   * previous or next (with «pasa a …») is never covered. The middle column is centered in the nav.
+   */
+  .casos-vecinos { position: relative; }
+  .menu-casos { grid-column: 2; align-self: center; }
   .vecino-siguiente { grid-column: 3; justify-self: end; }
+
+  /* Level 5 of DESIGN.md section 7: only what floats gets the shadow, with an 8 px radius. */
+  .menu-casos-panel {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    z-index: 1;
+    width: 17rem;
+    transform: translateX(-50%);
+    border-radius: var(--radio-md);
+    box-shadow: 0 4px 12px rgba(31, 35, 40, 0.16);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu-casos-flecha {
+    transition: transform 120ms ease-out;
+  }
 }

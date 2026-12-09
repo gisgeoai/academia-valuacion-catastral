@@ -1,0 +1,40 @@
+---
+/**
+ * The middle control of «Otros casos»: a native disclosure (<details>) that offers the positions of
+ * the filter, so the filter can be changed from the foot of a case without scrolling back to the list.
+ * Each option is a real link to the list with that position chosen. It opens with a click or Enter,
+ * never on hover; menu-casos.ts closes it with Escape or a click outside (DESIGN.md section 8).
+ * Works without script: <details> opens and closes by itself.
+ */
+import type { PosicionEnManzana } from '../../../../../packages/motor-valuacion/src/terreno.ts';
+import { CONTEO_POR_POSICION, SIMULADOR } from '../../lib/casos.ts';
+import { NOMBRE_POSICION } from '../../content/simulador/croquis.ts';
+
+interface Props {
+  /** The filter this version of the page stands for; null is «Todos». */
+  activa: PosicionEnManzana | null;
+}
+const { activa } = Astro.props;
+---
+
+<details class="menu-casos" data-menu-casos>
+  <summary class="menu-casos-boton">
+    <span>Casos{activa === null ? null : <> · {NOMBRE_POSICION[activa]}</>}</span>
+    <svg class="menu-casos-flecha" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+  </summary>
+  <div class="menu-casos-panel">
+    <p class="menu-casos-nota">Ir a la lista de casos:</p>
+    <ul>
+      <li>
+        <a href="/simulador/" aria-current={activa === null ? 'true' : undefined}>Todos ({SIMULADOR.cases.length})</a>
+      </li>
+      {CONTEO_POR_POSICION.map(({ posicion, casos }) => (
+        <li>
+          <a href={`/simulador/?posicion=${posicion}`} aria-current={activa === posicion ? 'true' : undefined}>
+            {NOMBRE_POSICION[posicion]} ({casos})
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</details>
