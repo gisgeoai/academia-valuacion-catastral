@@ -1,0 +1,103 @@
+/* Glossary: reading layout (DESIGN.md section 6), one column, terms as a definition list. */
+.glosario .aviso-borrador {
+  padding: var(--espacio-sm) var(--espacio-md);
+  border: 1px solid var(--color-criterio);
+  border-radius: var(--radio-sm);
+  color: var(--color-texto-suave);
+}
+
+.glosario .aviso-borrador strong {
+  color: var(--color-criterio);
+  font-weight: 600;
+}
+
+.glosario-temas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-xs) var(--espacio-lg);
+  margin: var(--espacio-lg) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.glosario-temas a {
+  display: inline-block;
+  min-height: 44px;
+  padding: var(--espacio-sm) 0;
+}
+
+.glosario section {
+  margin-top: var(--espacio-seccion);
+}
+
+.glosario-lista {
+  margin: 0;
+}
+
+.glosario-termino {
+  padding: var(--espacio-md) 0;
+  border-top: 1px solid var(--color-borde);
+}
+
+.glosario-termino dt {
+  scroll-margin-top: 72px;
+  color: var(--color-texto);
+  font-family: var(--tipo-titulo-3-familia);
+  font-size: var(--tipo-titulo-3-tamano);
+  font-weight: var(--tipo-titulo-3-peso);
+  line-height: var(--tipo-titulo-3-interlinea);
+}
+
+.glosario-termino dt:target {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 4px;
+}
+
+.glosario-termino dd {
+  margin: var(--espacio-xs) 0 0;
+}
+
+.glosario-termino dd > p {
+  margin: 0 0 var(--espacio-xs);
+  color: var(--color-texto-suave);
+}
+
+.glosario-fuente,
+.glosario .cita-normativa summary {
+  font-size: var(--tipo-cuerpo-chico-tamano);
+}
+
+.glosario .cita-normativa summary {
+  min-height: 44px;
+  padding: var(--espacio-sm) 0;
+  color: var(--color-acento);
+  cursor: pointer;
+}
+
+.glosario blockquote {
+  margin: 0;
+  padding: var(--espacio-sm) var(--espacio-md);
+  background: var(--color-superficie-hundida);
+  border-left: 3px solid var(--color-acento);
+}
+
+.glosario blockquote p {
+  margin: 0 0 var(--espacio-xs);
+  color: var(--color-texto);
+}
+
+.glosario blockquote footer {
+  color: var(--color-texto-tenue);
+  font-size: var(--tipo-pie-tamano);
+}
+
+.glosario > .pie {
+  margin-top: var(--espacio-seccion);
+  color: var(--color-texto-tenue);
+  font-size: var(--tipo-pie-tamano);
+}
+
+/* Home: the glossary as a secondary path for readers who are new to the subject. */
+.portada-glosario {
+  margin-top: var(--espacio-md);
+}
