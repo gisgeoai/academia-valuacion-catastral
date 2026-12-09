@@ -1,0 +1,30 @@
+---
+/**
+ * Previous / next between the cases of the simulator, in the order of the list (boton-secundario).
+ * At either end the missing direction is left out, not shown disabled: the link to the list is always
+ * there, so a stand-in would only repeat it.
+ */
+import '../../styles/navegacion.css';
+import { vecinosDelCaso } from '../../lib/casos.ts';
+
+interface Props {
+  clave: string;
+}
+const { anterior, siguiente } = vecinosDelCaso(Astro.props.clave);
+---
+
+<nav aria-label="Otros casos" class="casos-vecinos">
+  {anterior === null ? null : (
+    <a href={`/simulador/${anterior}/`} rel="prev" class="vecino vecino-anterior">
+      <span class="vecino-direccion"><span aria-hidden="true">←</span> Caso anterior</span>
+      <span class="vecino-clave">{anterior}</span>
+    </a>
+  )}
+  <a href="/simulador/" class="vecino vecino-lista">Todos los casos</a>
+  {siguiente === null ? null : (
+    <a href={`/simulador/${siguiente}/`} rel="next" class="vecino vecino-siguiente">
+      <span class="vecino-direccion">Caso siguiente <span aria-hidden="true">→</span></span>
+      <span class="vecino-clave">{siguiente}</span>
+    </a>
+  )}
+</nav>
