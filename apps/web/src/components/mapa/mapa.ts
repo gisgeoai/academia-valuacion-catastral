@@ -15,11 +15,28 @@ export function elegir(raiz: HTMLElement, codigo: string): void {
   if (lista && lista.value !== codigo) lista.value = codigo;
 }
 
+/**
+ * After a click on the map, brings the municipality's panel into view and moves the focus to it,
+ * so the reader does not have to scroll to find it. On a wide screen the panel is already beside the
+ * map and nothing moves ('nearest'). The motion respects prefers-reduced-motion. Only for the map:
+ * a keyboard user choosing in the list keeps the focus in the list.
+ */
+export function llevarALaFicha(raiz: HTMLElement, codigo: string): void {
+  const ficha = raiz.querySelector<HTMLElement>(`[data-ficha="${codigo}"]`);
+  if (!ficha) return;
+  const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ficha.scrollIntoView({ behavior: sinMovimiento ? 'auto' : 'smooth', block: 'nearest' });
+  ficha.focus({ preventScroll: true });
+}
+
 for (const raiz of document.querySelectorAll<HTMLElement>('[data-mapa]')) {
   const lista = raiz.querySelector<HTMLSelectElement>('[data-mapa-lista]');
   lista?.addEventListener('change', () => elegir(raiz, lista.value));
   raiz.querySelector('svg')?.addEventListener('click', (e) => {
     const codigo = (e.target as Element).closest<SVGPathElement>('[data-municipio]')?.dataset.municipio;
-    if (codigo) elegir(raiz, codigo);
+    if (codigo) {
+      elegir(raiz, codigo);
+      llevarALaFicha(raiz, codigo);
+    }
   });
 }
