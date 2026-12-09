@@ -114,7 +114,26 @@ for (const ancho of [320, 375]) {
   });
 }
 
-test('on a wide screen the open menu floats without covering previous or next', async ({ page }) => {
+for (const [ruta, contexto] of [['/simulador/SYN-2027-P010/', undefined], ['/simulador/SYN-2027-P033/?posicion=esquinero', 'Esquinero · caso 3 de 3']] as const) {
+  test(`${ruta}: the open menu pushes the page down and covers nothing`, async ({ page }) => {
+    await abrir(page, ruta, contexto);
+    await menu(page).locator('summary').click();
+    const enlace = page.locator('.normas-paso-ref a').first();
+    await enlace.scrollIntoViewIfNeeded();
+    const tapado = await enlace.evaluate((a) => {
+      const r = a.getBoundingClientRect();
+      const arriba = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return arriba === null || !a.contains(arriba);
+    });
+    expect(tapado).toBe(false);
+    // The panel sits above the rules, not on them.
+    const panel = (await menu(page).locator('.menu-casos-panel').boundingBox())!;
+    const normas = (await page.locator('.normas-paso-ref').first().boundingBox())!;
+    expect(panel.y + panel.height).toBeLessThanOrEqual(normas.y);
+  });
+}
+
+test('on a wide screen the open menu covers neither previous nor next', async ({ page }) => {
   await abrir(page, '/simulador/SYN-2027-P008/?posicion=manzanero', 'Manzanero · caso 1 de 1');
   await menu(page).locator('summary').click();
   const panel = (await menu(page).locator('.menu-casos-panel').boundingBox())!;
