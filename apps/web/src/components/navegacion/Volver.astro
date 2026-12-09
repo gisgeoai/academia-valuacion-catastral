@@ -2,16 +2,19 @@
 /**
  * The way back to the parent page (DESIGN.md section 8, boton-fantasma): a real link, never
  * history.back(), so it works the same when the page was opened from a bookmark or a search.
+ * On a case page, `filtro` gives the list with the case's position already chosen; filtro.ts uses it
+ * only when the URL carries that position.
  */
 import '../../styles/navegacion.css';
 interface Props {
   href: string;
   /** Where it goes, in words: «Volver al inicio», «Volver a todos los casos». */
   texto: string;
+  filtro?: { posicion: string; href: string };
 }
-const { href, texto } = Astro.props;
+const { href, texto, filtro } = Astro.props;
 ---
 
 <nav aria-label="Volver" class="volver">
-  <a href={href}><span aria-hidden="true">←</span> {texto}</a>
+  <a href={href} data-posicion={filtro?.posicion} data-href-filtro={filtro?.href}><span aria-hidden="true">←</span> {texto}</a>
 </nav>

@@ -89,6 +89,28 @@
   color: var(--color-acento-activo);
 }
 
+/* The version of the filter stays out until filtro.ts asks for it: `hidden` must win over the grid. */
+.casos-vecinos[hidden] {
+  display: none;
+}
+
+/* Where the case stands within the filtered position: «Esquinero · caso 2 de 3». */
+.vecinos-contexto {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--color-texto-suave);
+  font-size: var(--tipo-cuerpo-chico-tamano);
+  line-height: var(--tipo-cuerpo-chico-interlinea);
+}
+
+/* Said in words when the next case belongs to another position: the filter changes with it. */
+.vecino-cambio {
+  color: var(--color-texto-suave);
+  font-family: var(--tipo-cuerpo-familia);
+  font-size: var(--tipo-cuerpo-chico-tamano);
+  font-weight: var(--tipo-cuerpo-peso);
+}
+
 /* boton-fantasma: the list, quieter than the neighbours. */
 .vecino-lista {
   align-items: center;

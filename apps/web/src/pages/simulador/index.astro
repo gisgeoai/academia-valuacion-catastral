@@ -2,13 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import Volver from '../../components/navegacion/Volver.astro';
 import '../../styles/simulador.css';
-import { SIMULADOR } from '../../lib/casos.ts';
+import { POSICIONES_CON_CASOS, SIMULADOR } from '../../lib/casos.ts';
 import { NOMBRE_POSICION } from '../../content/simulador/croquis.ts';
-import type { PosicionEnManzana } from '../../../../../packages/motor-valuacion/src/terreno.ts';
 
 // The filter shows only the positions that have cases, in the order of the Manual (IV.4.1.1 num. 6).
-const ORDEN: readonly PosicionEnManzana[] = ['intermedio', 'esquinero', 'cabecero', 'manzanero', 'frentes-no-contiguos', 'interior'];
-const posiciones = ORDEN.map((p) => ({ p, casos: SIMULADOR.cases.filter((c) => c.sketch.position === p).length })).filter((x) => x.casos > 0);
+const posiciones = POSICIONES_CON_CASOS.map((p) => ({ p, casos: SIMULADOR.cases.filter((c) => c.sketch.position === p).length }));
 ---
 
 <Base titulo="Simulador de predio" descripcion="Casos ficticios para practicar la valuación catastral de un predio, paso a paso.">
@@ -30,7 +28,7 @@ const posiciones = ORDEN.map((p) => ({ p, casos: SIMULADOR.cases.filter((c) => c
       <legend>Mostrar los casos por posición del predio en la manzana</legend>
       <label><input type="radio" name="posicion" id="filtro-todas" checked /> Todas ({SIMULADOR.cases.length})</label>
       {posiciones.map(({ p, casos }) => (
-        <label><input type="radio" name="posicion" id={`filtro-${p}`} /> {NOMBRE_POSICION[p]} ({casos})</label>
+        <label><input type="radio" name="posicion" id={`filtro-${p}`} data-posicion={p} /> {NOMBRE_POSICION[p]} ({casos})</label>
       ))}
     </fieldset>
     <ol class="lista-casos">
@@ -43,4 +41,7 @@ const posiciones = ORDEN.map((p) => ({ p, casos: SIMULADOR.cases.filter((c) => c
       ))}
     </ol>
   </main>
+  <script>
+    import '../../components/navegacion/filtro.ts';
+  </script>
 </Base>
