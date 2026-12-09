@@ -18,8 +18,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "20.00",
+          "area_m2": "200.00"
         },
         "source": {
           "page": 72,
@@ -57,8 +57,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "18.00",
+          "area_m2": "126.00"
         },
         "source": {
           "page": 460,
@@ -118,8 +118,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "30.00",
+          "area_m2": "540.00"
         },
         "source": {
           "page": 219,
@@ -157,8 +157,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "20.00",
+          "area_m2": "160.00"
         },
         "source": {
           "page": 394,
@@ -196,8 +196,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "24.00",
+          "area_m2": "480.00"
         },
         "source": {
           "page": 212,
@@ -235,8 +235,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "13.00",
+          "area_m2": "117.00"
         },
         "source": {
           "page": 569,
@@ -296,8 +296,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "20.00",
+          "area_m2": "200.00"
         },
         "source": {
           "page": 697,
@@ -335,8 +335,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "40.00",
+          "area_m2": "800.00"
         },
         "source": {
           "page": 545,
@@ -374,8 +374,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "30.00",
+          "area_m2": "330.00"
         },
         "source": {
           "page": 472,
@@ -413,8 +413,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "35.00",
+          "area_m2": "700.00"
         },
         "source": {
           "page": 684,
@@ -474,8 +474,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "19.00",
+          "area_m2": "190.00"
         },
         "source": {
           "page": 711,
@@ -513,8 +513,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "17.00",
+          "area_m2": "119.00"
         },
         "source": {
           "page": 518,
@@ -574,8 +574,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "20.00",
+          "area_m2": "120.00"
         },
         "source": {
           "page": 338,
@@ -613,8 +613,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "20.00",
+          "area_m2": "200.00"
         },
         "source": {
           "page": 701,
@@ -652,8 +652,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "26.00",
+          "area_m2": "260.00"
         },
         "source": {
           "page": 499,
@@ -693,8 +693,8 @@
         ],
         "band_street": "CALLE HIDALGO ORIENTE",
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "25.00",
+          "area_m2": "300.00"
         },
         "source": {
           "page": 52,
@@ -757,8 +757,8 @@
         ],
         "band_street": "JARDIN MADERO",
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "30.00",
+          "area_m2": "360.00"
         },
         "source": {
           "page": 94,
@@ -805,8 +805,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "30.00",
+          "area_m2": "300.00"
         },
         "source": {
           "page": 367,
@@ -851,8 +851,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "20.00",
+          "area_m2": "300.00"
         },
         "source": {
           "page": 688,
@@ -922,8 +922,8 @@
         ],
         "band_street": "AVENIDA INSURGENTES",
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "30.00",
+          "area_m2": "450.00"
         },
         "source": {
           "page": 20,
@@ -961,8 +961,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "25.00",
+          "area_m2": "375.00"
         },
         "source": {
           "page": 368,
@@ -1019,8 +1019,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "40.00",
+          "area_m2": "600.00"
         },
         "source": {
           "page": 523,
@@ -1122,8 +1122,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "20.00",
+          "area_m2": "300.00"
         },
         "source": {
           "page": 353,
@@ -1183,8 +1183,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "20.00",
+          "area_m2": "200.00"
         },
         "source": {
           "page": 525,
@@ -1244,8 +1244,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "30.00",
+          "area_m2": "600.00"
         },
         "source": {
           "page": 64,
@@ -1305,8 +1305,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "15.00",
+          "area_m2": "135.00"
         },
         "source": {
           "page": 555,
@@ -1366,8 +1366,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "20.00",
+          "area_m2": "200.00"
         },
         "source": {
           "page": 445,
@@ -1448,8 +1448,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "45.00",
+          "area_m2": "1260.00"
         },
         "source": {
           "page": 598,
@@ -1509,8 +1509,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "100.00",
+          "area_m2": "5000.00"
         },
         "source": {
           "page": 118,
@@ -1570,8 +1570,8 @@
         "band_codes": [],
         "band_street": null,
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "200.00",
+          "area_m2": "10000.00"
         },
         "source": {
           "page": 159,
@@ -1611,8 +1611,8 @@
         ],
         "band_street": "CARRETE MEXICO TEXCOCO",
         "lot_base": {
-          "depth_m": "[object Object]",
-          "area_m2": "[object Object]"
+          "depth_m": "18.00",
+          "area_m2": "180.00"
         },
         "source": {
           "page": 385,

@@ -78,6 +78,21 @@ describe('the synthetic parcels of 2027', () => {
     expect(readFileSync(rutaResultados(EDICION_2027.ejercicio), 'utf8')).toBe(renderizar(calculados));
   });
 
+  it('write every figure as text, never an object coerced to a string', () => {
+    expect(renderizar(calculados)).not.toContain('[object ');
+  });
+
+  it('write the lot base of every appraised parcel as a measurement with two decimals', () => {
+    const medidas = calculados.results
+      .filter((r): r is ResultadoOk => r.outcome === 'ok')
+      .flatMap((r) => [r.land.lot_base.depth_m, r.land.lot_base.area_m2]);
+    expect(medidas.length).toBeGreaterThan(0);
+    for (const m of medidas) {
+      expect(m).toMatch(/^[0-9]+\.[0-9]{2}$/);
+      expect(Number(m)).toBeGreaterThan(0);
+    }
+  });
+
   it('are fictitious: every key starts with SYN- and is unique', () => {
     const claves = casos.parcels.map((c) => c.synthetic_key);
     expect(new Set(claves).size).toBe(claves.length);
