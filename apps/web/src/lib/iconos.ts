@@ -34,6 +34,7 @@ export const ICONOS = {
   fecha: { trazo: 'M3.5 5.5h17v15h-17zM3.5 10h17M8 3v4.5M16 3v4.5' },
   aviso: { trazo: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5.5M12 7.5h.01' },
   correo: { trazo: 'M3 5.5h18v13H3zM3 6.5l9 7 9-7' },
+  candado: { trazo: 'M5.5 11h13v10h-13zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11M12 15v2.5' },
   'posicion-intermedio': { trazo: MANZANA, relleno: 'M9 5h6v7H9z' },
   'posicion-esquinero': { trazo: MANZANA, relleno: 'M2.5 5h6.5v7H2.5z' },
   'posicion-cabecero': { trazo: MANZANA, relleno: 'M2.5 5h6.5v14H2.5z' },

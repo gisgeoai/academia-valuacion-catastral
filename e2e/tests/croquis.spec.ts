@@ -19,7 +19,7 @@ for (const c of CASOS) {
     await expect(croquis.locator('.croquis-frente')).toHaveCount(c.frentes);
     await expect(page.locator('.croquis-datos')).toContainText(c.nombre);
     await expect(page.locator('.croquis-datos')).toContainText('Manual IV.4.1.1 núm. 6');
-    await expect(page.getByText('Croquis esquemático, sin escala.')).toBeVisible();
+    await expect(page.getByText('Croquis esquemático, sin escala ni medidas.')).toBeVisible();
   });
 }
 

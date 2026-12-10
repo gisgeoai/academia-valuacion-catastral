@@ -647,3 +647,194 @@ main:has(#filtro-interior:checked) .lista-casos li:not([data-posicion='interior'
 a.chip-fuente {
   text-decoration-thickness: 1px;
 }
+
+/*
+ * Case page layout (DESIGN.md section 6, scroll budget). On a phone and a tablet the steps panel lends
+ * its parts to the column, so the progress bar goes first, above the fact sheet; the order of the
+ * links does not change, because the bar has none. On a wide screen the fact sheet with the sketch and,
+ * under it, the official texts take the left column, and the steps the right one.
+ */
+.panel-pasos,
+.simulador {
+  display: contents;
+}
+
+.paneles {
+  gap: var(--espacio-lg);
+}
+
+.avance-nav {
+  order: -1;
+}
+
+.paneles .paso + .paso,
+.paneles .guia-siguientes {
+  margin-top: 0;
+}
+
+.normas-pasos > .normas-paso:first-child {
+  margin-top: var(--espacio-xl);
+}
+
+@media (min-width: 1024px) {
+  .panel-pasos,
+  .simulador {
+    display: block;
+  }
+
+  .paneles {
+    grid-template-rows: auto 1fr;
+    row-gap: 0;
+  }
+
+  .paneles > .ficha {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .paneles > .panel-pasos {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .paneles > .normas-pasos {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .paneles .simulador > * + * {
+    margin-top: var(--espacio-lg);
+  }
+}
+
+/*
+ * avance-pasos: where the student is among the five steps, said once. A 6 px bar per step with its
+ * number and name; the state is the sign (✓, !, padlock), the words for a screen reader, and the line
+ * of text above, never the color alone (DESIGN.md section 9).
+ */
+.avance-nav {
+  container-type: inline-size;
+}
+
+.avance-nav .avance {
+  margin: 0 0 var(--espacio-xs);
+  font-size: var(--tipo-cuerpo-chico-tamano);
+  line-height: var(--tipo-cuerpo-chico-interlinea);
+}
+
+.avance-pasos {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--espacio-xxs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.avance-paso {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'numero signo'
+    'titulo titulo';
+  justify-content: start;
+  align-items: center;
+  gap: 0 var(--espacio-xxs);
+  min-width: 0;
+  padding-top: var(--espacio-xs);
+  border-top: 6px solid var(--color-borde);
+  color: var(--color-texto-tenue);
+  font-size: var(--tipo-cuerpo-chico-tamano);
+  line-height: var(--tipo-cuerpo-chico-interlinea);
+}
+
+.avance-numero {
+  grid-area: numero;
+  font-family: var(--tipo-clave-familia);
+  font-weight: var(--tipo-clave-peso);
+}
+
+.avance-titulo {
+  grid-area: titulo;
+  max-width: 100%;
+  font-size: var(--tipo-pie-tamano);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.avance-paso .icono,
+.avance-signo {
+  grid-area: signo;
+  justify-self: start;
+}
+
+.avance-titulo {
+  min-width: 0;
+}
+
+.avance-paso .icono {
+  width: 16px;
+  height: 16px;
+}
+
+.avance-signo {
+  font-weight: 600;
+}
+
+.avance-paso.estado-en-curso {
+  border-top-color: var(--color-acento);
+  color: var(--color-texto);
+  font-weight: 600;
+}
+
+.avance-paso.estado-valido {
+  border-top-color: var(--color-exito);
+  color: var(--color-texto);
+}
+
+.avance-paso.estado-valido .avance-signo { color: var(--color-exito); }
+
+.avance-paso.estado-error {
+  border-top-color: var(--color-error);
+  color: var(--color-texto);
+  font-weight: 600;
+}
+
+.avance-paso.estado-error .avance-signo { color: var(--color-error); }
+
+.avance-nota {
+  margin: var(--espacio-xs) 0 0;
+  color: var(--color-texto-suave);
+  font-size: var(--tipo-cuerpo-chico-tamano);
+}
+
+/* Narrow: number and sign only; the name stays for screen readers and in the line above. */
+@container (max-width: 459px) {
+  .avance-titulo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Fact sheet: pairs side by side, the street across (first shorten, DESIGN.md section 6). */
+.ficha dl.ficha-datos {
+  grid-template-columns: repeat(auto-fill, minmax(5.75rem, 1fr));
+  gap: var(--espacio-xs) var(--espacio-sm);
+}
+
+.ficha-datos > div {
+  min-width: 0;
+}
+
+.ficha-datos > .ficha-dato-ancho {
+  grid-column: 1 / -1;
+}
+
+.ficha-datos dd + dt {
+  margin-top: 0;
+}

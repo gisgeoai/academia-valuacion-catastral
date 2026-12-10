@@ -14,13 +14,13 @@ import type {
 
 export const CROQUIS = {
   titulo: 'Croquis de la manzana',
-  aviso:
-    'Esquema, no mapa. La tabla publica códigos de manzana y nombres de calle, no su ubicación. ' +
-    'El lugar de las manzanas y de las calles es ilustrativo.',
+  aviso: 'Esquema, no mapa. La tabla publica códigos y calles, no su ubicación.',
   resuelve: 'Resuelve el paso 1 para completar el croquis.',
   verCompleto: 'Ver el croquis completo',
   areaContinua: 'El área continúa',
-  sinEscala: 'Croquis esquemático, sin escala. No muestra las medidas del predio.',
+  sinEscala:
+    'Croquis esquemático, sin escala ni medidas. El predio es ficticio y la calle va tal como la imprime la tabla, ' +
+    'sin completar abreviaturas.',
   cita: 'Manual IV.4.1.1 núm. 6 · 29-may-2024',
   etiquetaPosicion: 'Posición en la manzana',
   etiquetaForma: 'Forma',
@@ -31,6 +31,8 @@ export const CROQUIS = {
   manzanaNueva: 'Manzana nueva: aún no aparece en la tabla.',
   fueraDeTabla: 'La tabla no publica esta manzana: no hay área que dibujar.',
   areaDeUnaManzana: 'En la tabla, esta área tiene una sola manzana.',
+  capas: 'Capas del croquis',
+  capa: { area: 'Área homogénea', banda: 'Bandas de valor', otras: 'Otras manzanas' },
   leyenda: {
     area: 'Área homogénea: manzanas completas que comparten un valor de suelo',
     banda: 'Banda de valor: tramo de calle con un valor distinto, mayor o menor, al del área',
@@ -40,6 +42,16 @@ export const CROQUIS = {
     acceso: 'Acceso principal',
   },
 } as const;
+
+export type Capa = keyof typeof CROQUIS.capa;
+
+const listaDeCapas = new Intl.ListFormat('es-MX', { type: 'conjunction' });
+
+/** What a screen reader hears about the layers that are on: part of the text alternative of the drawing. */
+export function textoDeCapas(encendidas: readonly Capa[]): string {
+  if (encendidas.length === 0) return 'Capas apagadas: solo se ven la manzana del caso y el predio.';
+  return `Capas a la vista: ${listaDeCapas.format(encendidas.map((c) => CROQUIS.capa[c].toLowerCase()))}.`;
+}
 
 export const avisoDeAlrededor = (ejercicio: number): string =>
   `Las manzanas de alrededor sí son de esta área y zona según la tabla ${ejercicio}, pero eso no significa que sean vecinas.`;

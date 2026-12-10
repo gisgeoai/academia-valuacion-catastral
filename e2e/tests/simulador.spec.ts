@@ -10,7 +10,7 @@ test('step 1 mounts under the site CSP, with the rail and the published records'
   await page.goto('/simulador/SYN-2027-P001/');
   await expect(page.getByText('Paso 1 de 5')).toBeVisible();
   await expect(page.getByText('PASO 1 · EN CURSO').first()).toBeVisible();
-  await expect(page.getByText('PASO 2 · BLOQUEADO')).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Pasos del simulador' }).getByRole('listitem').nth(1)).toHaveText(/^2\s*Medir: bloqueado$/);
   const area = page.getByRole('radio', { name: /Área homogénea 111/ });
   await expect(area).toBeVisible();
   // The published figure with its source chip, exactly as the engine wrote it.

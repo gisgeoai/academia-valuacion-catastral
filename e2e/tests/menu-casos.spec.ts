@@ -118,18 +118,18 @@ for (const [ruta, contexto] of [['/simulador/SYN-2027-P010/', undefined], ['/sim
   test(`${ruta}: the open menu pushes the page down and covers nothing`, async ({ page }) => {
     await abrir(page, ruta, contexto);
     await menu(page).locator('summary').click();
-    const enlace = page.locator('.normas-paso-ref a').first();
-    await enlace.scrollIntoViewIfNeeded();
-    const tapado = await enlace.evaluate((a) => {
+    // What follows the menu is the educational notice of the page: the open panel pushes it down.
+    const aviso = page.locator('footer.aviso-uso-educativo');
+    await aviso.scrollIntoViewIfNeeded();
+    const tapado = await aviso.evaluate((a) => {
       const r = a.getBoundingClientRect();
       const arriba = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
       return arriba === null || !a.contains(arriba);
     });
     expect(tapado).toBe(false);
-    // The panel sits above the rules, not on them.
     const panel = (await menu(page).locator('.menu-casos-panel').boundingBox())!;
-    const normas = (await page.locator('.normas-paso-ref').first().boundingBox())!;
-    expect(panel.y + panel.height).toBeLessThanOrEqual(normas.y);
+    const pie = (await aviso.boundingBox())!;
+    expect(panel.y + panel.height).toBeLessThanOrEqual(pie.y);
   });
 }
 

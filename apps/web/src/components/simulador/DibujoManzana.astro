@@ -55,7 +55,7 @@ const AREA = { arriba: -78, abajo: 286 };
   )}
 
   {OTRAS_MANZANAS.map((m, i) => (
-    <g data-manzana={otras[i]}>
+    <g data-manzana={otras[i]} data-capa="otras">
       <rect class="croquis-otra" x={m.x} y={m.y} width={m.ancho} height={m.alto} />
       {otras[i] !== undefined && (
         <text class="croquis-texto solo-despues" x={m.x + m.ancho / 2} y={m.y + m.alto / 2} text-anchor="middle"><tspan data-digitos="municipio">{u.municipality_code}</tspan>{' '}<tspan data-digitos="zona">{u.zone}</tspan>{' '}<tspan data-digitos="manzana">{otras[i]}</tspan></text>
@@ -107,11 +107,11 @@ const AREA = { arriba: -78, abajo: 286 };
   {area !== null && (
     unaSola
       ? (
-        <g class="solo-despues">
+        <g class="solo-despues" data-rotulo="area">
           <rect class="croquis-placa croquis-placa-area" x={p.rotulo.x} y={p.rotulo.y - 24} />
           <text class="croquis-texto" x={p.rotulo.x} y={p.rotulo.y - 24} text-anchor="middle">Área {area.code} · {area.kind}</text>
         </g>
       )
-      : <text class="croquis-texto solo-despues" x={VISTA.x + 6} y="-65">Área {area.code} · {area.kind}</text>
+      : <text class="croquis-texto solo-despues" data-rotulo="area" x={VISTA.x + 6} y="-65">Área {area.code} · {area.kind}</text>
   )}
 </svg>

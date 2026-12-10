@@ -4,8 +4,12 @@
  * homogeneous area, the value bands and other blocks of the area (DESIGN.md section 8, `croquis`).
  * Schematic and without measurements. The complete state is in the page but hidden by the stylesheet
  * until completar-croquis.ts marks the wrapper with data-ubicado.
+ *
+ * The drawing and what acts on it go together: the key by parts, the other blocks and the layers sit
+ * beside the drawing on a wide sketch, and under it on a narrow one, where the drawing stays at the top
+ * of the screen while the student goes through them (croquis.css; ver-dibujo.ts when it cannot).
  */
-import { CROQUIS, DESCRIPCION_POSICION, NOMBRE_FORMA, NOMBRE_POSICION, avisoDeAlrededor, bandaDeclarada } from '../../content/simulador/croquis.ts';
+import { CROQUIS, DESCRIPCION_POSICION, NOMBRE_FORMA, NOMBRE_POSICION, avisoDeAlrededor, bandaDeclarada, textoDeCapas, type Capa } from '../../content/simulador/croquis.ts';
 import type { CasoSimulador } from '../../lib/casos.ts';
 import { NORMAS } from '../../lib/normas.ts';
 import ClavePorPartes from './ClavePorPartes.astro';
@@ -32,6 +36,12 @@ const nota =
       : otras.length === 0
         ? CROQUIS.areaDeUnaManzana
         : null;
+// Only the layers this case draws, all on at first.
+const capas: Capa[] = [
+  ...(locate.area === null ? [] : (['area'] as const)),
+  ...(conBanda.length === 0 ? [] : (['banda'] as const)),
+  ...(otras.length === 0 ? [] : (['otras'] as const)),
+];
 ---
 
 <section class="croquis" id="croquis" tabindex="-1" aria-labelledby="croquis-encabezado" data-croquis>
@@ -40,10 +50,26 @@ const nota =
     {CROQUIS.aviso}{' '}
     {otras.length > 0 && <span class="solo-despues">{avisoDeAlrededor(ejercicio)}</span>}
   </p>
-  <figure>
-    <DibujoManzana caso={caso} calles={calles} />
-    <figcaption>
+  <figure class="croquis-cuerpo">
+    <div class="croquis-lienzo">
+      <DibujoManzana caso={caso} calles={calles} />
       <p class="croquis-resuelve solo-antes">{CROQUIS.resuelve}</p>
+    </div>
+    <div class="croquis-controles">
+      <ClavePorPartes caso={caso} />
+      {capas.length > 0 && (
+        <div class="solo-despues">
+          <fieldset class="croquis-capas" data-capas>
+            <legend>{CROQUIS.capas}</legend>
+            {capas.map((c) => (
+              <label><input type="checkbox" value={c} data-capa-control={c} checked autocomplete="off" />{CROQUIS.capa[c]}</label>
+            ))}
+          </fieldset>
+          <p class="solo-lector" id="croquis-capas" data-capas-estado>{textoDeCapas(capas)}</p>
+        </div>
+      )}
+    </div>
+    <figcaption class="croquis-pie">
       {nota !== null && <p class="croquis-nota solo-despues">{nota}</p>}
       {conBanda.length > 0 && (
         <ul class="croquis-bandas solo-despues" aria-label={CROQUIS.bandasDeLaManzana}>
@@ -68,5 +94,4 @@ const nota =
       <p class="pie">{CROQUIS.sinEscala}</p>
     </figcaption>
   </figure>
-  <ClavePorPartes caso={caso} />
 </section>
