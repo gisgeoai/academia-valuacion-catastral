@@ -614,7 +614,10 @@ Nadie debe desplazarse a mano para encontrar el control principal ni la respuest
    resultado. El movimiento respeta `prefers-reduced-motion`.
 3. **Primero se recorta**: texto corto, notas de una línea y datos en dos columnas, antes que mover la página.
 
-Se prueba en `e2e/tests/mapa.spec.ts` a 320 × 568, 375 × 667, 390 × 844, 800 × 1100, 844 × 390,
+En la lista de casos, el filtro completo y el primer caso se ven al entrar desde 360 px de ancho: en el
+teléfono el filtro va en dos columnas y sin marco (`e2e/tests/filtro.spec.ts`).
+
+La portada se prueba en `e2e/tests/mapa.spec.ts` a 320 × 568, 375 × 667, 390 × 844, 800 × 1100, 844 × 390,
 1366 × 650 y 1440 × 900. Excepción: en un teléfono horizontal el mapa completo entra al elegir, no al
 llegar.
 

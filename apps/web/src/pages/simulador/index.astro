@@ -17,14 +17,14 @@ const posiciones = CONTEO_POR_POSICION.map(({ posicion, casos }) => ({ p: posici
     <p class="etiqueta">Simulador de predio</p>
     <h1>Elige un caso</h1>
     <p class="resumen">
-      Predios ficticios en manzanas de las tablas {SIMULADOR.fiscal_year}: ubica su valor unitario de suelo y mídelos.
+      Predios ficticios: ubica su valor unitario de suelo y mídelos.
     </p>
     <NotaPractica />
     <fieldset class="filtro-casos">
-      <legend>Mostrar los casos por posición del predio en la manzana</legend>
-      <label><input type="radio" name="posicion" id="filtro-todas" checked /> Todas ({SIMULADOR.cases.length})</label>
+      <legend>Posición del predio en la manzana</legend>
+      <label><input type="radio" name="posicion" id="filtro-todas" checked /> <span>Todas ({SIMULADOR.cases.length})</span></label>
       {posiciones.map(({ p, casos }) => (
-        <label><input type="radio" name="posicion" id={`filtro-${p}`} data-posicion={p} /> <Icono nombre={`posicion-${p}`} /> {NOMBRE_POSICION[p]} ({casos})</label>
+        <label><input type="radio" name="posicion" id={`filtro-${p}`} data-posicion={p} /> <Icono nombre={`posicion-${p}`} /> <span>{NOMBRE_POSICION[p]} ({casos})</span></label>
       ))}
     </fieldset>
     <ol class="lista-casos">

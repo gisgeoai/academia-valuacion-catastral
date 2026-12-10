@@ -406,6 +406,36 @@ a.boton-primario {
   accent-color: var(--color-acento);
 }
 
+/* Phone: two columns and no frame, so the first case shows without scrolling (DESIGN.md section 6). */
+@media (max-width: 767px) {
+  .filtro-casos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--espacio-xs);
+    min-width: 0;
+    margin: var(--espacio-md) 0 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .filtro-casos legend {
+    padding: 0;
+  }
+
+  .filtro-casos label {
+    font-size: var(--tipo-cuerpo-chico-tamano);
+    line-height: var(--tipo-etiqueta-campo-interlinea);
+  }
+
+  .filtro-casos input {
+    flex: none;
+  }
+
+  .lista-casos {
+    margin-top: var(--espacio-xs);
+  }
+}
+
 main:has(#filtro-intermedio:checked) .lista-casos li:not([data-posicion='intermedio']),
 main:has(#filtro-esquinero:checked) .lista-casos li:not([data-posicion='esquinero']),
 main:has(#filtro-cabecero:checked) .lista-casos li:not([data-posicion='cabecero']),

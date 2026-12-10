@@ -6,7 +6,7 @@ import { expect, test } from './csp.ts';
  */
 
 type Page = import('@playwright/test').Page;
-const filtro = (page: Page) => page.getByRole('group', { name: 'Mostrar los casos por posición del predio en la manzana' });
+const filtro = (page: Page) => page.getByRole('group', { name: 'Posición del predio en la manzana' });
 const casosVisibles = (page: Page) => page.getByRole('link', { name: /^SYN-2027-P\d{3}$/ }).filter({ visible: true });
 const vecinos = (page: Page) => page.getByRole('navigation', { name: 'Otros casos' });
 /**
