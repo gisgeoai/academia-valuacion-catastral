@@ -112,7 +112,8 @@
 
 /*
  * The case menu in the middle: its summary is a boton-fantasma, quieter than the neighbours. The panel
- * opens in the flow (a card, level 1): full width on a phone, a bounded column from tableta up.
+ * opens in the flow (a card, level 1): full width on a phone, a bounded column on tableta, rows across
+ * the whole nav from 1,024 px.
  */
 .menu-casos-boton {
   display: flex;
@@ -200,7 +201,6 @@
   font-weight: 600;
 }
 
-/* From tableta up: previous on the left, the list in the middle, next on the right. */
 /*
  * From tableta up: previous on the left, the case menu in the middle, next on the right. The menu
  * opens in the flow at every width and pushes the page down: it never covers a link (WCAG 2.5.8).
@@ -220,6 +220,46 @@
   .menu-casos-panel {
     width: 17rem;
     margin-inline: auto;
+  }
+}
+
+/*
+ * From 1,024 px the open panel takes a row of its own under the three controls, with the options side
+ * by side. While open, <details> and its content box give up their boxes (display: contents), so the
+ * summary stays in the middle column and the panel becomes an item of the nav's grid; `order` places it
+ * after next. Only while open: a closed content box without a box of its own would show the panel.
+ * A browser without ::details-content keeps the column of tableta.
+ */
+@supports selector(::details-content) {
+  @media (min-width: 1024px) {
+    .menu-casos[open],
+    .menu-casos[open]::details-content {
+      display: contents;
+    }
+
+    .menu-casos-boton { grid-column: 2; }
+
+    .menu-casos-panel {
+      order: 1;
+      grid-column: 1 / -1;
+      width: auto;
+      margin: 0;
+      padding: var(--espacio-xs);
+    }
+
+    .menu-casos-nota {
+      padding-inline: var(--espacio-sm);
+    }
+
+    .menu-casos-panel ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--espacio-xxs);
+    }
+
+    .menu-casos-panel a {
+      padding-inline: var(--espacio-sm);
+    }
   }
 }
 
