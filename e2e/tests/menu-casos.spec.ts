@@ -35,7 +35,7 @@ test('a click opens the menu with every position and its count, and an option op
   await expect(page).toHaveURL(/\/simulador\/\?posicion=esquinero$/);
   await page.waitForLoadState('load');
   await expect(page.getByRole('radio', { name: 'Esquinero (3)' })).toBeChecked();
-  await expect(page.getByRole('link', { name: /^SYN-2027-P\d{3}$/ }).filter({ visible: true })).toHaveCount(3);
+  await expect(page.getByRole('link', { name: / SYN-2027-P\d{3}$/ }).filter({ visible: true })).toHaveCount(3);
 });
 
 test('the current option is marked with aria-current, with and without the filter', async ({ page }) => {

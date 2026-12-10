@@ -2,7 +2,7 @@ import { expect, test } from './csp.ts';
 
 test('the case list links every synthetic parcel', async ({ page }) => {
   await page.goto('/simulador/');
-  await expect(page.getByRole('link', { name: /^SYN-2027-P\d{3}$/ })).toHaveCount(33);
+  await expect(page.getByRole('link', { name: / SYN-2027-P\d{3}$/ })).toHaveCount(33);
   await expect(page.getByText('Resultados de práctica:')).toBeVisible();
 });
 

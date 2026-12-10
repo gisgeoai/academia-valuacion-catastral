@@ -11,7 +11,7 @@ test('the first case has a next case and the list, but no previous case', async 
   await expect(nav.locator('summary')).toHaveText('Casos');
   await expect(nav.locator('.menu-casos a', { hasText: 'Todos (33)' })).toHaveAttribute('href', '/simulador/');
   const siguiente = nav.locator('a[rel="next"]');
-  await expect(siguiente).toHaveAccessibleName('Caso siguiente SYN-2027-P002');
+  await expect(siguiente).toHaveAccessibleName('Caso siguiente Predio intermedio con una casa SYN-2027-P002');
   await siguiente.click();
   await expect(page).toHaveURL(/\/simulador\/SYN-2027-P002\/$/);
   // Let the new page finish loading: closing it with requests in flight trips the CSP fixture.
@@ -22,7 +22,7 @@ test('a middle case links to the cases before and after it', async ({ page }) =>
   await page.goto('/simulador/SYN-2027-P010/');
   const nav = vecinos(page);
   await expect(nav.locator('a[rel="prev"]')).toHaveAttribute('href', '/simulador/SYN-2027-P009/');
-  await expect(nav.locator('a[rel="prev"]')).toHaveAccessibleName('Caso anterior SYN-2027-P009');
+  await expect(nav.locator('a[rel="prev"]')).toHaveAccessibleName('Caso anterior Frentes a dos calles no contiguas SYN-2027-P009');
   await expect(nav.locator('a[rel="next"]')).toHaveAttribute('href', '/simulador/SYN-2027-P011/');
   await nav.locator('a[rel="prev"]').click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('SYN-2027-P009');
@@ -33,7 +33,7 @@ test('the last case has a previous case and the list, but no next case', async (
   await page.goto('/simulador/SYN-2027-P033/');
   const nav = vecinos(page);
   await expect(nav.locator('a[rel="next"]')).toHaveCount(0);
-  await expect(nav.locator('a[rel="prev"]')).toHaveAccessibleName('Caso anterior SYN-2027-P032');
+  await expect(nav.locator('a[rel="prev"]')).toHaveAccessibleName('Caso anterior Predio rústico de uso agrícola SYN-2027-P032');
   await expect(nav.locator('summary')).toBeVisible();
 });
 

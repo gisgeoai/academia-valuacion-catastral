@@ -1,6 +1,6 @@
 import { expect, test } from './csp.ts';
 
-const casos = (page: import('@playwright/test').Page) => page.getByRole('link', { name: /^SYN-2027-P\d{3}$/ });
+const casos = (page: import('@playwright/test').Page) => page.getByRole('link', { name: / SYN-2027-P\d{3}$/ });
 
 test('the case list can be filtered by the position of the parcel in its block', async ({ page }) => {
   await page.goto('/simulador/');
@@ -11,12 +11,12 @@ test('the case list can be filtered by the position of the parcel in its block',
   await filtro.getByRole('radio', { name: 'Esquinero (3)' }).check();
   await expect(casos(page).filter({ visible: true })).toHaveCount(3);
   for (const clave of ['SYN-2027-P006', 'SYN-2027-P030', 'SYN-2027-P033']) {
-    await expect(page.getByRole('link', { name: clave })).toBeVisible();
+    await expect(page.getByRole('link', { name: new RegExp(` ${clave}$`) })).toBeVisible();
   }
 
   await filtro.getByRole('radio', { name: 'Interior (1)' }).check();
   await expect(casos(page).filter({ visible: true })).toHaveCount(1);
-  await expect(page.getByRole('link', { name: 'SYN-2027-P010' })).toBeVisible();
+  await expect(page.getByRole('link', { name: / SYN-2027-P010$/ })).toBeVisible();
 
   await filtro.getByRole('radio', { name: 'Todas (33)' }).check();
   await expect(casos(page).filter({ visible: true })).toHaveCount(33);
@@ -46,9 +46,9 @@ for (const [width, height] of [[375, 667], [390, 844], [800, 1100], [1366, 650]]
     await page.goto('/simulador/');
     const filtro = page.getByRole('group', { name: 'Posición del predio en la manzana' });
     await expect(filtro).toBeInViewport({ ratio: 0.99 });
-    await expect(page.getByRole('link', { name: 'SYN-2027-P001' })).toBeInViewport({ ratio: 0.99 });
+    await expect(page.getByRole('link', { name: / SYN-2027-P001$/ })).toBeInViewport({ ratio: 0.99 });
     await filtro.getByRole('radio', { name: 'Interior (1)' }).check();
-    await expect(page.getByRole('link', { name: 'SYN-2027-P010' })).toBeInViewport({ ratio: 0.99 });
+    await expect(page.getByRole('link', { name: / SYN-2027-P010$/ })).toBeInViewport({ ratio: 0.99 });
     for (const caja of await filtro.locator('label').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))) {
       expect(caja).toBeGreaterThanOrEqual(44);
     }
