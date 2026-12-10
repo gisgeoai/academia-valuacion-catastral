@@ -12,9 +12,11 @@ import { useMachine } from '@xstate/react';
 import { useEffect, useId, useRef } from 'react';
 
 import type { RespuestaUbicacion } from '../../../../../packages/motor-valuacion/src/ejercicio-ubicar.ts';
+import { CROQUIS } from '../../content/simulador/croquis.ts';
 import { ERRORES_UBICAR, PASO_UBICAR } from '../../content/simulador/ubicar.ts';
 import type { CasoSimulador, Fuente } from '../../lib/casos.ts';
 import { valorUnitario } from '../../lib/formato.ts';
+import { EVENTO_UBICADO } from './evento-ubicado.ts';
 import { maquinaSimulador, pasosDelSimulador, type Avance } from './maquina.ts';
 import PasoMedir from './PasoMedir.tsx';
 import { ChipFuente, EPIGRAFE, ErrorExplicado } from './piezas.tsx';
@@ -75,9 +77,12 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
   const elegidaOpcion = opciones.find((o) => valorDe(o.respuesta) === seleccionada);
   const terminado = !estado.matches('ubicar');
 
-  // The form goes away when step 1 is valid: the focus moves to its result instead of being lost.
+  // The form goes away when step 1 is valid: the focus moves to its result instead of being lost. The
+  // sketch is completed first, so that on a phone, where it sits above, it cannot push the focus away.
   useEffect(() => {
-    if (terminado) resultado.current?.focus();
+    if (!terminado) return;
+    document.dispatchEvent(new Event(EVENTO_UBICADO));
+    resultado.current?.focus();
   }, [terminado]);
 
   return (
@@ -111,6 +116,11 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
                   <ChipFuente fuente={elegidaOpcion.fuente} ejercicio={ejercicio} />
                 </>
               )}
+            </p>
+            <p>
+              <a className="enlace-croquis" href="#croquis">
+                {CROQUIS.verCompleto}
+              </a>
             </p>
           </div>
         ) : (

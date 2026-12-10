@@ -12,7 +12,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import { evaluarMedidas, evaluarUbicacion, type RespuestaUbicacion, type UbicacionEsperada } from '../src/index.ts';
-import { casosDelSimulador, rutaCasosDelSimulador, ubicacionEsperada } from '../scripts/casos-simulador.ts';
+import { tablasEnMemoria } from '../src/adaptadores/tablas-en-memoria.ts';
+import { casosDelSimulador, manzanasDeAlrededor, rutaCasosDelSimulador, ubicacionEsperada } from '../scripts/casos-simulador.ts';
 import {
   EDICION_2027,
   leerCasos,
@@ -42,6 +43,37 @@ function respuestaCorrecta(esperada: UbicacionEsperada): RespuestaUbicacion {
   }
 }
 
+describe('the surrounding blocks of the sketch', () => {
+  const area = { municipio: '001', ejercicio: 2027, codigo: '010', tipo: 'H2', frenteBaseM: '7', fondoBaseM: '15', areaBaseM2: '105', valorUnitarioM2: '100.00' };
+  const sinteticas = tablasEnMemoria({
+    ediciones: [],
+    areas: [
+      { ...area, zona: '01', manzanas: ['001', '002', '003', '004', '005', '006', '007'] },
+      { ...area, zona: '02', manzanas: ['101', '102'] },
+    ],
+    bandas: [],
+  });
+  const alrededor = (zona: string, manzana: string, contenedora: string | null = null) =>
+    manzanasDeAlrededor(sinteticas, { municipio: '001', ejercicio: 2027, zona, manzana }, contenedora);
+
+  it('takes two before and two after, and fills from the other side at the ends', () => {
+    expect(alrededor('01', '004')).toEqual(['002', '003', '005', '006']);
+    expect(alrededor('01', '001')).toEqual(['002', '003', '004', '005']);
+    expect(alrededor('01', '002')).toEqual(['001', '003', '004', '005']);
+    expect(alrededor('01', '007')).toEqual(['003', '004', '005', '006']);
+  });
+
+  it('gives what there is in a short area, and nothing off the table', () => {
+    expect(alrededor('02', '102')).toEqual(['101']);
+    expect(alrededor('02', '999')).toEqual([]);
+  });
+
+  it('takes the first four for a new block, never from the record of another zone', () => {
+    expect(alrededor('01', '999', '010')).toEqual(['001', '002', '003', '004']);
+    expect(alrededor('02', '999', '010')).toEqual([]);
+  });
+});
+
 describe('the cases of the parcel simulator', () => {
   it('commits exactly the cases the engine writes today', () => {
     expect(readFileSync(rutaCasosDelSimulador(EDICION_2027.ejercicio), 'utf8')).toBe(renderizar(simulador));
@@ -59,12 +91,30 @@ describe('the cases of the parcel simulator', () => {
     const porClave = new Map(casos.parcels.map((p) => [p.synthetic_key, p.land]));
     for (const caso of simulador.cases) {
       const terreno = porClave.get(caso.synthetic_key);
-      expect(caso.sketch).toEqual({ position: terreno?.position, shape: terreno?.shape });
+      expect(caso.sketch).toMatchObject({ position: terreno?.position, shape: terreno?.shape });
     }
   });
 
   it('gives the sketch no measurement: frontage, depth and area belong to step 2', () => {
-    for (const caso of simulador.cases) expect(Object.keys(caso.sketch).sort()).toEqual(['position', 'shape']);
+    for (const caso of simulador.cases) {
+      expect(Object.keys(caso.sketch).sort()).toEqual(['position', 'shape', 'surrounding_blocks']);
+      for (const manzana of caso.sketch.surrounding_blocks) expect(manzana).toMatch(/^\d{3}$/);
+    }
+  });
+
+  it('surrounds each block only with other published blocks of its own area and zone', () => {
+    for (const { synthetic_key, location: u, locate, sketch } of simulador.cases) {
+      expect(sketch.surrounding_blocks, synthetic_key).not.toContain(u.block);
+      for (const manzana of sketch.surrounding_blocks) {
+        const area = tablas.areaDeManzana({ municipio: u.municipality_code, ejercicio: simulador.fiscal_year, zona: u.zone, manzana });
+        expect(area?.codigo, `${synthetic_key} ${manzana}`).toBe(locate.area?.code);
+      }
+    }
+  });
+
+  it('has no surrounding blocks off the table (P023) or in an area of a single block (P030)', () => {
+    const vacios = simulador.cases.filter((c) => c.sketch.surrounding_blocks.length === 0).map((c) => c.synthetic_key);
+    expect(vacios).toEqual(['SYN-2027-P023', 'SYN-2027-P030']);
   });
 
   it('writes every published figure as text', () => {

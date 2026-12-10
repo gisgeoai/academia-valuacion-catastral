@@ -14,19 +14,37 @@ import type {
 
 export const CROQUIS = {
   titulo: 'Croquis de la manzana',
-  sinEscala: 'Croquis esquemático, sin escala. Las medidas del predio llegan con el paso 2 (medir).',
+  aviso:
+    'Esquema, no mapa. La tabla publica códigos de manzana y nombres de calle, no su ubicación. ' +
+    'El lugar de las manzanas y de las calles es ilustrativo.',
+  resuelve: 'Resuelve el paso 1 para completar el croquis.',
+  verCompleto: 'Ver el croquis completo',
+  areaContinua: 'El área continúa',
+  sinEscala: 'Croquis esquemático, sin escala. No muestra las medidas del predio.',
   cita: 'Manual IV.4.1.1 núm. 6 · 29-may-2024',
   etiquetaPosicion: 'Posición en la manzana',
   etiquetaForma: 'Forma',
   predio: 'Predio',
   calle: 'Calle',
-  paso: 'Paso',
+  bandasDeLaManzana: 'Bandas de valor de la manzana',
+  dosBandas: 'La tabla publica dos bandas en esta calle; no dice qué tramo corresponde a cada una.',
+  manzanaNueva: 'Manzana nueva: aún no aparece en la tabla.',
+  fueraDeTabla: 'La tabla no publica esta manzana: no hay área que dibujar.',
+  areaDeUnaManzana: 'En la tabla, esta área tiene una sola manzana.',
   leyenda: {
+    area: 'Área homogénea: manzanas completas que comparten un valor de suelo',
+    banda: 'Banda de valor: tramo de calle con un valor distinto, mayor o menor, al del área',
+    otraManzana: 'Otra manzana de la misma área',
     predio: 'El predio del caso',
     frente: 'Lado con frente a la calle',
     acceso: 'Acceso principal',
   },
 } as const;
+
+export const avisoDeAlrededor = (ejercicio: number): string =>
+  `Las manzanas de alrededor sí son de esta área y zona según la tabla ${ejercicio}, pero eso no significa que sean vecinas.`;
+
+export const bandaDeclarada = (codigo: string): string => `El caso declara la banda ${codigo}.`;
 
 export const NOMBRE_POSICION: Readonly<Record<PosicionEnManzana, string>> = {
   intermedio: 'Intermedio',

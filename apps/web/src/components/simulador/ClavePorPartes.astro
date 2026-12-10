@@ -1,0 +1,52 @@
+---
+/**
+ * «Lee la clave por partes»: the cadastral key as six native <details>, so it works without script.
+ * Opening a part marks it in the drawing from the stylesheet (:has). After step 1, native radios swap
+ * the block of the key for another one of the same area (cambiar-manzana.ts).
+ */
+import { CLAVE, partesDeLaClave } from '../../content/simulador/clave.ts';
+import type { CasoSimulador } from '../../lib/casos.ts';
+import { NORMAS } from '../../lib/normas.ts';
+
+interface Props {
+  caso: CasoSimulador;
+}
+const { location: u, sketch } = Astro.props.caso;
+const otras = sketch.surrounding_blocks;
+---
+
+<h3>{CLAVE.titulo}</h3>
+<p class="clave-intro">
+  {CLAVE.intro}{' '}
+  <a class="croquis-cita" href={NORMAS.CFEM.url} target="_blank" rel="noopener noreferrer">{CLAVE.cita}<span class="solo-lector"> (PDF oficial, abre en otra pestaña)</span></a>
+</p>
+<div class="clave-partes">
+  {partesDeLaClave(u).map((parte) => (
+    <details name="clave" data-parte={parte.id}>
+      <summary>
+        <span class="clave-nombre">{parte.nombre}</span>{' '}
+        {parte.digitos === null ? (
+          <>
+            <span class="clave-huecos" aria-hidden="true">{Array.from({ length: parte.caracteres }, () => <span />)}</span>
+            <span class="solo-lector">{CLAVE.sinLlenar}</span>
+          </>
+        ) : (
+          <span class="clave clave-digitos" data-digitos-manzana={parte.id === 'manzana' ? '' : undefined}>{parte.digitos}</span>
+        )}
+      </summary>
+      <p>{parte.texto}</p>
+    </details>
+  ))}
+</div>
+{otras.length > 0 && (
+  <div class="solo-despues">
+    <fieldset class="clave-manzanas" data-cambiar-manzana>
+      <legend>{CLAVE.cambiaDeManzana}</legend>
+      <label><input type="radio" name="manzana-de-la-clave" value={u.block} checked autocomplete="off" /><span><span class="clave">{u.block}</span> {CLAVE.laDelCaso}</span></label>
+      {otras.map((m) => (
+        <label><input type="radio" name="manzana-de-la-clave" value={m} autocomplete="off" /><span class="clave">{m}</span></label>
+      ))}
+    </fieldset>
+    <p class="clave-anuncio" aria-live="polite" data-anuncio></p>
+  </div>
+)}
