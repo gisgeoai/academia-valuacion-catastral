@@ -779,7 +779,16 @@ main:has(#filtro-interior:checked) .lista-casos li:not([data-posicion='interior'
 }
 
 a.chip-fuente {
+  position: relative;
   text-decoration-thickness: 1px;
+}
+
+/* A 44 px target without a taller chip (DESIGN.md section 10, 2.5.8): an invisible box that grows the
+   clickable area above and below the chip; nothing is drawn and the page does not get longer. */
+a.chip-fuente::after {
+  position: absolute;
+  inset: -13px 0;
+  content: '';
 }
 
 /*
