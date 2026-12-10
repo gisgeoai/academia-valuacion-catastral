@@ -4,13 +4,12 @@ import '../styles/simulador.css';
 import '../styles/glosario.css';
 import '../styles/mapa.css';
 import MapaEstado from '../components/mapa/MapaEstado.astro';
+import NotaPractica from '../components/NotaPractica.astro';
 import PrecargaFuentes from '../components/PrecargaFuentes.astro';
+import { NOMBRE_SITIO, PORTADA as T } from '../content/portada/textos.ts';
+import { MAPA } from '../lib/mapa.ts';
 import { SIMULADOR } from '../lib/casos.ts';
 import { PASOS_DISPONIBLES, TITULOS_PASOS } from '../components/simulador/maquina.ts';
-
-const titulo = 'Academia de Valuación Catastral';
-const descripcion =
-  'Practica la valuación catastral de predios del Estado de México con casos ficticios, paso a paso y con la norma citada.';
 
 // The steps not built yet are announced, never linked (DESIGN.md section 9: no silent state).
 const casos = SIMULADOR.cases.length;
@@ -20,61 +19,40 @@ const casos = SIMULADOR.cases.length;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={descripcion} />
+    <meta name="description" content={T.descripcion} />
     <PrecargaFuentes />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
-    <title>{titulo}</title>
+    <title>{NOMBRE_SITIO}</title>
   </head>
   <body>
-    <main>
-      <h1>{titulo}</h1>
-      <p class="resumen">
-        Aprende a valuar un predio del Estado de México practicando con casos ficticios. Cada respuesta
-        se compara con la norma publicada y, si te equivocas, ves la regla que no se cumplió y su cita.
-      </p>
+    <main class="portada">
+      <h1>{NOMBRE_SITIO}</h1>
+      <p class="resumen">{T.resumen}</p>
 
-      <MapaEstado />
-
-      <section aria-labelledby="simulador-titulo" class="portada-simulador">
-        <h2 id="simulador-titulo">Simulador de predio</h2>
-        <p>
-          Un predio se valúa en cinco pasos. Hoy puedes practicar los dos primeros con {casos} predios
-          ficticios; los demás llegan en las siguientes versiones.
-        </p>
-        <ol class="rail-pasos" aria-label="Pasos del simulador">
-          {TITULOS_PASOS.map((nombre, i) => (
-            <li class={`rail-paso ${i < PASOS_DISPONIBLES ? 'estado-en-curso' : 'estado-bloqueado'}`}>
-              <span class="rail-titulo">Paso {i + 1} · {nombre}</span>
-              <span class="rail-nota">{i < PASOS_DISPONIBLES ? 'Disponible' : 'En preparación'}</span>
-            </li>
-          ))}
-        </ol>
-        <a href="/simulador/" class="boton-primario">Abrir el simulador</a>
-        <p class="portada-glosario">
-          ¿Es la primera vez que lees sobre catastro? El <a href="/glosario/">glosario</a> explica cada término en palabras
-          sencillas, con el texto oficial que lo define.
-        </p>
-        {SIMULADOR.practice_mode ? (
-          <p class="aviso-modo-practica">
-            <strong>Modo de práctica.</strong> La edición {SIMULADOR.fiscal_year} de las tablas está validada
-            y entra en vigor el 1 de enero de {SIMULADOR.fiscal_year}: los resultados son práctica, no
-            valuación vigente.
-          </p>
-        ) : null}
-      </section>
+      <MapaEstado>
+        <section aria-labelledby="simulador-titulo" class="portada-simulador">
+          <h2 id="simulador-titulo">{T.simulador.titulo}</h2>
+          <p>{T.simulador.entrada(casos)}</p>
+          <ol class="rail-pasos" aria-label="Pasos del simulador">
+            {TITULOS_PASOS.map((nombre, i) => (
+              <li class={`rail-paso ${i < PASOS_DISPONIBLES ? 'estado-en-curso' : 'estado-bloqueado'}`}>
+                <span class="rail-titulo">Paso {i + 1} · {nombre}</span>
+                <span class="rail-nota">{i < PASOS_DISPONIBLES ? 'Disponible' : 'En preparación'}</span>
+              </li>
+            ))}
+          </ol>
+          <a href="/simulador/" class="boton-primario">{T.simulador.boton}</a>
+          <NotaPractica />
+          <p class="portada-glosario">¿Un término nuevo? Búscalo en el <a href="/glosario/">glosario</a>.</p>
+        </section>
+      </MapaEstado>
 
       <section aria-labelledby="aviso-titulo" class="aviso">
         <h2 id="aviso-titulo">Aviso de uso educativo</h2>
         <ul>
-          <li>Este sitio es solo para aprender. No emite avalúos ni valores catastrales oficiales.</li>
-          <li>
-            Todos los predios y condominios de los ejercicios son ficticios. No usamos datos de
-            personas ni de padrones institucionales.
-          </li>
-          <li>
-            Las normas y tablas de valores que citamos son públicas y se indica su fuente y fecha.
-          </li>
+          {T.aviso.map((punto) => <li>{punto}</li>)}
+          <li>Mapa: {MAPA.outline_source.transformation} {MAPA.outline_source.not_official_boundaries}</li>
         </ul>
       </section>
 

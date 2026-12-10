@@ -3,7 +3,7 @@ import { expect, test } from './csp.ts';
 test('the case list links every synthetic parcel', async ({ page }) => {
   await page.goto('/simulador/');
   await expect(page.getByRole('link', { name: /^SYN-2027-P\d{3}$/ })).toHaveCount(33);
-  await expect(page.getByText('Modo de práctica.')).toBeVisible();
+  await expect(page.getByText('Resultados de práctica:')).toBeVisible();
 });
 
 test('step 1 mounts under the site CSP, with the rail and the published records', async ({ page }) => {

@@ -1,20 +1,49 @@
 /*
- * State of Mexico map of the home page. Neutral tokens for the outlines (D-03, the map symbology, is
- * still open); the chosen municipality takes the accent, as the result of the student's action.
+ * Home page: the map is the first thing a visitor sees and uses (scroll budget, DESIGN.md section 6).
+ * The side of the map comes from the height of the screen, so the list, the whole state and the panel
+ * of the chosen municipality fit together. Neutral outlines; the chosen municipality takes the accent.
  */
-.mapa-estado {
-  margin: var(--espacio-seccion) 0 0;
+main.portada {
+  max-width: calc(1200px + 2 * var(--espacio-lg));
+  padding-block: var(--espacio-lg);
+}
+
+.portada h1 {
+  margin: 0 0 var(--espacio-xxs);
+  font-size: var(--tipo-titulo-1-tamano);
+}
+
+.portada .resumen,
+.portada h2,
+.mapa-entrada {
+  margin: 0;
+}
+
+/* Phone: one column. 22.5rem is the room the list, the credit and the panel need around the map. */
+.portada-consulta {
+  --mapa-lado: clamp(180px, calc(100svh - 22.5rem), 100vw);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-sm);
+  margin-top: var(--espacio-md);
 }
 
 .mapa-entrada {
   color: var(--color-texto-suave);
 }
 
+.mapa-control {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-sm);
+  margin: var(--espacio-xs) 0;
+}
+
 .mapa-svg {
   display: block;
   width: 100%;
   height: auto;
-  margin: var(--espacio-md) 0;
+  max-height: var(--mapa-lado);
 }
 
 .mapa-municipio {
@@ -30,22 +59,20 @@
 }
 
 .mapa-municipio.mapa-elegido {
-  fill: var(--color-acento-lavado);
+  fill: var(--color-acento);
   stroke: var(--color-acento);
-  stroke-width: 1.5;
+  stroke-width: 4;
 }
 
 .mapa-etiqueta {
-  display: block;
-  margin-bottom: var(--espacio-xxs);
   font-size: var(--tipo-etiqueta-campo-tamano);
   font-weight: var(--tipo-etiqueta-campo-peso);
 }
 
 .mapa-lista {
   min-height: 44px;
-  width: 100%;
-  max-width: 360px;
+  flex: 1;
+  min-width: 0;
   padding: 0 var(--espacio-sm);
   background: var(--color-superficie);
   color: var(--color-texto);
@@ -54,57 +81,84 @@
   font: inherit;
 }
 
-.mapa-resultado {
-  margin-top: var(--espacio-md);
-}
-
 .mapa-vacio {
+  margin: 0;
   color: var(--color-texto-tenue);
 }
 
 .mapa-ficha {
-  /* Room above the panel when the page brings it into view after a click on the map. */
-  scroll-margin: var(--espacio-md);
-  padding: var(--espacio-md);
+  padding: var(--espacio-sm) var(--espacio-md);
   background: var(--color-superficie);
   border: 1px solid var(--color-borde);
   border-left: 3px solid var(--color-acento);
 }
 
 .mapa-ficha h3 {
-  margin: 0 0 var(--espacio-sm);
+  margin: 0 0 var(--espacio-xs);
   font-size: var(--tipo-titulo-3-tamano);
   font-weight: var(--tipo-titulo-3-peso);
+  line-height: var(--tipo-titulo-3-interlinea);
 }
 
+/* Two by two, each figure under its name: half the height of one row per figure. */
 .mapa-ficha dl {
   display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: var(--espacio-xs) var(--espacio-md);
-  margin: 0 0 var(--espacio-sm);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espacio-xs) var(--espacio-sm);
+  margin: 0;
 }
 
 .mapa-ficha dt {
   color: var(--color-texto-suave);
-  font-size: var(--tipo-cuerpo-chico-tamano);
+  font-size: var(--tipo-pie-tamano);
+  line-height: var(--tipo-pie-interlinea);
 }
 
 .mapa-ficha dd {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--espacio-xs);
+  display: grid;
+  justify-items: start;
+  gap: var(--espacio-xxs);
   margin: 0;
 }
 
 .mapa-creditos {
-  margin-top: var(--espacio-md);
+  margin: var(--espacio-xxs) 0 0;
   color: var(--color-texto-tenue);
   font-size: var(--tipo-pie-tamano);
+  line-height: var(--tipo-pie-interlinea);
 }
 
-@media (max-width: 767px) {
+/* The narrowest phones: smaller figures, so a value and its unit stay on one line. */
+@media (max-width: 374px) {
+  .portada-consulta {
+    --mapa-lado: clamp(180px, calc(100svh - 24rem), 100vw);
+  }
+
+  .mapa-ficha {
+    padding-inline: var(--espacio-xs);
+  }
+
   .mapa-ficha dl {
-    grid-template-columns: 1fr;
+    column-gap: var(--espacio-xs);
+  }
+
+  .mapa-ficha .cifra {
+    font-size: var(--tipo-cuerpo-chico-tamano);
+  }
+}
+
+/* Tablet, desktop and landscape phone: the map on the left; the panel and the simulator beside it. */
+@media (min-width: 768px) {
+  .portada-consulta {
+    --mapa-lado: clamp(200px, calc(100svh - 18rem), 640px);
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr);
+    align-items: start;
+    gap: var(--espacio-xl);
+  }
+}
+
+@media (min-width: 1024px) {
+  .portada-consulta {
+    grid-template-columns: minmax(360px, var(--mapa-lado)) minmax(0, 640px);
   }
 }

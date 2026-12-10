@@ -3,7 +3,7 @@
  * State of Mexico map of the home page (the hook: pick your municipality, see what the tables publish).
  * The SVG and one panel per municipality are rendered at build time; the external module mapa.ts
  * only shows the chosen panel (ADR-10: no inline script or style). Every figure carries its source
- * chip (DESIGN.md section 5). The list is the keyboard path to the same content (WCAG 2.1.1).
+ * chip (DESIGN.md section 5). The simulator block comes in the slot, beside the map on wide screens. The list is the keyboard path to the same content (WCAG 2.1.1).
  */
 import { MAPA, porNombre } from '../../lib/mapa.ts';
 import { textoFuente } from '../../lib/casos.ts';
@@ -13,14 +13,19 @@ import { MAPA_TEXTOS as T } from '../../content/portada/mapa.ts';
 const EJERCICIO = 2027;
 const municipios = MAPA.municipalities;
 const lista = porNombre(municipios);
-const fuente = MAPA.outline_source;
 ---
 
-<section class="mapa-estado" aria-labelledby="mapa-titulo" data-mapa>
-  <h2 id="mapa-titulo">{T.titulo}</h2>
-  <p class="mapa-entrada">{T.entrada}</p>
-
-  <div class="mapa-consulta">
+<div class="portada-consulta" data-mapa>
+  <section aria-labelledby="mapa-titulo">
+    <h2 id="mapa-titulo">{T.titulo}</h2>
+    <p class="mapa-entrada">{T.entrada}</p>
+    <div class="mapa-control" data-mapa-control>
+      <label for="mapa-lista" class="mapa-etiqueta">{T.etiquetaLista}</label>
+      <select id="mapa-lista" class="mapa-lista" data-mapa-lista>
+        <option value="">{T.opcionVacia}</option>
+        {lista.map((m) => <option value={m.cadastral_code}>{m.name}</option>)}
+      </select>
+    </div>
     <svg class="mapa-svg" viewBox={MAPA.view_box.join(' ')} role="img" aria-labelledby="mapa-svg-titulo mapa-svg-desc">
       <title id="mapa-svg-titulo">{T.tituloMapa}</title>
       <desc id="mapa-svg-desc">{T.descMapa}</desc>
@@ -31,48 +36,50 @@ const fuente = MAPA.outline_source;
       ))}
     </svg>
 
-    <div class="mapa-panel">
-      <label for="mapa-lista" class="mapa-etiqueta">{T.etiquetaLista}</label>
-      <select id="mapa-lista" class="mapa-lista" data-mapa-lista>
-        <option value="">{T.opcionVacia}</option>
-        {lista.map((m) => <option value={m.cadastral_code}>{m.name}</option>)}
-      </select>
+    <p class="mapa-creditos">
+      Fuente: <a href={T.enlaceInegi} target="_blank" rel="noopener noreferrer">INEGI<span class="solo-lector"> (abre en otra pestaña)</span></a>, Marco Geoestadístico 2024
+    </p>
+  </section>
 
-      <div class="mapa-resultado" aria-live="polite">
-        <p class="mapa-vacio" data-mapa-vacio>{T.sinSeleccion}</p>
-        {municipios.map((m) => {
-          const p = m.published;
-          return (
-            <section class="mapa-ficha" data-ficha={m.cadastral_code} aria-label={m.name} tabindex="-1" hidden>
-              <h3>{m.name}</h3>
-              <dl>
+  <div class="portada-lado">
+    <div class="mapa-resultado" aria-live="polite">
+      <p class="mapa-vacio" data-mapa-vacio>{T.sinSeleccion}</p>
+      {municipios.map((m) => {
+        const p = m.published;
+        return (
+          <section class="mapa-ficha" data-ficha={m.cadastral_code} aria-label={m.name} tabindex="-1" hidden>
+            <h3>{m.name}</h3>
+            <dl>
+              <div>
                 <dt>{T.areas}</dt>
                 <dd class="cifra">{p.homogeneous_areas}</dd>
+              </div>
+              <div>
                 <dt>{T.bandas}</dt>
                 <dd class="cifra">{p.value_bands}</dd>
+              </div>
+              <div>
                 <dt>{T.masBajo}</dt>
                 <dd>
                   <span class="cifra">{valorUnitario(p.lowest.value_per_m2)}</span>
                   <span class="chip-fuente">{textoFuente(p.lowest.source, EJERCICIO)}</span>
                 </dd>
+              </div>
+              <div>
                 <dt>{T.masAlto}</dt>
                 <dd>
                   <span class="cifra">{valorUnitario(p.highest.value_per_m2)}</span>
                   <span class="chip-fuente">{textoFuente(p.highest.source, EJERCICIO)}</span>
                 </dd>
-              </dl>
-              <p><a href="/simulador/">{T.practicar}</a></p>
-            </section>
-          );
-        })}
-      </div>
+              </div>
+            </dl>
+          </section>
+        );
+      })}
     </div>
+    <slot />
   </div>
-
-  <p class="mapa-creditos">
-    {fuente.credit}. {fuente.transformation} {fuente.not_official_boundaries}
-  </p>
-</section>
+</div>
 <script>
   import './mapa.ts';
 </script>

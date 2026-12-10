@@ -33,11 +33,11 @@ Fictional codenames (not real people). Each agent is defined by the maintainer i
 | Arturo | `arturo-arquitecto` | Web software architect (15 y) | Repo structure, ADRs, package boundaries | superpowers, archify, claude-code-setup |
 | Mateo | `mateo-motor` | Domain and calculation-engine engineer (12 y) | `packages/motor-valuacion` (coverage ≥ 90 %, mutation ≥ 80 %) | ub-mode, superpowers |
 | Fede | `fede-frontend` | Frontend developer, React/Astro/XState (8 y) | `apps/web` components and simulators | taste-skill, frontend-design |
-| Ulises | `ulises-ux` | UX/UI and accessibility designer (10 y) | `DESIGN.md`, tokens, UI review on every PR | impeccable, web-design-guidelines |
+| Ulises | `ulises-ux` | UX/UI and accessibility designer (10 y) | `DESIGN.md`, tokens, scroll budget (DESIGN.md §6), UI review on every PR | impeccable, web-design-guidelines |
 | Gisela | `gisela-gis` | GIS analyst and cartographer (10 y) | Maps, synthetic cartography (modules 2–3) | — |
 | Dani | `dani-datos` | Data engineer, Python (8 y) | `data-pipeline/`, `data/` (validations V1–V5) | notebooklm (V5 only) |
 | Quique | `quique-qa` | QA engineer, Playwright (8 y) | `e2e/`, a11y checks, Lighthouse ≥ 90 | Playwright MCP |
 | Sebas | `sebas-seguridad` | DevOps and security engineer (10 y) | `.github/`, `apps/web/public/_headers`, Cloudflare, `docs/seguridad.md` | security-audit |
 | Priscila | `priscila-privacidad` | Personal-data lawyer, LFPDPPP (10 y) | Privacy and educational-use notices, licenses, phase-3 accounts | — |
-| Tere | `tere-textos` | Technical writer, es-MX (8 y) | Lesson wording, docs clarity | — (no caveman) |
+| Tere | `tere-textos` | Content designer and UX writer, es-MX (8 y) | Every visible text of the site (titles, descriptions, notices, microcopy), lesson wording, docs clarity | — (no caveman) |
 | Rafa | `rafa-rag` | AI/RAG engineer (8 y, from 2028) | Link to the regulatory assistant; never computes values | — |

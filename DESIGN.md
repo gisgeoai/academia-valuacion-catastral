@@ -294,13 +294,12 @@ components:
     typography: "{typography.cuerpo-chico}"
     rounded: "{rounded.none}"
     padding: 12px 16px
-  aviso-modo-practica:
-    backgroundColor: "{colors.superficie}"
-    textColor: "{colors.texto}"
+  nota-practica:
+    backgroundColor: transparent
+    textColor: "{colors.texto-suave}"
     typography: "{typography.cuerpo-chico}"
-    rounded: "{rounded.sm}"
-    padding: 12px 16px
-    border: 1px solid {colors.criterio}
+    rounded: "{rounded.none}"
+    padding: 0
   error-explicado:
     backgroundColor: "{colors.superficie}"
     textColor: "{colors.texto}"
@@ -433,7 +432,7 @@ un hex, siempre un papel.
 | `acento-lavado` | `#e2eef3` | `#17303a` | Relleno del chip de fuente y del resaltado de cita |
 | `exito` | `#0f6b3c` | `#6fd79b` | Paso válido, cierre de indivisos correcto |
 | `error` | `#b3261e` | `#f3a39d` | Paso con error, dato rechazado por el motor |
-| `criterio` | `#8a5a00` | `#e3c070` | Etiqueta **criterio** y aviso de modo de práctica |
+| `criterio` | `#8a5a00` | `#e3c070` | Etiqueta **criterio** |
 | `sobre-acento` | `#ffffff` | `#14171a` | Texto sobre relleno de acento |
 | `mapa-area` | `#6a4a9c` | `#c3a9ee` | Simbología: contorno y relleno translúcido del área homogénea |
 | `mapa-banda` | `#b5480a` | `#f5a66b` | Simbología: filetes y relleno translúcido de la banda de valor |
@@ -600,6 +599,25 @@ abajo; el paso en curso recibe el foco al apilarse. Abajo de 768 px el encabezad
 y las tablas de más de tres columnas se vuelven listas de pares etiqueta–valor, **sin perder ninguna
 cifra ni su sello**.
 
+**Portada.** Columna de 1,200 px. El mapa va primero, con la lista de municipios encima; la ficha del
+municipio y el simulador quedan a su derecha desde 768 px y debajo en el teléfono. El lado del mapa se
+calcula con la altura de la pantalla (`svh`), no solo con el ancho. El `h1` usa `titulo-1` en todos los
+anchos.
+
+### Presupuesto de desplazamiento
+
+Nadie debe desplazarse a mano para encontrar el control principal ni la respuesta a lo que acaba de hacer:
+
+1. **Al entrar**, el control principal se ve completo; en la portada, también el mapa.
+2. **Después de una acción**, su resultado entra solo a la vista junto con lo que lo explica: lista, mapa
+   completo y ficha a la vez. La página se mueve lo mínimo, y nada si ya se ve. Si no caben, gana el
+   resultado. El movimiento respeta `prefers-reduced-motion`.
+3. **Primero se recorta**: texto corto, notas de una línea y datos en dos columnas, antes que mover la página.
+
+Se prueba en `e2e/tests/mapa.spec.ts` a 320 × 568, 375 × 667, 390 × 844, 800 × 1100, 844 × 390,
+1366 × 650 y 1440 × 900. Excepción: en un teléfono horizontal el mapa completo entra al elegir, no al
+llegar.
+
 **Impresión y PDF** (`ficha-predio`): papel blanco, texto negro, sin fondos; cada cifra conserva su
 sello en texto; los enlaces imprimen su destino; la ficha cabe en A4 vertical y lleva el aviso de uso
 educativo en el pie de cada página.
@@ -675,9 +693,10 @@ Cada uno existe en el `components:` del encabezado; aquí va lo que el token no 
 - **`chip-fuente`** — edición, página y renglón del dato publicado.
 - **`aviso-uso-educativo`** — en el pie de toda vista que muestre un cálculo y en cada página
   impresa.
-- **`aviso-modo-practica`** — aparece **solo** cuando la edición en uso está en `validated` y no en
-  `in_force`: borde `criterio` y la frase de que el cálculo es práctica, no valuación vigente. Lo
-  dispara el aviso que ya devuelve el motor (`edicion.ts`), no una bandera de la interfaz.
+- **`nota-practica`** — aparece **solo** cuando la edición en uso está en `validated` y no en
+  `in_force`: un renglón de texto sin recuadro que dice que los resultados son de práctica y desde cuándo
+  rigen las tablas, con el enlace oficial en «tablas 2027». Lo dispara el aviso que ya devuelve el motor
+  (`edicion.ts`), no una bandera de la interfaz.
 - **`insignia-edicion`** — `draft` · `validated` · `in force`, con su fecha de vigencia.
 
 ### Flujo
@@ -698,6 +717,8 @@ Cada uno existe en el `components:` del encabezado; aquí va lo que el token no 
   con etiqueta accesible. **Todo lo que se hace arrastrando se puede hacer sin arrastrar**: el
   polígono se traza con clic o con Enter vértice por vértice, y las medidas se pueden escribir en
   `campo-cifra` (WCAG 2.5.7). La superficie la calcula el motor, nunca el mapa.
+- **Mapa del estado** (portada) — contornos neutros; el municipio elegido, relleno y contorno `acento`,
+  dibujado encima de sus vecinos para que se ubique aunque sea pequeño. Debajo, la fuente en un renglón.
 - **`croquis`** — el esquema de la manzana de cada caso del simulador. No es un mapa, y lo dice arriba
   del dibujo: la tabla publica códigos y calles, no su ubicación. Cada capa se distingue **sin color**:
   el área, relleno `mapa-area` y contorno de raya larga que sale por los bordes del dibujo (cerrado
@@ -799,7 +820,7 @@ Reglas del tema oscuro:
 - Un solo `boton-primario` por vista: el paso siguiente.
 - Explicar el error con la regla y la cita que lo sustentan.
 - Marcar como **criterio** todo lo que la norma no resuelve, con su número de pendiente.
-- Mostrar el `aviso-modo-practica` cuando la edición no esté `in_force`, en cuanto el motor lo avise.
+- Mostrar la `nota-practica` cuando la edición no esté `in_force`, en cuanto el motor lo avise.
 - Publicar el dato tal como se publicó: abreviaturas, truncamientos y rarezas incluidas.
 - Mantener 44 px de objetivo táctil y el foco siempre visible.
 - Escribir las cantidades con la **unidad de medida publicada** de su tipología.

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import NotaPractica from '../../components/NotaPractica.astro';
 import Volver from '../../components/navegacion/Volver.astro';
 import '../../styles/simulador.css';
 import { CONTEO_POR_POSICION, SIMULADOR } from '../../lib/casos.ts';
@@ -15,15 +16,9 @@ const posiciones = CONTEO_POR_POSICION.map(({ posicion, casos }) => ({ p: posici
     <p class="etiqueta">Simulador de predio</p>
     <h1>Elige un caso</h1>
     <p class="resumen">
-      Cada caso es un predio ficticio ubicado en una manzana publicada en las Tablas de valores {SIMULADOR.fiscal_year}.
-      Por ahora el simulador tiene dos pasos: ubicar el valor unitario de suelo y medir el predio.
+      Predios ficticios en manzanas de las tablas {SIMULADOR.fiscal_year}: ubica su valor unitario de suelo y mídelos.
     </p>
-    {SIMULADOR.practice_mode ? (
-      <p class="aviso-modo-practica">
-        <strong>Modo de práctica.</strong> La edición {SIMULADOR.fiscal_year} de las tablas está validada y
-        entra en vigor el 1 de enero de {SIMULADOR.fiscal_year}: los resultados son práctica, no valuación vigente.
-      </p>
-    ) : null}
+    <NotaPractica />
     <fieldset class="filtro-casos">
       <legend>Mostrar los casos por posición del predio en la manzana</legend>
       <label><input type="radio" name="posicion" id="filtro-todas" checked /> Todas ({SIMULADOR.cases.length})</label>
