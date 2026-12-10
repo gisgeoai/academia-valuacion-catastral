@@ -9,6 +9,9 @@
  * The machine decides nothing about cadastral rules: whether an answer is right comes from the engine
  * (`evaluarUbicacion`, `evaluarMedidas`), and the machine only moves between states and keeps what the
  * student chose, so a wrong answer never erases it (WCAG 3.3.7, DESIGN.md section 10).
+ *
+ * Attempts are unlimited: every option already checked keeps its mark until the student restarts that
+ * step. Restarting step 1 closes step 2 but keeps its answers: each restart erases only its own step.
  */
 
 import { assign, setup } from 'xstate';
@@ -35,11 +38,17 @@ export interface EntradaSimulador {
   readonly medidas: MedidasEsperadas | null;
 }
 
+/** The options of each measure already checked: true if right, false if wrong. */
+export type MarcasMedidas = Readonly<Partial<Record<Medida, Readonly<Partial<Record<Comparacion, boolean>>>>>>;
+
 export interface ContextoSimulador extends EntradaSimulador {
   readonly seleccion: RespuestaUbicacion | null;
   readonly error: ErrorUbicacion | null;
+  /** The wrong options of step 1 already checked. */
+  readonly descartadas: readonly RespuestaUbicacion[];
   readonly comparaciones: Partial<RespuestaMedidas>;
   readonly erroresMedidas: readonly ErrorMedida[];
+  readonly marcasMedidas: MarcasMedidas;
   /** «Comprobar» was pressed with something left to answer in the current step. */
   readonly faltaSeleccion: boolean;
 }
@@ -47,7 +56,9 @@ export interface ContextoSimulador extends EntradaSimulador {
 export type EventoSimulador =
   | { readonly type: 'ELEGIR'; readonly respuesta: RespuestaUbicacion }
   | { readonly type: 'COMPARAR'; readonly medida: Medida; readonly comparacion: Comparacion }
-  | { readonly type: 'COMPROBAR' };
+  | { readonly type: 'COMPROBAR' }
+  | { readonly type: 'REINICIAR_UBICAR' }
+  | { readonly type: 'REINICIAR_MEDIR' };
 
 /** The three answers, or null while one is missing. */
 function completas(c: Partial<RespuestaMedidas>): RespuestaMedidas | null {
@@ -57,6 +68,16 @@ function completas(c: Partial<RespuestaMedidas>): RespuestaMedidas | null {
 function erroresDe({ comparaciones, medidas }: ContextoSimulador): readonly ErrorMedida[] {
   const respuesta = completas(comparaciones);
   return respuesta === null || medidas === null ? [] : evaluarMedidas(respuesta, medidas);
+}
+
+/** The marks with the three current answers added. */
+function marcasCon({ marcasMedidas, comparaciones }: ContextoSimulador, errores: readonly ErrorMedida[]): MarcasMedidas {
+  const marcas: Partial<Record<Medida, Partial<Record<Comparacion, boolean>>>> = { ...marcasMedidas };
+  for (const m of MEDIDAS) {
+    const elegida = comparaciones[m];
+    if (elegida !== undefined) marcas[m] = { ...marcas[m], [elegida]: !errores.some((e) => e.medida === m) };
+  }
+  return marcas;
 }
 
 const comprobarUbicacion = [
@@ -109,9 +130,16 @@ export const maquinaSimulador = setup({
     guardarError: assign(({ context }) => {
       if (context.seleccion === null) return {};
       const evaluacion = evaluarUbicacion(context.seleccion, context.esperada);
-      return { error: evaluacion.correcta ? null : evaluacion.error };
+      if (evaluacion.correcta) return { error: null };
+      return { error: evaluacion.error, descartadas: [...context.descartadas, context.seleccion] };
     }),
-    guardarErroresMedidas: assign(({ context }) => ({ erroresMedidas: erroresDe(context) })),
+    guardarErroresMedidas: assign(({ context }) => {
+      const erroresMedidas = erroresDe(context);
+      return { erroresMedidas, marcasMedidas: marcasCon(context, erroresMedidas) };
+    }),
+    // Step 2 closes: its answers and marks wait, its explanations do not.
+    borrarUbicar: assign({ seleccion: null, error: null, descartadas: [], erroresMedidas: [], faltaSeleccion: false }),
+    borrarMedir: assign({ comparaciones: {}, erroresMedidas: [], marcasMedidas: {}, faltaSeleccion: false }),
   },
 }).createMachine({
   id: 'simulador',
@@ -119,11 +147,14 @@ export const maquinaSimulador = setup({
     ...input,
     seleccion: null,
     error: null,
+    descartadas: [],
     comparaciones: {},
     erroresMedidas: [],
+    marcasMedidas: {},
     faltaSeleccion: false,
   }),
   initial: 'ubicar',
+  on: { REINICIAR_UBICAR: { target: '.ubicar', actions: 'borrarUbicar' } },
   states: {
     ubicar: {
       initial: 'enCurso',
@@ -139,6 +170,7 @@ export const maquinaSimulador = setup({
     },
     medir: {
       initial: 'enCurso',
+      on: { REINICIAR_MEDIR: { target: '.enCurso', actions: 'borrarMedir' } },
       states: {
         enCurso: {
           on: { COMPARAR: { actions: 'comparar' }, COMPROBAR: comprobarMedidas },
@@ -151,10 +183,10 @@ export const maquinaSimulador = setup({
         },
       },
     },
-    // Step 3 onward is not built yet: reaching it means step 2 is valid.
-    suelo: { type: 'final' },
+    // Step 3 onward is not built yet: reaching it means step 2 is valid. Not final: a step can be restarted.
+    suelo: { on: { REINICIAR_MEDIR: { target: 'medir', actions: 'borrarMedir' } } },
     // Step 1 is valid and its answer is that there is no VUS.
-    detenido: { type: 'final' },
+    detenido: {},
   },
 });
 

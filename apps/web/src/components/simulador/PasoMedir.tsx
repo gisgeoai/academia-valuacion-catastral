@@ -13,11 +13,13 @@ import {
   type Medida,
   type RespuestaMedidas,
 } from '../../../../../packages/motor-valuacion/src/ejercicio-medir.ts';
+import { INTENTOS } from '../../content/simulador/intentos.ts';
 import { ERRORES_MEDIR, MEDIDAS_TEXTO, PASO_MEDIR } from '../../content/simulador/medir.ts';
 import type { MedirCaso } from '../../lib/casos.ts';
 import { medida as conUnidad } from '../../lib/formato.ts';
 import { GuiaPaso } from './GuiaPaso.tsx';
-import type { EstadoPaso } from './maquina.ts';
+import { BotonReiniciar, claseOpcion, Marca, useReinicio } from './intentos.tsx';
+import type { EstadoPaso, MarcasMedidas } from './maquina.ts';
 import { ChipFuente, CitaNormativa, EPIGRAFE, ErrorExplicado, IconoSvg } from './piezas.tsx';
 
 interface Props {
@@ -26,18 +28,24 @@ interface Props {
   readonly estado: EstadoPaso;
   readonly comparaciones: Partial<RespuestaMedidas>;
   readonly errores: readonly ErrorMedida[];
+  readonly marcas: MarcasMedidas;
   readonly falta: boolean;
   readonly alComparar: (medida: Medida, comparacion: Comparacion) => void;
   readonly alComprobar: () => void;
+  readonly alReiniciar: () => void;
 }
 
 const COMPARACIONES: readonly Comparacion[] = ['sin-demerito', 'con-demerito', 'no-se-compara'];
 
-export default function PasoMedir({ medir, ejercicio, estado, comparaciones, errores, falta, alComparar, alComprobar }: Props) {
+export default function PasoMedir({ medir, ejercicio, estado, comparaciones, errores, marcas, falta, alComparar, alComprobar, alReiniciar }: Props) {
   const grupo = useId();
   const formulario = useRef<HTMLFormElement | null>(null);
   const resultado = useRef<HTMLDivElement | null>(null);
+  const seccion = useRef<HTMLElement | null>(null);
+  const reiniciar = useReinicio(seccion, alReiniciar);
   const terminado = estado === 'valido';
+  const conRespuestas = MEDIDAS.some((m) => comparaciones[m] !== undefined);
+  const conIncorrectas = MEDIDAS.some((m) => Object.values(marcas[m] ?? {}).includes(false));
 
   useEffect(() => {
     if (terminado) resultado.current?.focus();
@@ -70,7 +78,7 @@ export default function PasoMedir({ medir, ejercicio, estado, comparaciones, err
   };
 
   return (
-    <section className={`paso estado-${estado}`} aria-labelledby={`${grupo}-titulo`}>
+    <section ref={seccion} className={`paso estado-${estado}`} aria-labelledby={`${grupo}-titulo`}>
       <p className="etiqueta">{`PASO 2${EPIGRAFE[estado]}`}</p>
       <h2 id={`${grupo}-titulo`} className="con-icono">
         <IconoSvg nombre="medir" />
@@ -79,26 +87,31 @@ export default function PasoMedir({ medir, ejercicio, estado, comparaciones, err
       <GuiaPaso paso={2} />
 
       {terminado ? (
-        <div className="resultado" role="status" tabIndex={-1} ref={resultado}>
-          <p>
-            <span aria-hidden="true">✓ </span>
-            {PASO_MEDIR.correcto}
+        <>
+          <div className="resultado" role="status" tabIndex={-1} ref={resultado}>
+            <p>
+              <span aria-hidden="true">✓ </span>
+              {PASO_MEDIR.correcto}
+            </p>
+            <ul>
+              {MEDIDAS.map((m) => (
+                <li key={m}>
+                  {MEDIDAS_TEXTO[m].resultado[medir.expected[m]]}
+                  {m === 'fondo' && medir.expected.fondoAl50 ? (
+                    <>
+                      {' '}
+                      Se comparó la mitad: <span className="cifra">{conUnidad(medir.compared_depth_m, 'm')}</span>{' '}
+                      <CitaNormativa cita={{ fuente: 'Manual', referencia: 'IV.4.1.1 núm. 2' }} />
+                    </>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="acciones-paso">
+            <BotonReiniciar paso={2} alReiniciar={reiniciar} />
           </p>
-          <ul>
-            {MEDIDAS.map((m) => (
-              <li key={m}>
-                {MEDIDAS_TEXTO[m].resultado[medir.expected[m]]}
-                {m === 'fondo' && medir.expected.fondoAl50 ? (
-                  <>
-                    {' '}
-                    Se comparó la mitad: <span className="cifra">{conUnidad(medir.compared_depth_m, 'm')}</span>{' '}
-                    <CitaNormativa cita={{ fuente: 'Manual', referencia: 'IV.4.1.1 núm. 2' }} />
-                  </>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        </div>
+        </>
       ) : (
         <form
           noValidate
@@ -148,18 +161,25 @@ export default function PasoMedir({ medir, ejercicio, estado, comparaciones, err
                   {error === undefined ? null : <ErrorExplicado id={idError} texto={ERRORES_MEDIR[error.codigo]} citas={error.citas} />}
                 </div>
                 {COMPARACIONES.map((c) => (
-                  <label key={c} className="opcion">
+                  <label key={c} className={claseOpcion(marcas[m]?.[c])}>
                     <input type="radio" name={`${grupo}-${m}`} value={c} checked={comparaciones[m] === c} onChange={() => alComparar(m, c)} />
-                    <span className="opcion-texto">{texto.opciones[c]}</span>
+                    <span className="opcion-texto">
+                      <span>{texto.opciones[c]}</span>
+                      <Marca correcta={marcas[m]?.[c]} />
+                    </span>
                   </label>
                 ))}
               </fieldset>
             );
           })}
           <div aria-live="polite">{falta ? <p className="aviso-campo">{PASO_MEDIR.falta}</p> : null}</div>
-          <button type="submit" className="boton-primario">
-            Comprobar
-          </button>
+          {conIncorrectas ? <p className="nota">{INTENTOS.sinLimite}</p> : null}
+          <p className="acciones-paso">
+            <button type="submit" className="boton-primario">
+              Comprobar
+            </button>
+            {conRespuestas ? <BotonReiniciar paso={2} alReiniciar={reiniciar} /> : null}
+          </p>
         </form>
       )}
     </section>

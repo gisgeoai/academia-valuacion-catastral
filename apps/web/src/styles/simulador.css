@@ -191,6 +191,29 @@ legend {
   background: var(--color-acento-lavado);
 }
 
+/* The mark of an option already checked: sign, word and border (WCAG 1.4.1). */
+.opcion-correcta {
+  border-color: var(--color-exito);
+}
+
+.opcion-incorrecta {
+  border-color: var(--color-error);
+}
+
+.marca {
+  font-family: var(--tipo-etiqueta-campo-familia);
+  font-size: var(--tipo-etiqueta-campo-tamano);
+  font-weight: var(--tipo-etiqueta-campo-peso);
+}
+
+.opcion-correcta .marca {
+  color: var(--color-exito);
+}
+
+.opcion-incorrecta .marca {
+  color: var(--color-error);
+}
+
 .opcion-texto {
   display: grid;
   gap: var(--espacio-xxs);
@@ -298,6 +321,27 @@ legend {
   background: var(--color-acento);
   color: var(--color-sobre-acento);
   border: 0;
+  border-radius: var(--radio-md);
+  font-family: var(--tipo-boton-familia);
+  font-size: var(--tipo-boton-tamano);
+  font-weight: var(--tipo-boton-peso);
+  cursor: pointer;
+}
+
+/* The buttons at the foot of a step: check, and restart. */
+.acciones-paso {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-sm);
+  margin: var(--espacio-md) 0 0;
+}
+
+.boton-secundario {
+  min-height: 44px;
+  padding: var(--espacio-sm) var(--espacio-md);
+  background: var(--color-superficie);
+  color: var(--color-acento);
+  border: 1px solid var(--color-borde-control);
   border-radius: var(--radio-md);
   font-family: var(--tipo-boton-familia);
   font-size: var(--tipo-boton-tamano);

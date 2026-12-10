@@ -54,6 +54,8 @@ REQUIRED: list[tuple[str, str, float, str]] = [
     ("exito", "superficie", TEXT, "paso valido en tarjeta"),
     ("error", "fondo", TEXT, "paso con error"),
     ("error", "superficie", TEXT, "error en tarjeta"),
+    ("exito", "acento-lavado", TEXT, "marca correcta en la opcion elegida"),
+    ("error", "acento-lavado", TEXT, "marca incorrecta en la opcion elegida"),
     ("criterio", "fondo", TEXT, "etiqueta criterio"),
     ("criterio", "superficie", TEXT, "criterio en tarjeta"),
     ("texto", "acento-lavado", TEXT, "texto del chip de fuente"),
