@@ -13,13 +13,13 @@ const { conArea, conBandas, conOtrasManzanas, conFrente } = Astro.props;
 
 <ul class="croquis-leyenda">
   {conArea && (
-    <li class="solo-despues"><svg viewBox="0 0 24 16" aria-hidden="true"><rect class="croquis-area" x="0" y="2" width="24" height="12" /><path class="croquis-area-contorno" d="M0 2H24M0 14H24" /></svg>{CROQUIS.leyenda.area}</li>
+    <li class="solo-despues" data-leyenda="area"><svg viewBox="0 0 24 16" aria-hidden="true"><rect class="croquis-area" x="0" y="2" width="24" height="12" /><path class="croquis-area-contorno" d="M0 2H24M0 14H24" /></svg>{CROQUIS.leyenda.area}</li>
   )}
   {conBandas && (
-    <li class="solo-despues"><svg viewBox="0 0 24 16" aria-hidden="true"><rect class="croquis-banda" x="0" y="3" width="24" height="10" /><path class="croquis-banda-filete" d="M0 3H24M0 13H24" /></svg>{CROQUIS.leyenda.banda}</li>
+    <li class="solo-despues" data-leyenda="banda"><svg viewBox="0 0 24 16" aria-hidden="true"><rect class="croquis-banda" x="0" y="3" width="24" height="10" /><path class="croquis-banda-filete" d="M0 3H24M0 13H24" /></svg>{CROQUIS.leyenda.banda}</li>
   )}
   {conOtrasManzanas && (
-    <li class="solo-despues"><svg viewBox="0 0 24 16" aria-hidden="true"><rect class="croquis-otra" x="2" y="2" width="20" height="12" /></svg>{CROQUIS.leyenda.otraManzana}</li>
+    <li class="solo-despues" data-leyenda="otras"><svg viewBox="0 0 24 16" aria-hidden="true"><rect class="croquis-otra" x="2" y="2" width="20" height="12" /></svg>{CROQUIS.leyenda.otraManzana}</li>
   )}
   <li><svg viewBox="0 0 24 16" aria-hidden="true"><rect class="croquis-predio" x="2" y="2" width="20" height="12" /></svg>{CROQUIS.leyenda.predio}</li>
   {conFrente && (

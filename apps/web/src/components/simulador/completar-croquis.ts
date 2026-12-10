@@ -11,5 +11,7 @@ document.addEventListener(EVENTO_UBICADO, (e) => {
   const ubicado = (e as CustomEvent<boolean>).detail;
   const croquis = document.querySelector<HTMLElement>('[data-croquis]');
   croquis?.toggleAttribute('data-ubicado', ubicado);
-  croquis?.querySelector('[data-dibujo]')?.setAttribute('aria-describedby', ubicado ? 'croquis-desc-despues' : 'croquis-desc-antes');
+  // After step 1, the description says which layers are on too (capas-croquis.ts keeps it current).
+  const despues = croquis?.querySelector('#croquis-capas') ? 'croquis-desc-despues croquis-capas' : 'croquis-desc-despues';
+  croquis?.querySelector('[data-dibujo]')?.setAttribute('aria-describedby', ubicado ? despues : 'croquis-desc-antes');
 });

@@ -35,32 +35,17 @@ const sinDato = '—';
       <section class="ficha" aria-labelledby="ficha-titulo">
         <h2 id="ficha-titulo" class="con-icono"><Icono nombre="predio" />Ficha del predio</h2>
         <p class="nota">{caso.educational_note}</p>
-        <dl>
-          <dt>Municipio</dt>
-          <dd><span class="clave">{u.municipality_code}</span> {u.municipality_name}</dd>
-          <dt>Zona</dt>
-          <dd class="clave">{u.zone}</dd>
-          <dt>Manzana</dt>
-          <dd class="clave">{u.block}</dd>
-          <dt>Calle del acceso principal</dt>
-          <dd>{u.main_access_street ?? sinDato}</dd>
-          {u.band_code === null ? null : (
-            <>
-              <dt>Código de banda acreditado</dt>
-              <dd class="clave">{u.band_code}</dd>
-            </>
-          )}
+        <dl class="ficha-datos">
+          <div><dt>Municipio</dt><dd><span class="clave">{u.municipality_code}</span> {u.municipality_name}</dd></div>
+          <div><dt>Zona</dt><dd class="clave">{u.zone}</dd></div>
+          <div><dt>Manzana</dt><dd class="clave">{u.block}</dd></div>
+          {u.band_code === null ? null : <div><dt>Banda acreditada</dt><dd class="clave">{u.band_code}</dd></div>}
+          <div class="ficha-dato-ancho"><dt>Calle del acceso principal</dt><dd>{u.main_access_street ?? sinDato}</dd></div>
           {u.new_block_containing_area === null ? null : (
-            <>
-              <dt>Manzana creada durante el año; área que la contiene</dt>
-              <dd class="clave">{u.new_block_containing_area}</dd>
-            </>
+            <div class="ficha-dato-ancho"><dt>Manzana creada durante el año; área que la contiene</dt><dd class="clave">{u.new_block_containing_area}</dd></div>
           )}
         </dl>
         <CroquisManzana caso={caso} ejercicio={SIMULADOR.fiscal_year} />
-        <p class="pie">
-          Predio ficticio. La calle se muestra tal como la imprime la tabla, sin completar abreviaturas.
-        </p>
       </section>
 
       <div class="panel-pasos" data-simulador data-caso={JSON.stringify(caso)} data-ejercicio={SIMULADOR.fiscal_year}>
@@ -68,19 +53,23 @@ const sinDato = '—';
           <p>El simulador necesita JavaScript para comprobar cada paso.</p>
         </noscript>
       </div>
+      <div class="normas-pasos">
+        <NormasDelPaso paso={1} normas={NORMAS_PASO_UBICAR} />
+        {caso.measure === null ? null : <NormasDelPaso paso={2} normas={NORMAS_PASO_MEDIR} />}
+        <p class="pie normas-pie">
+          Los enlaces abren el PDF oficial del Poder Legislativo del Estado de México. Las normas citadas se cotejaron el
+          9 de diciembre de 2026. ¿Una palabra no es clara? Consulta el <a href="/glosario/">glosario</a>.
+        </p>
+      </div>
     </div>
     <CasosVecinos clave={caso.synthetic_key} />
-    <NormasDelPaso paso={1} normas={NORMAS_PASO_UBICAR} />
-    {caso.measure === null ? null : <NormasDelPaso paso={2} normas={NORMAS_PASO_MEDIR} />}
-    <p class="pie normas-pie">
-      Los enlaces abren el PDF oficial del Poder Legislativo del Estado de México. Las normas citadas se cotejaron el
-      9 de diciembre de 2026. ¿Una palabra no es clara? Consulta el <a href="/glosario/">glosario</a>.
-    </p>
   </main>
   <script>
     // The sketch listens before the simulator mounts, so it cannot miss the end of step 1.
     import '../../components/simulador/completar-croquis.ts';
     import '../../components/simulador/cambiar-manzana.ts';
+    import '../../components/simulador/capas-croquis.ts';
+    import '../../components/simulador/ver-dibujo.ts';
     import '../../components/simulador/montar.tsx';
     import '../../components/navegacion/filtro.ts';
     import '../../components/navegacion/menu-casos.ts';

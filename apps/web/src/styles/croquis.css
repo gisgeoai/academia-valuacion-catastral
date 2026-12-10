@@ -3,8 +3,9 @@
  * told apart by its line, not only by its color. Sizes inside the SVG are drawing units.
  */
 .croquis {
-  margin: var(--espacio-xl) 0 var(--espacio-md);
+  margin: var(--espacio-lg) 0 0;
   scroll-margin-top: 72px;
+  container-type: inline-size;
 }
 
 /* What step 1 asks for stays hidden, also from screen readers, until it is right. */
@@ -13,7 +14,8 @@
   display: none;
 }
 
-.croquis h3 {
+.croquis h3,
+.croquis h4 {
   margin: 0 0 var(--espacio-xs);
   font-family: var(--tipo-titulo-3-familia);
   font-size: var(--tipo-titulo-3-tamano);
@@ -21,15 +23,79 @@
   line-height: var(--tipo-titulo-3-interlinea);
 }
 
-.croquis figure {
-  margin: 0 0 var(--espacio-xl);
+/*
+ * The drawing and what acts on it, together (DESIGN.md section 6). On a wide sketch the drawing takes
+ * the left column, both rows, and stays in view while the key, the blocks, the layers and the legend
+ * go by on the right. On a narrow one the controls go under the drawing, which stays at the top of a
+ * tall screen while the student goes through them; its background hides what scrolls beneath.
+ */
+.croquis-cuerpo {
+  margin: 0;
 }
 
-.croquis figure > svg {
+/* In normal flow, not a grid, so the drawing can stay on top over the whole sketch (sticky). */
+.croquis-cuerpo > * + * {
+  margin-top: var(--espacio-md);
+}
+
+.croquis-lienzo {
+  z-index: 1;
+  background: var(--color-superficie);
+}
+
+.croquis-lienzo > svg {
   display: block;
   width: 100%;
   max-width: 480px;
   height: auto;
+}
+
+@container (min-width: 560px) {
+  .croquis-cuerpo {
+    display: grid;
+    grid-template-columns: minmax(300px, 340px) minmax(0, 1fr);
+    grid-template-areas:
+      'lienzo controles'
+      'lienzo pie';
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    column-gap: var(--espacio-lg);
+  }
+
+  .croquis-lienzo {
+    grid-area: lienzo;
+    position: sticky;
+    top: var(--espacio-md);
+    align-self: start;
+  }
+
+  .croquis-controles {
+    grid-area: controles;
+  }
+
+  .croquis-pie {
+    grid-area: pie;
+  }
+
+  .croquis-cuerpo > * + * {
+    margin-top: 0;
+  }
+}
+
+/* A tall screen and a narrow sketch: the drawing stays at the top, no taller than the screen allows. */
+@media (min-height: 640px) {
+  @container (max-width: 559.98px) {
+    .croquis-lienzo {
+      position: sticky;
+      top: 0;
+      padding-block: var(--espacio-xs);
+      border-bottom: 1px solid var(--color-borde);
+    }
+
+    .croquis-lienzo > svg {
+      max-width: min(480px, calc((100svh - 12rem) * 308 / 376));
+    }
+  }
 }
 
 .croquis-aviso,
@@ -159,7 +225,15 @@
 @media (min-width: 480px) {
   .croquis-texto,
   .croquis-placa {
-    font-size: 10.5px;
+    font-size: 11.5px;
+  }
+}
+
+/* Beside the controls the drawing is 300 to 340 px wide: about 13 px or more on screen. */
+@container (min-width: 560px) {
+  .croquis-texto,
+  .croquis-placa {
+    font-size: 13px;
   }
 }
 
@@ -243,19 +317,21 @@
   margin: var(--espacio-sm) 0 var(--espacio-xs);
 }
 
+/* Label over value: the column beside the drawing is narrow, and so is a phone. */
+.ficha .croquis-datos {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0;
+}
+
+.ficha .croquis-datos dd + dt {
+  margin-top: var(--espacio-xs);
+}
+
 .croquis-cita {
-  white-space: nowrap;
   color: var(--color-texto-tenue);
   font-family: var(--tipo-clave-familia);
   font-size: var(--tipo-pie-tamano);
   text-decoration-thickness: 1px;
-}
-
-/* On a phone the citation wraps instead of pushing the page sideways (WCAG 1.4.10). */
-@media (max-width: 767px) {
-  .croquis-cita {
-    white-space: normal;
-  }
 }
 
 .clave-partes {
@@ -304,10 +380,11 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 var(--espacio-md);
-  margin: var(--espacio-lg) 0 0;
+  margin: var(--espacio-md) 0 0;
 }
 
-.clave-manzanas label {
+.clave-manzanas label,
+.croquis-capas label {
   display: inline-flex;
   align-items: center;
   gap: var(--espacio-xs);
@@ -316,7 +393,8 @@
   cursor: pointer;
 }
 
-.clave-manzanas input {
+.clave-manzanas input,
+.croquis-capas input {
   width: 20px;
   height: 20px;
   margin: 0;
@@ -333,4 +411,32 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+}
+
+/*
+ * «Capas del croquis»: native checkboxes, and the stylesheet hides what is off, with or without
+ * script. The block chosen in «Cambia de manzana» stays drawn even with the other blocks off.
+ */
+.croquis-capas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espacio-md);
+  margin: var(--espacio-md) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.croquis-capas legend {
+  padding: 0;
+}
+
+.croquis:has([data-capa-control='area']:not(:checked)) :is([data-capa='area'], [data-rotulo='area'], [data-leyenda='area']),
+.croquis:has([data-capa-control='banda']:not(:checked)) :is([data-capa='banda'], [data-leyenda='banda']),
+.croquis:has([data-capa-control='otras']:not(:checked)) :is([data-capa='otras']:not([data-elegida]), [data-leyenda='otras']) {
+  display: none;
+}
+
+/* Without the area, the block of the case gets its own fill back. */
+.croquis[data-ubicado]:has([data-capa-control='area']:not(:checked)) .croquis-manzana-en-area {
+  fill: var(--color-superficie-hundida);
 }
