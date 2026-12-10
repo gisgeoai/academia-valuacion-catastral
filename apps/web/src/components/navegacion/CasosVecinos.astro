@@ -1,6 +1,7 @@
 ---
 /**
- * Previous / next between the cases of the simulator (boton-secundario).
+ * Previous / next between the cases of the simulator (boton-secundario). Each link says the title
+ * of the case (the lead of its educational note, as in the list) and its key.
  *
  * Two versions are built, both as plain HTML:
  * - «Todas»: every case in the order of the list. This is the one shown without script.
@@ -11,7 +12,7 @@
  * always leads back to the list, so a stand-in would only repeat it.
  */
 import '../../styles/navegacion.css';
-import { vecinosConFiltro, vecinosDelCaso } from '../../lib/casos.ts';
+import { tituloDelCaso, vecinosConFiltro, vecinosDelCaso } from '../../lib/casos.ts';
 import { NOMBRE_POSICION } from '../../content/simulador/croquis.ts';
 import MenuCasos from './MenuCasos.astro';
 
@@ -27,6 +28,7 @@ const conFiltro = (clave: string, posicion: string) => `/simulador/${clave}/?pos
   {anterior === null ? null : (
     <a href={`/simulador/${anterior}/`} rel="prev" class="vecino vecino-anterior">
       <span class="vecino-direccion"><span aria-hidden="true">←</span> Caso anterior</span>
+      <span class="vecino-titulo">{tituloDelCaso(anterior)}</span>
       <span class="vecino-clave">{anterior}</span>
     </a>
   )}
@@ -34,6 +36,7 @@ const conFiltro = (clave: string, posicion: string) => `/simulador/${clave}/?pos
   {siguiente === null ? null : (
     <a href={`/simulador/${siguiente}/`} rel="next" class="vecino vecino-siguiente">
       <span class="vecino-direccion">Caso siguiente <span aria-hidden="true">→</span></span>
+      <span class="vecino-titulo">{tituloDelCaso(siguiente)}</span>
       <span class="vecino-clave">{siguiente}</span>
     </a>
   )}
@@ -44,6 +47,7 @@ const conFiltro = (clave: string, posicion: string) => `/simulador/${clave}/?pos
   {f.anterior === null ? null : (
     <a href={conFiltro(f.anterior.clave, f.anterior.posicion)} rel="prev" class="vecino vecino-anterior">
       <span class="vecino-direccion"><span aria-hidden="true">←</span> Caso anterior</span>
+      <span class="vecino-titulo">{tituloDelCaso(f.anterior.clave)}</span>
       <span class="vecino-clave">{f.anterior.clave}</span>
       {f.anterior.posicion === f.posicion ? null : <span class="vecino-cambio">pasa a {NOMBRE_POSICION[f.anterior.posicion]}</span>}
     </a>
@@ -52,6 +56,7 @@ const conFiltro = (clave: string, posicion: string) => `/simulador/${clave}/?pos
   {f.siguiente === null ? null : (
     <a href={conFiltro(f.siguiente.clave, f.siguiente.posicion)} rel="next" class="vecino vecino-siguiente">
       <span class="vecino-direccion">Caso siguiente <span aria-hidden="true">→</span></span>
+      <span class="vecino-titulo">{tituloDelCaso(f.siguiente.clave)}</span>
       <span class="vecino-clave">{f.siguiente.clave}</span>
       {f.siguiente.posicion === f.posicion ? null : <span class="vecino-cambio">pasa a {NOMBRE_POSICION[f.siguiente.posicion]}</span>}
     </a>

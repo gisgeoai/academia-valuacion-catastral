@@ -3,7 +3,8 @@
  * pages, survives a reload and the browser's back button. Loaded as an external module (ADR-10).
  *
  * - On the list, the CSS :has() filter works without this script; here the chosen radio is read from
- *   and written to the URL, and every case link carries it.
+ *   and written to the URL, and every case link carries it. After a change, the heading of the chosen
+ *   screen and its first case are brought into view (scroll budget, DESIGN.md section 6).
  * - On a case page, both versions of previous / next are already in the HTML (CasosVecinos.astro);
  *   this only shows the one of the case's own position when the URL asks for it.
  * Nothing is computed here: every link and label was written at build time.
@@ -21,6 +22,31 @@ export function conPosicion(url: string, posicion: string | null): string {
 
 function posicionPedida(): string | null {
   return new URLSearchParams(window.location.search).get(PARAMETRO);
+}
+
+const MARGEN = 16;
+
+/**
+ * Scroll budget (DESIGN.md section 6): after choosing a filter, its heading and first case come into
+ * view by themselves, moving the page the least, and not at all if they already show. If both do not
+ * fit, the case wins. Respects prefers-reduced-motion.
+ */
+function mostrarResultado(posicion: string | null): void {
+  const bloque = document.querySelector<HTMLElement>(`.resultado-filtro[data-resultado="${CSS.escape(posicion ?? 'todas')}"]`);
+  const primero = document.querySelector<HTMLElement>(
+    posicion === null ? '.lista-casos li' : `.lista-casos li[data-posicion="${CSS.escape(posicion)}"]`,
+  );
+  if (bloque === null || primero === null) return;
+  const arriba = bloque.getBoundingClientRect().top;
+  const abajo = primero.getBoundingClientRect().bottom;
+  const alto = window.innerHeight;
+  let mover = 0;
+  if (abajo - arriba + 2 * MARGEN > alto) mover = abajo - alto + MARGEN; // they do not fit: the case wins
+  else if (arriba < 0) mover = arriba - MARGEN;
+  else if (abajo > alto) mover = abajo - alto + MARGEN;
+  if (mover === 0) return;
+  const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollBy({ top: mover, behavior: reducido ? 'auto' : 'smooth' });
 }
 
 function sincronizarLista(filtro: HTMLFieldSetElement): void {
@@ -42,7 +68,9 @@ function sincronizarLista(filtro: HTMLFieldSetElement): void {
   aplicar(radio ? pedida : null);
 
   filtro.addEventListener('change', () => {
-    aplicar(radios.find((r) => r.checked)?.dataset.posicion ?? null);
+    const posicion = radios.find((r) => r.checked)?.dataset.posicion ?? null;
+    aplicar(posicion);
+    mostrarResultado(posicion);
   });
 }
 

@@ -7,7 +7,7 @@ import { expect, test } from './csp.ts';
 
 type Page = import('@playwright/test').Page;
 const filtro = (page: Page) => page.getByRole('group', { name: 'Posición del predio en la manzana' });
-const casosVisibles = (page: Page) => page.getByRole('link', { name: /^SYN-2027-P\d{3}$/ }).filter({ visible: true });
+const casosVisibles = (page: Page) => page.getByRole('link', { name: / SYN-2027-P\d{3}$/ }).filter({ visible: true });
 const vecinos = (page: Page) => page.getByRole('navigation', { name: 'Otros casos' });
 /**
  * The filtered version is shown by a module once the page loads: wait for it, and for the page to
@@ -22,10 +22,10 @@ test('choosing a position on the list writes it in the URL and in every case lin
   await page.goto('/simulador/');
   await filtro(page).getByRole('radio', { name: 'Esquinero (3)' }).check();
   await expect(page).toHaveURL(/\/simulador\/\?posicion=esquinero$/);
-  await expect(page.getByRole('link', { name: 'SYN-2027-P006' })).toHaveAttribute('href', '/simulador/SYN-2027-P006/?posicion=esquinero');
+  await expect(page.getByRole('link', { name: / SYN-2027-P006$/ })).toHaveAttribute('href', '/simulador/SYN-2027-P006/?posicion=esquinero');
   await filtro(page).getByRole('radio', { name: 'Todas (33)' }).check();
   await expect(page).toHaveURL(/\/simulador\/$/);
-  await expect(page.getByRole('link', { name: 'SYN-2027-P006' })).toHaveAttribute('href', '/simulador/SYN-2027-P006/');
+  await expect(page.getByRole('link', { name: / SYN-2027-P006$/ })).toHaveAttribute('href', '/simulador/SYN-2027-P006/');
 });
 
 test('opening the list with a position in the URL chooses it; an unknown one means «Todas»', async ({ page }) => {
@@ -41,7 +41,7 @@ test('opening the list with a position in the URL chooses it; an unknown one mea
 test('the browser back button returns to the list with its filter', async ({ page }) => {
   await page.goto('/simulador/');
   await filtro(page).getByRole('radio', { name: 'Esquinero (3)' }).check();
-  await page.getByRole('link', { name: 'SYN-2027-P030' }).click();
+  await page.getByRole('link', { name: / SYN-2027-P030$/ }).click();
   await expect(page).toHaveURL(/\/SYN-2027-P030\/\?posicion=esquinero$/);
   await page.goBack();
   await expect(page).toHaveURL(/\/simulador\/\?posicion=esquinero$/);
@@ -61,7 +61,7 @@ test('next walks the cases of the position, then crosses to the next position an
   await expect(page).toHaveURL(/\/SYN-2027-P033\/\?posicion=esquinero$/);
   await conFiltro(page, 'Esquinero · caso 3 de 3');
   const siguiente = vecinos(page).locator('a[rel="next"]');
-  await expect(siguiente).toHaveAccessibleName('Caso siguiente SYN-2027-P007 pasa a Cabecero');
+  await expect(siguiente).toHaveAccessibleName('Caso siguiente Cabecero con el doble del fondo base SYN-2027-P007 pasa a Cabecero');
   await siguiente.click();
   await expect(page).toHaveURL(/\/SYN-2027-P007\/\?posicion=cabecero$/);
   await conFiltro(page, 'Cabecero · caso 1 de 1');
@@ -77,7 +77,7 @@ test('previous crosses back to the last case of the previous position', async ({
   await page.goto('/simulador/SYN-2027-P006/?posicion=esquinero');
   await conFiltro(page, 'Esquinero · caso 1 de 3');
   const anterior = vecinos(page).locator('a[rel="prev"]');
-  await expect(anterior).toHaveAccessibleName('Caso anterior SYN-2027-P032 pasa a Intermedio');
+  await expect(anterior).toHaveAccessibleName('Caso anterior Predio rústico de uso agrícola SYN-2027-P032 pasa a Intermedio');
   await anterior.click();
   await expect(page).toHaveURL(/\/SYN-2027-P032\/\?posicion=intermedio$/);
   await conFiltro(page, 'Intermedio · caso 26 de 26');
@@ -92,7 +92,7 @@ test('the very first and very last case of the walk leave out the missing direct
   await page.goto('/simulador/SYN-2027-P010/?posicion=interior');
   await conFiltro(page, 'Interior · caso 1 de 1');
   await expect(vecinos(page).locator('a[rel="next"]')).toHaveCount(0);
-  await expect(vecinos(page).locator('a[rel="prev"]')).toHaveAccessibleName('Caso anterior SYN-2027-P009 pasa a Con frentes no contiguos');
+  await expect(vecinos(page).locator('a[rel="prev"]')).toHaveAccessibleName('Caso anterior Frentes a dos calles no contiguas SYN-2027-P009 pasa a Con frentes no contiguos');
 });
 
 test('a position that is not the case\'s own is ignored: the page behaves as «Todas»', async ({ page }) => {

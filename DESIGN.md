@@ -615,7 +615,9 @@ Nadie debe desplazarse a mano para encontrar el control principal ni la respuest
 3. **Primero se recorta**: texto corto, notas de una línea y datos en dos columnas, antes que mover la página.
 
 En la lista de casos, el filtro completo y el primer caso se ven al entrar desde 360 px de ancho: en el
-teléfono el filtro va en dos columnas y sin marco (`e2e/tests/filtro.spec.ts`).
+teléfono el filtro va en dos columnas y sin marco (`e2e/tests/filtro.spec.ts`). Al elegir una posición,
+el encabezado de su pantalla y su primer caso entran solos a la vista; si no caben juntos, gana el caso
+(`e2e/tests/lista-casos.spec.ts`, de 320 × 568 a 1366 × 650).
 
 La portada se prueba en `e2e/tests/mapa.spec.ts` a 320 × 568, 375 × 667, 390 × 844, 800 × 1100, 844 × 390,
 1366 × 650 y 1440 × 900. Excepción: en un teléfono horizontal el mapa completo entra al elegir, no al
@@ -724,6 +726,17 @@ Ayudan a reconocer un tema antes de leerlo. Reglas:
   explicación, su `cita-normativa` y el significado de sus siglas. Arriba, un árbol del cálculo marca el
   paso con fondo, filete y texto. No muestra cifras del caso ni su respuesta. Los pasos que aún no se
   abren tienen su guía al final del panel.
+- **`lista-casos`** — cada caso se titula con lo que enseña: su nota educativa cortada en los primeros
+  dos puntos; lo anterior es el título (`titulo-3`, el enlace) y lo que sigue, el detalle en `cuerpo`.
+  La clave va dentro del enlace, después del título, en mono a tamaño `pie` y `texto-tenue`: el nombre
+  accesible es «título clave». Abajo, en `pie`, el icono de posición, el municipio, la posición, la
+  dificultad y, si el caso se detiene sin VUS, «Termina en el paso 1». No se escribe un título a mano por
+  caso ni se calcula nada. Cada opción del filtro tiene su pantalla en el HTML y la hoja de estilo
+  muestra la del radio marcado (`:has`), sin script: un `h2` con el conteo («Esquinero · 3 casos») y,
+  para una posición, su descripción (la misma del `croquis`) con la cita del Manual IV.4.1.1 núm. 6; al
+  pie de una lista filtrada, «Ver los 33 casos» y, si es uno solo, «Es el único caso con esta
+  posición». Los textos viven en `content/simulador/lista.ts`. Los vecinos anterior y siguiente de la
+  página del caso repiten título y clave.
 
 ### Mapa
 

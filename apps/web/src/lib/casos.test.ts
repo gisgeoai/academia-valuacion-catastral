@@ -1,6 +1,30 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CONTEO_POR_POSICION, POSICIONES_CON_CASOS, SIMULADOR, vecinosConFiltro, vecinosDelCaso } from './casos.ts';
+import { CONTEO_POR_POSICION, POSICIONES_CON_CASOS, SIMULADOR, partesDeLaNota, tituloDelCaso, vecinosConFiltro, vecinosDelCaso } from './casos.ts';
+
+test('the note is cut at its first colon into a title and a detail, without changing a word', () => {
+  assert.deepEqual(partesDeLaNota('Predio en esquina: factor de posición 1.10.'), {
+    titulo: 'Predio en esquina',
+    detalle: 'Factor de posición 1.10.',
+  });
+  assert.deepEqual(partesDeLaNota('Local comercial en un área de uso comercial.'), {
+    titulo: 'Local comercial en un área de uso comercial',
+    detalle: null,
+  });
+});
+
+test('every case has a title of its own, and title and detail keep every figure of the note', () => {
+  const titulos = SIMULADOR.cases.map((c) => tituloDelCaso(c.synthetic_key));
+  assert.equal(new Set(titulos).size, titulos.length);
+  for (const c of SIMULADOR.cases) {
+    const { titulo, detalle } = partesDeLaNota(c.educational_note);
+    assert.ok(titulo.length > 0 && !titulo.endsWith('.'), c.synthetic_key);
+    for (const cifra of c.educational_note.match(/\d+(?:\.\d+)?/g) ?? []) {
+      assert.ok(`${titulo} ${detalle ?? ''}`.includes(cifra), `${c.synthetic_key} ${cifra}`);
+    }
+  }
+  assert.throws(() => tituloDelCaso('SYN-0000-X'), /SYN-0000-X/);
+});
 
 const claves = SIMULADOR.cases.map((c) => c.synthetic_key);
 
