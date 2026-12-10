@@ -143,3 +143,85 @@ test('on a wide screen the open menu covers neither previous nor next', async ({
     expect(solapa, rel).toBe(false);
   }
 });
+
+/**
+ * From 1,024 px the options run in rows across the whole nav, under previous / Casos / next. The cases
+ * cover both neighbours, a neighbour that changes position (a taller button) and each end of the walk.
+ */
+for (const ancho of [1024, 1280, 1440]) {
+  test.describe(`desktop ${ancho} px wide`, () => {
+    test.use({ viewport: { width: ancho, height: 900 } });
+
+    for (const [ruta, contexto] of [
+      ['/simulador/SYN-2027-P010/', undefined],
+      ['/simulador/SYN-2027-P001/', undefined],
+      ['/simulador/SYN-2027-P033/', undefined],
+      ['/simulador/SYN-2027-P008/?posicion=manzanero', 'Manzanero · caso 1 de 1'],
+    ] as const) {
+      test(`${ruta}: the options run in rows under the three controls and cover nothing`, async ({ page }) => {
+        await abrir(page, ruta, contexto);
+        const controles = vecinos(page).locator('summary, a[rel]');
+        const medir = () => controles.evaluateAll((els) => els.map((e) => {
+          const r = e.getBoundingClientRect();
+          return { x: r.x, y: r.y + window.scrollY, ancho: r.width, alto: r.height };
+        }));
+        const cerrado = await medir();
+        await expect(menu(page).locator('.menu-casos-panel')).toBeHidden();
+        await menu(page).locator('summary').click();
+        await expect(menu(page).getByRole('link')).toHaveCount(7);
+
+        // Opening moves none of the three controls.
+        expect(await medir()).toEqual(cerrado);
+
+        // Full width, below the tallest control.
+        const nav = (await vecinos(page).boundingBox())!;
+        const panel = (await menu(page).locator('.menu-casos-panel').boundingBox())!;
+        expect(Math.abs(panel.x - nav.x)).toBeLessThanOrEqual(1);
+        expect(Math.abs(panel.width - nav.width)).toBeLessThanOrEqual(1);
+        for (const c of await controles.all()) {
+          const b = (await c.boundingBox())!;
+          expect(panel.y).toBeGreaterThanOrEqual(b.y + b.height);
+        }
+
+        // Rows, not a column; each option keeps its 44 px.
+        const opciones = await menu(page).getByRole('link').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON() as DOMRect));
+        expect(new Set(opciones.map((o) => Math.round(o.top))).size).toBeLessThanOrEqual(2);
+        for (const o of opciones) {
+          expect(o.height).toBeGreaterThanOrEqual(44);
+          expect(o.width).toBeGreaterThanOrEqual(44);
+        }
+
+        // Nothing is covered: every control, option and the first rule receives its own click.
+        const enlaces = vecinos(page).locator('summary, a').filter({ visible: true });
+        for (const e of [...(await enlaces.all()), page.locator('.normas-paso-ref a').first()]) {
+          await e.scrollIntoViewIfNeeded();
+          expect(await e.evaluate((el) => {
+            const r = el.getClientRects()[0];
+            return el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+          })).toBe(true);
+        }
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+
+        const { violations } = await new AxeBuilder({ page })
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+          .analyze();
+        expect(violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id)).toEqual([]);
+
+        await page.keyboard.press('Escape');
+        await expect(menu(page).locator('.menu-casos-panel')).toBeHidden();
+      });
+    }
+  });
+}
+
+test.describe('just below the desktop width', () => {
+  test.use({ viewport: { width: 1023, height: 900 } });
+
+  test('the options stay in a column', async ({ page }) => {
+    await abrir(page, '/simulador/SYN-2027-P010/');
+    await menu(page).locator('summary').click();
+    await expect(menu(page).getByRole('link')).toHaveCount(7);
+    const izquierdas = await menu(page).getByRole('link').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().left)));
+    expect(new Set(izquierdas).size).toBe(1);
+  });
+});
