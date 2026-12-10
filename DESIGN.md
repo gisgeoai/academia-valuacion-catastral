@@ -618,6 +618,20 @@ Nadie debe desplazarse a mano para encontrar el control principal ni la respuest
    resultado. El movimiento respeta `prefers-reduced-motion`.
 3. **Primero se recorta**: texto corto, notas de una línea y datos en dos columnas, antes que mover la página.
 
+**Página del caso** (`e2e/tests/caso-pagina.spec.ts`, caso SYN-2027-P020). Alto de la página al entrar y lo
+que se ve completo, sin desplazarse:
+
+| Pantalla | Antes | Tope | Completo al entrar |
+| --- | ---: | ---: | --- |
+| 1366 × 768 | 2,902 px | 2,250 px | título, avance, datos de la ficha, título y pregunta del paso 1 |
+| 800 × 1100 | 4,451 px | 3,650 px | título, avance, datos de la ficha y el dibujo del croquis |
+| 375 × 667 | 5,412 px | 5,000 px | título, avance y datos de la ficha |
+
+En las tres, el dibujo queda completo a la vista después de abrir cada parte de la clave, elegir otra
+manzana o cambiar una capa. En la PC, la ficha con el croquis y, debajo, las normas del paso ocupan la
+columna izquierda, y los pasos la derecha; en tableta y teléfono el avance va primero, arriba de la ficha.
+En el teléfono el alto lo pone sobre todo el formulario del paso 1, que no cambió.
+
 En la lista de casos, el filtro completo y el primer caso se ven al entrar desde 360 px de ancho: en el
 teléfono el filtro va en dos columnas y sin marco (`e2e/tests/filtro.spec.ts`). Al elegir una posición,
 el encabezado de su pantalla y su primer caso entran solos a la vista; si no caben juntos, gana el caso
@@ -723,15 +737,24 @@ Ayudan a reconocer un tema antes de leerlo. Reglas:
 
 ### Flujo
 
-- **`paso`** y sus estados (§9), **`rail-pasos`** (la lista vertical de pasos del simulador, con el
-  avance en texto: «Paso 3 de 5»), **`barra-avance`** (6 px, acompañada siempre del mismo dato en
-  texto).
+- **`paso`** y sus estados (§9), **`rail-pasos`** (la lista de pasos con su estado; hoy solo en la portada)
+  y **`barra-avance`** (6 px, acompañada siempre del mismo dato en texto).
+- **`avance-pasos`** — el **único** lugar de la página del caso que dice en qué paso va el alumno: una
+  `barra-avance` por paso, en una fila de cinco, con su número y su nombre, y arriba el dato en texto
+  («Paso 1 de 5 · Ubicar, en curso»). El estado lo dicen el signo (✓ listo, ! revisar, candado
+  bloqueado), la palabra para el lector de pantalla y `aria-current="step"`, nunca solo el color. En
+  menos de 460 px de ancho se ven el número y el signo; el nombre queda para el lector. El paso abierto
+  conserva su epígrafe («PASO 1 · EN CURSO»); ningún otro bloque repite la lista de los cinco pasos.
 - **`guia-paso`** — las ideas y las fórmulas de un paso, en `<details>` nativos cerrados al cargar, con
   `summary` de 44 px. Va siempre debajo del título del paso, antes de la pregunta. Las fórmulas siguen el
   orden del cálculo, por etapas y numeradas (`3.1`, `3.2`…); cada una lleva su expresión en `formula`, su
-  explicación, su `cita-normativa` y el significado de sus siglas. Arriba, un árbol del cálculo marca el
-  paso con fondo, filete y texto. No muestra cifras del caso ni su respuesta. Los pasos que aún no se
-  abren tienen su guía al final del panel.
+  explicación, su `cita-normativa` y el significado de sus siglas. No muestra cifras del caso ni su
+  respuesta, ni repite el mapa de los cinco pasos.
+- **`ruta-calculo`** («El cálculo en 5 pasos») — al final del panel de pasos, el **único** lugar para
+  leer adelante: una lista ordenada **del paso 1 al 5**, cada uno con lo que aporta al cálculo («Valor del
+  terreno = superficie × valor por m² × factores. Usa los pasos 1 y 2.»). Un paso ya abierto enlaza a su
+  guía en vez de repetirla; los demás se abren ahí con sus ideas y sus fórmulas, y los que aún no tienen
+  práctica lo dicen («aún sin práctica»).
 - **`lista-casos`** — cada caso se titula con lo que enseña: su nota educativa cortada en los primeros
   dos puntos; lo anterior es el título (`titulo-3`, el enlace) y lo que sigue, el detalle en `cuerpo`.
   La clave va dentro del enlace, después del título, en mono a tamaño `pie` y `texto-tenue`: el nombre
@@ -766,6 +789,18 @@ Ayudan a reconocer un tema antes de leerlo. Reglas:
   manzanas, filete delgado; el predio, neutro y encima de todo. Una franja por calle, aunque la tabla
   publique dos bandas en ella. Antes de resolver el paso 1 no muestra área, bandas ni códigos de otras manzanas.
   El texto del dibujo mide al menos 13 px a 320 px de ancho.
+- **El croquis y lo que actúa sobre él van juntos.** «Lee la clave por partes», «Cambia de manzana» y las
+  capas van a la derecha del dibujo cuando el croquis mide 560 px o más (el dibujo, de 300 a 340 px, se queda
+  a la vista con `position: sticky` mientras pasan los controles, la leyenda y los datos), y debajo cuando
+  mide menos: ahí el dibujo se queda arriba de la pantalla si esta mide 640 px de alto o más. Si no cabe,
+  cada parte abierta, manzana elegida o capa cambiada trae el dibujo completo a la vista (`ver-dibujo.ts`),
+  y un control que recibe el foco bajo el dibujo baja a la vista (WCAG 2.4.11).
+- **Capas del croquis** — después del paso 1, casillas nativas de 44 px («Área homogénea», «Bandas de
+  valor», «Otras manzanas», solo las que el caso dibuja), todas encendidas. La hoja de estilos esconde la
+  capa y su renglón de la leyenda con `:has()`, sin script; la manzana elegida en «Cambia de manzana» se
+  queda aunque se apaguen las otras. La descripción del dibujo termina con las capas a la vista («Capas a
+  la vista: área homogénea y bandas de valor.»). Antes del paso 1 no existen, y reiniciarlo las esconde y
+  las vuelve a encender.
 
 ## 9. Estados del paso y cómo se explica un error
 
@@ -804,7 +839,7 @@ texto del error nunca sustituye al dato que el alumno ya escribió (WCAG 3.3.1, 
 - **«Reiniciar paso n»** (`boton-secundario`, junto a «Comprobar» o bajo el resultado) borra las
   respuestas y marcas de **ese** paso y lleva el foco a su primera opción. Aparece cuando hay algo que
   borrar. Reiniciar el paso 1 cierra el 2, sin borrar sus respuestas, y el croquis vuelve a ocultar el
-  área, las bandas y los códigos.
+  área, las bandas, los códigos y sus capas (que vuelven encendidas).
 
 ## 10. Accesibilidad: WCAG 2.2 AA, verificada
 
