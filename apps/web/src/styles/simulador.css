@@ -52,19 +52,12 @@ h2 {
   line-height: var(--tipo-pie-interlinea);
 }
 
-/* aviso-modo-practica: only while the edition is validated and not in force. */
-.aviso-modo-practica {
-  margin: var(--espacio-md) 0;
-  padding: var(--espacio-sm) var(--espacio-md);
-  border: 1px solid var(--color-criterio);
-  border-radius: var(--radio-sm);
+/* nota-practica: only while the edition is validated and not in force. */
+.nota-practica {
+  margin: var(--espacio-xs) 0;
   color: var(--color-texto-suave);
   font-size: var(--tipo-cuerpo-chico-tamano);
   line-height: var(--tipo-cuerpo-chico-interlinea);
-}
-
-.aviso-modo-practica strong {
-  color: var(--color-criterio);
 }
 
 /* Fact sheet of the parcel: stands where the map will go (modules 2 and 3). */
@@ -319,13 +312,26 @@ a.boton-primario {
   text-decoration: none;
 }
 
-/* Simulator block of the home page: separated by air, not by a page color (DESIGN.md section 6). */
+/* Simulator block of the home page: beside the map on wide screens, below it on a phone. */
 .portada-simulador {
-  margin: var(--espacio-seccion) 0 var(--espacio-xl);
+  margin-top: var(--espacio-lg);
 }
 
 .portada-simulador > p {
+  margin: var(--espacio-xs) 0;
   color: var(--color-texto-suave);
+}
+
+/* The five steps in short rows: name and state on the same line. */
+.portada-simulador .rail-pasos {
+  gap: var(--espacio-xxs);
+  margin: var(--espacio-sm) 0;
+}
+
+.portada-simulador .rail-paso {
+  grid-template-columns: minmax(0, 14rem) max-content;
+  align-items: baseline;
+  padding-block: 0;
 }
 
 .boton-primario:active {

@@ -96,8 +96,3 @@
   color: var(--color-texto-tenue);
   font-size: var(--tipo-pie-tamano);
 }
-
-/* Home: the glossary as a secondary path for readers who are new to the subject. */
-.portada-glosario {
-  margin-top: var(--espacio-md);
-}

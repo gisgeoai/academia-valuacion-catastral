@@ -6,6 +6,7 @@ import '../../styles/guias.css';
 import { SIMULADOR, type CasoSimulador } from '../../lib/casos.ts';
 import CroquisManzana from '../../components/simulador/CroquisManzana.astro';
 import NormasDelPaso from '../../components/simulador/NormasDelPaso.astro';
+import NotaPractica from '../../components/NotaPractica.astro';
 import Volver from '../../components/navegacion/Volver.astro';
 import CasosVecinos from '../../components/navegacion/CasosVecinos.astro';
 import { NORMAS_PASO_MEDIR, NORMAS_PASO_UBICAR } from '../../content/simulador/normas.ts';
@@ -27,11 +28,7 @@ const sinDato = '—';
     <Volver href="/simulador/" texto="Volver a todos los casos" filtro={{ posicion: caso.sketch.position, href: `/simulador/?posicion=${caso.sketch.position}` }} />
     <p class="etiqueta">Simulador de predio</p>
     <h1>Caso <span class="clave">{caso.synthetic_key}</span></h1>
-    {SIMULADOR.practice_mode ? (
-      <p class="aviso-modo-practica">
-        <strong>Modo de práctica.</strong> Edición {SIMULADOR.fiscal_year} validada, en vigor desde el 1 de enero de {SIMULADOR.fiscal_year}: el resultado es práctica, no valuación vigente.
-      </p>
-    ) : null}
+    <NotaPractica />
 
     <div class="paneles">
       <section class="ficha" aria-labelledby="ficha-titulo">

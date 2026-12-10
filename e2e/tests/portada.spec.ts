@@ -2,9 +2,9 @@ import { expect, test } from './csp.ts';
 
 test('the home page leads to the simulator', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle('Academia de Valuación Catastral');
+  await expect(page).toHaveTitle('Aprende Valuación Catastral');
   await expect(page.getByText('Próximamente')).toHaveCount(0);
-  await page.getByRole('link', { name: 'Abrir el simulador' }).click();
+  await page.getByRole('link', { name: 'Elegir un caso' }).click();
   await expect(page).toHaveURL(/\/simulador\/$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Elige un caso' })).toBeVisible();
 });
@@ -16,8 +16,10 @@ test('the home page says which simulator steps exist, in words and not only by c
   await expect(pasos.nth(0)).toContainText('Paso 1 · Ubicar');
   for (const i of [0, 1]) await expect(pasos.nth(i)).toContainText('Disponible');
   for (const i of [2, 3, 4]) await expect(pasos.nth(i)).toContainText('En preparación');
-  await expect(page.getByText(/practicar los dos primeros con 33 predios ficticios/)).toBeVisible();
-  await expect(page.getByText('Modo de práctica.')).toBeVisible();
+  await expect(page.getByText(/Elige entre 33 predios ficticios/)).toBeVisible();
+  await expect(page.locator('.nota-practica')).toContainText('Resultados de práctica: las tablas 2027');
+  await expect(page.locator('.nota-practica')).toContainText('entran en vigor el 1 de enero de 2027.');
+  await expect(page.locator('.nota-practica').getByRole('link')).toHaveAttribute('href', /dic022\.pdf$/);
 });
 
 test('the contact address is excluded from Cloudflare email obfuscation', async ({ page, request }) => {

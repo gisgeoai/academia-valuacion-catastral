@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import PrecargaFuentes from '../components/PrecargaFuentes.astro';
+import { NOMBRE_SITIO } from '../content/portada/textos.ts';
 
 interface Props {
   titulo: string;
@@ -17,7 +18,7 @@ const { titulo, descripcion } = Astro.props;
     <PrecargaFuentes />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
-    <title>{titulo} · Academia de Valuación Catastral</title>
+    <title>{titulo} · {NOMBRE_SITIO}</title>
   </head>
   <body>
     <slot />

@@ -25,7 +25,7 @@ test('the case list can be filtered by the position of the parcel in its block',
 test('each case says its position, and the filter works with the keyboard alone', async ({ page }) => {
   await page.goto('/simulador/');
   await expect(page.getByRole('listitem').filter({ hasText: 'SYN-2027-P007' })).toContainText('Cabecero');
-  await expect(page.locator('.resumen')).toContainText('Tablas de valores 2027.');
+  await expect(page.locator('.resumen')).toContainText('tablas 2027: ubica');
   await page.getByRole('radio', { name: 'Todas (33)' }).focus();
   await page.keyboard.press('ArrowRight'); // the next option of the radio group: Intermedio
   await expect(page.getByRole('radio', { name: 'Intermedio (26)' })).toBeChecked();
