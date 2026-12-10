@@ -1,12 +1,16 @@
 /**
  * Wording of the State of Mexico map of the home page, in es-MX. Owner: tere-textos
- * (session 12). The credit under the map is one line; what INEGI's terms of free use also ask for (the
- * transformation made, and that the outlines are not official boundaries) is in the educational notice.
+ * (session 12). The entry says, in two lines on a computer, what the student sees and why it matters.
+ * The credit under the map names the source and the state; what INEGI's terms of free use also ask
+ * for (the transformation made, and that the outlines are not official boundaries) is in the
+ * educational notice.
  */
 
 export const MAPA_TEXTOS = {
   titulo: 'El suelo de tu municipio',
-  entrada: 'Mira el valor de suelo por m² más bajo y el más alto de las tablas 2027.',
+  entrada:
+    'Mira cuánto cambia el valor de suelo por m² en tu municipio, del más bajo al más alto de las tablas 2027. ' +
+    'Con ese valor empieza el cálculo de cada terreno.',
   etiquetaLista: 'Municipio',
   opcionVacia: 'Elige un municipio',
   sinSeleccion: 'Son 125 municipios: elige el tuyo en el mapa o en la lista.',
@@ -14,6 +18,10 @@ export const MAPA_TEXTOS = {
   bandas: 'Bandas de valor',
   masBajo: 'Suelo: valor más bajo',
   masAlto: 'Suelo: valor más alto',
+  /** The name of the state, written on the map itself. */
+  estado: 'Estado de México',
+  /** What follows «Fuente: INEGI,» in the credit line. */
+  creditoResto: 'Marco Geoestadístico 2024, municipios del Estado de México',
   /** Product page of the Marco Geoestadístico; checked on 10-dic-2026. */
   enlaceInegi: 'https://www.inegi.org.mx/temas/mg/',
   tituloMapa: 'Mapa de los 125 municipios del Estado de México',

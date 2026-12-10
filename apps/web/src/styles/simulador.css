@@ -356,14 +356,17 @@ a.boton-primario {
   text-decoration: none;
 }
 
-/* Simulator block of the home page: beside the map on wide screens, below it on a phone. */
-.portada-simulador {
-  margin-top: var(--espacio-lg);
-}
-
+/* Simulator block of the home page: beside the map card on a computer, below it on a tablet or phone. */
 .portada-simulador > p {
   margin: var(--espacio-xs) 0;
   color: var(--color-texto-suave);
+}
+
+/* Beside the card, its title lines up with the card's title (card padding plus its 1 px rule). */
+@media (min-width: 1024px) {
+  .portada-simulador {
+    padding-top: calc(var(--espacio-lg) + 1px);
+  }
 }
 
 /* The five steps in short rows: name and state on the same line. */
