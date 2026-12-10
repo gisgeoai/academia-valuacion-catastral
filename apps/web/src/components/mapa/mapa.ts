@@ -40,7 +40,7 @@ const MARGEN = 8;
 export function mostrarEleccion(raiz: HTMLElement, codigo: string): void {
   const ficha = raiz.querySelector<HTMLElement>(`[data-ficha="${codigo}"]`);
   const control = raiz.querySelector<HTMLElement>('[data-mapa-control]');
-  const mapa = raiz.querySelector('svg');
+  const mapa = raiz.querySelector('.mapa-svg');
   if (!ficha || !control || !mapa) return;
   const f = ficha.getBoundingClientRect();
   const arriba = Math.min(control.getBoundingClientRect().top, f.top);
@@ -60,7 +60,7 @@ if (typeof document !== 'undefined') {
       elegir(raiz, lista.value);
       mostrarEleccion(raiz, lista.value);
     });
-    raiz.querySelector('svg')?.addEventListener('click', (e) => {
+    raiz.querySelector('.mapa-svg')?.addEventListener('click', (e) => {
       const codigo = (e.target as Element).closest<SVGPathElement>('[data-municipio]')?.dataset.municipio;
       if (!codigo) return;
       elegir(raiz, codigo);

@@ -5,6 +5,7 @@
  * only shows the chosen panel (ADR-10: no inline script or style). Every figure carries its source
  * chip (DESIGN.md section 5). The simulator block comes in the slot, beside the map on wide screens. The list is the keyboard path to the same content (WCAG 2.1.1).
  */
+import Icono from '../Icono.astro';
 import { MAPA, porNombre } from '../../lib/mapa.ts';
 import { textoFuente } from '../../lib/casos.ts';
 import { valorUnitario } from '../../lib/formato.ts';
@@ -17,7 +18,7 @@ const lista = porNombre(municipios);
 
 <div class="portada-consulta" data-mapa>
   <section aria-labelledby="mapa-titulo">
-    <h2 id="mapa-titulo">{T.titulo}</h2>
+    <h2 id="mapa-titulo" class="con-icono"><Icono nombre="mapa" />{T.titulo}</h2>
     <p class="mapa-entrada">{T.entrada}</p>
     <div class="mapa-control" data-mapa-control>
       <label for="mapa-lista" class="mapa-etiqueta">{T.etiquetaLista}</label>
@@ -51,22 +52,22 @@ const lista = porNombre(municipios);
             <h3>{m.name}</h3>
             <dl>
               <div>
-                <dt>{T.areas}</dt>
+                <dt class="con-icono"><Icono nombre="areas" />{T.areas}</dt>
                 <dd class="cifra">{p.homogeneous_areas}</dd>
               </div>
               <div>
-                <dt>{T.bandas}</dt>
+                <dt class="con-icono"><Icono nombre="bandas" />{T.bandas}</dt>
                 <dd class="cifra">{p.value_bands}</dd>
               </div>
               <div>
-                <dt>{T.masBajo}</dt>
+                <dt class="con-icono"><Icono nombre="bajo" />{T.masBajo}</dt>
                 <dd>
                   <span class="cifra">{valorUnitario(p.lowest.value_per_m2)}</span>
                   <span class="chip-fuente">{textoFuente(p.lowest.source, EJERCICIO)}</span>
                 </dd>
               </div>
               <div>
-                <dt>{T.masAlto}</dt>
+                <dt class="con-icono"><Icono nombre="alto" />{T.masAlto}</dt>
                 <dd>
                   <span class="cifra">{valorUnitario(p.highest.value_per_m2)}</span>
                   <span class="chip-fuente">{textoFuente(p.highest.source, EJERCICIO)}</span>

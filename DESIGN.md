@@ -699,6 +699,17 @@ Cada uno existe en el `components:` del encabezado; aquí va lo que el token no 
   (`edicion.ts`), no una bandera de la interfaz.
 - **`insignia-edicion`** — `draft` · `validated` · `in force`, con su fecha de vigencia.
 
+### Iconos
+
+Ayudan a reconocer un tema antes de leerlo. Reglas:
+
+- **Siempre junto a su palabra** y ocultos al lector de pantalla (`aria-hidden`). Única excepción a la vista:
+  `boton-tema` en el teléfono.
+- **Un icono, un tema**, igual en todas las páginas: los cinco pasos (alfiler, regla, capas de suelo,
+  edificio, calculadora), mapa, predio, tabla, norma, glosario, fecha, aviso y correo.
+- **La posición del predio** es la manzana vista desde arriba con el predio relleno, como en el `croquis`.
+- Un solo color, el del texto que acompañan. No adornan: si un texto no gana nada, no lleva icono.
+
 ### Flujo
 
 - **`paso`** y sus estados (§9), **`rail-pasos`** (la lista vertical de pasos del simulador, con el
@@ -798,8 +809,14 @@ La automática no sustituye la manual: axe no ve si una cifra perdió su sello.
 ## 11. Claro y oscuro
 
 Los dos temas son **de primera clase**, no una cortesía. `color-scheme: light dark`, los tokens se
-definen en `:root` y se sustituyen en `@media (prefers-color-scheme: dark)`. El tema sigue al sistema
-operativo; el conmutador manual con memoria local es **criterio** abierto (§13).
+definen en `:root` y se sustituyen en `@media (prefers-color-scheme: dark)`. Al llegar, el tema sigue al sistema
+operativo.
+
+**`boton-tema`.** Arriba a la derecha en todas las páginas, 44 px, borde `borde-control`. Dice lo que hará
+(«Modo oscuro» con luna, «Modo claro» con sol); en el teléfono se ve solo el icono y el texto queda para el
+lector de pantalla. La elección se guarda en el navegador (`localStorage`, sin datos personales) y se borra
+al volver al tema del sistema. `public/tema.js` la aplica antes de pintar la página, sin destello; sin
+JavaScript el botón no aparece.
 
 Reglas del tema oscuro:
 
@@ -843,11 +860,11 @@ Reglas del tema oscuro:
 
 | # | Decisión | Opción por omisión hoy |
 | --- | --- | --- |
-| D-01 | Conmutador manual de tema con memoria local, además del del sistema | Solo el del sistema operativo |
+| D-01 | Botón manual de tema con memoria local, además del del sistema | **Resuelto el 10-dic-2026** por el mantenedor: hay botón en todas las páginas (§11) |
 | D-02 | Una serif para el cuerpo de las lecciones, como tercera familia | No: Inter carga lectura y datos |
 | D-03 | Un segundo color para la simbología del mapa (áreas, bandas, el predio) | **Resuelto el 10-dic-2026** por el mantenedor: dos colores de simbología, `mapa-area` (violeta) y `mapa-banda` (naranja), solo dentro del dibujo y su leyenda; el predio sigue en neutros (§3, `croquis` en §8) |
 | D-04 | Cartografía base del mapa (OSM raster o vector propio) | Pendiente de ADR en el módulo 2 |
-| D-05 | Juego de iconos (propio mínimo o biblioteca con licencia libre) | Propio mínimo: 8 iconos de 24 px trazados a 1.5 px |
+| D-05 | Juego de iconos (propio mínimo o biblioteca con licencia libre) | **Resuelto el 10-dic-2026**: propio, de 24 px y trazo de 1.5 px, en `apps/web/src/lib/iconos.ts` (§8) |
 | D-06 | Si `check_contrast` entra a los checks obligatorios de `main` | **Resuelto el 10-dic-2026**: corre como paso de `Site build`, que ya es obligatorio |
 | D-07 | Tamaño de cuerpo en tableta de campo (17 px o 18 px) | 17 px, revisable con las pruebas de usuario de la fase 3 |
 

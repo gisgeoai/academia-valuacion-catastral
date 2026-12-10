@@ -21,7 +21,6 @@
 }
 
 .glosario-temas a {
-  display: inline-block;
   min-height: 44px;
   padding: var(--espacio-sm) 0;
 }

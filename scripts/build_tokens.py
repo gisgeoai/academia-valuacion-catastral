@@ -11,8 +11,8 @@ code without existing in the document: the stylesheet is generated, committed an
 hand, and CI runs --check. Standard library only, like scripts/check_contrast.py.
 
 What it emits:
-- `--color-<token>` for the light theme in :root and the dark theme under prefers-color-scheme
-  (DESIGN.md section 11: the theme follows the operating system; a manual switch is criterion D-01).
+- `--color-<token>` for the light theme in :root and the dark theme twice: under prefers-color-scheme,
+  and under data-tema="oscuro", which the theme button sets (DESIGN.md section 11, D-01).
 - `--tipo-<token>-{familia,tamano,peso,interlinea,tracking}` and one `.tipo-<token>` class per type
   style, which also carries tabular figures and upper case where the document asks for them.
 - `--radio-<token>`, `--espacio-<token>` and `--opacidad-<token>` (translucent fills of the drawings).
@@ -151,9 +151,12 @@ def render(front: str) -> str:
     out += [f"  --espacio-{token}: {value};" for token, value in spacing.items()]
     out.append("")
     out += [f"  --opacidad-{token}: {value};" for token, value in opacities.items()]
-    out += ["}", "", "@media (prefers-color-scheme: dark) {", "  :root {"]
+    out += ["}", "", ":root[data-tema='claro'] {", "  color-scheme: light;", "}"]
+    out += ["", "@media (prefers-color-scheme: dark) {", "  :root:not([data-tema='claro']) {"]
     out += [f"    --color-{token}: {value};" for token, value in dark.items()]
-    out += ["  }", "}"]
+    out += ["  }", "}", "", ":root[data-tema='oscuro'] {", "  color-scheme: dark;"]
+    out += [f"  --color-{token}: {value};" for token, value in dark.items()]
+    out.append("}")
 
     for token, fields in typography.items():
         out += [

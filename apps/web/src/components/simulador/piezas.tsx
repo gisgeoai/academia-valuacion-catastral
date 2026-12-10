@@ -4,6 +4,7 @@ import type { Cita } from '../../../../../packages/motor-valuacion/src/ejercicio
 import { quienConfirma } from '../../content/criterio.ts';
 import type { TextoDeError } from '../../content/simulador/ubicar.ts';
 import { textoFuente, type Fuente } from '../../lib/casos.ts';
+import { ICONOS, type Icono, type NombreIcono } from '../../lib/iconos.ts';
 import { enlaceAlDecreto, enlaceDeCita } from '../../lib/normas.ts';
 import type { EstadoPaso } from './maquina.ts';
 
@@ -17,6 +18,17 @@ export const EPIGRAFE: Readonly<Record<EstadoPaso, string>> = {
 
 function textoCita(c: Cita): string {
   return c.fuente === 'criterio' ? `criterio: ${quienConfirma(c.referencia)}` : `${c.fuente} ${c.referencia}`;
+}
+
+/** An icon of lib/iconos.ts, as components/Icono.astro draws it: decorative, beside its word. */
+export function IconoSvg({ nombre }: { nombre: NombreIcono }) {
+  const icono: Icono = ICONOS[nombre];
+  return (
+    <svg className="icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" data-icono={nombre}>
+      {icono.relleno === undefined ? null : <path className="icono-relleno" d={icono.relleno} />}
+      <path d={icono.trazo} />
+    </svg>
+  );
 }
 
 /** A citation with the link to its official text; a criterio says who confirms it instead. */

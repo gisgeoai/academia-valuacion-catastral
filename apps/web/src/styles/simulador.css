@@ -330,7 +330,7 @@ a.boton-primario {
 
 .portada-simulador .rail-paso {
   grid-template-columns: minmax(0, 14rem) max-content;
-  align-items: baseline;
+  align-items: center;
   padding-block: 0;
 }
 

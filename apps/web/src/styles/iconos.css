@@ -1,0 +1,72 @@
+/* Icons (DESIGN.md section 8): one color, the one of the text beside them. */
+.icono {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icono-relleno {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* A word with its icon: the icon stays on the first line when the text wraps. */
+.con-icono {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-xs);
+}
+
+.con-icono > .icono {
+  height: 1lh;
+}
+
+/* Theme button: boton-fantasma. On a phone the icon stands alone and the words stay for screen readers. */
+.boton-tema {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--espacio-sm);
+  background: transparent;
+  color: var(--color-acento);
+  border: 1px solid var(--color-borde-control);
+  border-radius: var(--radio-sm);
+  font-family: var(--tipo-boton-familia);
+  font-size: var(--tipo-boton-tamano);
+  font-weight: var(--tipo-boton-peso);
+  line-height: var(--tipo-boton-interlinea);
+  cursor: pointer;
+}
+
+.boton-tema > span:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-xs);
+}
+
+@media (max-width: 767px) {
+  .boton-tema {
+    padding: 0;
+  }
+
+  .boton-tema-texto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* The top row of a page: where you are (or the way back) and the theme button. */
+.fila-superior {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espacio-sm);
+}

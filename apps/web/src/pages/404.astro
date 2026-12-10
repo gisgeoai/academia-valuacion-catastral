@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import BotonTema from '../components/BotonTema.astro';
 import PrecargaFuentes from '../components/PrecargaFuentes.astro';
 import { NOMBRE_SITIO } from '../content/portada/textos.ts';
 ---
@@ -9,6 +10,7 @@ import { NOMBRE_SITIO } from '../content/portada/textos.ts';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
+    <script is:inline src="/tema.js"></script>
     <PrecargaFuentes />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
@@ -16,7 +18,10 @@ import { NOMBRE_SITIO } from '../content/portada/textos.ts';
   </head>
   <body>
     <main>
-      <p class="etiqueta">Error 404</p>
+      <div class="fila-superior">
+        <p class="etiqueta">Error 404</p>
+        <BotonTema />
+      </div>
       <h1>Página no encontrada</h1>
       <p class="resumen">La dirección que escribiste no existe o cambió de lugar.</p>
       <p><a href="/">Volver a la página principal</a></p>
