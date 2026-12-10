@@ -11,6 +11,9 @@ const OFICIALES = {
 test('every case page lists the official texts of the step, each with its official PDF', async ({ page }) => {
   await page.goto('/simulador/SYN-2027-P001/');
   const normas = page.getByRole('region', { name: 'Normas que usa el paso 1' });
+  // Closed on arrival, so the page stays short; one click opens the list.
+  await expect(normas.getByRole('link')).toHaveCount(0);
+  await normas.getByText('Ver las 4 normas y para qué sirve cada una').click();
   await expect(normas.getByRole('link', { name: /Manual Catastral, apartado IV\.4\.1/ })).toHaveAttribute('href', OFICIALES.Manual);
   await expect(normas.getByRole('link', { name: /CFEM, arts\. 187, 189 y 191/ })).toHaveAttribute('href', OFICIALES.CFEM);
   await expect(normas.getByRole('link', { name: /Decreto 386/ })).toHaveAttribute('href', OFICIALES.Decreto);
@@ -40,4 +43,20 @@ test('the rule of an explained error links to its official text', async ({ page 
 test('the block sketch citation links to the Manual', async ({ page }) => {
   await page.goto('/simulador/SYN-2027-P006/');
   await expect(page.getByRole('link', { name: /Manual IV\.4\.1\.1 núm\. 6/ })).toHaveAttribute('href', OFICIALES.Manual);
+});
+
+test('a linked source chip is a 44 px target without a taller chip', async ({ page }) => {
+  await page.goto('/simulador/SYN-2027-P001/');
+  await page.getByRole('radio', { name: /Área homogénea 111/ }).check();
+  await page.getByRole('button', { name: 'Comprobar' }).click();
+  const chip = page.locator('a.chip-fuente').first();
+  const caja = await chip.boundingBox();
+  expect(caja?.height ?? 0).toBeLessThan(44);
+  // 21 px above and below the centre of the chip still hit it: 44 px or more in all.
+  for (const dy of [-21, 21]) {
+    expect(await chip.evaluate((el, d) => {
+      const r = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2 + d));
+    }, dy)).toBe(true);
+  }
 });

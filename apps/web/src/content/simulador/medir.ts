@@ -13,8 +13,8 @@ import type { RespuestaExplicada, TextoDeError } from './ubicar.ts';
 export const PASO_MEDIR = {
   titulo: 'Medir el predio y compararlo',
   instruccion:
-    'Compara cada medida del predio con su referencia y di si baja el valor por metro cuadrado. Toma en cuenta la ' +
-    'posición del predio en la manzana, que está en la ficha. Cuánto baja se calcula en el paso 3.',
+    'Compara cada medida con su referencia y di si baja el valor por m². Ten en cuenta la posición del predio, ' +
+    'que está en la ficha; cuánto baja se calcula en el paso 3.',
   medidasFicticias: 'Las medidas del predio son ficticias; la cita dice cómo se toma cada una.',
   loteBaseDeBanda: 'El predio está en una banda, y la tabla publica el lote base por área: se usa el del área que contiene la manzana.',
   falta: 'Contesta las tres preguntas antes de comprobar.',

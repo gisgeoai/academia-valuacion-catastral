@@ -6,7 +6,7 @@
  * what the student now knows; the link to what follows is the investment. The praise depends on how
  * the step was solved (`Logro`): it never pretends that a revealed answer was found alone, and never
  * scolds. No exclamation marks, no hype (tere-textos). Owners: ines-instruccional (pedagogy) and
- * tere-textos (wording); draft of session 12, pending their review.
+ * tere-textos (wording); reviewed by both in session 12.
  */
 
 import type { Logro } from '../../components/simulador/maquina.ts';
@@ -25,7 +25,7 @@ export const LOGRO = {
   /** What the student just mastered, with the progress in words. */
   avance: {
     ubicar: 'Paso 1 de 5 listo. Ya sabes de dónde sale el VUS de un predio.',
-    detenido: 'Paso 1 de 5 listo. Ya sabes reconocer cuándo no hay VUS que tomar; este caso termina aquí.',
+    detenido: 'Paso 1 de 5 listo. Ya sabes reconocer cuándo la tabla no basta para tomar un VUS; este caso termina aquí.',
     medir: 'Paso 2 de 5 listo. Ya sabes cuándo el frente, el fondo y la superficie bajan el valor.',
   },
   /** Only after a revealed answer: the practice that turns help into mastery. */

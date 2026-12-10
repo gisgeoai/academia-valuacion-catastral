@@ -751,6 +751,15 @@ main:has(#filtro-interior:checked) .lista-casos li:not([data-posicion='interior'
   max-width: 720px;
 }
 
+/* The list of a step's rules opens on demand; the summary is a 44 px target with its native marker. */
+.normas-paso summary {
+  min-height: 44px;
+  padding: var(--espacio-sm) 0;
+  color: var(--color-acento);
+  font-weight: 500;
+  cursor: pointer;
+}
+
 .normas-paso ul {
   display: grid;
   gap: var(--espacio-md);
@@ -770,7 +779,16 @@ main:has(#filtro-interior:checked) .lista-casos li:not([data-posicion='interior'
 }
 
 a.chip-fuente {
+  position: relative;
   text-decoration-thickness: 1px;
+}
+
+/* A 44 px target without a taller chip (DESIGN.md section 10, 2.5.8): an invisible box that grows the
+   clickable area above and below the chip; nothing is drawn and the page does not get longer. */
+a.chip-fuente::after {
+  position: absolute;
+  inset: -13px 0;
+  content: '';
 }
 
 /*

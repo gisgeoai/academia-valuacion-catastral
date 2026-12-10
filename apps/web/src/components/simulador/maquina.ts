@@ -266,7 +266,7 @@ export function pasosDelSimulador({ paso, situacion }: Avance): readonly Paso[] 
   return TITULOS_PASOS.map((titulo, i) => {
     const numero = i + 1;
     if (numero < paso || (numero === paso && situacion === 'detenido')) return { numero, titulo, estado: 'valido' };
-    if (situacion === 'detenido') return { numero, titulo, estado: 'bloqueado', nota: 'Este caso termina en el paso 1: sin VUS no hay valor que calcular.' };
+    if (situacion === 'detenido') return { numero, titulo, estado: 'bloqueado', nota: 'Este caso termina en el paso 1: sin un VUS de la tabla no hay valor que calcular.' };
     if (numero > paso) return { numero, titulo, estado: 'bloqueado', nota: `Se abre al terminar el paso ${i}.` };
     if (numero > PASOS_DISPONIBLES) {
       return { numero, titulo, estado: 'pendiente', nota: 'Este paso llega en la siguiente versión del simulador.' };

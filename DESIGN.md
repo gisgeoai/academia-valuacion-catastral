@@ -728,7 +728,8 @@ Cada uno existe en el `components:` del encabezado; aquí va lo que el token no 
   enlaza archivos internos del repositorio: el texto sale de `apps/web/src/content/criterio.ts`.
 - **`chip-fuente`** — edición, página y renglón del dato publicado. Es un enlace al PDF oficial abierto en
   esa página, en otra pestaña, con el texto oculto «(PDF oficial, abre en otra pestaña)»; igual en el
-  simulador y en la ficha del municipio de la portada.
+  simulador y en la ficha del municipio de la portada. Su objetivo táctil mide 44 px: una caja invisible
+  (`::after`) lo extiende 13 px arriba y abajo, sin hacer más alto el chip ni la página.
 - **`aviso-uso-educativo`** — en el pie de toda vista que muestre un cálculo y en cada página
   impresa.
 - **`nota-practica`** — aparece **solo** cuando la edición en uso está en `validated` y no en
@@ -768,6 +769,9 @@ Ayudan a reconocer un tema antes de leerlo. Reglas:
   terreno = superficie × valor por m² × factores. Usa los pasos 1 y 2.»). Un paso ya abierto enlaza a su
   guía en vez de repetirla; los demás se abren ahí con sus ideas y sus fórmulas, y los que aún no tienen
   práctica lo dicen («aún sin práctica»).
+- **`normas-paso`** — «Normas que usa el paso n»: el título queda en el índice de la página y la lista
+  de normas se abre en un `<details>` nativo, cerrado al llegar («Ver las 4 normas y para qué sirve cada
+  una»), con `summary` de 44 px. Cada norma enlaza a su PDF oficial.
 - **`lista-casos`** — cada caso se titula con lo que enseña: su nota educativa cortada en los primeros
   dos puntos; lo anterior es el título (`titulo-3`, el enlace) y lo que sigue, el detalle en `cuerpo`.
   La clave va dentro del enlace, después del título, en mono a tamaño `pie` y `texto-tenue`: el nombre
