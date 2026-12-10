@@ -314,6 +314,131 @@ legend {
   outline-offset: 4px;
 }
 
+/*
+ * The right option once the student asked to see it: sign, words and a dashed border, so that it never
+ * reads as the student's own «✓ Correcta», which has a solid one (DESIGN.md section 9).
+ */
+.opcion-revelada {
+  border-color: var(--color-exito);
+  border-style: dashed;
+}
+
+.opcion-revelada .marca {
+  color: var(--color-exito);
+}
+
+/* respuesta-revelada: why the marked option is right, its rule, and that the step still needs a check. */
+.respuesta-revelada {
+  margin: 0 0 var(--espacio-md);
+  padding: var(--espacio-sm) var(--espacio-md);
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-left: 3px solid var(--color-exito);
+}
+
+.respuesta-revelada > .etiqueta {
+  color: var(--color-exito);
+}
+
+.respuesta-revelada p {
+  margin: var(--espacio-xs) 0;
+}
+
+.ayuda-respuesta {
+  margin: var(--espacio-sm) 0 0;
+}
+
+/* logro-paso: the result of a solved step, with an animated check, the praise and what comes next. */
+.logro-cabeza {
+  display: flex;
+  gap: var(--espacio-sm);
+  align-items: flex-start;
+  margin-bottom: var(--espacio-sm);
+}
+
+.logro-cabeza p {
+  margin: 0;
+}
+
+.logro > p,
+.logro > ul {
+  margin: var(--espacio-xs) 0 0;
+}
+
+.logro-insignia {
+  flex: none;
+  width: var(--espacio-xl);
+  height: var(--espacio-xl);
+  fill: none;
+  stroke: var(--color-exito);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.logro-elogio {
+  color: var(--color-texto);
+  font-family: var(--tipo-titulo-3-familia);
+  font-size: var(--tipo-titulo-3-tamano);
+  font-weight: var(--tipo-titulo-3-peso);
+  line-height: var(--tipo-titulo-3-interlinea);
+}
+
+.logro-avance {
+  color: var(--color-texto-suave);
+}
+
+.logro-siguiente {
+  margin: var(--espacio-xs) 0 0;
+}
+
+/* A link alone on its line is a 44 px target too (WCAG 2.5.8); the key of a case never breaks. */
+.logro-siguiente a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  column-gap: var(--espacio-xxs);
+  align-items: center;
+  min-height: 44px;
+}
+
+.logro-siguiente .sin-corte {
+  white-space: nowrap;
+}
+
+/* Under a second, once, and only for whoever has not asked for less motion (DESIGN.md section 10). */
+@media (prefers-reduced-motion: no-preference) {
+  .logro-insignia {
+    animation: logro-aparece 300ms ease-out both;
+  }
+
+  .logro-insignia circle,
+  .logro-insignia path {
+    stroke-dasharray: 1;
+    animation: logro-traza 350ms ease-out both;
+  }
+
+  .logro-insignia path {
+    animation-delay: 300ms;
+  }
+}
+
+@keyframes logro-aparece {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@keyframes logro-traza {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 /* boton-primario: one per view, the next step. */
 .boton-primario {
   min-height: 44px;
