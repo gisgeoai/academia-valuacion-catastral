@@ -187,6 +187,7 @@ legend {
 }
 
 .opcion input {
+  flex: none;
   width: 20px;
   height: 20px;
   margin: 2px 0 0;
@@ -229,6 +230,48 @@ legend {
 
 .etiqueta-criterio {
   color: var(--color-criterio);
+}
+
+/* Step 2: one question per measure, with the parcel and its reference side by side. */
+.paso + .paso {
+  margin-top: var(--espacio-lg);
+}
+
+.comparacion {
+  margin-bottom: var(--espacio-lg);
+  padding-top: var(--espacio-md);
+  border-top: 1px solid var(--color-borde);
+}
+
+/* A floated legend sits inside the fieldset, under its top rule, instead of on it. */
+.comparacion legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+}
+
+.comparacion legend + * {
+  clear: both;
+}
+
+.comparacion-datos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espacio-md);
+  margin: 0 0 var(--espacio-md);
+}
+
+.comparacion-datos dt {
+  color: var(--color-texto-suave);
+  font-size: var(--tipo-cuerpo-chico-tamano);
+}
+
+.comparacion-datos dd {
+  margin: 0;
+}
+
+.comparacion-datos .cifra {
+  display: block;
 }
 
 /* error-explicado: what happened, the rule, what to do, the candidates. */
@@ -473,12 +516,20 @@ main:has(#filtro-interior:checked) .lista-casos li:not([data-posicion='interior'
   display: none;
 }
 
-/* Official texts of the step: same place on every case page. */
+/* Official texts of each step: same place on every case page. */
 .normas-paso {
   max-width: 720px;
   margin-top: var(--espacio-seccion);
   padding-top: var(--espacio-lg);
   border-top: 1px solid var(--color-borde);
+}
+
+.normas-paso + .normas-paso {
+  margin-top: var(--espacio-xl);
+}
+
+.normas-pie {
+  max-width: 720px;
 }
 
 .normas-paso ul {
