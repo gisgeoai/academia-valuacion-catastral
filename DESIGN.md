@@ -694,7 +694,8 @@ Cada uno existe en el `components:` del encabezado; aquí va lo que el token no 
   `campo-cifra` (WCAG 2.5.7). La superficie la calcula el motor, nunca el mapa.
 - **`croquis`** — el esquema de la manzana de cada caso del simulador. No es un mapa, y lo dice arriba
   del dibujo: la tabla publica códigos y calles, no su ubicación. Cada capa se distingue **sin color**:
-  el área, relleno `mapa-area` y contorno de raya larga que sale por los bordes del dibujo; la banda,
+  el área, relleno `mapa-area` y contorno de raya larga que sale por los bordes del dibujo (cerrado
+  solo si la tabla publica un área de una sola manzana); la banda,
   franja `mapa-banda` a lo largo de la calle, de esquina a esquina, con filetes sólidos gruesos; las otras
   manzanas, filete delgado; el predio, neutro y encima de todo. Una franja por calle, aunque la tabla
   publique dos bandas en ella. Antes de resolver el paso 1 no muestra área, bandas ni códigos de otras manzanas.
