@@ -152,3 +152,29 @@ export function vecinosConFiltro(clave: string): VecinosConFiltro {
     siguiente: recorrido[i + 1] ?? null,
   };
 }
+
+/** The educational note of a case, cut at its first colon: a title and, if there is one, a detail. */
+export interface PartesDeLaNota {
+  readonly titulo: string;
+  readonly detalle: string | null;
+}
+
+/**
+ * Splits the note the engine writes for each case («Predio en esquina: factor de posición 1.10.») into
+ * the title of the case in the list and the sentence that follows. Only the text is cut: no word is
+ * added and no figure is touched. A note without a colon is all title.
+ */
+export function partesDeLaNota(nota: string): PartesDeLaNota {
+  const sinPunto = (t: string) => t.trim().replace(/\.$/, '');
+  const i = nota.indexOf(': ');
+  if (i === -1) return { titulo: sinPunto(nota), detalle: null };
+  const resto = nota.slice(i + 2).trim();
+  return { titulo: sinPunto(nota.slice(0, i)), detalle: resto.charAt(0).toLocaleUpperCase('es-MX') + resto.slice(1) };
+}
+
+/** The title of a case by its key, for the list and its previous / next links. */
+export function tituloDelCaso(clave: string): string {
+  const caso = SIMULADOR.cases.find((c) => c.synthetic_key === clave);
+  if (caso === undefined) throw new Error(`no simulator case ${clave}`);
+  return partesDeLaNota(caso.educational_note).titulo;
+}

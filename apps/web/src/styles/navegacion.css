@@ -66,10 +66,19 @@
   text-align: end;
 }
 
-.vecino-clave {
+/* The title of the neighbour, as in the list; its key after it, smaller (DESIGN.md section 8). */
+.vecino-titulo {
   color: var(--color-texto);
+  font-family: var(--tipo-cuerpo-chico-familia);
+  font-size: var(--tipo-cuerpo-chico-tamano);
+  font-weight: var(--tipo-boton-peso);
+  line-height: var(--tipo-cuerpo-chico-interlinea);
+}
+
+.vecino-clave {
+  color: var(--color-texto-tenue);
   font-family: var(--tipo-clave-familia);
-  font-size: var(--tipo-clave-tamano);
+  font-size: var(--tipo-pie-tamano);
   font-weight: var(--tipo-clave-peso);
   letter-spacing: var(--tipo-clave-tracking);
   overflow-wrap: anywhere;

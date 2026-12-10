@@ -401,9 +401,123 @@ a.boton-primario {
   border-bottom: 1px solid var(--color-borde);
 }
 
-.dificultad {
+.lista-casos p {
+  margin: 0;
+}
+
+/*
+ * A case: its title (the lead of its educational note) is the link, with the key after it as a
+ * smaller identifier in mono; then the rest of the note at body size, and the data line.
+ */
+.caso-enlace {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--espacio-md);
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.caso-titulo {
+  font-family: var(--tipo-titulo-3-familia);
+  font-size: var(--tipo-titulo-3-tamano);
+  font-weight: var(--tipo-titulo-3-peso);
+  line-height: var(--tipo-titulo-3-interlinea);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+.caso-enlace:hover .caso-titulo {
+  text-decoration-thickness: 2px;
+}
+
+.caso-clave {
+  color: var(--color-texto-tenue);
+  font-family: var(--tipo-clave-familia);
+  font-size: var(--tipo-pie-tamano);
+  font-weight: var(--tipo-clave-peso);
+  letter-spacing: var(--tipo-clave-tracking);
+}
+
+.caso-detalle {
+  color: var(--color-texto-suave);
+  font-size: var(--tipo-cuerpo-tamano);
+  line-height: var(--tipo-cuerpo-interlinea);
+}
+
+.caso-datos {
   color: var(--color-texto-tenue);
   font-size: var(--tipo-pie-tamano);
+  line-height: var(--tipo-pie-interlinea);
+}
+
+/*
+ * What the chosen filter shows (DESIGN.md section 8, «Lista de casos»): a heading with the count and,
+ * for a position, what it is with its citation; at the foot of a filtered list, the way back to all.
+ * Every block is in the HTML; the checked radio picks one, without script.
+ */
+.resultado-filtro,
+.pie-filtro {
+  display: none;
+}
+
+.resultado-filtro[data-resultado='todas'] {
+  display: block;
+}
+
+.resultado-filtro {
+  margin-top: var(--espacio-md);
+  scroll-margin-top: var(--espacio-md);
+}
+
+.resultado-titulo {
+  margin: 0;
+  font-family: var(--tipo-titulo-3-familia);
+  font-size: var(--tipo-titulo-3-tamano);
+  font-weight: var(--tipo-titulo-3-peso);
+  line-height: var(--tipo-titulo-3-interlinea);
+}
+
+.resultado-descripcion {
+  max-width: 68ch;
+  margin: var(--espacio-xxs) 0 0;
+  color: var(--color-texto-suave);
+}
+
+/* Kept whole: it moves to its own line rather than breaking inside the citation. */
+.resultado-cita {
+  display: inline-block;
+  color: var(--color-texto-tenue);
+  font-family: var(--tipo-clave-familia);
+  font-size: var(--tipo-pie-tamano);
+  text-decoration-thickness: 1px;
+}
+
+.pie-filtro {
+  margin: var(--espacio-md) 0 0;
+  color: var(--color-texto-suave);
+}
+
+.pie-filtro a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+main:has(.filtro-casos input[data-posicion]:checked) .resultado-filtro[data-resultado='todas'] {
+  display: none;
+}
+
+main:has(#filtro-intermedio:checked) [data-resultado='intermedio'],
+main:has(#filtro-esquinero:checked) [data-resultado='esquinero'],
+main:has(#filtro-cabecero:checked) [data-resultado='cabecero'],
+main:has(#filtro-manzanero:checked) [data-resultado='manzanero'],
+main:has(#filtro-frentes-no-contiguos:checked) [data-resultado='frentes-no-contiguos'],
+main:has(#filtro-interior:checked) [data-resultado='interior'] {
+  display: block;
 }
 
 .aviso-uso-educativo {
@@ -477,6 +591,10 @@ a.boton-primario {
 
   .lista-casos {
     margin-top: var(--espacio-xs);
+  }
+
+  .resultado-filtro {
+    margin-top: var(--espacio-sm);
   }
 }
 
