@@ -193,7 +193,7 @@ for (const ancho of [1024, 1280, 1440]) {
 
         // Nothing is covered: every control, option and the first rule receives its own click.
         const enlaces = vecinos(page).locator('summary, a').filter({ visible: true });
-        for (const e of [...(await enlaces.all()), page.locator('.normas-paso-ref a').first()]) {
+        for (const e of [...(await enlaces.all()), page.locator('.normas-paso summary').first()]) {
           await e.scrollIntoViewIfNeeded();
           expect(await e.evaluate((el) => {
             const r = el.getClientRects()[0];

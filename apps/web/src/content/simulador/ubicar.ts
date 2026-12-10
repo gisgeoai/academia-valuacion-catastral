@@ -13,11 +13,11 @@ import type { Cita, CodigoErrorUbicacion, UbicacionEsperada } from '../../../../
 export const PASO_UBICAR = {
   titulo: 'Ubicar el valor unitario de suelo',
   instruccion:
-    'Con la zona y la manzana del predio, y la calle de su acceso principal, elige de dónde sale el ' +
-    'valor unitario de suelo (VUS). Las opciones son los renglones que publica la tabla para esta manzana.',
+    'Usa la zona, la manzana y la calle del acceso principal de la ficha. Las opciones son los renglones ' +
+    'que publica la tabla para esta manzana.',
   leyendaOpciones: '¿De dónde sale el VUS de este predio?',
   opcionAmbigua:
-    'La calle del acceso principal tiene dos bandas con valor distinto en esta manzana: hace falta el código de banda.',
+    'La calle del acceso tiene dos bandas con valor distinto en esta manzana: falta el código de banda.',
   opcionFueraDeTabla: 'La manzana no aparece en la tabla: no hay VUS que tomar.',
   /** Before the option the student chose, in the result of the step. */
   tuRespuesta: 'Tu respuesta:',

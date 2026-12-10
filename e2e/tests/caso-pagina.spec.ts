@@ -16,9 +16,9 @@ const desborde = (page: Page) => page.evaluate(() => document.documentElement.sc
 
 // Before this layout (production, 10-dic-2026): 2,902 px, 4,451 px and 5,412 px.
 const TAMANOS = [
-  { nombre: 'PC', viewport: { width: 1366, height: 768 }, maximo: 2250, alLlegar: ['h1', '.avance-nav', '.ficha-datos', '.paso h2', '.paso legend'] },
-  { nombre: 'tableta', viewport: { width: 800, height: 1100 }, maximo: 3650, alLlegar: ['h1', '.avance-nav', '.ficha-datos', '[data-dibujo]'] },
-  { nombre: 'teléfono', viewport: { width: 375, height: 667 }, maximo: 5000, alLlegar: ['h1', '.avance-nav', '.ficha-datos'] },
+  { nombre: 'PC', viewport: { width: 1366, height: 768 }, maximo: 2150, alLlegar: ['h1', '.avance-nav', '.ficha-datos', '.paso h2', '.paso legend'] },
+  { nombre: 'tableta', viewport: { width: 800, height: 1100 }, maximo: 3400, alLlegar: ['h1', '.avance-nav', '.ficha-datos', '[data-dibujo]'] },
+  { nombre: 'teléfono', viewport: { width: 375, height: 667 }, maximo: 4600, alLlegar: ['h1', '.avance-nav', '.ficha-datos'] },
 ] as const;
 
 for (const t of TAMANOS) {
@@ -81,7 +81,9 @@ test('the route of the calculation is the one place to read ahead, from step 1 t
 
 test('the official texts of the step are still on the page, with their links', async ({ page }) => {
   await page.goto('/simulador/SYN-2027-P001/');
-  await expect(page.getByRole('region', { name: 'Normas que usa el paso 1' }).getByRole('link').first()).toBeVisible();
+  const normas = page.getByRole('region', { name: 'Normas que usa el paso 1' });
+  await normas.locator('summary').click();
+  await expect(normas.getByRole('link').first()).toBeVisible();
   await expect(page.getByRole('region', { name: 'Normas que usa el paso 2' })).toHaveCount(1);
 });
 

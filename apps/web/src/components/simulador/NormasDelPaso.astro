@@ -1,7 +1,8 @@
 ---
 /**
  * "Normas que usa este paso": each official text with the part that applies, what it settles in plain
- * words, and its link to the official PDF. Same place on every case page (WCAG 3.2.6).
+ * words, and its link to the official PDF. Same place on every case page (WCAG 3.2.6). The heading stays
+ * in the outline; the list opens in a native <details>, closed on arrival (DESIGN.md section 6).
  */
 import Icono from '../Icono.astro';
 import { NORMAS } from '../../lib/normas.ts';
@@ -16,6 +17,8 @@ const { paso, normas } = Astro.props;
 
 <section class="normas-paso" aria-labelledby={`normas-paso-${paso}`}>
   <h2 id={`normas-paso-${paso}`} class="con-icono"><Icono nombre="norma" />Normas que usa el paso {paso}</h2>
+  <details>
+    <summary>{normas.length === 1 ? 'Ver la norma y para qué sirve' : `Ver las ${normas.length} normas y para qué sirve cada una`}</summary>
   <ul>
     {normas.map((n) => {
       const norma = NORMAS[n.norma];
@@ -31,4 +34,5 @@ const { paso, normas } = Astro.props;
       );
     })}
   </ul>
+  </details>
 </section>
