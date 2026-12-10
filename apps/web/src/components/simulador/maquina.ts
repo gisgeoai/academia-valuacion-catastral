@@ -12,6 +12,11 @@
  *
  * Attempts are unlimited: every option already checked keeps its mark until the student restarts that
  * step. Restarting step 1 closes step 2 but keeps its answers: each restart erases only its own step.
+ *
+ * After a wrong check the student may ask to see the right answer (of step 1, or of one measure of
+ * step 2). Revealing changes no answer and no state: the student still chooses and checks. The machine
+ * remembers it until the step is restarted, and `logroDelPaso` says whether a step was solved at the
+ * first try, after attempts or with the answer revealed.
  */
 
 import { assign, setup } from 'xstate';
@@ -51,14 +56,44 @@ export interface ContextoSimulador extends EntradaSimulador {
   readonly marcasMedidas: MarcasMedidas;
   /** «Comprobar» was pressed with something left to answer in the current step. */
   readonly faltaSeleccion: boolean;
+  /**
+   * The student asked to see the right answer of step 1 after a wrong check. It stays once the step
+   * is valid, so that a future instructor panel can tell help from mastery; only a restart clears it.
+   */
+  readonly ubicarRevelada: boolean;
+  /** The measures of step 2 whose right answer the student asked to see, in the order asked. */
+  readonly medidasReveladas: readonly Medida[];
 }
 
 export type EventoSimulador =
   | { readonly type: 'ELEGIR'; readonly respuesta: RespuestaUbicacion }
   | { readonly type: 'COMPARAR'; readonly medida: Medida; readonly comparacion: Comparacion }
   | { readonly type: 'COMPROBAR' }
+  | { readonly type: 'REVELAR_UBICAR' }
+  | { readonly type: 'REVELAR_MEDIDA'; readonly medida: Medida }
   | { readonly type: 'REINICIAR_UBICAR' }
   | { readonly type: 'REINICIAR_MEDIR' };
+
+/** Whether an option of step 1 is the right one: the engine decides, as it does when checking. */
+export function esRespuestaEsperada(respuesta: RespuestaUbicacion, esperada: UbicacionEsperada): boolean {
+  return evaluarUbicacion(respuesta, esperada).correcta;
+}
+
+/** How a step was solved: the celebration says it, and a future instructor panel can count it. */
+export type Logro = 'a-la-primera' | 'con-intentos' | 'con-ayuda';
+
+export function logroDelPaso(c: ContextoSimulador, paso: 1 | 2): Logro {
+  if (paso === 1) {
+    if (c.ubicarRevelada) return 'con-ayuda';
+    return c.descartadas.length > 0 ? 'con-intentos' : 'a-la-primera';
+  }
+  if (c.medidasReveladas.length > 0) return 'con-ayuda';
+  return MEDIDAS.some((m) => conMarcaIncorrecta(c.marcasMedidas, m)) ? 'con-intentos' : 'a-la-primera';
+}
+
+function conMarcaIncorrecta(marcas: MarcasMedidas, m: Medida): boolean {
+  return Object.values(marcas[m] ?? {}).includes(false);
+}
 
 /** The three answers, or null while one is missing. */
 function completas(c: Partial<RespuestaMedidas>): RespuestaMedidas | null {
@@ -110,6 +145,10 @@ export const maquinaSimulador = setup({
     medidasCorrectas: ({ context }) => erroresDe(context).length === 0,
     quedanOtrosErrores: ({ context, event }) =>
       event.type === 'COMPARAR' && context.erroresMedidas.some((e) => e.medida !== event.medida),
+    // The answer is offered only after a wrong check: first the student tries, then may ask.
+    puedeRevelarUbicar: ({ context }) => context.descartadas.length > 0,
+    puedeRevelarMedida: ({ context, event }) =>
+      event.type === 'REVELAR_MEDIDA' && conMarcaIncorrecta(context.marcasMedidas, event.medida) && !context.medidasReveladas.includes(event.medida),
   },
   actions: {
     elegir: assign(({ event }) =>
@@ -137,9 +176,13 @@ export const maquinaSimulador = setup({
       const erroresMedidas = erroresDe(context);
       return { erroresMedidas, marcasMedidas: marcasCon(context, erroresMedidas) };
     }),
-    // Step 2 closes: its answers and marks wait, its explanations do not.
-    borrarUbicar: assign({ seleccion: null, error: null, descartadas: [], erroresMedidas: [], faltaSeleccion: false }),
-    borrarMedir: assign({ comparaciones: {}, erroresMedidas: [], marcasMedidas: {}, faltaSeleccion: false }),
+    revelarUbicar: assign({ ubicarRevelada: true }),
+    revelarMedida: assign(({ context, event }) =>
+      event.type === 'REVELAR_MEDIDA' ? { medidasReveladas: [...context.medidasReveladas, event.medida] } : {},
+    ),
+    // Step 2 closes: its answers, marks and reveals wait, its explanations do not.
+    borrarUbicar: assign({ seleccion: null, error: null, descartadas: [], erroresMedidas: [], faltaSeleccion: false, ubicarRevelada: false }),
+    borrarMedir: assign({ comparaciones: {}, erroresMedidas: [], marcasMedidas: {}, faltaSeleccion: false, medidasReveladas: [] }),
   },
 }).createMachine({
   id: 'simulador',
@@ -152,12 +195,16 @@ export const maquinaSimulador = setup({
     erroresMedidas: [],
     marcasMedidas: {},
     faltaSeleccion: false,
+    ubicarRevelada: false,
+    medidasReveladas: [],
   }),
   initial: 'ubicar',
   on: { REINICIAR_UBICAR: { target: '.ubicar', actions: 'borrarUbicar' } },
   states: {
     ubicar: {
       initial: 'enCurso',
+      // Revealing changes neither the choice nor the state: the student still answers and checks.
+      on: { REVELAR_UBICAR: { guard: 'puedeRevelarUbicar', actions: 'revelarUbicar' } },
       states: {
         enCurso: {
           on: { ELEGIR: { actions: 'elegir' }, COMPROBAR: comprobarUbicacion },
@@ -170,7 +217,10 @@ export const maquinaSimulador = setup({
     },
     medir: {
       initial: 'enCurso',
-      on: { REINICIAR_MEDIR: { target: '.enCurso', actions: 'borrarMedir' } },
+      on: {
+        REINICIAR_MEDIR: { target: '.enCurso', actions: 'borrarMedir' },
+        REVELAR_MEDIDA: { guard: 'puedeRevelarMedida', actions: 'revelarMedida' },
+      },
       states: {
         enCurso: {
           on: { COMPARAR: { actions: 'comparar' }, COMPROBAR: comprobarMedidas },
