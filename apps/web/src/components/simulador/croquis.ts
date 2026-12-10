@@ -12,7 +12,7 @@ import type {
   PosicionEnManzana,
 } from '../../../../../packages/motor-valuacion/src/terreno.ts';
 
-export const VISTA = { ancho: 320, alto: 230 } as const;
+export const VISTA = { x: 6, y: -84, ancho: 308, alto: 376 } as const;
 
 /** The block inside the viewBox; the streets run around it. */
 export const MANZANA = { x: 40, y: 40, ancho: 240, alto: 150 } as const;
@@ -26,6 +26,11 @@ export interface Rect {
   readonly alto: number;
 }
 
+export interface Punto {
+  readonly x: number;
+  readonly y: number;
+}
+
 export interface Plantilla {
   /** The neighbor lots, drawn as thin lines. */
   readonly vecinos: readonly Rect[];
@@ -37,6 +42,8 @@ export interface Plantilla {
   readonly acceso: Lado;
   /** Right of way of an interior parcel, from the street to the parcel. */
   readonly paso?: Rect;
+  /** Center of the key of the block, clear of the parcel. */
+  readonly rotulo: Punto;
 }
 
 const FILA_NORTE = MANZANA.y;
@@ -54,36 +61,43 @@ function fila(y: number, alto: number, sinColumnas: readonly number[] = []): Rec
 
 const MEDIA = MANZANA.alto / 2;
 
+const ROTULO: Punto = { x: 160, y: 172 };
+
 export const PLANTILLAS: Readonly<Record<PosicionEnManzana, Plantilla>> = {
   intermedio: {
     vecinos: [...fila(FILA_NORTE, MEDIA, [120]), ...fila(FILA_SUR, MEDIA)],
     predio: { x: 120, y: FILA_NORTE, ancho: LOTE, alto: MEDIA },
     frentes: ['norte'],
     acceso: 'norte',
+    rotulo: ROTULO,
   },
   esquinero: {
     vecinos: [...fila(FILA_NORTE, MEDIA, [40]), ...fila(FILA_SUR, MEDIA)],
     predio: { x: 40, y: FILA_NORTE, ancho: LOTE, alto: MEDIA },
     frentes: ['norte', 'oeste'],
     acceso: 'norte',
+    rotulo: ROTULO,
   },
   cabecero: {
     vecinos: [...fila(FILA_NORTE, MEDIA, [40]), ...fila(FILA_SUR, MEDIA, [40])],
     predio: { x: 40, y: FILA_NORTE, ancho: LOTE, alto: MANZANA.alto },
     frentes: ['norte', 'oeste', 'sur'],
     acceso: 'oeste',
+    rotulo: ROTULO,
   },
   manzanero: {
     vecinos: [],
     predio: { x: MANZANA.x, y: MANZANA.y, ancho: MANZANA.ancho, alto: MANZANA.alto },
     frentes: ['norte', 'oeste', 'sur', 'este'],
     acceso: 'norte',
+    rotulo: ROTULO,
   },
   'frentes-no-contiguos': {
     vecinos: [...fila(FILA_NORTE, MEDIA, [120]), ...fila(FILA_SUR, MEDIA, [120])],
     predio: { x: 120, y: FILA_NORTE, ancho: LOTE, alto: MANZANA.alto },
     frentes: ['norte', 'sur'],
     acceso: 'norte',
+    rotulo: { x: 220, y: 172 },
   },
   interior: {
     vecinos: [
@@ -96,8 +110,17 @@ export const PLANTILLAS: Readonly<Record<PosicionEnManzana, Plantilla>> = {
     frentes: [],
     acceso: 'norte',
     paso: { x: 155, y: FILA_NORTE, ancho: 10, alto: 50 },
+    rotulo: ROTULO,
   },
 };
+
+/** The other blocks, in the order of their codes. Their place is illustrative: no table publishes it. */
+export const OTRAS_MANZANAS: readonly Rect[] = [
+  { x: 40, y: -52, ancho: 110, alto: 44 },
+  { x: 170, y: -52, ancho: 110, alto: 44 },
+  { x: 40, y: 234, ancho: 110, alto: 44 },
+  { x: 170, y: 234, ancho: 110, alto: 44 },
+];
 
 /** The parcel as polygon points: a rectangle, or the same one with its back side skewed. */
 export function puntosDelPredio(p: Rect, forma: FormaDelPredio, acceso: Lado): string {

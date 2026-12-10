@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import '../../styles/simulador.css';
+import '../../styles/croquis.css';
 import { SIMULADOR, type CasoSimulador } from '../../lib/casos.ts';
 import CroquisManzana from '../../components/simulador/CroquisManzana.astro';
 import NormasDelPaso from '../../components/simulador/NormasDelPaso.astro';
@@ -57,7 +58,7 @@ const sinDato = '—';
             </>
           )}
         </dl>
-        <CroquisManzana posicion={caso.sketch.position} forma={caso.sketch.shape} />
+        <CroquisManzana caso={caso} ejercicio={SIMULADOR.fiscal_year} />
         <p class="pie">
           Predio ficticio. La calle se muestra tal como la imprime la tabla, sin completar abreviaturas.
         </p>
@@ -78,6 +79,9 @@ const sinDato = '—';
     </p>
   </main>
   <script>
+    // The sketch listens before the simulator mounts, so it cannot miss the end of step 1.
+    import '../../components/simulador/completar-croquis.ts';
+    import '../../components/simulador/cambiar-manzana.ts';
     import '../../components/simulador/montar.tsx';
     import '../../components/navegacion/filtro.ts';
     import '../../components/navegacion/menu-casos.ts';

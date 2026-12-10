@@ -1,0 +1,117 @@
+---
+/**
+ * The drawing of the block sketch, as SVG rendered at build time: no script, no inline style, colors
+ * from the tokens through classes. Layers from bottom to top: area, other blocks, bands, block of the
+ * case, parcel. What step 1 asks for carries `solo-despues` and stays hidden until it is right.
+ */
+import { CROQUIS, NOMBRE_POSICION } from '../../content/simulador/croquis.ts';
+import { descripcionAntes, descripcionDespues } from '../../content/simulador/descripcion-croquis.ts';
+import type { CasoSimulador } from '../../lib/casos.ts';
+import { FRANJAS, lugarDelNombre, type Calle } from './calles.ts';
+import { MANZANA, OTRAS_MANZANAS, PLANTILLAS, VISTA, lado, marcaDeAcceso, puntosDelPredio } from './croquis.ts';
+
+interface Props {
+  caso: CasoSimulador;
+  calles: readonly Calle[];
+}
+const { caso, calles } = Astro.props;
+const { location: u, sketch } = caso;
+const { area } = caso.locate;
+const p = PLANTILLAS[sketch.position];
+const centro = { x: p.predio.x + p.predio.ancho / 2, y: p.predio.y + p.predio.alto / 2 };
+const derecha = VISTA.x + VISTA.ancho;
+const otras = sketch.surrounding_blocks;
+const esNueva = u.new_block_containing_area !== null;
+const unaSola = area !== null && otras.length === 0;
+// The outline is open, its ends leave the drawing: the table does not publish the limit of the area.
+const AREA = { arriba: -78, abajo: 286 };
+---
+
+<svg
+  viewBox={`${VISTA.x} ${VISTA.y} ${VISTA.ancho} ${VISTA.alto}`}
+  role="img"
+  aria-labelledby="croquis-titulo"
+  aria-describedby="croquis-desc-antes"
+  data-dibujo
+  data-posicion={sketch.position}
+>
+  <title id="croquis-titulo">{CROQUIS.titulo}: predio {NOMBRE_POSICION[sketch.position].toLowerCase()}</title>
+  <desc id="croquis-desc-antes">{descripcionAntes(caso)}</desc>
+  <desc id="croquis-desc-despues">{descripcionDespues(caso, calles)}</desc>
+
+  {area !== null && (
+    <g class="solo-despues" data-capa="area">
+      {unaSola ? (
+        <rect class="croquis-area croquis-area-contorno" x={MANZANA.x - 7} y={MANZANA.y - 7} width={MANZANA.ancho + 14} height={MANZANA.alto + 14} />
+      ) : (
+        <>
+          <rect class="croquis-area" x={VISTA.x} y={AREA.arriba} width={VISTA.ancho} height={AREA.abajo - AREA.arriba} />
+          <line class="croquis-area-contorno" x1={VISTA.x} y1={AREA.arriba} x2={derecha} y2={AREA.arriba} />
+          <line class="croquis-area-contorno" x1={VISTA.x} y1={AREA.abajo} x2={derecha} y2={AREA.abajo} />
+          <text class="croquis-texto croquis-prosa" x={derecha - 6} y="-65" text-anchor="end">{CROQUIS.areaContinua}</text>
+        </>
+      )}
+    </g>
+  )}
+
+  {OTRAS_MANZANAS.map((m, i) => (
+    <g data-manzana={otras[i]}>
+      <rect class="croquis-otra" x={m.x} y={m.y} width={m.ancho} height={m.alto} />
+      {otras[i] !== undefined && (
+        <text class="croquis-texto solo-despues" x={m.x + m.ancho / 2} y={m.y + m.alto / 2} text-anchor="middle"><tspan data-digitos="municipio">{u.municipality_code}</tspan>{' '}<tspan data-digitos="zona">{u.zone}</tspan>{' '}<tspan data-digitos="manzana">{otras[i]}</tspan></text>
+      )}
+    </g>
+  ))}
+
+  {calles.map((c) => {
+    const f = FRANJAS[c.lado];
+    const n = lugarDelNombre(c);
+    const horizontal = f.ancho > f.alto;
+    const giro = n.giro === 0 ? undefined : `rotate(${n.giro} ${n.x} ${n.y})`;
+    // The name of the access street is on the fact sheet; any other street is part of the answer.
+    const reservada = c.nombre !== null && !c.acceso;
+    return (
+      <>
+        {c.bandas.length > 0 && (
+          <g class="solo-despues" data-capa="banda" data-lado={c.lado}>
+            <rect class="croquis-banda" x={f.x} y={f.y} width={f.ancho} height={f.alto} />
+            <line class="croquis-banda-filete" x1={f.x} y1={f.y} x2={horizontal ? f.x + f.ancho : f.x} y2={horizontal ? f.y : f.y + f.alto} />
+            <line class="croquis-banda-filete" x1={horizontal ? f.x : f.x + f.ancho} y1={horizontal ? f.y + f.alto : f.y} x2={f.x + f.ancho} y2={f.y + f.alto} />
+          </g>
+        )}
+        {c.nombre !== null && (
+          <text class:list={['croquis-texto', { 'solo-despues': reservada }]} x={n.x} y={n.y} text-anchor="middle" transform={giro}>{c.nombre}</text>
+        )}
+        {(c.nombre === null || reservada) && (
+          <text class:list={['croquis-texto', 'croquis-sin-nombre', { 'solo-antes': reservada }]} x={n.x} y={n.y} text-anchor="middle" transform={giro}>{CROQUIS.calle}</text>
+        )}
+      </>
+    );
+  })}
+
+  <rect class:list={['croquis-manzana', { 'croquis-manzana-en-area': area !== null }]} x={MANZANA.x} y={MANZANA.y} width={MANZANA.ancho} height={MANZANA.alto} />
+  {p.vecinos.map((v) => <rect class="croquis-lote" x={v.x} y={v.y} width={v.ancho} height={v.alto} />)}
+  {esNueva && <rect class="croquis-manzana-hueco solo-despues" x={MANZANA.x} y={MANZANA.y} width={MANZANA.ancho} height={MANZANA.alto} />}
+  <rect class:list={['croquis-manzana-contorno', { 'croquis-manzana-nueva': esNueva }]} x={MANZANA.x} y={MANZANA.y} width={MANZANA.ancho} height={MANZANA.alto} />
+  {p.paso && <rect class="croquis-paso" x={p.paso.x} y={p.paso.y} width={p.paso.ancho} height={p.paso.alto} />}
+  <polygon class="croquis-predio" points={puntosDelPredio(p.predio, sketch.shape, p.acceso)} />
+  {p.frentes.map((f) => {
+    const s = lado(p.predio, f);
+    return <line class="croquis-frente" x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} />;
+  })}
+  <polygon class="croquis-acceso" points={marcaDeAcceso(p)} />
+  {p.predio.ancho >= 60 && <text x={centro.x} y={centro.y} class="croquis-texto croquis-prosa" text-anchor="middle">{CROQUIS.predio}</text>}
+
+  <rect class="croquis-placa" x={p.rotulo.x} y={p.rotulo.y} />
+  <text class="croquis-texto" x={p.rotulo.x} y={p.rotulo.y} text-anchor="middle"><tspan data-digitos="municipio">{u.municipality_code}</tspan>{' '}<tspan data-digitos="zona">{u.zone}</tspan>{' '}<tspan data-digitos="manzana">{u.block}</tspan></text>
+  {area !== null && (
+    unaSola
+      ? (
+        <g class="solo-despues">
+          <rect class="croquis-placa croquis-placa-area" x={p.rotulo.x} y={p.rotulo.y - 24} />
+          <text class="croquis-texto" x={p.rotulo.x} y={p.rotulo.y - 24} text-anchor="middle">Área {area.code} · {area.kind}</text>
+        </g>
+      )
+      : <text class="croquis-texto solo-despues" x={VISTA.x + 6} y="-65">Área {area.code} · {area.kind}</text>
+  )}
+</svg>

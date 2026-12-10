@@ -1,0 +1,336 @@
+/*
+ * Block sketch of the case page and its cadastral key (DESIGN.md section 8, `croquis`). Every layer is
+ * told apart by its line, not only by its color. Sizes inside the SVG are drawing units.
+ */
+.croquis {
+  margin: var(--espacio-xl) 0 var(--espacio-md);
+  scroll-margin-top: 72px;
+}
+
+/* What step 1 asks for stays hidden, also from screen readers, until it is right. */
+.croquis:not([data-ubicado]) .solo-despues,
+.croquis[data-ubicado] .solo-antes {
+  display: none;
+}
+
+.croquis h3 {
+  margin: 0 0 var(--espacio-xs);
+  font-family: var(--tipo-titulo-3-familia);
+  font-size: var(--tipo-titulo-3-tamano);
+  font-weight: var(--tipo-titulo-3-peso);
+  line-height: var(--tipo-titulo-3-interlinea);
+}
+
+.croquis figure {
+  margin: 0 0 var(--espacio-xl);
+}
+
+.croquis figure > svg {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+}
+
+.croquis-aviso,
+.croquis-descripcion,
+.croquis-nota,
+.clave-intro {
+  margin: 0 0 var(--espacio-sm);
+  color: var(--color-texto-suave);
+  font-size: var(--tipo-cuerpo-chico-tamano);
+  line-height: var(--tipo-cuerpo-chico-interlinea);
+}
+
+.croquis-resuelve {
+  margin: var(--espacio-sm) 0;
+}
+
+/* Area: long dashes. */
+.croquis-area {
+  fill: var(--color-mapa-area);
+  fill-opacity: var(--opacidad-mapa-area);
+}
+
+.croquis-area-contorno {
+  stroke: var(--color-mapa-area);
+  stroke-width: 2;
+  stroke-dasharray: 16 6;
+}
+
+/* Band: strong solid rules along the street. */
+.croquis-banda {
+  fill: var(--color-mapa-banda);
+  fill-opacity: var(--opacidad-mapa-banda);
+}
+
+.croquis-banda-filete {
+  stroke: var(--color-mapa-banda);
+  stroke-width: 3;
+}
+
+.croquis-otra {
+  fill: none;
+  stroke: var(--color-borde-control);
+  stroke-width: 1;
+}
+
+[data-elegida] .croquis-otra {
+  stroke: var(--color-texto);
+  stroke-width: 4;
+}
+
+.croquis-manzana {
+  fill: var(--color-superficie-hundida);
+}
+
+.croquis-manzana-contorno {
+  fill: none;
+  stroke: var(--color-texto);
+  stroke-width: 1.5;
+}
+
+/* Clears the lines of the lots under the short dashes of a new block. */
+.croquis-manzana-hueco {
+  fill: none;
+  stroke: var(--color-superficie);
+  stroke-width: 3;
+}
+
+/* The case block is part of the area too, so the fill of the area shows through it. */
+.croquis[data-ubicado] .croquis-manzana-en-area {
+  fill: none;
+}
+
+.croquis[data-ubicado] .croquis-manzana-nueva {
+  stroke-dasharray: 5 4;
+}
+
+.croquis-lote {
+  fill: none;
+  stroke: var(--color-borde-control);
+  stroke-width: 0.75;
+  stroke-dasharray: 2 2;
+}
+
+.croquis-predio {
+  fill: var(--color-superficie);
+  stroke: var(--color-texto);
+  stroke-width: 2;
+}
+
+.croquis-paso {
+  fill: var(--color-superficie);
+  stroke: var(--color-texto);
+  stroke-width: 1;
+  stroke-dasharray: 3 2;
+}
+
+.croquis-frente {
+  stroke: var(--color-texto);
+  stroke-width: 5;
+  stroke-linecap: square;
+}
+
+.croquis-acceso {
+  fill: var(--color-texto);
+}
+
+/* 13 px or more on screen at every width: the drawing shrinks on a phone, so its units grow. */
+.croquis-texto {
+  fill: var(--color-texto);
+  font-family: var(--tipo-clave-familia);
+  font-weight: var(--tipo-clave-peso);
+  dominant-baseline: central;
+}
+
+.croquis-texto,
+.croquis-placa {
+  font-size: 15.8px;
+}
+
+@media (min-width: 400px) {
+  .croquis-texto,
+  .croquis-placa {
+    font-size: 12.5px;
+  }
+}
+
+@media (min-width: 480px) {
+  .croquis-texto,
+  .croquis-placa {
+    font-size: 10.5px;
+  }
+}
+
+.croquis-prosa {
+  font-family: var(--tipo-cuerpo-familia);
+}
+
+.croquis-sin-nombre {
+  fill: var(--color-texto-suave);
+  font-weight: var(--tipo-cuerpo-peso);
+}
+
+/* A plate keeps a label readable over the lines of the lots; in em, it grows with the text. */
+.croquis-placa {
+  width: 6.8em;
+  height: 1.6em;
+  fill: var(--color-superficie);
+  transform: translate(-50%, -50%);
+  transform-box: fill-box;
+}
+
+.croquis-placa-area {
+  width: 8.6em;
+}
+
+/* An open part of the key is underlined in the codes of the blocks; «Predio» thickens the parcel. */
+.croquis:has([data-parte='municipio'][open]) [data-digitos='municipio'],
+.croquis:has([data-parte='zona'][open]) [data-digitos='zona'],
+.croquis:has([data-parte='manzana'][open]) [data-digitos='manzana'] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.croquis:has([data-parte='predio'][open]) [data-dibujo] .croquis-predio {
+  stroke-width: 5;
+}
+
+.croquis-bandas {
+  margin: var(--espacio-sm) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.croquis-bandas li + li {
+  margin-top: var(--espacio-xs);
+}
+
+.croquis-bandas p {
+  margin: 0;
+}
+
+.croquis-leyenda {
+  display: grid;
+  gap: var(--espacio-xs);
+  margin: var(--espacio-sm) 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-texto-suave);
+  font-size: var(--tipo-pie-tamano);
+  line-height: var(--tipo-pie-interlinea);
+}
+
+.croquis-leyenda li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-xs);
+}
+
+.croquis-leyenda svg {
+  flex: none;
+  width: 24px;
+  height: 16px;
+}
+
+/* Two dashes and their gap fit the sample of the legend. */
+.croquis-leyenda .croquis-area-contorno {
+  stroke-dasharray: 9 6;
+}
+
+.croquis-datos {
+  margin: var(--espacio-sm) 0 var(--espacio-xs);
+}
+
+.croquis-cita {
+  white-space: nowrap;
+  color: var(--color-texto-tenue);
+  font-family: var(--tipo-clave-familia);
+  font-size: var(--tipo-pie-tamano);
+  text-decoration-thickness: 1px;
+}
+
+/* On a phone the citation wraps instead of pushing the page sideways (WCAG 1.4.10). */
+@media (max-width: 767px) {
+  .croquis-cita {
+    white-space: normal;
+  }
+}
+
+.clave-partes {
+  max-width: 480px;
+  border-top: 1px solid var(--color-borde);
+}
+
+.clave-partes details {
+  border-bottom: 1px solid var(--color-borde);
+}
+
+/* The native marker stays: it says that the part opens. */
+.clave-partes summary {
+  min-height: 44px;
+  padding: var(--espacio-xs) 0;
+  cursor: pointer;
+}
+
+.clave-partes details[open] .clave-digitos {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.clave-nombre {
+  display: inline-block;
+  min-width: 8em;
+}
+
+.clave-huecos {
+  display: inline-flex;
+  gap: var(--espacio-xxs);
+}
+
+.clave-huecos span {
+  width: 1ch;
+  height: 1em;
+  border-bottom: 2px solid var(--color-borde-control);
+}
+
+.clave-partes details p {
+  margin: 0 0 var(--espacio-sm);
+  color: var(--color-texto-suave);
+}
+
+.clave-manzanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espacio-md);
+  margin: var(--espacio-lg) 0 0;
+}
+
+.clave-manzanas label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-xs);
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.clave-manzanas input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-acento);
+}
+
+/* Its line is reserved, so the announcement does not move the page. */
+.clave-anuncio {
+  min-height: calc(1em * var(--tipo-cuerpo-interlinea));
+  margin: 0;
+}
+
+.enlace-croquis {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
