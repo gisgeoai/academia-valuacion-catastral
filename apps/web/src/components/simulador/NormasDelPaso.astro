@@ -3,6 +3,7 @@
  * "Normas que usa este paso": each official text with the part that applies, what it settles in plain
  * words, and its link to the official PDF. Same place on every case page (WCAG 3.2.6).
  */
+import Icono from '../Icono.astro';
 import { NORMAS } from '../../lib/normas.ts';
 import type { NormaDelPaso } from '../../content/simulador/normas.ts';
 
@@ -14,7 +15,7 @@ const { paso, normas } = Astro.props;
 ---
 
 <section class="normas-paso" aria-labelledby={`normas-paso-${paso}`}>
-  <h2 id={`normas-paso-${paso}`}>Normas que usa el paso {paso}</h2>
+  <h2 id={`normas-paso-${paso}`} class="con-icono"><Icono nombre="norma" />Normas que usa el paso {paso}</h2>
   <ul>
     {normas.map((n) => {
       const norma = NORMAS[n.norma];

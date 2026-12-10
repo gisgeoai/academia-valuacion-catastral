@@ -3,10 +3,13 @@ import '../styles/global.css';
 import '../styles/simulador.css';
 import '../styles/glosario.css';
 import '../styles/mapa.css';
+import BotonTema from '../components/BotonTema.astro';
+import Icono from '../components/Icono.astro';
 import MapaEstado from '../components/mapa/MapaEstado.astro';
 import NotaPractica from '../components/NotaPractica.astro';
 import PrecargaFuentes from '../components/PrecargaFuentes.astro';
 import { NOMBRE_SITIO, PORTADA as T } from '../content/portada/textos.ts';
+import { ICONOS_PASOS } from '../lib/iconos.ts';
 import { MAPA } from '../lib/mapa.ts';
 import { SIMULADOR } from '../lib/casos.ts';
 import { PASOS_DISPONIBLES, TITULOS_PASOS } from '../components/simulador/maquina.ts';
@@ -20,6 +23,7 @@ const casos = SIMULADOR.cases.length;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={T.descripcion} />
+    <script is:inline src="/tema.js"></script>
     <PrecargaFuentes />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
@@ -27,37 +31,40 @@ const casos = SIMULADOR.cases.length;
   </head>
   <body>
     <main class="portada">
-      <h1>{NOMBRE_SITIO}</h1>
+      <div class="fila-superior">
+        <h1>{NOMBRE_SITIO}</h1>
+        <BotonTema />
+      </div>
       <p class="resumen">{T.resumen}</p>
 
       <MapaEstado>
         <section aria-labelledby="simulador-titulo" class="portada-simulador">
-          <h2 id="simulador-titulo">{T.simulador.titulo}</h2>
+          <h2 id="simulador-titulo" class="con-icono"><Icono nombre="predio" />{T.simulador.titulo}</h2>
           <p>{T.simulador.entrada(casos)}</p>
           <ol class="rail-pasos" aria-label="Pasos del simulador">
             {TITULOS_PASOS.map((nombre, i) => (
               <li class={`rail-paso ${i < PASOS_DISPONIBLES ? 'estado-en-curso' : 'estado-bloqueado'}`}>
-                <span class="rail-titulo">Paso {i + 1} · {nombre}</span>
+                <span class="rail-titulo con-icono"><Icono nombre={ICONOS_PASOS[i]!} /><span>Paso {i + 1} · {nombre}</span></span>
                 <span class="rail-nota">{i < PASOS_DISPONIBLES ? 'Disponible' : 'En preparación'}</span>
               </li>
             ))}
           </ol>
           <a href="/simulador/" class="boton-primario">{T.simulador.boton}</a>
           <NotaPractica />
-          <p class="portada-glosario">¿Un término nuevo? Búscalo en el <a href="/glosario/">glosario</a>.</p>
+          <p class="con-icono"><Icono nombre="glosario" /><span>¿Un término nuevo? Búscalo en el <a href="/glosario/">glosario</a>.</span></p>
         </section>
       </MapaEstado>
 
       <section aria-labelledby="aviso-titulo" class="aviso">
-        <h2 id="aviso-titulo">Aviso de uso educativo</h2>
+        <h2 id="aviso-titulo" class="con-icono"><Icono nombre="aviso" />Aviso de uso educativo</h2>
         <ul>
           {T.aviso.map((punto) => <li>{punto}</li>)}
           <li>Mapa: {MAPA.outline_source.transformation} {MAPA.outline_source.not_official_boundaries}</li>
         </ul>
       </section>
 
-      <p class="contacto">
-        Contacto: <Fragment set:html={'<!--email_off--><a href="mailto:contacto@catastroabierto.org">contacto@catastroabierto.org</a><!--/email_off-->'} />
+      <p class="contacto con-icono">
+        <Icono nombre="correo" /><span>Contacto: <Fragment set:html={'<!--email_off--><a href="mailto:contacto@catastroabierto.org">contacto@catastroabierto.org</a><!--/email_off-->'} /></span>
       </p>
     </main>
   </body>

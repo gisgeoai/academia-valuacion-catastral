@@ -1,0 +1,50 @@
+/**
+ * The icon set of the site (DESIGN.md section 8, D-05): our own, 24 px, 1.5 px stroke, one color. An icon
+ * always goes next to its word and means one thing on every page. `trazo` is stroked; `relleno` is filled.
+ * The six `posicion-*` icons are the block seen from above with the parcel filled, as in the sketch.
+ */
+
+import type { PosicionEnManzana } from '../../../../packages/motor-valuacion/src/terreno.ts';
+
+export interface Icono {
+  readonly trazo: string;
+  readonly relleno?: string;
+}
+
+const MANZANA = 'M2.5 5h19v14h-19z';
+
+export const ICONOS = {
+  sol: { trazo: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4' },
+  luna: { trazo: 'M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z' },
+  mapa: { trazo: 'M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20' },
+  predio: { trazo: 'M3 20.5h18M5.5 20.5V11L12 5l6.5 6v9.5M10 20.5V15h4v5.5' },
+  ubicar: { trazo: 'M12 21.5s7-6.200 7-11.5a7 7 0 1 0-14 0c0 5.300 7 11.5 7 11.5zM12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z' },
+  medir: { trazo: 'M2.5 8h19v8h-19zM6.5 8v3.5M10.200 8v5M13.800 8v3.5M17.5 8v5' },
+  suelo: { trazo: 'M12 4 2.5 9 12 14l9.5-5zM2.5 13.5l9.5 5 9.5-5' },
+  construccion: { trazo: 'M5 21V3.5h9V21M14 9.5h5V21M2.5 21h19M8 7.5h3M8 11.5h3M8 15.5h3' },
+  total: { trazo: 'M5 2.5h14v19H5zM8 6h8v3.5H8zM8.5 13.5h.01M12 13.5h.01M15.5 13.5h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01' },
+  areas: { trazo: 'M3.5 3.5h7v7h-7zM13.5 3.5h7v7h-7zM3.5 13.5h7v7h-7zM13.5 13.5h7v7h-7z' },
+  bandas: { trazo: 'M7 21 10 3M17 21 14 3M12 4.5v3M12 10.5v3M12 16.5v3' },
+  bajo: { trazo: 'M12 4v15M6 13l6 6 6-6' },
+  alto: { trazo: 'M12 20V5M6 11l6-6 6 6' },
+  glosario: { trazo: 'M12 6.5C10 5 6.5 4.5 3 5v13.5c3.5-.5 7 0 9 1.5 2-1.5 5.5-2 9-1.5V5c-3.5-.5-7 0-9 1.5zM12 6.5V20' },
+  norma: { trazo: 'M6 2.5h8.5L19 7v14.5H6zM14.5 2.5V7H19M9 11.5h7M9 15h7' },
+  tabla: { trazo: 'M3 4.5h18v15H3zM3 9.5h18M3 14.5h18M9.5 4.5v15' },
+  fecha: { trazo: 'M3.5 5.5h17v15h-17zM3.5 10h17M8 3v4.5M16 3v4.5' },
+  aviso: { trazo: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5.5M12 7.5h.01' },
+  correo: { trazo: 'M3 5.5h18v13H3zM3 6.5l9 7 9-7' },
+  'posicion-intermedio': { trazo: MANZANA, relleno: 'M9 5h6v7H9z' },
+  'posicion-esquinero': { trazo: MANZANA, relleno: 'M2.5 5h6.5v7H2.5z' },
+  'posicion-cabecero': { trazo: MANZANA, relleno: 'M2.5 5h6.5v14H2.5z' },
+  'posicion-manzanero': { trazo: MANZANA, relleno: 'M2.5 5h19v14h-19z' },
+  'posicion-frentes-no-contiguos': { trazo: MANZANA, relleno: 'M9 5h6v14H9z' },
+  'posicion-interior': { trazo: MANZANA, relleno: 'M9 9h6v6H9z' },
+} as const satisfies Readonly<Record<string, Icono>> & Readonly<Record<`posicion-${PosicionEnManzana}`, Icono>>;
+
+export type NombreIcono = keyof typeof ICONOS;
+
+/** The icon of each step of the simulator, in order. */
+export const ICONOS_PASOS: readonly NombreIcono[] = ['ubicar', 'medir', 'suelo', 'construccion', 'total'];
+
+/** The icon of each topic of the glossary, in order. */
+export const ICONOS_TEMAS: readonly NombreIcono[] = ['mapa', 'tabla', 'total', 'construccion', 'glosario'];

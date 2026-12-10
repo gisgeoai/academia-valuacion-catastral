@@ -124,8 +124,12 @@
   --opacidad-mapa-banda: 0.28;
 }
 
+:root[data-tema='claro'] {
+  color-scheme: light;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-tema='claro']) {
     --color-fondo: #14171a;
     --color-superficie: #1c2024;
     --color-superficie-hundida: #23282d;
@@ -144,6 +148,27 @@
     --color-mapa-area: #c3a9ee;
     --color-mapa-banda: #f5a66b;
   }
+}
+
+:root[data-tema='oscuro'] {
+  color-scheme: dark;
+  --color-fondo: #14171a;
+  --color-superficie: #1c2024;
+  --color-superficie-hundida: #23282d;
+  --color-texto: #e8e6e1;
+  --color-texto-suave: #b4b8bd;
+  --color-texto-tenue: #9aa0a6;
+  --color-borde: #3a3f45;
+  --color-borde-control: #8b9298;
+  --color-acento: #7cc4dd;
+  --color-acento-activo: #a7d9ea;
+  --color-acento-lavado: #17303a;
+  --color-exito: #6fd79b;
+  --color-error: #f3a39d;
+  --color-criterio: #e3c070;
+  --color-sobre-acento: #14171a;
+  --color-mapa-area: #c3a9ee;
+  --color-mapa-banda: #f5a66b;
 }
 
 .tipo-display {

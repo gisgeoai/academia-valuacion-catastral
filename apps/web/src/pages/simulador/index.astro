@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icono from '../../components/Icono.astro';
 import NotaPractica from '../../components/NotaPractica.astro';
 import Volver from '../../components/navegacion/Volver.astro';
 import '../../styles/simulador.css';
@@ -23,14 +24,14 @@ const posiciones = CONTEO_POR_POSICION.map(({ posicion, casos }) => ({ p: posici
       <legend>Mostrar los casos por posición del predio en la manzana</legend>
       <label><input type="radio" name="posicion" id="filtro-todas" checked /> Todas ({SIMULADOR.cases.length})</label>
       {posiciones.map(({ p, casos }) => (
-        <label><input type="radio" name="posicion" id={`filtro-${p}`} data-posicion={p} /> {NOMBRE_POSICION[p]} ({casos})</label>
+        <label><input type="radio" name="posicion" id={`filtro-${p}`} data-posicion={p} /> <Icono nombre={`posicion-${p}`} /> {NOMBRE_POSICION[p]} ({casos})</label>
       ))}
     </fieldset>
     <ol class="lista-casos">
       {SIMULADOR.cases.map((caso) => (
         <li data-posicion={caso.sketch.position}>
           <a href={`/simulador/${caso.synthetic_key}/`} class="clave">{caso.synthetic_key}</a>
-          <span class="dificultad">Dificultad {caso.difficulty} de 5 · {NOMBRE_POSICION[caso.sketch.position]}</span>
+          <span class="dificultad con-icono"><Icono nombre={`posicion-${caso.sketch.position}`} /><span>Dificultad {caso.difficulty} de 5 · {NOMBRE_POSICION[caso.sketch.position]}</span></span>
           <span class="nota">{caso.educational_note}</span>
         </li>
       ))}

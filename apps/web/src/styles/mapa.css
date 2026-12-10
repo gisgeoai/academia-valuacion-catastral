@@ -114,6 +114,14 @@ main.portada {
   line-height: var(--tipo-pie-interlinea);
 }
 
+.mapa-ficha dt .icono {
+  width: 18px;
+}
+
+.mapa-ficha dt.con-icono {
+  gap: var(--espacio-xxs);
+}
+
 .mapa-ficha dd {
   display: grid;
   justify-items: start;
@@ -128,8 +136,12 @@ main.portada {
   line-height: var(--tipo-pie-interlinea);
 }
 
-/* The narrowest phones: smaller figures, so a value and its unit stay on one line. */
+/* The narrowest phones: smaller title and figures, so a value and its unit stay on one line. */
 @media (max-width: 374px) {
+  .portada h1 {
+    font-size: var(--tipo-titulo-2-tamano);
+  }
+
   .portada-consulta {
     --mapa-lado: clamp(180px, calc(100svh - 24rem), 100vw);
   }

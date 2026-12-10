@@ -3,6 +3,7 @@
  * nota-practica (DESIGN.md section 8): one line, only while the edition is validated and not in force.
  * The condition comes from the engine (practice_mode), never from the interface.
  */
+import Icono from './Icono.astro';
 import { SIMULADOR } from '../lib/casos.ts';
 import { NORMAS } from '../lib/normas.ts';
 
@@ -10,7 +11,7 @@ const ejercicio = SIMULADOR.fiscal_year;
 ---
 
 {SIMULADOR.practice_mode ? (
-  <p class="nota-practica">
-    Resultados de práctica: las <a href={NORMAS.Decreto386.url} target="_blank" rel="noopener noreferrer">tablas {ejercicio}<span class="solo-lector"> (PDF oficial, abre en otra pestaña)</span></a> entran en vigor el 1 de enero de {ejercicio}.
+  <p class="nota-practica con-icono">
+    <Icono nombre="fecha" /><span>Resultados de práctica: las <a href={NORMAS.Decreto386.url} target="_blank" rel="noopener noreferrer">tablas {ejercicio}<span class="solo-lector"> (PDF oficial, abre en otra pestaña)</span></a> entran en vigor el 1 de enero de {ejercicio}.</span>
   </p>
 ) : null}

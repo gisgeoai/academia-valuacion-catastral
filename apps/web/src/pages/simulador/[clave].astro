@@ -6,6 +6,7 @@ import '../../styles/guias.css';
 import { SIMULADOR, type CasoSimulador } from '../../lib/casos.ts';
 import CroquisManzana from '../../components/simulador/CroquisManzana.astro';
 import NormasDelPaso from '../../components/simulador/NormasDelPaso.astro';
+import Icono from '../../components/Icono.astro';
 import NotaPractica from '../../components/NotaPractica.astro';
 import Volver from '../../components/navegacion/Volver.astro';
 import CasosVecinos from '../../components/navegacion/CasosVecinos.astro';
@@ -32,7 +33,7 @@ const sinDato = '—';
 
     <div class="paneles">
       <section class="ficha" aria-labelledby="ficha-titulo">
-        <h2 id="ficha-titulo">Ficha del predio</h2>
+        <h2 id="ficha-titulo" class="con-icono"><Icono nombre="predio" />Ficha del predio</h2>
         <p class="nota">{caso.educational_note}</p>
         <dl>
           <dt>Municipio</dt>

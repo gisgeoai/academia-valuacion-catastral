@@ -1,0 +1,12 @@
+---
+/** An icon of lib/iconos.ts. Decorative: the word beside it carries the meaning (WCAG 1.1.1). */
+import '../styles/iconos.css';
+import { ICONOS, type Icono, type NombreIcono } from '../lib/iconos.ts';
+
+interface Props {
+  nombre: NombreIcono;
+}
+const icono: Icono = ICONOS[Astro.props.nombre];
+---
+
+<svg class="icono" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" data-icono={Astro.props.nombre}>{icono.relleno === undefined ? null : <path class="icono-relleno" d={icono.relleno} />}<path d={icono.trazo} /></svg>

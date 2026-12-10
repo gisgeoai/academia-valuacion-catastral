@@ -6,6 +6,7 @@
  * only when the URL carries that position.
  */
 import '../../styles/navegacion.css';
+import BotonTema from '../BotonTema.astro';
 interface Props {
   href: string;
   /** Where it goes, in words: «Volver al inicio», «Volver a todos los casos». */
@@ -15,6 +16,9 @@ interface Props {
 const { href, texto, filtro } = Astro.props;
 ---
 
-<nav aria-label="Volver" class="volver">
+<div class="fila-superior volver">
+<nav aria-label="Volver">
   <a href={href} data-posicion={filtro?.posicion} data-href-filtro={filtro?.href}><span aria-hidden="true">←</span> {texto}</a>
 </nav>
+<BotonTema />
+</div>

@@ -1,0 +1,12 @@
+---
+/**
+ * Light / dark button (DESIGN.md section 11). It says what it will do, not the current state. Hidden
+ * until public/tema.js runs: without script the theme follows the system and there is nothing to press.
+ */
+import Icono from './Icono.astro';
+---
+
+<button type="button" class="boton-tema" data-boton-tema hidden>
+  <span data-a-oscuro><Icono nombre="luna" /><span class="boton-tema-texto">Modo oscuro</span></span>
+  <span data-a-claro hidden><Icono nombre="sol" /><span class="boton-tema-texto">Modo claro</span></span>
+</button>
