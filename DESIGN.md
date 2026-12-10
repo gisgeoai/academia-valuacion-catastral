@@ -893,7 +893,7 @@ avance dice lo que el alumno ya domina; el enlace a lo que sigue es la inversió
 - **Avance** en `texto-suave`: «Paso n de 5 listo» y lo que ya sabe hacer.
 - Debajo, la respuesta con su sello, como antes.
 - **Lo que sigue.** En el paso 1, un enlace al paso 2. Cuando ya no hay paso que practicar (paso 2, o
-  un caso que termina en el paso 1), «Practica con el caso …» con la clave del caso siguiente, tomada
+  un caso que termina en el paso 1), «Siguiente caso:» con el título y la clave del caso siguiente, tomada
   del enlace «Caso siguiente» de la página (respeta el filtro de la URL); es el único `boton-primario`
   que queda en la vista. En el último caso, «Elige otro caso de la lista».
 - Todo el bloque es `role="status"` y recibe el foco al aparecer: se lee una vez, en orden.

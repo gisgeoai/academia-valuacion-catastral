@@ -32,6 +32,8 @@ interface Destino {
   readonly texto: string;
   /** The key of the next case, kept on one line. */
   readonly clave?: string;
+  /** What the next case teaches, as its link on the page says it. */
+  readonly titulo?: string;
 }
 
 /**
@@ -42,9 +44,10 @@ interface Destino {
 function siguienteCaso(): Destino {
   const enlace = document.querySelector<HTMLAnchorElement>('nav.casos-vecinos:not([hidden]) a[rel="next"]');
   const clave = enlace?.querySelector('.vecino-clave')?.textContent?.trim();
+  const titulo = enlace?.querySelector('.vecino-titulo')?.textContent?.trim();
   const href = enlace?.getAttribute('href');
   if (href == null || clave === undefined || clave === '') return { href: '/simulador/', texto: LOGRO.otroCaso };
-  return { href, texto: LOGRO.siguienteCaso, clave };
+  return titulo ? { href, texto: LOGRO.siguienteCaso, clave, titulo } : { href, texto: LOGRO.siguienteCaso, clave };
 }
 
 export function Logro({ clave, paso, logro, avance, siguiente, children, ref }: Props) {
@@ -68,6 +71,7 @@ export function Logro({ clave, paso, logro, avance, siguiente, children, ref }: 
         {/* The next case is the only action left on the page: then it is the primary one. */}
         <a className={siguiente.tipo === 'caso' ? 'boton-primario' : undefined} href={destino.href}>
           <span>{destino.texto}</span>
+          {destino.titulo === undefined ? null : <span className="logro-titulo-caso">{destino.titulo}</span>}
           {destino.clave === undefined ? null : (
             <>
               {' '}

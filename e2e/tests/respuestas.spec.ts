@@ -120,7 +120,7 @@ test('success after errors: a different praise, the progress, and the next case 
   await expect(resultado).toHaveAttribute('data-logro', 'con-intentos');
   await expect(resultado.locator('.logro-elogio')).not.toContainText('a la primera');
   await expect(resultado).toContainText('Paso 2 de 5 listo.');
-  const siguiente = resultado.getByRole('link', { name: 'Practica con el caso SYN-2027-P004' });
+  const siguiente = resultado.getByRole('link', { name: /^Siguiente caso: .+ SYN-2027-P004$/ });
   await expect(siguiente).toHaveAttribute('href', '/simulador/SYN-2027-P004/');
   await expect(siguiente).toHaveClass(/boton-primario/);
   await expect(page.locator('.boton-primario:visible')).toHaveCount(1);
@@ -139,7 +139,7 @@ test('the next case follows the position filter of the URL, and the last case le
   await page.goto('/simulador/SYN-2027-P023/?posicion=intermedio');
   await page.getByRole('radio', { name: /La manzana no aparece/ }).check();
   await comprobar(page);
-  await expect(page.getByRole('status').getByRole('link', { name: /^Practica con el caso SYN-2027-P024$/ })).toHaveAttribute(
+  await expect(page.getByRole('status').getByRole('link', { name: /^Siguiente caso: .+ SYN-2027-P024$/ })).toHaveAttribute(
     'href',
     '/simulador/SYN-2027-P024/?posicion=intermedio',
   );

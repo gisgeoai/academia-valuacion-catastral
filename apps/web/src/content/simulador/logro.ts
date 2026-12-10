@@ -32,7 +32,7 @@ export const LOGRO = {
   invitacion: 'En el siguiente caso, inténtalo sin ver la respuesta.',
   /** The next action. */
   siguientePaso: 'Sigue con el paso 2: medir el predio',
-  /** Followed by the key of the next case. */
-  siguienteCaso: 'Practica con el caso',
+  /** Followed by the title and the key of the next case. */
+  siguienteCaso: 'Siguiente caso:',
   otroCaso: 'Elige otro caso de la lista',
 } as const;
