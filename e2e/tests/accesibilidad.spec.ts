@@ -27,7 +27,7 @@ test('the explained error and the valid step have no serious violations either',
   await sinViolacionesGraves(page);
   await page.getByRole('radio', { name: /dos bandas con valor distinto/ }).check();
   await page.getByRole('button', { name: 'Comprobar' }).click();
-  await expect(page.getByRole('status')).toContainText('Correcto');
+  await expect(page.getByRole('status')).toContainText('Paso 1 de 5 listo');
   await sinViolacionesGraves(page);
 });
 

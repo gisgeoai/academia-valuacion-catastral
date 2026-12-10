@@ -14,12 +14,15 @@ import {
   type RespuestaMedidas,
 } from '../../../../../packages/motor-valuacion/src/ejercicio-medir.ts';
 import { INTENTOS } from '../../content/simulador/intentos.ts';
-import { ERRORES_MEDIR, MEDIDAS_TEXTO, PASO_MEDIR } from '../../content/simulador/medir.ts';
+import { LOGRO } from '../../content/simulador/logro.ts';
+import { DE_LA_MEDIDA, ERRORES_MEDIR, MEDIDAS_TEXTO, PASO_MEDIR, RESPUESTA_FONDO_AL_50, RESPUESTA_MEDIR } from '../../content/simulador/medir.ts';
+import type { RespuestaExplicada } from '../../content/simulador/ubicar.ts';
 import type { MedirCaso } from '../../lib/casos.ts';
 import { medida as conUnidad } from '../../lib/formato.ts';
 import { GuiaPaso } from './GuiaPaso.tsx';
-import { BotonReiniciar, claseOpcion, Marca, useReinicio } from './intentos.tsx';
-import type { EstadoPaso, MarcasMedidas } from './maquina.ts';
+import { BotonReiniciar, BotonRevelar, claseOpcion, Marca, RespuestaRevelada, useReinicio, useRevelar } from './intentos.tsx';
+import { Logro as LogroPaso } from './Logro.tsx';
+import type { EstadoPaso, Logro, MarcasMedidas } from './maquina.ts';
 import { ChipFuente, CitaNormativa, EPIGRAFE, ErrorExplicado, IconoSvg } from './piezas.tsx';
 
 interface Props {
@@ -29,20 +32,38 @@ interface Props {
   readonly comparaciones: Partial<RespuestaMedidas>;
   readonly errores: readonly ErrorMedida[];
   readonly marcas: MarcasMedidas;
+  /** The measures whose right answer the student asked to see. */
+  readonly reveladas: readonly Medida[];
+  /** The case, and how the step was solved, for its celebration. */
+  readonly clave: string;
+  readonly logro: Logro;
   readonly falta: boolean;
   readonly alComparar: (medida: Medida, comparacion: Comparacion) => void;
   readonly alComprobar: () => void;
   readonly alReiniciar: () => void;
+  readonly alRevelar: (medida: Medida) => void;
 }
+
+/** The id of the step, for the link «Sigue con el paso 2» in the result of step 1. */
+export const ID_PASO_MEDIR = 'paso-medir';
 
 const COMPARACIONES: readonly Comparacion[] = ['sin-demerito', 'con-demerito', 'no-se-compara'];
 
-export default function PasoMedir({ medir, ejercicio, estado, comparaciones, errores, marcas, falta, alComparar, alComprobar, alReiniciar }: Props) {
+/** Why the engine's answer for one measure is right; the depth of some positions compares half. */
+function explicacion(medir: MedirCaso, m: Medida): RespuestaExplicada {
+  const esperada = medir.expected[m];
+  if (m === 'fondo' && medir.expected.fondoAl50 && esperada !== 'no-se-compara') return RESPUESTA_FONDO_AL_50[esperada];
+  return RESPUESTA_MEDIR[m][esperada];
+}
+
+export default function PasoMedir(props: Props) {
+  const { medir, ejercicio, estado, comparaciones, errores, marcas, reveladas, clave, logro, falta, alComparar, alComprobar, alReiniciar, alRevelar } = props;
   const grupo = useId();
   const formulario = useRef<HTMLFormElement | null>(null);
   const resultado = useRef<HTMLDivElement | null>(null);
   const seccion = useRef<HTMLElement | null>(null);
   const reiniciar = useReinicio(seccion, alReiniciar);
+  const revelar = useRevelar(seccion);
   const terminado = estado === 'valido';
   const conRespuestas = MEDIDAS.some((m) => comparaciones[m] !== undefined);
   const conIncorrectas = MEDIDAS.some((m) => Object.values(marcas[m] ?? {}).includes(false));
@@ -78,7 +99,7 @@ export default function PasoMedir({ medir, ejercicio, estado, comparaciones, err
   };
 
   return (
-    <section ref={seccion} className={`paso estado-${estado}`} aria-labelledby={`${grupo}-titulo`}>
+    <section ref={seccion} id={ID_PASO_MEDIR} className={`paso estado-${estado}`} aria-labelledby={`${grupo}-titulo`}>
       <p className="etiqueta">{`PASO 2${EPIGRAFE[estado]}`}</p>
       <h2 id={`${grupo}-titulo`} className="con-icono">
         <IconoSvg nombre="medir" />
@@ -88,11 +109,7 @@ export default function PasoMedir({ medir, ejercicio, estado, comparaciones, err
 
       {terminado ? (
         <>
-          <div className="resultado" role="status" tabIndex={-1} ref={resultado}>
-            <p>
-              <span aria-hidden="true">✓ </span>
-              {PASO_MEDIR.correcto}
-            </p>
+          <LogroPaso ref={resultado} clave={clave} paso={2} logro={logro} avance={LOGRO.avance.medir} siguiente={{ tipo: 'caso' }}>
             <ul>
               {MEDIDAS.map((m) => (
                 <li key={m}>
@@ -107,7 +124,7 @@ export default function PasoMedir({ medir, ejercicio, estado, comparaciones, err
                 </li>
               ))}
             </ul>
-          </div>
+          </LogroPaso>
           <p className="acciones-paso">
             <BotonReiniciar paso={2} alReiniciar={reiniciar} />
           </p>
@@ -134,6 +151,10 @@ export default function PasoMedir({ medir, ejercicio, estado, comparaciones, err
             const error = errores.find((e) => e.medida === m);
             const idError = `${grupo}-${m}-error`;
             const idDatos = `${grupo}-${m}-datos`;
+            const revelada = reveladas.includes(m);
+            const marcasDe = Object.values(marcas[m] ?? {});
+            // Offered after a wrong check of this measure, until it is revealed or answered right.
+            const ofrecer = !revelada && marcasDe.includes(false) && !marcasDe.includes(true);
             return (
               <fieldset
                 key={m}
@@ -159,16 +180,26 @@ export default function PasoMedir({ medir, ejercicio, estado, comparaciones, err
                 </dl>
                 <div aria-live="polite">
                   {error === undefined ? null : <ErrorExplicado id={idError} texto={ERRORES_MEDIR[error.codigo]} citas={error.citas} />}
+                  {revelada ? <RespuestaRevelada respuesta={explicacion(medir, m)} /> : null}
                 </div>
-                {COMPARACIONES.map((c) => (
-                  <label key={c} className={claseOpcion(marcas[m]?.[c])}>
-                    <input type="radio" name={`${grupo}-${m}`} value={c} checked={comparaciones[m] === c} onChange={() => alComparar(m, c)} />
-                    <span className="opcion-texto">
-                      <span>{texto.opciones[c]}</span>
-                      <Marca correcta={marcas[m]?.[c]} />
-                    </span>
-                  </label>
-                ))}
+                {COMPARACIONES.map((c) => {
+                  // The right comparison is the engine's, written in simulator_cases.json.
+                  const esLaEsperada = revelada && medir.expected[m] === c;
+                  return (
+                    <label key={c} className={claseOpcion(marcas[m]?.[c], esLaEsperada)}>
+                      <input type="radio" name={`${grupo}-${m}`} value={c} checked={comparaciones[m] === c} onChange={() => alComparar(m, c)} />
+                      <span className="opcion-texto">
+                        <span>{texto.opciones[c]}</span>
+                        <Marca correcta={marcas[m]?.[c]} revelada={esLaEsperada} />
+                      </span>
+                    </label>
+                  );
+                })}
+                {ofrecer ? (
+                  <p className="ayuda-respuesta">
+                    <BotonRevelar deQue={DE_LA_MEDIDA[m]} alRevelar={() => revelar(() => alRevelar(m), `[data-medida="${m}"]`)} />
+                  </p>
+                ) : null}
               </fieldset>
             );
           })}

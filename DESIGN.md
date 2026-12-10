@@ -307,6 +307,19 @@ components:
     rounded: "{rounded.sm}"
     padding: 16px
     borderLeft: 3px solid {colors.error}
+  respuesta-revelada:
+    backgroundColor: "{colors.superficie}"
+    textColor: "{colors.texto}"
+    typography: "{typography.cuerpo}"
+    rounded: "{rounded.none}"
+    padding: 12px 16px
+    borderLeft: 3px solid {colors.exito}
+  logro-paso:
+    backgroundColor: transparent
+    textColor: "{colors.texto}"
+    typography: "{typography.titulo-3}"
+    rounded: "{rounded.none}"
+    padding: 0
   desglose-calculo:
     backgroundColor: "{colors.superficie}"
     textColor: "{colors.texto}"
@@ -839,7 +852,51 @@ texto del error nunca sustituye al dato que el alumno ya escribió (WCAG 3.3.1, 
 - **«Reiniciar paso n»** (`boton-secundario`, junto a «Comprobar» o bajo el resultado) borra las
   respuestas y marcas de **ese** paso y lleva el foco a su primera opción. Aparece cuando hay algo que
   borrar. Reiniciar el paso 1 cierra el 2, sin borrar sus respuestas, y el croquis vuelve a ocultar el
-  área, las bandas, los códigos y sus capas (que vuelven encendidas).
+  área, las bandas, los códigos y sus capas (que vuelven encendidas). También borra la respuesta revelada y la celebración de ese paso.
+
+### Ver la respuesta correcta: `respuesta-revelada`
+
+Primero intenta el alumno; después puede pedir ayuda, y la ayuda no salta el paso.
+
+- **Cuándo aparece.** Después del primer «Comprobar» con error: en el paso 1, una vez por paso; en el
+  paso 2, en cada medida que se marcó «✗ Incorrecta» y que aún no tiene «✓ Correcta». Es un
+  `boton-secundario` que dice **«Ver la respuesta correcta»**, bajo las opciones; en el paso 2 el lector
+  de pantalla oye además de qué medida («… del fondo»). Antes de un error no existe.
+- **Qué marca.** La opción correcta lleva **«✓ Respuesta correcta»** y borde **punteado** `exito`, para
+  que nunca se confunda con la marca propia del alumno, «✓ Correcta», de borde continuo. No se
+  selecciona sola: el alumno la elige y comprueba. El foco va a esa opción.
+- **Qué explica.** Una caja con filete izquierdo `exito` de 3 px sobre `superficie`, en la región
+  `aria-live` del paso: epígrafe «✓ RESPUESTA», una frase con el porqué, «Regla:» con su
+  `cita-normativa` y «Elige la opción marcada y comprueba para seguir.». Se queda hasta reiniciar.
+- **De dónde sale.** Cuál es la correcta lo dice el motor: en el paso 1, la opción que `evaluarUbicacion`
+  acepta frente a `caso.locate.expected`; en el paso 2, `caso.measure.expected`. La vista no decide nada.
+- **Lo que se guarda.** La máquina recuerda si se reveló (`ubicarRevelada`, `medidasReveladas`) aunque el
+  paso ya esté listo, para el futuro panel del instructor (PLAN §5, pantalla 8). Solo reiniciar lo borra.
+
+**Por qué no se revela sola** (criterio de diseño instruccional, a confirmar por `ines-instruccional`):
+revelar en automático tras el primer error quita el segundo intento, que es donde el alumno usa la
+explicación del error; pedirla es una decisión del alumno y deja un registro honesto de la ayuda.
+
+### Paso resuelto: `logro-paso`
+
+El resultado de un paso válido sigue el modelo de gancho, con la sobriedad de una formación profesional:
+el «Comprobar» es el disparador y la acción; un elogio breve y variable es la recompensa; la línea de
+avance dice lo que el alumno ya domina; el enlace a lo que sigue es la inversión.
+
+- **Insignia.** Palomita en un círculo, trazo `exito`, 32 px, oculta al lector. Se dibuja una vez
+  (aparece en 300 ms y traza el círculo y la palomita en 650 ms en total, menos de 1 s) y queda quieta.
+  Con `prefers-reduced-motion: reduce` no se anima. Sin sonido, sin confeti, nada encima del texto.
+- **Elogio** en `titulo-3`: una de pocas frases de `content/simulador/logro.ts`, elegida por el caso y
+  el paso (la misma cada vez que se repite el caso). Cambia según cómo se resolvió (`logroDelPaso`):
+  **a la primera**, **con intentos** o **con la respuesta revelada**; en este último no dice «a la
+  primera» y añade «En el siguiente caso, inténtalo sin ver la respuesta.». Sin signos de admiración.
+- **Avance** en `texto-suave`: «Paso n de 5 listo» y lo que ya sabe hacer.
+- Debajo, la respuesta con su sello, como antes.
+- **Lo que sigue.** En el paso 1, un enlace al paso 2. Cuando ya no hay paso que practicar (paso 2, o
+  un caso que termina en el paso 1), «Siguiente caso:» con el título y la clave del caso siguiente, tomada
+  del enlace «Caso siguiente» de la página (respeta el filtro de la URL); es el único `boton-primario`
+  que queda en la vista. En el último caso, «Elige otro caso de la lista».
+- Todo el bloque es `role="status"` y recibe el foco al aparecer: se lee una vez, en orden.
 
 ## 10. Accesibilidad: WCAG 2.2 AA, verificada
 
@@ -946,12 +1003,12 @@ Reglas del tema oscuro:
 - **Los tokens ya están implementados; los componentes no.** `scripts/build_tokens.py` genera
   `packages/ui/src/tokens.css` desde el encabezado de este archivo (colores de los dos temas, los 16
   estilos tipográficos, radios, espacio y opacidades) y el CI falla si el CSS no coincide con el documento. El
-  sitio lo consume desde `apps/web/src/styles/global.css`. Los 28 componentes se implementan con la
+  sitio lo consume desde `apps/web/src/styles/global.css`. Los 30 componentes se implementan con la
   interfaz de la fase 3.
 - **Sin maquetas.** El plan (§5) pide *wireframes* de las 8 pantallas en Figma, que requieren un
   asiento de edición. Este documento describe el sistema, no las pantallas.
-- **Movimiento** sin especificar más allá de `prefers-reduced-motion`: no hay escala de duraciones ni
-  curvas porque todavía no hay una transición que las necesite.
+- **Movimiento** sin escala de duraciones ni curvas: la única animación es la insignia de `logro-paso`
+  (§9, menos de 1 s, `ease-out`), que todavía no justifica tokens de movimiento.
 - **El componente de mapa** está esbozado al mínimo; su especificación llega con los módulos 2 y 3.
 - **Las pruebas con 3–5 valuadores** (plan §5 paso 3) pueden mover la escala tipográfica y la
   densidad de las tablas. Esta es la v0.1, no la última palabra.

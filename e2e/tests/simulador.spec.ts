@@ -42,7 +42,7 @@ test('the right answer makes step 1 valid and opens step 2', async ({ page }) =>
   await page.getByRole('radio', { name: /Área homogénea 111/ }).check();
   await page.getByRole('button', { name: 'Comprobar' }).click();
   const resultado = page.getByRole('status');
-  await expect(resultado).toContainText('Correcto. Área homogénea 111');
+  await expect(resultado).toContainText('Tu respuesta: Área homogénea 111');
   await expect(resultado).toContainText('$629.00 /m²');
   await expect(resultado).toBeFocused();
   await expect(page.getByText('PASO 1 · LISTO').first()).toBeVisible();
@@ -66,7 +66,7 @@ test('a block off the table: the right answer is to refuse', async ({ page }) =>
   await expect(page.getByRole('radio', { name: /Área homogénea/ })).toHaveCount(0);
   await page.getByRole('radio', { name: /La manzana no aparece en la tabla/ }).check();
   await page.getByRole('button', { name: 'Comprobar' }).click();
-  await expect(page.getByRole('status')).toContainText('Correcto');
+  await expect(page.getByRole('status')).toContainText('Paso 1 de 5 listo');
   // Nothing to value: the case stops and says so, instead of announcing a step 2.
   await expect(page.getByText('Este caso termina en el paso 1', { exact: false }).first()).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Medir el predio y compararlo' })).toHaveCount(0);
@@ -79,5 +79,5 @@ test('the whole step works with the keyboard alone', async ({ page }) => {
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'Comprobar' })).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('status')).toContainText('Correcto');
+  await expect(page.getByRole('status')).toContainText('Paso 1 de 5 listo');
 });

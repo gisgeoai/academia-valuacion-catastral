@@ -4,7 +4,7 @@ import { test } from 'node:test';
 
 import { createActor } from 'xstate';
 
-import { maquinaSimulador, pasosDelSimulador } from './maquina.ts';
+import { esRespuestaEsperada, logroDelPaso, maquinaSimulador, pasosDelSimulador } from './maquina.ts';
 
 const esperada = { tipo: 'area', codigo: '111' } as const;
 const medidas = { frente: 'sin-demerito', fondo: 'con-demerito', superficie: 'con-demerito', fondoAl50: false } as const;
@@ -153,4 +153,94 @@ test('the rail: the step in progress, the valid ones before it and the blocked o
   assert.match(pasosDelSimulador({ paso: 3, situacion: 'en-curso' })[2]?.nota ?? '', /siguiente versión/);
   assert.match(pasosDelSimulador({ paso: 1, situacion: 'en-curso' })[2]?.nota ?? '', /paso 2/);
   assert.match(pasosDelSimulador({ paso: 1, situacion: 'detenido' })[1]?.nota ?? '', /termina en el paso 1/);
+});
+
+const MEDIDAS_TODAS = ['frente', 'fondo', 'superficie'] as const;
+
+test('step 1: the answer can be revealed only after a wrong check, and the step still has to be checked', () => {
+  const actor = iniciar();
+  actor.send({ type: 'REVELAR_UBICAR' });
+  assert.equal(actor.getSnapshot().context.ubicarRevelada, false); // nothing wrong yet: nothing to reveal
+  actor.send({ type: 'ELEGIR', respuesta: { tipo: 'banda', codigo: '340' } });
+  actor.send({ type: 'COMPROBAR' });
+  actor.send({ type: 'REVELAR_UBICAR' });
+  const s = actor.getSnapshot();
+  assert.equal(s.context.ubicarRevelada, true);
+  assert.equal(s.matches('ubicar'), true); // revealing does not finish the step
+  assert.deepEqual(s.context.seleccion, { tipo: 'banda', codigo: '340' }); // nor changes the choice
+  actor.send({ type: 'ELEGIR', respuesta: { tipo: 'area', codigo: '111' } });
+  actor.send({ type: 'COMPROBAR' });
+  assert.equal(actor.getSnapshot().matches('medir'), true);
+  assert.equal(actor.getSnapshot().context.ubicarRevelada, true); // kept once valid: the instructor panel needs it
+  assert.equal(logroDelPaso(actor.getSnapshot().context, 1), 'con-ayuda');
+});
+
+test('step 1: restarting clears the reveal', () => {
+  const actor = iniciar();
+  actor.send({ type: 'ELEGIR', respuesta: { tipo: 'banda-ambigua' } });
+  actor.send({ type: 'COMPROBAR' });
+  actor.send({ type: 'REVELAR_UBICAR' });
+  actor.send({ type: 'REINICIAR_UBICAR' });
+  assert.equal(actor.getSnapshot().context.ubicarRevelada, false);
+});
+
+test('step 1: the right option is the one the engine accepts', () => {
+  assert.equal(esRespuestaEsperada({ tipo: 'area', codigo: '111' }, esperada), true);
+  assert.equal(esRespuestaEsperada({ tipo: 'area', codigo: '112' }, esperada), false);
+  const banda = { tipo: 'banda', codigos: ['340', '341'] } as const;
+  assert.equal(esRespuestaEsperada({ tipo: 'banda', codigo: '341' }, banda), true);
+  const ambigua = { tipo: 'banda-ambigua', codigos: ['711', '721'] } as const;
+  assert.equal(esRespuestaEsperada({ tipo: 'banda-ambigua' }, ambigua), true);
+  assert.equal(esRespuestaEsperada({ tipo: 'banda', codigo: '711' }, ambigua), false);
+});
+
+test('step 2: a measure can be revealed only after a wrong check of that measure', () => {
+  const actor = enMedir();
+  actor.send({ type: 'REVELAR_MEDIDA', medida: 'fondo' });
+  assert.deepEqual(actor.getSnapshot().context.medidasReveladas, []);
+  for (const medida of MEDIDAS_TODAS) actor.send({ type: 'COMPARAR', medida, comparacion: 'sin-demerito' });
+  actor.send({ type: 'COMPROBAR' });
+  actor.send({ type: 'REVELAR_MEDIDA', medida: 'frente' }); // the frontage was right
+  actor.send({ type: 'REVELAR_MEDIDA', medida: 'fondo' });
+  actor.send({ type: 'REVELAR_MEDIDA', medida: 'fondo' }); // twice is once
+  const s = actor.getSnapshot();
+  assert.deepEqual(s.context.medidasReveladas, ['fondo']);
+  assert.equal(s.matches({ medir: 'error' }), true);
+  assert.equal(s.context.comparaciones.fondo, 'sin-demerito');
+});
+
+test('step 2: restarting clears its reveals; restarting step 1 does not', () => {
+  const actor = enMedir();
+  for (const medida of MEDIDAS_TODAS) actor.send({ type: 'COMPARAR', medida, comparacion: 'sin-demerito' });
+  actor.send({ type: 'COMPROBAR' });
+  actor.send({ type: 'REVELAR_MEDIDA', medida: 'superficie' });
+  actor.send({ type: 'REINICIAR_UBICAR' });
+  assert.deepEqual(actor.getSnapshot().context.medidasReveladas, ['superficie']);
+  actor.send({ type: 'ELEGIR', respuesta: { tipo: 'area', codigo: '111' } });
+  actor.send({ type: 'COMPROBAR' });
+  actor.send({ type: 'REINICIAR_MEDIR' });
+  assert.deepEqual(actor.getSnapshot().context.medidasReveladas, []);
+});
+
+test('how each step was solved: at the first try, after attempts, or with the answer revealed', () => {
+  const primera = enMedir();
+  assert.equal(logroDelPaso(primera.getSnapshot().context, 1), 'a-la-primera');
+  primera.send({ type: 'COMPARAR', medida: 'frente', comparacion: 'sin-demerito' });
+  primera.send({ type: 'COMPARAR', medida: 'fondo', comparacion: 'con-demerito' });
+  primera.send({ type: 'COMPARAR', medida: 'superficie', comparacion: 'con-demerito' });
+  primera.send({ type: 'COMPROBAR' });
+  assert.equal(primera.getSnapshot().matches('suelo'), true);
+  assert.equal(logroDelPaso(primera.getSnapshot().context, 2), 'a-la-primera');
+
+  const intentos = iniciar();
+  intentos.send({ type: 'ELEGIR', respuesta: { tipo: 'banda-ambigua' } });
+  intentos.send({ type: 'COMPROBAR' });
+  intentos.send({ type: 'ELEGIR', respuesta: { tipo: 'area', codigo: '111' } });
+  intentos.send({ type: 'COMPROBAR' });
+  assert.equal(logroDelPaso(intentos.getSnapshot().context, 1), 'con-intentos');
+  for (const medida of MEDIDAS_TODAS) intentos.send({ type: 'COMPARAR', medida, comparacion: 'sin-demerito' });
+  intentos.send({ type: 'COMPROBAR' });
+  assert.equal(logroDelPaso(intentos.getSnapshot().context, 2), 'con-intentos');
+  intentos.send({ type: 'REVELAR_MEDIDA', medida: 'fondo' });
+  assert.equal(logroDelPaso(intentos.getSnapshot().context, 2), 'con-ayuda');
 });

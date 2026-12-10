@@ -7,7 +7,8 @@
  */
 
 import type { CodigoErrorMedida, Comparacion, Medida } from '../../../../../packages/motor-valuacion/src/ejercicio-medir.ts';
-import type { TextoDeError } from './ubicar.ts';
+import type { Cita } from '../../../../../packages/motor-valuacion/src/ejercicio-ubicar.ts';
+import type { RespuestaExplicada, TextoDeError } from './ubicar.ts';
 
 export const PASO_MEDIR = {
   titulo: 'Medir el predio y compararlo',
@@ -17,7 +18,6 @@ export const PASO_MEDIR = {
   medidasFicticias: 'Las medidas del predio son ficticias; la cita dice cómo se toma cada una.',
   loteBaseDeBanda: 'El predio está en una banda, y la tabla publica el lote base por área: se usa el del área que contiene la manzana.',
   falta: 'Contesta las tres preguntas antes de comprobar.',
-  correcto: 'Correcto.',
   sinFrente: 'Sin frente a la calle',
 } as const;
 
@@ -124,5 +124,47 @@ export const ERRORES_MEDIR: Readonly<Record<CodigoErrorMedida, TextoDeError>> = 
   'si-se-compara': {
     quePaso: 'Esta medida sí se compara: solo los predios interiores quedan fuera.',
     queHacer: 'Revisa la posición en la ficha y compara la medida con su referencia.',
+  },
+};
+
+const cita = (num: string): Cita => ({ fuente: 'Manual', referencia: `IV.4.1.1 ${num}` });
+const INTERIOR: RespuestaExplicada = {
+  porque: 'El predio es interior: no da a la calle, y esta medida no se compara.',
+  citas: [cita('núm. 6, párrafo final')],
+};
+
+/** The measure, said after «Ver la respuesta correcta» for a screen reader: the three buttons differ. */
+export const DE_LA_MEDIDA: Readonly<Record<Medida, string>> = { frente: 'del frente', fondo: 'del fondo', superficie: 'de la superficie' };
+
+/**
+ * Why the revealed comparison is right, by measure and by the answer the engine expects. The depth
+ * has a second set for the positions that compare half of it (`fondoAl50`).
+ */
+export const RESPUESTA_MEDIR: Readonly<Record<Medida, Readonly<Record<Comparacion, RespuestaExplicada>>>> = {
+  frente: {
+    'sin-demerito': { porque: 'El frente del predio llega al frente mínimo, así que no baja el valor.', citas: [cita('núm. 1')] },
+    'con-demerito': { porque: 'El frente del predio es menor que el frente mínimo, así que baja el valor.', citas: [cita('núm. 1')] },
+    'no-se-compara': INTERIOR,
+  },
+  fondo: {
+    'sin-demerito': { porque: 'El fondo del predio no pasa del fondo base de su área, así que no baja el valor.', citas: [cita('núm. 2')] },
+    'con-demerito': { porque: 'El fondo del predio es mayor que el fondo base de su área, así que baja el valor.', citas: [cita('núm. 2')] },
+    'no-se-compara': INTERIOR,
+  },
+  superficie: {
+    'sin-demerito': { porque: 'La superficie del predio no pasa del área base, así que no baja el valor.', citas: [cita('núm. 4')] },
+    'con-demerito': { porque: 'La superficie del predio es mayor que el área base, así que baja el valor.', citas: [cita('núm. 4')] },
+    'no-se-compara': INTERIOR,
+  },
+};
+
+export const RESPUESTA_FONDO_AL_50: Readonly<Record<'sin-demerito' | 'con-demerito', RespuestaExplicada>> = {
+  'sin-demerito': {
+    porque: 'En esta posición se compara la mitad del fondo, y esa mitad no pasa del fondo base: no baja el valor.',
+    citas: [cita('núm. 2')],
+  },
+  'con-demerito': {
+    porque: 'En esta posición se compara la mitad del fondo, y aun así es mayor que el fondo base: baja el valor.',
+    citas: [cita('núm. 2')],
   },
 };

@@ -66,17 +66,24 @@ export function ErrorExplicado({ id, texto, citas, children }: { id: string; tex
         <span aria-hidden="true">! </span>REVISAR
       </p>
       <p>{texto.quePaso}</p>
-      <p className="citas">
-        Regla:{' '}
-        {citas.map((c, i) => (
-          <span key={textoCita(c)}>
-            {i > 0 ? '; ' : ''}
-            <CitaNormativa cita={c} />
-          </span>
-        ))}
-      </p>
+      <Regla citas={citas} />
       <p>{texto.queHacer}</p>
       {children}
     </div>
+  );
+}
+
+/** «Regla:» and its citations, as error-explicado and respuesta-revelada show them. */
+export function Regla({ citas }: { citas: readonly Cita[] }) {
+  return (
+    <p className="citas">
+      Regla:{' '}
+      {citas.map((c, i) => (
+        <span key={textoCita(c)}>
+          {i > 0 ? '; ' : ''}
+          <CitaNormativa cita={c} />
+        </span>
+      ))}
+    </p>
   );
 }

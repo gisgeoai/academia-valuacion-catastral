@@ -14,15 +14,17 @@ import { useEffect, useId, useRef } from 'react';
 import type { RespuestaUbicacion } from '../../../../../packages/motor-valuacion/src/ejercicio-ubicar.ts';
 import { CROQUIS } from '../../content/simulador/croquis.ts';
 import { INTENTOS } from '../../content/simulador/intentos.ts';
-import { ERRORES_UBICAR, PASO_UBICAR } from '../../content/simulador/ubicar.ts';
+import { LOGRO } from '../../content/simulador/logro.ts';
+import { ERRORES_UBICAR, PASO_UBICAR, RESPUESTA_UBICAR } from '../../content/simulador/ubicar.ts';
 import type { CasoSimulador, Fuente } from '../../lib/casos.ts';
 import { valorUnitario } from '../../lib/formato.ts';
 import { AvancePasos } from './AvancePasos.tsx';
 import { EVENTO_UBICADO } from './evento-ubicado.ts';
 import { GuiaPaso, PasosSiguientes } from './GuiaPaso.tsx';
-import { BotonReiniciar, claseOpcion, Marca, useReinicio } from './intentos.tsx';
-import { maquinaSimulador, pasosDelSimulador, type Avance } from './maquina.ts';
-import PasoMedir from './PasoMedir.tsx';
+import { BotonReiniciar, BotonRevelar, claseOpcion, Marca, RespuestaRevelada, useReinicio, useRevelar } from './intentos.tsx';
+import { Logro } from './Logro.tsx';
+import { esRespuestaEsperada, logroDelPaso, maquinaSimulador, pasosDelSimulador, type Avance } from './maquina.ts';
+import PasoMedir, { ID_PASO_MEDIR } from './PasoMedir.tsx';
 import { ChipFuente, EPIGRAFE, ErrorExplicado, IconoSvg } from './piezas.tsx';
 
 interface Props {
@@ -46,7 +48,7 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
   const [estado, enviar] = useMachine(maquinaSimulador, {
     input: { esperada: caso.locate.expected, medidas: caso.measure?.expected ?? null },
   });
-  const { seleccion, error, descartadas, faltaSeleccion, comparaciones, erroresMedidas, marcasMedidas } = estado.context;
+  const { seleccion, error, descartadas, faltaSeleccion, comparaciones, erroresMedidas, marcasMedidas, ubicarRevelada, medidasReveladas } = estado.context;
   const avance: Avance = estado.matches('detenido')
     ? { paso: 1, situacion: 'detenido' }
     : {
@@ -93,6 +95,8 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
   }, [terminado]);
   // After the effect above: the sketch changes its height before the focus moves.
   const reiniciar = useReinicio(seccion, () => enviar({ type: 'REINICIAR_UBICAR' }));
+  const revelar = useRevelar(seccion);
+  const detenido = avance.situacion === 'detenido';
 
   return (
     <div className="simulador">
@@ -108,10 +112,16 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
 
         {terminado && elegidaOpcion !== undefined ? (
           <>
-            <div className="resultado" role="status" tabIndex={-1} ref={resultado}>
+            <Logro
+              ref={resultado}
+              clave={caso.synthetic_key}
+              paso={1}
+              logro={logroDelPaso(estado.context, 1)}
+              avance={detenido ? LOGRO.avance.detenido : LOGRO.avance.ubicar}
+              siguiente={detenido ? { tipo: 'caso' } : { tipo: 'paso', href: `#${ID_PASO_MEDIR}`, texto: LOGRO.siguientePaso }}
+            >
               <p>
-                <span aria-hidden="true">✓ </span>
-                {PASO_UBICAR.correcto} {elegidaOpcion.etiqueta}
+                {PASO_UBICAR.tuRespuesta} {elegidaOpcion.etiqueta}
                 {elegidaOpcion.valor === undefined ? null : (
                   <>
                     {': '}
@@ -125,7 +135,7 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
                   {CROQUIS.verCompleto}
                 </a>
               </p>
-            </div>
+            </Logro>
             <p className="acciones-paso">
               <BotonReiniciar paso={1} alReiniciar={reiniciar} />
             </p>
@@ -145,8 +155,10 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
                 const valor = valorDe(o.respuesta);
                 const marcada = valor === seleccionada;
                 const correcta = incorrectas.has(valor) ? false : undefined;
+                // Which option is right comes from the engine's expected answer, never from the view.
+                const revelada = ubicarRevelada && esRespuestaEsperada(o.respuesta, caso.locate.expected);
                 return (
-                  <label key={valor} className={claseOpcion(correcta)}>
+                  <label key={valor} className={claseOpcion(correcta, revelada)}>
                     <input
                       type="radio"
                       name={grupo}
@@ -163,7 +175,7 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
                           <ChipFuente fuente={o.fuente} ejercicio={ejercicio} enlace={false} />
                         </span>
                       )}
-                      <Marca correcta={correcta} />
+                      <Marca correcta={correcta} revelada={revelada} />
                     </span>
                   </label>
                 );
@@ -198,9 +210,15 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
                   )}
                 </ErrorExplicado>
               )}
+              {ubicarRevelada ? <RespuestaRevelada respuesta={RESPUESTA_UBICAR[caso.locate.expected.tipo]} /> : null}
             </div>
 
             {descartadas.length === 0 ? null : <p className="nota">{INTENTOS.sinLimite}</p>}
+            {descartadas.length === 0 || ubicarRevelada ? null : (
+              <p className="ayuda-respuesta">
+                <BotonRevelar alRevelar={() => revelar(() => enviar({ type: 'REVELAR_UBICAR' }))} />
+              </p>
+            )}
             <p className="acciones-paso">
               <button type="submit" className="boton-primario">
                 Comprobar
@@ -219,14 +237,18 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
           comparaciones={comparaciones}
           errores={erroresMedidas}
           marcas={marcasMedidas}
+          reveladas={medidasReveladas}
+          clave={caso.synthetic_key}
+          logro={logroDelPaso(estado.context, 2)}
           falta={faltaSeleccion}
           alComparar={(medida, comparacion) => enviar({ type: 'COMPARAR', medida, comparacion })}
           alComprobar={() => enviar({ type: 'COMPROBAR' })}
+          alRevelar={(medida) => enviar({ type: 'REVELAR_MEDIDA', medida })}
           alReiniciar={() => enviar({ type: 'REINICIAR_MEDIR' })}
         />
       )}
 
-      <PasosSiguientes pasos={medir === null ? [2, 3, 4, 5] : [3, 4, 5]} detenido={avance.situacion === 'detenido'} />
+      <PasosSiguientes pasos={medir === null ? [2, 3, 4, 5] : [3, 4, 5]} detenido={detenido} />
     </div>
   );
 }
