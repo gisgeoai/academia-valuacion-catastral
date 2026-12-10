@@ -30,3 +30,14 @@ test('the explained error and the valid step have no serious violations either',
   await expect(page.getByRole('status')).toContainText('Correcto');
   await sinViolacionesGraves(page);
 });
+
+for (const [width, height] of [[320, 568], [375, 667], [1366, 768]] as const) {
+  test(`at ${width}x${height} the home page map card, with a municipality chosen, has no serious violations nor sideways scroll`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await page.getByLabel('Municipio', { exact: true }).selectOption('001');
+    await expect(page.locator('[data-ficha="001"] a.chip-fuente')).toHaveCount(2);
+    await sinViolacionesGraves(page);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+}

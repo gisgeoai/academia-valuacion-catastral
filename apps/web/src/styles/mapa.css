@@ -1,15 +1,17 @@
 /*
  * Home page: the map is the first thing a visitor sees and uses (scroll budget, DESIGN.md section 6).
- * The side of the map comes from the height of the screen, so the list, the whole state and the panel
- * of the chosen municipality fit together. Neutral outlines; the chosen municipality takes the accent.
+ * One card (level 1, DESIGN.md section 7) holds the consultation in reading order: title and entry →
+ * list → map → panel of the chosen municipality → source. The side of the map comes from the height of
+ * the screen, so the list, the whole state and the panel fit together. Neutral outlines; the chosen
+ * municipality takes the accent.
  */
 main.portada {
   max-width: calc(1200px + 2 * var(--espacio-lg));
-  padding-block: var(--espacio-lg);
+  padding-block: var(--espacio-md) var(--espacio-lg);
 }
 
 .portada h1 {
-  margin: 0 0 var(--espacio-xxs);
+  margin: 0 0 var(--espacio-xs);
   font-size: var(--tipo-titulo-1-tamano);
 }
 
@@ -19,31 +21,71 @@ main.portada {
   margin: 0;
 }
 
-/* Phone: one column. 22.5rem is the room the list, the credit and the panel need around the map. */
+/* Phone: one column. --mapa-lado is the screen height minus what the title, the card and the list need above the map. */
 .portada-consulta {
-  --mapa-lado: clamp(180px, calc(100svh - 22.5rem), 100vw);
+  --mapa-lado: clamp(180px, calc(100svh - 25rem), 100vw);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--espacio-sm);
-  margin-top: var(--espacio-md);
+  gap: var(--espacio-xl);
+  margin-top: var(--espacio-lg);
+}
+
+/* The card: surface and 1 px rule. On a phone it reaches the edges of the screen, so it costs the map no width. */
+.mapa-tarjeta {
+  margin-inline: calc(-1 * var(--espacio-md));
+  padding: var(--espacio-md);
+  background: var(--color-superficie);
+  border-block: 1px solid var(--color-borde);
 }
 
 .mapa-entrada {
+  margin-top: var(--espacio-xs);
   color: var(--color-texto-suave);
+  font-size: var(--tipo-cuerpo-chico-tamano);
+  line-height: var(--tipo-cuerpo-chico-interlinea);
+  max-width: 68ch;
 }
 
 .mapa-control {
   display: flex;
   align-items: center;
   gap: var(--espacio-sm);
-  margin: var(--espacio-xs) 0;
+  margin-top: var(--espacio-md);
+}
+
+/*
+ * The drawing starts at the left line of the card and keeps the proportion of its width and height.
+ * The name of the state goes in the bottom right corner of the figure: inside the drawing, where no
+ * municipality is drawn, when the map fills the width; beside it when the map is narrower.
+ */
+.mapa-figura {
+  position: relative;
+  margin: var(--espacio-sm) 0 0;
 }
 
 .mapa-svg {
   display: block;
-  width: 100%;
+  width: auto;
   height: auto;
+  max-width: 100%;
   max-height: var(--mapa-lado);
+}
+
+/* Clicks go through the name, to the municipality under it if any. */
+.mapa-estado {
+  position: absolute;
+  right: 0;
+  bottom: 6%;
+  max-width: 11ch;
+  color: var(--color-texto-tenue);
+  font-family: var(--tipo-epigrafe-familia);
+  font-size: var(--tipo-epigrafe-tamano);
+  font-weight: var(--tipo-epigrafe-peso);
+  line-height: var(--tipo-epigrafe-interlinea);
+  letter-spacing: var(--tipo-epigrafe-tracking);
+  text-align: end;
+  text-transform: uppercase;
+  pointer-events: none;
 }
 
 .mapa-municipio {
@@ -81,16 +123,25 @@ main.portada {
   font: inherit;
 }
 
+.mapa-resultado {
+  container-type: inline-size;
+  margin-top: var(--espacio-sm);
+}
+
 .mapa-vacio {
   margin: 0;
   color: var(--color-texto-tenue);
 }
 
+/* Inside the card the panel is not another card: the 3 px accent rule says «this is your choice» (level 3). */
 .mapa-ficha {
-  padding: var(--espacio-sm) var(--espacio-md);
-  background: var(--color-superficie);
-  border: 1px solid var(--color-borde);
+  padding: var(--espacio-xxs) 0 var(--espacio-xxs) var(--espacio-md);
   border-left: 3px solid var(--color-acento);
+}
+
+.mapa-ficha:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
 }
 
 .mapa-ficha h3 {
@@ -130,47 +181,120 @@ main.portada {
 }
 
 .mapa-creditos {
-  margin: var(--espacio-xxs) 0 0;
+  margin: var(--espacio-sm) 0 0;
   color: var(--color-texto-tenue);
   font-size: var(--tipo-pie-tamano);
   line-height: var(--tipo-pie-interlinea);
 }
 
-/* The narrowest phones: smaller title and figures, so a value and its unit stay on one line. */
-@media (max-width: 374px) {
-  .portada h1 {
-    font-size: var(--tipo-titulo-2-tamano);
-  }
-
-  .portada-consulta {
-    --mapa-lado: clamp(180px, calc(100svh - 24rem), 100vw);
-  }
-
-  .mapa-ficha {
-    padding-inline: var(--espacio-xs);
-  }
-
-  .mapa-ficha dl {
-    column-gap: var(--espacio-xs);
-  }
-
+/* A narrow panel (narrowest phones, tablet, laptop): smaller figures, so a value and its unit stay on one line. */
+@container (max-width: 19.5rem) {
   .mapa-ficha .cifra {
     font-size: var(--tipo-cuerpo-chico-tamano);
   }
 }
 
-/* Tablet, desktop and landscape phone: the map on the left; the panel and the simulator beside it. */
-@media (min-width: 768px) {
+/* The narrowest phones: smaller titles, so each takes one line, and a tighter panel. */
+@media (max-width: 374px) {
+  .portada h1 {
+    font-size: var(--tipo-titulo-2-tamano);
+  }
+
+  .portada h2 {
+    font-size: var(--tipo-titulo-3-tamano);
+    line-height: var(--tipo-titulo-3-interlinea);
+  }
+
   .portada-consulta {
-    --mapa-lado: clamp(200px, calc(100svh - 18rem), 640px);
-    grid-template-columns: minmax(0, 1fr) minmax(320px, 1fr);
-    align-items: start;
-    gap: var(--espacio-xl);
+    --mapa-lado: clamp(150px, calc(100svh - 25rem), 100vw);
+  }
+
+  .mapa-ficha {
+    padding-left: var(--espacio-xs);
+  }
+
+  .mapa-ficha dl {
+    column-gap: var(--espacio-xs);
   }
 }
 
+/*
+ * Tablet, landscape phone and computer: the card has the map on the left and, beside it, the list's
+ * answer, from the height of the list down. The entry spans the card, so it reads in two lines.
+ */
+@media (min-width: 768px) {
+  main.portada {
+    padding-block: var(--espacio-lg) var(--espacio-xl);
+  }
+
+  .portada-consulta {
+    --mapa-lado: clamp(200px, calc(100svh - 23rem), 640px);
+    margin-top: var(--espacio-xl);
+  }
+
+  .mapa-tarjeta {
+    display: grid;
+    grid-template-columns: minmax(15rem, var(--mapa-lado)) minmax(18rem, 1fr);
+    grid-template-rows: auto auto auto 1fr auto;
+    grid-template-areas:
+      'titulo titulo'
+      'entrada entrada'
+      'control resultado'
+      'mapa resultado'
+      'creditos creditos';
+    column-gap: var(--espacio-lg);
+    margin-inline: 0;
+    padding: var(--espacio-lg);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-sm);
+  }
+
+  .mapa-titulo {
+    grid-area: titulo;
+  }
+
+  .mapa-entrada {
+    grid-area: entrada;
+    font-size: var(--tipo-cuerpo-tamano);
+    line-height: var(--tipo-cuerpo-interlinea);
+  }
+
+  .mapa-control {
+    grid-area: control;
+  }
+
+  .mapa-figura {
+    grid-area: mapa;
+  }
+
+  .mapa-resultado {
+    grid-area: resultado;
+    margin-top: var(--espacio-md);
+  }
+
+  /* The hint sits beside the list, at its height. */
+  .mapa-vacio:not([hidden]) {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .mapa-creditos {
+    grid-area: creditos;
+  }
+}
+
+/* Computer: the card and, beside it, the simulator, both seen on arrival. */
 @media (min-width: 1024px) {
   .portada-consulta {
-    grid-template-columns: minmax(360px, var(--mapa-lado)) minmax(0, 640px);
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 34%);
+    align-items: start;
+  }
+}
+
+/* Desktop: the panel gets the width of its figures at full size. */
+@media (min-width: 1200px) {
+  .mapa-tarjeta {
+    grid-template-columns: minmax(15rem, var(--mapa-lado)) minmax(20rem, 1fr);
   }
 }

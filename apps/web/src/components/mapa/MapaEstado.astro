@@ -1,24 +1,30 @@
 ---
 /**
  * State of Mexico map of the home page (the hook: pick your municipality, see what the tables publish).
- * The SVG and one panel per municipality are rendered at build time; the external module mapa.ts
- * only shows the chosen panel (ADR-10: no inline script or style). Every figure carries its source
- * chip (DESIGN.md section 5). The simulator block comes in the slot, beside the map on wide screens. The list is the keyboard path to the same content (WCAG 2.1.1).
+ * One card holds the whole consultation in reading order: title and entry, the list, the map and the
+ * panel of the chosen municipality, then the source (DESIGN.md section 8, «Mapa del estado»). The SVG
+ * and one panel per municipality are rendered at build time; the external module mapa.ts only shows the
+ * chosen panel (ADR-10: no inline script or style). Every figure carries its source chip, linked to the
+ * official PDF at its page (DESIGN.md section 5). The simulator block comes in the slot, beside the card
+ * on a computer. The list is the keyboard path to the same content (WCAG 2.1.1).
  */
 import Icono from '../Icono.astro';
 import { MAPA, porNombre } from '../../lib/mapa.ts';
 import { textoFuente } from '../../lib/casos.ts';
+import { enlaceAlDecreto } from '../../lib/normas.ts';
 import { valorUnitario } from '../../lib/formato.ts';
 import { MAPA_TEXTOS as T } from '../../content/portada/mapa.ts';
 
 const EJERCICIO = 2027;
 const municipios = MAPA.municipalities;
 const lista = porNombre(municipios);
+// width and height give the drawing its proportion, so the figure is exactly the size of the state.
+const [, , ancho, alto] = MAPA.view_box;
 ---
 
 <div class="portada-consulta" data-mapa>
-  <section aria-labelledby="mapa-titulo">
-    <h2 id="mapa-titulo" class="con-icono"><Icono nombre="mapa" />{T.titulo}</h2>
+  <section aria-labelledby="mapa-titulo" class="mapa-tarjeta">
+    <h2 id="mapa-titulo" class="con-icono mapa-titulo"><Icono nombre="mapa" />{T.titulo}</h2>
     <p class="mapa-entrada">{T.entrada}</p>
     <div class="mapa-control" data-mapa-control>
       <label for="mapa-lista" class="mapa-etiqueta">{T.etiquetaLista}</label>
@@ -27,26 +33,27 @@ const lista = porNombre(municipios);
         {lista.map((m) => <option value={m.cadastral_code}>{m.name}</option>)}
       </select>
     </div>
-    <svg class="mapa-svg" viewBox={MAPA.view_box.join(' ')} role="img" aria-labelledby="mapa-svg-titulo mapa-svg-desc">
-      <title id="mapa-svg-titulo">{T.tituloMapa}</title>
-      <desc id="mapa-svg-desc">{T.descMapa}</desc>
-      {municipios.map((m) => (
-        <path class="mapa-municipio" d={m.path} data-municipio={m.cadastral_code}>
-          <title>{m.name}</title>
-        </path>
-      ))}
-    </svg>
+    <figure class="mapa-figura">
+      <svg class="mapa-svg" width={ancho} height={alto} viewBox={MAPA.view_box.join(' ')} role="img" aria-labelledby="mapa-svg-titulo mapa-svg-desc">
+        <title id="mapa-svg-titulo">{T.tituloMapa}</title>
+        <desc id="mapa-svg-desc">{T.descMapa}</desc>
+        {municipios.map((m) => (
+          <path class="mapa-municipio" d={m.path} data-municipio={m.cadastral_code}>
+            <title>{m.name}</title>
+          </path>
+        ))}
+      </svg>
+      <figcaption class="mapa-estado">{T.estado}</figcaption>
+    </figure>
 
-    <p class="mapa-creditos">
-      Fuente: <a href={T.enlaceInegi} target="_blank" rel="noopener noreferrer">INEGI<span class="solo-lector"> (abre en otra pestaña)</span></a>, Marco Geoestadístico 2024
-    </p>
-  </section>
-
-  <div class="portada-lado">
     <div class="mapa-resultado" aria-live="polite">
       <p class="mapa-vacio" data-mapa-vacio>{T.sinSeleccion}</p>
       {municipios.map((m) => {
         const p = m.published;
+        const extremos = [
+          { icono: 'bajo', etiqueta: T.masBajo, dato: p.lowest },
+          { icono: 'alto', etiqueta: T.masAlto, dato: p.highest },
+        ] as const;
         return (
           <section class="mapa-ficha" data-ficha={m.cadastral_code} aria-label={m.name} tabindex="-1" hidden>
             <h3>{m.name}</h3>
@@ -59,27 +66,29 @@ const lista = porNombre(municipios);
                 <dt class="con-icono"><Icono nombre="bandas" />{T.bandas}</dt>
                 <dd class="cifra">{p.value_bands}</dd>
               </div>
-              <div>
-                <dt class="con-icono"><Icono nombre="bajo" />{T.masBajo}</dt>
-                <dd>
-                  <span class="cifra">{valorUnitario(p.lowest.value_per_m2)}</span>
-                  <span class="chip-fuente">{textoFuente(p.lowest.source, EJERCICIO)}</span>
-                </dd>
-              </div>
-              <div>
-                <dt class="con-icono"><Icono nombre="alto" />{T.masAlto}</dt>
-                <dd>
-                  <span class="cifra">{valorUnitario(p.highest.value_per_m2)}</span>
-                  <span class="chip-fuente">{textoFuente(p.highest.source, EJERCICIO)}</span>
-                </dd>
-              </div>
+              {extremos.map(({ icono, etiqueta, dato }) => (
+                <div>
+                  <dt class="con-icono"><Icono nombre={icono} />{etiqueta}</dt>
+                  <dd>
+                    <span class="cifra">{valorUnitario(dato.value_per_m2)}</span>
+                    <a class="chip-fuente" href={enlaceAlDecreto(dato.source.page)} target="_blank" rel="noopener noreferrer">
+                      {textoFuente(dato.source, EJERCICIO)}<span class="solo-lector"> (PDF oficial, abre en otra pestaña)</span>
+                    </a>
+                  </dd>
+                </div>
+              ))}
             </dl>
           </section>
         );
       })}
     </div>
-    <slot />
-  </div>
+
+    <p class="mapa-creditos">
+      Fuente: <a href={T.enlaceInegi} target="_blank" rel="noopener noreferrer">INEGI<span class="solo-lector"> (abre en otra pestaña)</span></a>, {T.creditoResto}
+    </p>
+  </section>
+
+  <slot />
 </div>
 <script>
   import './mapa.ts';
