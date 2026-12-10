@@ -88,6 +88,61 @@ test('step 2 keeps the answers, clears each error as its answer changes, and fin
   assert.equal(actor.getSnapshot().matches('suelo'), true);
 });
 
+test('every wrong option of step 1 keeps its mark until the step is restarted', () => {
+  const actor = iniciar();
+  const intentar = (respuesta: { tipo: 'banda'; codigo: string } | { tipo: 'banda-ambigua' }) => {
+    actor.send({ type: 'ELEGIR', respuesta });
+    actor.send({ type: 'COMPROBAR' });
+  };
+  intentar({ tipo: 'banda', codigo: '340' });
+  intentar({ tipo: 'banda-ambigua' });
+  assert.deepEqual(actor.getSnapshot().context.descartadas, [{ tipo: 'banda', codigo: '340' }, { tipo: 'banda-ambigua' }]);
+  actor.send({ type: 'REINICIAR_UBICAR' });
+  const s = actor.getSnapshot();
+  assert.equal(s.matches({ ubicar: 'enCurso' }), true);
+  assert.deepEqual([s.context.seleccion, s.context.error, s.context.descartadas], [null, null, []]);
+});
+
+test('step 2 marks the right and the wrong options checked, keeps them, and restarts even when finished', () => {
+  const actor = enMedir();
+  for (const medida of ['frente', 'fondo', 'superficie'] as const) actor.send({ type: 'COMPARAR', medida, comparacion: 'sin-demerito' });
+  assert.deepEqual(actor.getSnapshot().context.marcasMedidas, {}); // nothing is marked before checking
+  actor.send({ type: 'COMPROBAR' });
+  assert.deepEqual(actor.getSnapshot().context.marcasMedidas, {
+    frente: { 'sin-demerito': true },
+    fondo: { 'sin-demerito': false },
+    superficie: { 'sin-demerito': false },
+  });
+  for (const medida of ['fondo', 'superficie'] as const) actor.send({ type: 'COMPARAR', medida, comparacion: 'con-demerito' });
+  assert.deepEqual(actor.getSnapshot().context.marcasMedidas.fondo, { 'sin-demerito': false });
+  actor.send({ type: 'COMPROBAR' });
+  assert.equal(actor.getSnapshot().matches('suelo'), true);
+  actor.send({ type: 'REINICIAR_MEDIR' });
+  const s = actor.getSnapshot();
+  assert.equal(s.matches({ medir: 'enCurso' }), true);
+  assert.deepEqual([s.context.comparaciones, s.context.marcasMedidas], [{}, {}]);
+  assert.deepEqual(s.context.seleccion, { tipo: 'area', codigo: '111' });
+});
+
+test('restarting step 1 from step 2 closes it and keeps its answers', () => {
+  const actor = enMedir();
+  actor.send({ type: 'COMPARAR', medida: 'frente', comparacion: 'sin-demerito' });
+  actor.send({ type: 'REINICIAR_UBICAR' });
+  assert.equal(actor.getSnapshot().matches({ ubicar: 'enCurso' }), true);
+  actor.send({ type: 'ELEGIR', respuesta: { tipo: 'area', codigo: '111' } });
+  actor.send({ type: 'COMPROBAR' });
+  assert.equal(actor.getSnapshot().matches({ medir: 'enCurso' }), true);
+  assert.deepEqual(actor.getSnapshot().context.comparaciones, { frente: 'sin-demerito' });
+});
+
+test('a case that stopped at step 1 can be restarted', () => {
+  const actor = createActor(maquinaSimulador, { input: { esperada: { tipo: 'manzana-fuera-de-tabla' }, medidas: null } }).start();
+  actor.send({ type: 'ELEGIR', respuesta: { tipo: 'manzana-fuera-de-tabla' } });
+  actor.send({ type: 'COMPROBAR' });
+  actor.send({ type: 'REINICIAR_UBICAR' });
+  assert.equal(actor.getSnapshot().matches({ ubicar: 'enCurso' }), true);
+});
+
 test('the rail: the step in progress, the valid ones before it and the blocked ones after', () => {
   const estados = (paso: number, situacion: 'en-curso' | 'error' | 'detenido') => pasosDelSimulador({ paso, situacion }).map((p) => p.estado);
   assert.deepEqual(estados(1, 'en-curso'), ['en-curso', 'bloqueado', 'bloqueado', 'bloqueado', 'bloqueado']);

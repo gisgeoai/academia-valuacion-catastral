@@ -13,12 +13,14 @@ import { useEffect, useId, useRef } from 'react';
 
 import type { RespuestaUbicacion } from '../../../../../packages/motor-valuacion/src/ejercicio-ubicar.ts';
 import { CROQUIS } from '../../content/simulador/croquis.ts';
+import { INTENTOS } from '../../content/simulador/intentos.ts';
 import { ERRORES_UBICAR, PASO_UBICAR } from '../../content/simulador/ubicar.ts';
 import type { CasoSimulador, Fuente } from '../../lib/casos.ts';
 import { valorUnitario } from '../../lib/formato.ts';
 import { ICONOS_PASOS } from '../../lib/iconos.ts';
 import { EVENTO_UBICADO } from './evento-ubicado.ts';
 import { GuiaPaso, PasosSiguientes } from './GuiaPaso.tsx';
+import { BotonReiniciar, claseOpcion, Marca, useReinicio } from './intentos.tsx';
 import { maquinaSimulador, pasosDelSimulador, type Avance } from './maquina.ts';
 import PasoMedir from './PasoMedir.tsx';
 import { ChipFuente, EPIGRAFE, ErrorExplicado, IconoSvg } from './piezas.tsx';
@@ -44,7 +46,7 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
   const [estado, enviar] = useMachine(maquinaSimulador, {
     input: { esperada: caso.locate.expected, medidas: caso.measure?.expected ?? null },
   });
-  const { seleccion, error, faltaSeleccion, comparaciones, erroresMedidas } = estado.context;
+  const { seleccion, error, descartadas, faltaSeleccion, comparaciones, erroresMedidas, marcasMedidas } = estado.context;
   const avance: Avance = estado.matches('detenido')
     ? { paso: 1, situacion: 'detenido' }
     : {
@@ -55,6 +57,8 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
   const grupo = useId();
   const elegida = useRef<HTMLInputElement | null>(null);
   const resultado = useRef<HTMLDivElement | null>(null);
+  const seccion = useRef<HTMLElement | null>(null);
+  const incorrectas = new Set(descartadas.map(valorDe));
 
   // After a wrong answer the focus goes to the option that caused it (DESIGN.md section 9).
   useEffect(() => {
@@ -84,10 +88,11 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
   // The form goes away when step 1 is valid: the focus moves to its result instead of being lost. The
   // sketch is completed first, so that on a phone, where it sits above, it cannot push the focus away.
   useEffect(() => {
-    if (!terminado) return;
-    document.dispatchEvent(new Event(EVENTO_UBICADO));
-    resultado.current?.focus();
+    document.dispatchEvent(new CustomEvent(EVENTO_UBICADO, { detail: terminado }));
+    if (terminado) resultado.current?.focus();
   }, [terminado]);
+  // After the effect above: the sketch changes its height before the focus moves.
+  const reiniciar = useReinicio(seccion, () => enviar({ type: 'REINICIAR_UBICAR' }));
 
   return (
     <div className="simulador">
@@ -107,7 +112,7 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
         </ol>
       </nav>
 
-      <section className={`paso estado-${pasos[0]?.estado}`} aria-labelledby={`${grupo}-titulo`}>
+      <section ref={seccion} className={`paso estado-${pasos[0]?.estado}`} aria-labelledby={`${grupo}-titulo`}>
         <p className="etiqueta">{`PASO 1${EPIGRAFE[pasos[0]?.estado ?? 'en-curso']}`}</p>
         <h2 id={`${grupo}-titulo`} className="con-icono">
           <IconoSvg nombre="ubicar" />
@@ -116,24 +121,29 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
         <GuiaPaso paso={1} />
 
         {terminado && elegidaOpcion !== undefined ? (
-          <div className="resultado" role="status" tabIndex={-1} ref={resultado}>
-            <p>
-              <span aria-hidden="true">✓ </span>
-              {PASO_UBICAR.correcto} {elegidaOpcion.etiqueta}
-              {elegidaOpcion.valor === undefined ? null : (
-                <>
-                  {': '}
-                  <span className="cifra">{valorUnitario(elegidaOpcion.valor)}</span>{' '}
-                  <ChipFuente fuente={elegidaOpcion.fuente} ejercicio={ejercicio} />
-                </>
-              )}
+          <>
+            <div className="resultado" role="status" tabIndex={-1} ref={resultado}>
+              <p>
+                <span aria-hidden="true">✓ </span>
+                {PASO_UBICAR.correcto} {elegidaOpcion.etiqueta}
+                {elegidaOpcion.valor === undefined ? null : (
+                  <>
+                    {': '}
+                    <span className="cifra">{valorUnitario(elegidaOpcion.valor)}</span>{' '}
+                    <ChipFuente fuente={elegidaOpcion.fuente} ejercicio={ejercicio} />
+                  </>
+                )}
+              </p>
+              <p>
+                <a className="enlace-croquis" href="#croquis">
+                  {CROQUIS.verCompleto}
+                </a>
+              </p>
+            </div>
+            <p className="acciones-paso">
+              <BotonReiniciar paso={1} alReiniciar={reiniciar} />
             </p>
-            <p>
-              <a className="enlace-croquis" href="#croquis">
-                {CROQUIS.verCompleto}
-              </a>
-            </p>
-          </div>
+          </>
         ) : (
           <form
             noValidate
@@ -148,8 +158,9 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
               {opciones.map((o) => {
                 const valor = valorDe(o.respuesta);
                 const marcada = valor === seleccionada;
+                const correcta = incorrectas.has(valor) ? false : undefined;
                 return (
-                  <label key={valor} className="opcion">
+                  <label key={valor} className={claseOpcion(correcta)}>
                     <input
                       type="radio"
                       name={grupo}
@@ -166,6 +177,7 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
                           <ChipFuente fuente={o.fuente} ejercicio={ejercicio} enlace={false} />
                         </span>
                       )}
+                      <Marca correcta={correcta} />
                     </span>
                   </label>
                 );
@@ -202,9 +214,13 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
               )}
             </div>
 
-            <button type="submit" className="boton-primario">
-              Comprobar
-            </button>
+            {descartadas.length === 0 ? null : <p className="nota">{INTENTOS.sinLimite}</p>}
+            <p className="acciones-paso">
+              <button type="submit" className="boton-primario">
+                Comprobar
+              </button>
+              {seleccion === null ? null : <BotonReiniciar paso={1} alReiniciar={reiniciar} />}
+            </p>
           </form>
         )}
       </section>
@@ -216,9 +232,11 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
           estado={pasos[1]?.estado ?? 'en-curso'}
           comparaciones={comparaciones}
           errores={erroresMedidas}
+          marcas={marcasMedidas}
           falta={faltaSeleccion}
           alComparar={(medida, comparacion) => enviar({ type: 'COMPARAR', medida, comparacion })}
           alComprobar={() => enviar({ type: 'COMPROBAR' })}
+          alReiniciar={() => enviar({ type: 'REINICIAR_MEDIR' })}
         />
       )}
 

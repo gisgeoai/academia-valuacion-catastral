@@ -771,6 +771,16 @@ redacta diagnósticos propios. El componente arma cuatro renglones, en este orde
 El mensaje se anuncia en una región `aria-live="polite"`, el foco va al campo que lo causó, y el
 texto del error nunca sustituye al dato que el alumno ya escribió (WCAG 3.3.1, 3.3.3).
 
+### Intentos: marcas y reinicio
+
+- Los intentos no tienen límite. Al comprobar, cada opción elegida queda marcada **«✓ Correcta»** o
+  **«✗ Incorrecta»**, con signo, palabra y borde, dentro de su etiqueta. La marca se queda aunque el
+  alumno elija otra opción; nunca se marca una opción que no ha comprobado.
+- **«Reiniciar paso n»** (`boton-secundario`, junto a «Comprobar» o bajo el resultado) borra las
+  respuestas y marcas de **ese** paso y lleva el foco a su primera opción. Aparece cuando hay algo que
+  borrar. Reiniciar el paso 1 cierra el 2, sin borrar sus respuestas, y el croquis vuelve a ocultar el
+  área, las bandas y los códigos.
+
 ## 10. Accesibilidad: WCAG 2.2 AA, verificada
 
 Es regla 8 de `CLAUDE.md` y puerta de mezcla. Lo que este sistema se obliga a cumplir, con el
