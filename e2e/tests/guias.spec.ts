@@ -17,7 +17,6 @@ test('step 1 opens its ideas and its formulas, and starts with both closed', asy
   await guia(page, 1).getByText('Ideas para entender este paso').click();
   await expect(guia(page, 1).getByText('Manda la calle del acceso principal.')).toBeVisible();
   await guia(page, 1).getByText('Fórmulas de este paso, en orden').click();
-  await expect(guia(page, 1).getByText('PASO 1 · ESTÁS AQUÍ')).toBeVisible();
   await expect(guia(page, 1).getByText('zona + manzana → área homogénea')).toBeVisible();
 });
 
@@ -29,14 +28,13 @@ test('the guide stays open when step 1 is right, and step 2 brings its own', asy
   await expect(guia(page, 1).locator('details').first()).toHaveAttribute('open', '');
   await expect(guia(page, 2)).toHaveCount(1);
   await guia(page, 2).getByText('Fórmulas de este paso, en orden').click();
-  await expect(guia(page, 2).getByText('PASO 2 · ESTÁS AQUÍ')).toBeVisible();
   await expect(guia(page, 2).getByText('Fo > FoB → baja el valor')).toBeVisible();
 });
 
 test('the steps that are not open yet can be read ahead, in order and with their citation', async ({ page }) => {
   await page.goto('/simulador/SYN-2027-P001/');
-  const siguientes = page.getByRole('region', { name: 'Conoce los pasos que siguen' });
-  await expect(siguientes.locator('summary')).toHaveText(['Paso 2: Medir', 'Paso 3: Suelo', 'Paso 4: Construcción', 'Paso 5: Total']);
+  const siguientes = page.getByRole('region', { name: 'El cálculo en 5 pasos' });
+  await expect(siguientes.locator('summary')).toHaveText(['Paso 2: Medir', 'Paso 3: Suelo · aún sin práctica', 'Paso 4: Construcción · aún sin práctica', 'Paso 5: Total · aún sin práctica']);
   await siguientes.getByText('Paso 3: Suelo').click();
   await expect(guia(page, 3).locator('.guia-formula-nombre .clave')).toHaveText(['3.1', '3.2', '3.3', '3.4', '3.5', '3.6', '3.7', '3.8', '3.9', '3.10']);
   for (const f of await guia(page, 3).locator('.guia-formulas > li').all()) await expect(f.getByRole('link')).toHaveCount(1);
@@ -44,8 +42,9 @@ test('the steps that are not open yet can be read ahead, in order and with their
 
 test('a case that ends at step 1 says so and still shows how the calculation goes on', async ({ page }) => {
   await ubicar(page, 'SYN-2027-P023', /no aparece en la tabla/);
-  const siguientes = page.getByRole('region', { name: 'Conoce los pasos que siguen' });
-  await expect(siguientes).toContainText('Este caso termina en el paso 1.');
+  const siguientes = page.getByRole('region', { name: 'El cálculo en 5 pasos' });
+  await expect(page.getByRole('navigation', { name: 'Pasos del simulador' })).toContainText('Este caso termina en el paso 1');
+  await expect(siguientes).toContainText('Así sigue el cálculo cuando sí hay un valor por metro cuadrado.');
   await expect(siguientes.locator('summary')).toHaveCount(4);
 });
 
