@@ -16,6 +16,7 @@ import {
 import { ERRORES_MEDIR, MEDIDAS_TEXTO, PASO_MEDIR } from '../../content/simulador/medir.ts';
 import type { MedirCaso } from '../../lib/casos.ts';
 import { medida as conUnidad } from '../../lib/formato.ts';
+import { GuiaPaso } from './GuiaPaso.tsx';
 import type { EstadoPaso } from './maquina.ts';
 import { ChipFuente, CitaNormativa, EPIGRAFE, ErrorExplicado } from './piezas.tsx';
 
@@ -72,6 +73,7 @@ export default function PasoMedir({ medir, ejercicio, estado, comparaciones, err
     <section className={`paso estado-${estado}`} aria-labelledby={`${grupo}-titulo`}>
       <p className="etiqueta">{`PASO 2${EPIGRAFE[estado]}`}</p>
       <h2 id={`${grupo}-titulo`}>{PASO_MEDIR.titulo}</h2>
+      <GuiaPaso paso={2} />
 
       {terminado ? (
         <div className="resultado" role="status" tabIndex={-1} ref={resultado}>

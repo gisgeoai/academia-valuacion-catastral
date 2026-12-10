@@ -17,6 +17,7 @@ import { ERRORES_UBICAR, PASO_UBICAR } from '../../content/simulador/ubicar.ts';
 import type { CasoSimulador, Fuente } from '../../lib/casos.ts';
 import { valorUnitario } from '../../lib/formato.ts';
 import { EVENTO_UBICADO } from './evento-ubicado.ts';
+import { GuiaPaso, PasosSiguientes } from './GuiaPaso.tsx';
 import { maquinaSimulador, pasosDelSimulador, type Avance } from './maquina.ts';
 import PasoMedir from './PasoMedir.tsx';
 import { ChipFuente, EPIGRAFE, ErrorExplicado } from './piezas.tsx';
@@ -76,6 +77,8 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
   const seleccionada = seleccion === null ? null : valorDe(seleccion);
   const elegidaOpcion = opciones.find((o) => valorDe(o.respuesta) === seleccionada);
   const terminado = !estado.matches('ubicar');
+  /** Step 2, once it is open. */
+  const medir = terminado ? caso.measure : null;
 
   // The form goes away when step 1 is valid: the focus moves to its result instead of being lost. The
   // sketch is completed first, so that on a phone, where it sits above, it cannot push the focus away.
@@ -103,6 +106,7 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
       <section className={`paso estado-${pasos[0]?.estado}`} aria-labelledby={`${grupo}-titulo`}>
         <p className="etiqueta">{`PASO 1${EPIGRAFE[pasos[0]?.estado ?? 'en-curso']}`}</p>
         <h2 id={`${grupo}-titulo`}>{PASO_UBICAR.titulo}</h2>
+        <GuiaPaso paso={1} />
 
         {terminado && elegidaOpcion !== undefined ? (
           <div className="resultado" role="status" tabIndex={-1} ref={resultado}>
@@ -198,9 +202,9 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
         )}
       </section>
 
-      {caso.measure === null || !terminado ? null : (
+      {medir === null ? null : (
         <PasoMedir
-          medir={caso.measure}
+          medir={medir}
           ejercicio={ejercicio}
           estado={pasos[1]?.estado ?? 'en-curso'}
           comparaciones={comparaciones}
@@ -210,6 +214,8 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
           alComprobar={() => enviar({ type: 'COMPROBAR' })}
         />
       )}
+
+      <PasosSiguientes pasos={medir === null ? [2, 3, 4, 5] : [3, 4, 5]} detenido={avance.situacion === 'detenido'} />
     </div>
   );
 }

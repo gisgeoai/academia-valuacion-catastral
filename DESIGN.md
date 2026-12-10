@@ -685,6 +685,12 @@ Cada uno existe en el `components:` del encabezado; aquí va lo que el token no 
 - **`paso`** y sus estados (§9), **`rail-pasos`** (la lista vertical de pasos del simulador, con el
   avance en texto: «Paso 3 de 5»), **`barra-avance`** (6 px, acompañada siempre del mismo dato en
   texto).
+- **`guia-paso`** — las ideas y las fórmulas de un paso, en `<details>` nativos cerrados al cargar, con
+  `summary` de 44 px. Va siempre debajo del título del paso, antes de la pregunta. Las fórmulas siguen el
+  orden del cálculo, por etapas y numeradas (`3.1`, `3.2`…); cada una lleva su expresión en `formula`, su
+  explicación, su `cita-normativa` y el significado de sus siglas. Arriba, un árbol del cálculo marca el
+  paso con fondo, filete y texto. No muestra cifras del caso ni su respuesta. Los pasos que aún no se
+  abren tienen su guía al final del panel.
 
 ### Mapa
 
