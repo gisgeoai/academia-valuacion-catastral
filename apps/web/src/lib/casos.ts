@@ -66,6 +66,8 @@ export interface CasoSimulador {
   readonly sketch: {
     readonly position: PosicionEnManzana;
     readonly shape: FormaDelPredio;
+    /** Other published blocks of the same area and zone; the table does not say which ones adjoin. */
+    readonly surrounding_blocks: readonly string[];
   };
   readonly locate: {
     readonly area: RegistroArea | null;

@@ -22,7 +22,13 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "656",
+          "658",
+          "704",
+          "706"
+        ]
       },
       "locate": {
         "area": {
@@ -82,7 +88,13 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "204",
+          "205",
+          "206",
+          "246"
+        ]
       },
       "locate": {
         "area": {
@@ -142,7 +154,13 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "007",
+          "008",
+          "010",
+          "012"
+        ]
       },
       "locate": {
         "area": {
@@ -202,7 +220,13 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "360",
+          "361",
+          "363",
+          "364"
+        ]
       },
       "locate": {
         "area": {
@@ -262,7 +286,13 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "238",
+          "239",
+          "241",
+          "242"
+        ]
       },
       "locate": {
         "area": {
@@ -322,7 +352,13 @@
       },
       "sketch": {
         "position": "esquinero",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "148",
+          "149",
+          "151",
+          "152"
+        ]
       },
       "locate": {
         "area": {
@@ -382,7 +418,13 @@
       },
       "sketch": {
         "position": "cabecero",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "002",
+          "003",
+          "004",
+          "005"
+        ]
       },
       "locate": {
         "area": {
@@ -442,7 +484,13 @@
       },
       "sketch": {
         "position": "manzanero",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "331",
+          "332",
+          "334",
+          "360"
+        ]
       },
       "locate": {
         "area": {
@@ -502,7 +550,13 @@
       },
       "sketch": {
         "position": "frentes-no-contiguos",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "320",
+          "321",
+          "339",
+          "340"
+        ]
       },
       "locate": {
         "area": {
@@ -562,7 +616,13 @@
       },
       "sketch": {
         "position": "interior",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "003",
+          "004",
+          "006",
+          "007"
+        ]
       },
       "locate": {
         "area": {
@@ -622,7 +682,13 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "irregular"
+        "shape": "irregular",
+        "surrounding_blocks": [
+          "779",
+          "780",
+          "782",
+          "783"
+        ]
       },
       "locate": {
         "area": {
@@ -682,7 +748,13 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "081",
+          "082",
+          "084",
+          "085"
+        ]
       },
       "locate": {
         "area": {
@@ -742,7 +814,13 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "347",
+          "348",
+          "350",
+          "351"
+        ]
       },
       "locate": {
         "area": {
@@ -802,7 +880,13 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "028",
+          "029",
+          "032",
+          "033"
+        ]
       },
       "locate": {
         "area": {
@@ -862,7 +946,13 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "irregular"
+        "shape": "irregular",
+        "surrounding_blocks": [
+          "324",
+          "325",
+          "327",
+          "330"
+        ]
       },
       "locate": {
         "area": {
@@ -922,7 +1012,13 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "004",
+          "005",
+          "007",
+          "008"
+        ]
       },
       "locate": {
         "area": {
@@ -994,7 +1090,13 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "001",
+          "003",
+          "004",
+          "006"
+        ]
       },
       "locate": {
         "area": {
@@ -1085,7 +1187,13 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "073",
+          "074",
+          "078",
+          "080"
+        ]
       },
       "locate": {
         "area": {
@@ -1155,7 +1263,13 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "078",
+          "080",
+          "084",
+          "086"
+        ]
       },
       "locate": {
         "area": {
@@ -1225,7 +1339,13 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "519",
+          "520",
+          "522",
+          "532"
+        ]
       },
       "locate": {
         "area": {
@@ -1283,7 +1403,13 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "003",
+          "004",
+          "006",
+          "007"
+        ]
       },
       "locate": {
         "area": {
@@ -1382,7 +1508,13 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "030",
+          "031",
+          "131",
+          "132"
+        ]
       },
       "locate": {
         "area": {
@@ -1442,7 +1574,8 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": []
       },
       "locate": {
         "area": null,
@@ -1469,7 +1602,13 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "031",
+          "033",
+          "034",
+          "035"
+        ]
       },
       "locate": {
         "area": {
@@ -1529,7 +1668,13 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "195",
+          "196",
+          "198",
+          "222"
+        ]
       },
       "locate": {
         "area": {
@@ -1589,7 +1734,13 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "037",
+          "038",
+          "041",
+          "042"
+        ]
       },
       "locate": {
         "area": {
@@ -1649,7 +1800,13 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "068",
+          "069",
+          "075",
+          "080"
+        ]
       },
       "locate": {
         "area": {
@@ -1709,7 +1866,13 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "035",
+          "036",
+          "038",
+          "039"
+        ]
       },
       "locate": {
         "area": {
@@ -1769,7 +1932,13 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "556",
+          "557",
+          "559",
+          "560"
+        ]
       },
       "locate": {
         "area": {
@@ -1829,7 +1998,8 @@
       },
       "sketch": {
         "position": "esquinero",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": []
       },
       "locate": {
         "area": {
@@ -1889,7 +2059,13 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "181",
+          "182",
+          "205",
+          "206"
+        ]
       },
       "locate": {
         "area": {
@@ -1949,7 +2125,13 @@
       },
       "sketch": {
         "position": "intermedio",
-        "shape": "regular"
+        "shape": "regular",
+        "surrounding_blocks": [
+          "002",
+          "003",
+          "005",
+          "006"
+        ]
       },
       "locate": {
         "area": {
@@ -2009,7 +2191,13 @@
       },
       "sketch": {
         "position": "esquinero",
-        "shape": "irregular"
+        "shape": "irregular",
+        "surrounding_blocks": [
+          "024",
+          "025",
+          "027",
+          "028"
+        ]
       },
       "locate": {
         "area": {

@@ -29,6 +29,7 @@ import {
   type UbicacionEsperada,
 } from '../src/index.ts';
 import type { FuenteRegistro } from '../src/puertos/publicacion.ts';
+import type { ClaveManzana, TablasSuelo } from '../src/puertos/tablas-suelo.ts';
 import type {
   ArchivoDeCasos,
   ArchivoDeResultados,
@@ -104,6 +105,8 @@ export interface CasoSimulador {
   readonly sketch: {
     readonly position: PosicionEnManzana;
     readonly shape: FormaDelPredio;
+    /** Other published blocks of the same area and zone. The table does not say which ones adjoin. */
+    readonly surrounding_blocks: readonly string[];
   };
   readonly locate: {
     readonly area: RegistroAreaCaso | null;
@@ -171,13 +174,30 @@ function medirDelCaso(caso: CasoSintetico, resultado: ResultadoCaso, fuenteDelAr
   };
 }
 
+const MANZANAS_ALREDEDOR = 4;
+
+/**
+ * Up to four other blocks of the area record of the case, as published: two before and two after its
+ * block, filled from the other side at the ends of the list; the first four when the block is new and
+ * not listed yet. An area may have one record per zone: one of another zone gives no blocks.
+ */
+export function manzanasDeAlrededor(tablas: TablasSuelo, clave: ClaveManzana, areaQueLaContiene: string | null): readonly string[] {
+  const area =
+    areaQueLaContiene === null
+      ? tablas.areaDeManzana(clave)
+      : tablas.areaPorCodigo({ municipio: clave.municipio, ejercicio: clave.ejercicio, codigo: areaQueLaContiene });
+  if (area === undefined || area.zona !== clave.zona) return [];
+  const indice = area.manzanas.indexOf(clave.manzana);
+  if (indice === -1) return area.manzanas.slice(0, MANZANAS_ALREDEDOR);
+  const ultimoInicio = Math.max(0, area.manzanas.length - MANZANAS_ALREDEDOR - 1);
+  const inicio = Math.min(Math.max(0, indice - MANZANAS_ALREDEDOR / 2), ultimoInicio);
+  return area.manzanas.slice(inicio, inicio + MANZANAS_ALREDEDOR + 1).filter((m) => m !== clave.manzana);
+}
+
 function casoDelSimulador(caso: CasoSintetico, resultado: ResultadoCaso, tablas: TablasDeValores, ejercicio: number): CasoSimulador {
   const u = caso.location;
-  const registros = opcionesDeUbicacion(
-    tablas,
-    { municipio: u.municipality_code, ejercicio, zona: u.zone, manzana: u.block },
-    u.new_block_containing_area ?? undefined,
-  );
+  const clave: ClaveManzana = { municipio: u.municipality_code, ejercicio, zona: u.zone, manzana: u.block };
+  const registros = opcionesDeUbicacion(tablas, clave, u.new_block_containing_area ?? undefined);
   const area = registros.area;
   return {
     synthetic_key: caso.synthetic_key,
@@ -193,7 +213,11 @@ function casoDelSimulador(caso: CasoSintetico, resultado: ResultadoCaso, tablas:
       band_code: u.band_code,
       new_block_containing_area: u.new_block_containing_area,
     },
-    sketch: { position: caso.land.position, shape: caso.land.shape },
+    sketch: {
+      position: caso.land.position,
+      shape: caso.land.shape,
+      surrounding_blocks: manzanasDeAlrededor(tablas, clave, u.new_block_containing_area),
+    },
     locate: {
       area:
         area === undefined
