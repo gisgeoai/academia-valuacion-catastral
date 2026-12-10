@@ -20,7 +20,7 @@
     {
      "id": "clave-catastral",
      "termino": "Clave catastral",
-     "sencillo": "El número que identifica a cada inmueble. Se lee por partes: municipio, zona, manzana, predio y, en condominios, edificio y departamento.",
+     "sencillo": "El código de dieciséis caracteres que identifica a cada inmueble. Se lee por partes: municipio, zona, manzana, predio y, en condominios, edificio y departamento.",
      "cita": { "norma": "CFEM", "referencia": "art. 179, fr. I", "texto": "El código alfanumérico único e irrepetible y está compuesto de dieciséis caracteres, que se asigna para efectos de localización geográfica, identificación, inscripción, control y registro de los inmuebles" }
     },
     {
@@ -126,13 +126,13 @@
      "id": "area-privativa",
      "termino": "Área privativa",
      "sencillo": "La parte del terreno o de la construcción que es solo de un dueño: su casa, su departamento o su local.",
-     "cita": { "norma": "RCAT", "referencia": "art. 63, fr. III", "texto": "A la superficie de la construcción o construcciones sobre las cuáles cada condómino tiene derecho de propiedad y uso exclusivo." }
+     "cita": { "norma": "RCAT", "referencia": "art. 63, frs. II y III", "texto": "Área privativa de terreno (TP).- A la superficie de terreno del inmueble en condominio, sobre la cuál cada condómino tiene derecho de propiedad y uso exclusivo. […] Área privativa de construcción (CP).- A la superficie de la construcción o construcciones sobre las cuáles cada condómino tiene derecho de propiedad y uso exclusivo." }
     },
     {
      "id": "area-comun",
      "termino": "Área común",
      "sencillo": "La parte del condominio que comparten todos: andadores, jardines, estacionamiento común, cisterna.",
-     "cita": { "norma": "RCAT", "referencia": "art. 63, fr. V", "texto": "A la superficie de terreno del inmueble en condominio destinada al uso y servicio general de todos los condóminos" }
+     "cita": { "norma": "RCAT", "referencia": "art. 63, frs. V y VII", "texto": "Área común del terreno (TC).- A la superficie de terreno del inmueble en condominio destinada al uso y servicio general de todos los condóminos […] Área común de construcción (CC).- A la superficie, volumen, longitud o unidades de medida aplicables a las construcciones o instalaciones existentes en el inmueble en condominio, sobre las cuales tienen derecho de uso y servicio general todos los condóminos" }
     },
     {
      "id": "indiviso",
