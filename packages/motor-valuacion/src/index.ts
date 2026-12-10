@@ -44,6 +44,18 @@ export {
   type Numeric,
 } from './decimal.ts';
 export {
+  evaluarMedidas,
+  MEDIDAS,
+  medidasEsperadas,
+  type CodigoErrorMedida,
+  type Comparacion,
+  type ErrorMedida,
+  type Medida,
+  type MedidasAComparar,
+  type MedidasEsperadas,
+  type RespuestaMedidas,
+} from './ejercicio-medir.ts';
+export {
   evaluarUbicacion,
   opcionesDeUbicacion,
   type Cita,
@@ -65,7 +77,10 @@ export {
   factorRestriccion,
   factorTopografia,
   factoresTerreno,
+  fondoParaFactor,
+  FRENTE_MINIMO,
   PISO_FACTOR_TERRENO,
+  usaMitadDelFondo,
   valorTerreno,
   type FactoresTerreno,
   type FormaDelPredio,

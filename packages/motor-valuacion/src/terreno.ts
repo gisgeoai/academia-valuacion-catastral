@@ -66,7 +66,8 @@ const DECIMALES_VALOR = 2;
 /** Measurements and surfaces are normalized to two decimals before any calculation (section 5). */
 const DECIMALES_MEDIDA = 2;
 
-const FRENTE_MINIMO = decimal('3.50');
+/** The frontage below which the factor of frontage applies (Manual IV.4.1.1 num. 1). */
+export const FRENTE_MINIMO = decimal('3.50');
 const FRENTE_MEDIO_MINIMO = decimal('1.75');
 const PISO_FRENTE = decimal('0.50');
 const PISO_FONDO = decimal('0.60');
@@ -164,6 +165,17 @@ export function factorFrente(frenteM: Numeric): Decimal {
   return max(round(div(frente, FRENTE_MINIMO), DECIMALES_FACTOR), PISO_FRENTE);
 }
 
+/** Whether the position compares half of the measured depth (Manual IV.4.1.1 num. 2). */
+export function usaMitadDelFondo(posicion: PosicionEnManzana): boolean {
+  return FONDO_AL_50.has(posicion);
+}
+
+/** The depth that is compared with the base depth: the measured one, or half of it by position. */
+export function fondoParaFactor(fondoM: Numeric, posicion: PosicionEnManzana): Decimal {
+  const medido = medida(fondoM, 'fondoM');
+  return usaMitadDelFondo(posicion) ? round(div(medido, DOS), DECIMALES_MEDIDA) : medido;
+}
+
 /**
  * FFo = 0.60 + ((FoB / Fo) × 0.40), the factor of depth (Manual IV.4.1.1 num. 2).
  *
@@ -176,10 +188,7 @@ export function factorFondo(input: {
   readonly posicion: PosicionEnManzana;
 }): Decimal {
   const fondoBase = medida(input.fondoBaseM, 'fondoBaseM');
-  const medido = medida(input.fondoM, 'fondoM');
-  const fondo = FONDO_AL_50.has(input.posicion)
-    ? round(div(medido, DOS), DECIMALES_MEDIDA)
-    : medido;
+  const fondo = fondoParaFactor(input.fondoM, input.posicion);
   // Stryker disable next-line EqualityOperator: equivalent mutant. The guard matters for a depth
   // shallower than the base one, where the formula would go above 1; at exactly the base depth the
   // formula already gives 0.60 + (1 x 0.40) = 1.00000.
