@@ -827,7 +827,7 @@ Reglas del tema oscuro:
 | D-03 | Un segundo color para la simbología del mapa (áreas, bandas, el predio) | **Resuelto el 10-dic-2026** por el mantenedor: dos colores de simbología, `mapa-area` (violeta) y `mapa-banda` (naranja), solo dentro del dibujo y su leyenda; el predio sigue en neutros (§3, `croquis` en §8) |
 | D-04 | Cartografía base del mapa (OSM raster o vector propio) | Pendiente de ADR en el módulo 2 |
 | D-05 | Juego de iconos (propio mínimo o biblioteca con licencia libre) | Propio mínimo: 8 iconos de 24 px trazados a 1.5 px |
-| D-06 | Si `check_contrast` entra a los checks obligatorios de `main` | Hoy no existe el job; se corre a mano |
+| D-06 | Si `check_contrast` entra a los checks obligatorios de `main` | **Resuelto el 10-dic-2026**: corre como paso de `Site build`, que ya es obligatorio |
 | D-07 | Tamaño de cuerpo en tableta de campo (17 px o 18 px) | 17 px, revisable con las pruebas de usuario de la fase 3 |
 
 ## 14. Vacíos conocidos

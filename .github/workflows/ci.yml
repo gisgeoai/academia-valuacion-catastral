@@ -73,6 +73,9 @@ jobs:
       - name: Design tokens match DESIGN.md
         run: python3 scripts/build_tokens.py --check
         working-directory: .
+      - name: Contrast of the design tokens (WCAG 2.2 AA)
+        run: python3 scripts/check_contrast.py
+        working-directory: .
       - run: npm ci
       - name: Unit tests of the site (formats and the simulator machine)
         run: npm test
