@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
-import { evaluarUbicacion, type RespuestaUbicacion, type UbicacionEsperada } from '../src/index.ts';
+import { evaluarMedidas, evaluarUbicacion, type RespuestaUbicacion, type UbicacionEsperada } from '../src/index.ts';
 import { casosDelSimulador, rutaCasosDelSimulador, ubicacionEsperada } from '../scripts/casos-simulador.ts';
 import {
   EDICION_2027,
@@ -91,6 +91,35 @@ describe('the cases of the parcel simulator', () => {
     expect(new Set(simulador.cases.map((c) => c.locate.expected.tipo))).toEqual(
       new Set(['area', 'banda', 'banda-ambigua', 'manzana-fuera-de-tabla']),
     );
+  });
+
+  it('has step 2 exactly when the engine located a VUS, and never invents a lot base', () => {
+    const porClave = new Map(resultados.results.map((r) => [r.synthetic_key, r]));
+    expect(simulador.cases.filter((c) => c.measure === null).map((c) => c.locate.expected.tipo).sort()).toEqual(['banda-ambigua', 'manzana-fuera-de-tabla']);
+    for (const { synthetic_key, locate, measure } of simulador.cases) {
+      const r = porClave.get(synthetic_key);
+      if (measure === null || r?.outcome !== 'ok' || !('land' in r)) {
+        expect([measure, r?.outcome === 'ok'], synthetic_key).toEqual([null, false]);
+        continue;
+      }
+      expect(measure.lot_base, synthetic_key).toMatchObject({ ...r.land.lot_base, area_code: locate.area?.code, source: locate.area?.source });
+      expect(evaluarMedidas(measure.expected, measure.expected)).toEqual([]);
+    }
+  });
+
+  it('step 2 agrees with the factors of the expected results', () => {
+    const porClave = new Map(resultados.results.map((r) => [r.synthetic_key, r]));
+    for (const { synthetic_key, measure } of simulador.cases) {
+      const r = porClave.get(synthetic_key);
+      if (measure === null || r === undefined || !('land' in r)) continue;
+      const { frontage, depth, area } = r.land.factors;
+      const baja = [measure.expected.frente, measure.expected.fondo, measure.expected.superficie].map((x) => x === 'con-demerito');
+      expect(baja, synthetic_key).toEqual([frontage, depth, area].map((f) => f !== '1.00000'));
+    }
+  });
+
+  it('an interior parcel shows no frontage', () => {
+    for (const c of simulador.cases) if (c.measure !== null) expect(c.measure.parcel.frontage_m === null).toBe(c.sketch.position === 'interior');
   });
 
   it('refuses an outcome that step 1 cannot answer', () => {

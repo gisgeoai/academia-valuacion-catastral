@@ -6,7 +6,7 @@ test('the home page and every case page lead to the glossary', async ({ page }) 
   await expect(page).toHaveURL(/\/glosario\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Palabras de la valuación catastral');
   await page.goto('/simulador/SYN-2027-P001/');
-  await expect(page.getByRole('region', { name: 'Normas que usa el paso 1' }).getByRole('link', { name: 'glosario' })).toHaveAttribute('href', '/glosario/');
+  await expect(page.locator('.normas-pie').getByRole('link', { name: 'glosario' })).toHaveAttribute('href', '/glosario/');
 });
 
 test('a term shows its plain definition and, on request, the official text with its link', async ({ page }) => {

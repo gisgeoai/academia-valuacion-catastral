@@ -6,14 +6,13 @@ import '../styles/mapa.css';
 import MapaEstado from '../components/mapa/MapaEstado.astro';
 import PrecargaFuentes from '../components/PrecargaFuentes.astro';
 import { SIMULADOR } from '../lib/casos.ts';
-import { TITULOS_PASOS } from '../components/simulador/maquina.ts';
+import { PASOS_DISPONIBLES, TITULOS_PASOS } from '../components/simulador/maquina.ts';
 
 const titulo = 'Academia de Valuación Catastral';
 const descripcion =
   'Practica la valuación catastral de predios del Estado de México con casos ficticios, paso a paso y con la norma citada.';
 
-// Only step 1 exists today; the rest are announced, never linked (DESIGN.md section 9: no silent state).
-const PASOS_DISPONIBLES = 1;
+// The steps not built yet are announced, never linked (DESIGN.md section 9: no silent state).
 const casos = SIMULADOR.cases.length;
 ---
 
@@ -40,7 +39,7 @@ const casos = SIMULADOR.cases.length;
       <section aria-labelledby="simulador-titulo" class="portada-simulador">
         <h2 id="simulador-titulo">Simulador de predio</h2>
         <p>
-          Un predio se valúa en cinco pasos. Hoy puedes practicar el primero con {casos} predios
+          Un predio se valúa en cinco pasos. Hoy puedes practicar los dos primeros con {casos} predios
           ficticios; los demás llegan en las siguientes versiones.
         </p>
         <ol class="rail-pasos" aria-label="Pasos del simulador">

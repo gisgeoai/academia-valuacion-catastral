@@ -4,6 +4,7 @@
  * The site reads the file at build time; nothing here computes a figure.
  */
 
+import type { MedidasEsperadas } from '../../../../packages/motor-valuacion/src/ejercicio-medir.ts';
 import type { UbicacionEsperada } from '../../../../packages/motor-valuacion/src/ejercicio-ubicar.ts';
 import type { FormaDelPredio, PosicionEnManzana } from '../../../../packages/motor-valuacion/src/terreno.ts';
 import archivo from '../../../../data/synthetic/2027/simulator_cases.json' with { type: 'json' };
@@ -25,6 +26,26 @@ export interface RegistroBanda {
   readonly street: string;
   readonly unit_value: string;
   readonly source?: Fuente;
+}
+
+/** Step 2, as the engine writes it: the measures, their references and the answer. */
+export interface MedirCaso {
+  readonly parcel: {
+    /** Null for an interior parcel, which by rule has no frontage. */
+    readonly frontage_m: string | null;
+    readonly depth_m: string;
+    readonly area_m2: string;
+  };
+  readonly minimum_frontage_m: string;
+  readonly lot_base: {
+    readonly area_code: string;
+    readonly depth_m: string;
+    readonly area_m2: string;
+    readonly from_band: boolean;
+    readonly source?: Fuente;
+  };
+  readonly compared_depth_m: string;
+  readonly expected: MedidasEsperadas;
 }
 
 export interface CasoSimulador {
@@ -51,6 +72,8 @@ export interface CasoSimulador {
     readonly bands: readonly RegistroBanda[];
     readonly expected: UbicacionEsperada;
   };
+  /** Null when step 1 ends without a VUS: the case stops there. */
+  readonly measure: MedirCaso | null;
 }
 
 export interface ArchivoDelSimulador {

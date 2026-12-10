@@ -6,7 +6,7 @@ import CroquisManzana from '../../components/simulador/CroquisManzana.astro';
 import NormasDelPaso from '../../components/simulador/NormasDelPaso.astro';
 import Volver from '../../components/navegacion/Volver.astro';
 import CasosVecinos from '../../components/navegacion/CasosVecinos.astro';
-import { NORMAS_PASO_UBICAR } from '../../content/simulador/normas.ts';
+import { NORMAS_PASO_MEDIR, NORMAS_PASO_UBICAR } from '../../content/simulador/normas.ts';
 
 export function getStaticPaths() {
   return SIMULADOR.cases.map((caso) => ({ params: { clave: caso.synthetic_key }, props: { caso } }));
@@ -20,7 +20,7 @@ const u = caso.location;
 const sinDato = '—';
 ---
 
-<Base titulo={`Caso ${caso.synthetic_key}`} descripcion="Simulador de predio: ubicar el valor unitario de suelo de un predio ficticio.">
+<Base titulo={`Caso ${caso.synthetic_key}`} descripcion="Simulador de predio: ubicar el valor unitario de suelo de un predio ficticio y comparar sus medidas.">
   <main class="trabajo">
     <Volver href="/simulador/" texto="Volver a todos los casos" filtro={{ posicion: caso.sketch.position, href: `/simulador/?posicion=${caso.sketch.position}` }} />
     <p class="etiqueta">Simulador de predio</p>
@@ -70,7 +70,12 @@ const sinDato = '—';
       </div>
     </div>
     <CasosVecinos clave={caso.synthetic_key} />
-    <NormasDelPaso titulo="Normas que usa el paso 1" normas={NORMAS_PASO_UBICAR} />
+    <NormasDelPaso paso={1} normas={NORMAS_PASO_UBICAR} />
+    {caso.measure === null ? null : <NormasDelPaso paso={2} normas={NORMAS_PASO_MEDIR} />}
+    <p class="pie normas-pie">
+      Los enlaces abren el PDF oficial del Poder Legislativo del Estado de México. Las normas citadas se cotejaron el
+      9 de diciembre de 2026. ¿Una palabra no es clara? Consulta el <a href="/glosario/">glosario</a>.
+    </p>
   </main>
   <script>
     import '../../components/simulador/montar.tsx';

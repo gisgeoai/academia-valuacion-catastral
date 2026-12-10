@@ -7,14 +7,14 @@ import { NORMAS } from '../../lib/normas.ts';
 import type { NormaDelPaso } from '../../content/simulador/normas.ts';
 
 interface Props {
-  titulo: string;
+  paso: number;
   normas: readonly NormaDelPaso[];
 }
-const { titulo, normas } = Astro.props;
+const { paso, normas } = Astro.props;
 ---
 
-<section class="normas-paso" aria-labelledby="normas-paso-titulo">
-  <h2 id="normas-paso-titulo">{titulo}</h2>
+<section class="normas-paso" aria-labelledby={`normas-paso-${paso}`}>
+  <h2 id={`normas-paso-${paso}`}>Normas que usa el paso {paso}</h2>
   <ul>
     {normas.map((n) => {
       const norma = NORMAS[n.norma];
@@ -30,8 +30,4 @@ const { titulo, normas } = Astro.props;
       );
     })}
   </ul>
-  <p class="pie">
-    Los enlaces abren el PDF oficial del Poder Legislativo del Estado de México. Las normas citadas se cotejaron el
-    9 de diciembre de 2026. ¿Una palabra no es clara? Consulta el <a href="/glosario/">glosario</a>.
-  </p>
 </section>

@@ -10,6 +10,7 @@ export const QUIEN_CONFIRMA_EN_GENERAL =
 
 /** By the engine's internal reference: who confirms that open question, in short. */
 const POR_PENDIENTE: Readonly<Record<string, string>> = {
+  'docs/reglas-valuacion.md §10 núm. 2': 'lo confirma un valuador certificado o el IGECEM',
   'docs/reglas-valuacion.md §10 núm. 4': 'lo confirma un valuador certificado o el catastro de tu municipio',
 };
 

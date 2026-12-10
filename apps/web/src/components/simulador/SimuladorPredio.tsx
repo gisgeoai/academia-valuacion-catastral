@@ -1,5 +1,6 @@
 /**
- * The steps panel of the parcel simulator (screen 3 of PLAN §5), step 1 «ubicar».
+ * The steps panel of the parcel simulator (screen 3 of PLAN §5): step 1 «ubicar» and, once it is
+ * valid, step 2 «medir» (PasoMedir.tsx) below it.
  *
  * It renders what the machine and the engine say and computes nothing: every figure is a published
  * record copied by the engine into simulator_cases.json, shown with its source chip (DESIGN.md §5),
@@ -10,26 +11,18 @@
 import { useMachine } from '@xstate/react';
 import { useEffect, useId, useRef } from 'react';
 
-import type { Cita, RespuestaUbicacion } from '../../../../../packages/motor-valuacion/src/ejercicio-ubicar.ts';
+import type { RespuestaUbicacion } from '../../../../../packages/motor-valuacion/src/ejercicio-ubicar.ts';
 import { ERRORES_UBICAR, PASO_UBICAR } from '../../content/simulador/ubicar.ts';
-import { textoFuente, type CasoSimulador, type Fuente } from '../../lib/casos.ts';
-import { enlaceAlDecreto, enlaceDeCita } from '../../lib/normas.ts';
-import { quienConfirma } from '../../content/criterio.ts';
+import type { CasoSimulador, Fuente } from '../../lib/casos.ts';
 import { valorUnitario } from '../../lib/formato.ts';
-import { maquinaSimulador, pasosDelSimulador, type EstadoPaso } from './maquina.ts';
+import { maquinaSimulador, pasosDelSimulador, type Avance } from './maquina.ts';
+import PasoMedir from './PasoMedir.tsx';
+import { ChipFuente, EPIGRAFE, ErrorExplicado } from './piezas.tsx';
 
 interface Props {
   readonly caso: CasoSimulador;
   readonly ejercicio: number;
 }
-
-const EPIGRAFE: Readonly<Record<EstadoPaso, string>> = {
-  pendiente: '',
-  'en-curso': ' · EN CURSO',
-  valido: ' · LISTO',
-  error: ' · REVISAR',
-  bloqueado: ' · BLOQUEADO',
-};
 
 /** A stable value for each option of the radio group. */
 function valorDe(r: RespuestaUbicacion): string {
@@ -43,29 +36,18 @@ function respuestaDe(valor: string): RespuestaUbicacion {
   throw new Error(`unknown option ${valor}`);
 }
 
-function textoCita(c: Cita): string {
-  return c.fuente === 'criterio' ? `criterio: ${quienConfirma(c.referencia)}` : `${c.fuente} ${c.referencia}`;
-}
-
-/**
- * The source chip. A link to the decree at the record's page, except inside a radio option's label:
- * a link there would add a tab stop between the choice and «Comprobar» and sit inside a label.
- */
-function ChipFuente({ fuente, ejercicio, enlace = true }: { fuente: Fuente | undefined; ejercicio: number; enlace?: boolean }) {
-  if (!enlace) return <span className="chip-fuente">{textoFuente(fuente, ejercicio)}</span>;
-  return (
-    <a className="chip-fuente" href={enlaceAlDecreto(fuente?.page)} target="_blank" rel="noopener noreferrer">
-      {textoFuente(fuente, ejercicio)}
-      <span className="solo-lector"> (PDF oficial, abre en otra pestaña)</span>
-    </a>
-  );
-}
-
 export default function SimuladorPredio({ caso, ejercicio }: Props) {
-  const [estado, enviar] = useMachine(maquinaSimulador, { input: { esperada: caso.locate.expected } });
-  const { seleccion, error, faltaSeleccion } = estado.context;
-  const enUbicar = estado.matches('medir') ? 'listo' : estado.matches({ ubicar: 'error' }) ? 'error' : 'enCurso';
-  const pasos = pasosDelSimulador(enUbicar);
+  const [estado, enviar] = useMachine(maquinaSimulador, {
+    input: { esperada: caso.locate.expected, medidas: caso.measure?.expected ?? null },
+  });
+  const { seleccion, error, faltaSeleccion, comparaciones, erroresMedidas } = estado.context;
+  const avance: Avance = estado.matches('detenido')
+    ? { paso: 1, situacion: 'detenido' }
+    : {
+        paso: estado.matches('ubicar') ? 1 : estado.matches('medir') ? 2 : 3,
+        situacion: estado.matches({ ubicar: 'error' }) || estado.matches({ medir: 'error' }) ? 'error' : 'en-curso',
+      };
+  const pasos = pasosDelSimulador(avance);
   const grupo = useId();
   const elegida = useRef<HTMLInputElement | null>(null);
   const resultado = useRef<HTMLDivElement | null>(null);
@@ -91,7 +73,7 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
   ];
   const seleccionada = seleccion === null ? null : valorDe(seleccion);
   const elegidaOpcion = opciones.find((o) => valorDe(o.respuesta) === seleccionada);
-  const terminado = enUbicar === 'listo';
+  const terminado = !estado.matches('ubicar');
 
   // The form goes away when step 1 is valid: the focus moves to its result instead of being lost.
   useEffect(() => {
@@ -101,7 +83,7 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
   return (
     <div className="simulador">
       <nav aria-label="Pasos del simulador">
-        <p className="avance">Paso {terminado ? 2 : 1} de 5</p>
+        <p className="avance">Paso {avance.paso} de 5</p>
         <ol className="rail-pasos">
           {pasos.map((p) => (
             <li key={p.numero} className={`rail-paso estado-${p.estado}`} aria-current={p.estado === 'en-curso' || p.estado === 'error' ? 'step' : undefined}>
@@ -172,28 +154,7 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
             <div aria-live="polite">
               {faltaSeleccion ? <p className="aviso-campo">Elige una opción antes de comprobar.</p> : null}
               {error === null ? null : (
-                <div className="error-explicado" id={`${grupo}-error`}>
-                  <p className="etiqueta">
-                    <span aria-hidden="true">! </span>REVISAR
-                  </p>
-                  <p>{ERRORES_UBICAR[error.codigo].quePaso}</p>
-                  <p className="citas">
-                    Regla:{' '}
-                    {error.citas.map((c, i) => (
-                      <span key={textoCita(c)} className={c.fuente === 'criterio' ? 'etiqueta-criterio' : 'cita-normativa'}>
-                        {i > 0 ? '; ' : ''}
-                        {c.fuente === 'criterio' ? (
-                          textoCita(c)
-                        ) : (
-                          <a href={enlaceDeCita(c) ?? undefined} target="_blank" rel="noopener noreferrer">
-                            {textoCita(c)}
-                            <span className="solo-lector"> (PDF oficial, abre en otra pestaña)</span>
-                          </a>
-                        )}
-                      </span>
-                    ))}
-                  </p>
-                  <p>{ERRORES_UBICAR[error.codigo].queHacer}</p>
+                <ErrorExplicado id={`${grupo}-error`} texto={ERRORES_UBICAR[error.codigo]} citas={error.citas}>
                   {error.candidatos === undefined ? null : (
                     <div>
                       <p>Bandas candidatas en la calle del acceso principal:</p>
@@ -216,7 +177,7 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
                       </ul>
                     </div>
                   )}
-                </div>
+                </ErrorExplicado>
               )}
             </div>
 
@@ -226,6 +187,19 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
           </form>
         )}
       </section>
+
+      {caso.measure === null || !terminado ? null : (
+        <PasoMedir
+          medir={caso.measure}
+          ejercicio={ejercicio}
+          estado={pasos[1]?.estado ?? 'en-curso'}
+          comparaciones={comparaciones}
+          errores={erroresMedidas}
+          falta={faltaSeleccion}
+          alComparar={(medida, comparacion) => enviar({ type: 'COMPARAR', medida, comparacion })}
+          alComprobar={() => enviar({ type: 'COMPROBAR' })}
+        />
+      )}
     </div>
   );
 }

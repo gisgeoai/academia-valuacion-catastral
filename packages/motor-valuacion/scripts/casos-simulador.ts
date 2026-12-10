@@ -4,22 +4,26 @@
  * The simulator does not run the engine in the browser (session 9, maintainer decision): it reads
  * this file, which the engine writes next to the expected results. For each synthetic parcel it
  * carries what the student sees (the location as the exercise declares it, never the answer) and,
- * per step, the published records to choose from and the engine's answer. Step 1 («ubicar») is the
- * only one so far.
+ * per step, the published records to choose from and the engine's answer. Steps 1 («ubicar») and 2
+ * («medir») so far.
  *
  * Like casos-sinteticos.ts it composes and does not calculate: the records are copied from the
- * published tables through the port (`opcionesDeUbicacion`) and the answer is read from the expected
- * result the engine already wrote.
+ * published tables through the port (`opcionesDeUbicacion`), the answer of step 1 is read from the
+ * expected result the engine already wrote, and the one of step 2 comes from `medidasEsperadas`.
  */
 
 import { join } from 'node:path';
 
 import {
+  FRENTE_MINIMO,
+  medidasEsperadas,
   numeric,
   type FormaDelPredio,
   type PosicionEnManzana,
   opcionesDeUbicacion,
+  toFixed,
   toText,
+  type MedidasEsperadas,
   type Numeric,
   type TablasDeValores,
   type UbicacionEsperada,
@@ -56,6 +60,28 @@ export interface RegistroBandaCaso {
   readonly source?: FuenteCaso;
 }
 
+/** Step 2: the measures of the parcel, what each is compared with, and the engine's answer. */
+export interface MedirCaso {
+  readonly parcel: {
+    /** Null for an interior parcel, which by rule has no frontage (Manual IV.4.1.2 num. 2). */
+    readonly frontage_m: string | null;
+    readonly depth_m: string;
+    readonly area_m2: string;
+  };
+  readonly minimum_frontage_m: string;
+  readonly lot_base: {
+    readonly area_code: string;
+    readonly depth_m: string;
+    readonly area_m2: string;
+    /** True when the VUS is a band's: taking the lot base of its area is a criterio (section 3.3). */
+    readonly from_band: boolean;
+    readonly source?: FuenteCaso;
+  };
+  /** The depth compared with the base depth: half of the measured one in some positions. */
+  readonly compared_depth_m: string;
+  readonly expected: MedidasEsperadas;
+}
+
 export interface CasoSimulador {
   readonly synthetic_key: string;
   readonly recipe: string;
@@ -84,6 +110,8 @@ export interface CasoSimulador {
     readonly bands: readonly RegistroBandaCaso[];
     readonly expected: UbicacionEsperada;
   };
+  /** Null when step 1 ends without a VUS: there is nothing to value, so the case stops there. */
+  readonly measure: MedirCaso | null;
 }
 
 export interface ArchivoDelSimulador {
@@ -122,6 +150,27 @@ export function ubicacionEsperada(resultado: ResultadoCaso): UbicacionEsperada {
   throw new Error(`${resultado.synthetic_key}: step 1 has no answer for the outcome ${resultado.outcome}`);
 }
 
+/** Step 2 of a parcel, with the lot base of the expected result; null when the engine gave no VUS. */
+function medirDelCaso(caso: CasoSintetico, resultado: ResultadoCaso, fuenteDelArea: { source?: FuenteCaso }): MedirCaso | null {
+  if (resultado.outcome !== 'ok') return null;
+  const suelo = (resultado as ResultadoOk).land;
+  const t = caso.land;
+  const { esperadas, fondoComparadoM } = medidasEsperadas({
+    posicion: t.position,
+    frenteM: t.frontage_m,
+    fondoM: t.depth_m,
+    superficieM2: t.area_m2,
+    loteBase: { fondoBaseM: suelo.lot_base.depth_m, areaBaseM2: suelo.lot_base.area_m2 },
+  });
+  return {
+    parcel: { frontage_m: t.position === 'interior' ? null : t.frontage_m, depth_m: t.depth_m, area_m2: t.area_m2 },
+    minimum_frontage_m: toFixed(FRENTE_MINIMO, 2),
+    lot_base: { area_code: suelo.area_code, ...suelo.lot_base, from_band: suelo.origin === 'banda', ...fuenteDelArea },
+    compared_depth_m: toFixed(fondoComparadoM, 2),
+    expected: esperadas,
+  };
+}
+
 function casoDelSimulador(caso: CasoSintetico, resultado: ResultadoCaso, tablas: TablasDeValores, ejercicio: number): CasoSimulador {
   const u = caso.location;
   const registros = opcionesDeUbicacion(
@@ -158,6 +207,7 @@ function casoDelSimulador(caso: CasoSintetico, resultado: ResultadoCaso, tablas:
       })),
       expected: ubicacionEsperada(resultado),
     },
+    measure: medirDelCaso(caso, resultado, fuente(area?.fuente)),
   };
 }
 

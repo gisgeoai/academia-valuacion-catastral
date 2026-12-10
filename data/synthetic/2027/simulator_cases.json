@@ -39,6 +39,31 @@
           "tipo": "area",
           "codigo": "111"
         }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "10.00",
+          "depth_m": "20.00",
+          "area_m2": "200.00"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "111",
+          "depth_m": "20.00",
+          "area_m2": "200.00",
+          "from_band": false,
+          "source": {
+            "page": 72,
+            "line": 25
+          }
+        },
+        "compared_depth_m": "20.00",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "sin-demerito",
+          "fondoAl50": false
+        }
       }
     },
     {
@@ -73,6 +98,31 @@
         "expected": {
           "tipo": "area",
           "codigo": "036"
+        }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "6.44",
+          "depth_m": "14.40",
+          "area_m2": "92.74"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "036",
+          "depth_m": "18.00",
+          "area_m2": "126.00",
+          "from_band": false,
+          "source": {
+            "page": 460,
+            "line": 54
+          }
+        },
+        "compared_depth_m": "14.40",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "sin-demerito",
+          "fondoAl50": false
         }
       }
     },
@@ -109,6 +159,31 @@
           "tipo": "area",
           "codigo": "011"
         }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "18.36",
+          "depth_m": "42.30",
+          "area_m2": "776.63"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "011",
+          "depth_m": "30.00",
+          "area_m2": "540.00",
+          "from_band": false,
+          "source": {
+            "page": 219,
+            "line": 36
+          }
+        },
+        "compared_depth_m": "42.30",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "con-demerito",
+          "superficie": "con-demerito",
+          "fondoAl50": false
+        }
       }
     },
     {
@@ -143,6 +218,31 @@
         "expected": {
           "tipo": "area",
           "codigo": "008"
+        }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "3.26",
+          "depth_m": "20.00",
+          "area_m2": "65.20"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "008",
+          "depth_m": "20.00",
+          "area_m2": "160.00",
+          "from_band": false,
+          "source": {
+            "page": 394,
+            "line": 50
+          }
+        },
+        "compared_depth_m": "20.00",
+        "expected": {
+          "frente": "con-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "sin-demerito",
+          "fondoAl50": false
         }
       }
     },
@@ -179,6 +279,31 @@
           "tipo": "area",
           "codigo": "034"
         }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "33.40",
+          "depth_m": "40.32",
+          "area_m2": "1346.69"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "034",
+          "depth_m": "24.00",
+          "area_m2": "480.00",
+          "from_band": false,
+          "source": {
+            "page": 212,
+            "line": 56
+          }
+        },
+        "compared_depth_m": "40.32",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "con-demerito",
+          "superficie": "con-demerito",
+          "fondoAl50": false
+        }
       }
     },
     {
@@ -213,6 +338,31 @@
         "expected": {
           "tipo": "area",
           "codigo": "311"
+        }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "9.81",
+          "depth_m": "10.66",
+          "area_m2": "104.57"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "311",
+          "depth_m": "13.00",
+          "area_m2": "117.00",
+          "from_band": false,
+          "source": {
+            "page": 569,
+            "line": 14
+          }
+        },
+        "compared_depth_m": "10.66",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "sin-demerito",
+          "fondoAl50": false
         }
       }
     },
@@ -249,6 +399,31 @@
           "tipo": "area",
           "codigo": "138"
         }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "10.00",
+          "depth_m": "40.00",
+          "area_m2": "400.00"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "138",
+          "depth_m": "20.00",
+          "area_m2": "200.00",
+          "from_band": false,
+          "source": {
+            "page": 697,
+            "line": 39
+          }
+        },
+        "compared_depth_m": "20.00",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "con-demerito",
+          "fondoAl50": true
+        }
       }
     },
     {
@@ -283,6 +458,31 @@
         "expected": {
           "tipo": "area",
           "codigo": "084"
+        }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "33.20",
+          "depth_m": "70.80",
+          "area_m2": "2350.56"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "084",
+          "depth_m": "40.00",
+          "area_m2": "800.00",
+          "from_band": false,
+          "source": {
+            "page": 545,
+            "line": 55
+          }
+        },
+        "compared_depth_m": "35.40",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "con-demerito",
+          "fondoAl50": true
         }
       }
     },
@@ -319,6 +519,31 @@
           "tipo": "area",
           "codigo": "142"
         }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "10.67",
+          "depth_m": "42.00",
+          "area_m2": "448.14"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "142",
+          "depth_m": "30.00",
+          "area_m2": "330.00",
+          "from_band": false,
+          "source": {
+            "page": 472,
+            "line": 59
+          }
+        },
+        "compared_depth_m": "21.00",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "con-demerito",
+          "fondoAl50": true
+        }
       }
     },
     {
@@ -353,6 +578,31 @@
         "expected": {
           "tipo": "area",
           "codigo": "103"
+        }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": null,
+          "depth_m": "31.85",
+          "area_m2": "609.00"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "103",
+          "depth_m": "35.00",
+          "area_m2": "700.00",
+          "from_band": false,
+          "source": {
+            "page": 684,
+            "line": 25
+          }
+        },
+        "compared_depth_m": "31.85",
+        "expected": {
+          "frente": "no-se-compara",
+          "fondo": "no-se-compara",
+          "superficie": "no-se-compara",
+          "fondoAl50": false
         }
       }
     },
@@ -389,6 +639,31 @@
           "tipo": "area",
           "codigo": "010"
         }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "10.40",
+          "depth_m": "17.29",
+          "area_m2": "224.78"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "010",
+          "depth_m": "19.00",
+          "area_m2": "190.00",
+          "from_band": false,
+          "source": {
+            "page": 711,
+            "line": 21
+          }
+        },
+        "compared_depth_m": "17.29",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "con-demerito",
+          "fondoAl50": false
+        }
       }
     },
     {
@@ -423,6 +698,31 @@
         "expected": {
           "tipo": "area",
           "codigo": "016"
+        }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "8.12",
+          "depth_m": "14.11",
+          "area_m2": "114.57"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "016",
+          "depth_m": "17.00",
+          "area_m2": "119.00",
+          "from_band": false,
+          "source": {
+            "page": 518,
+            "line": 58
+          }
+        },
+        "compared_depth_m": "14.11",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "sin-demerito",
+          "fondoAl50": false
         }
       }
     },
@@ -459,6 +759,31 @@
           "tipo": "area",
           "codigo": "094"
         }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "6.36",
+          "depth_m": "16.60",
+          "area_m2": "105.58"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "094",
+          "depth_m": "20.00",
+          "area_m2": "120.00",
+          "from_band": false,
+          "source": {
+            "page": 338,
+            "line": 17
+          }
+        },
+        "compared_depth_m": "16.60",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "sin-demerito",
+          "fondoAl50": false
+        }
       }
     },
     {
@@ -494,6 +819,31 @@
           "tipo": "area",
           "codigo": "152"
         }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "10.30",
+          "depth_m": "18.40",
+          "area_m2": "189.52"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "152",
+          "depth_m": "20.00",
+          "area_m2": "200.00",
+          "from_band": false,
+          "source": {
+            "page": 701,
+            "line": 37
+          }
+        },
+        "compared_depth_m": "18.40",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "sin-demerito",
+          "fondoAl50": false
+        }
       }
     },
     {
@@ -528,6 +878,31 @@
         "expected": {
           "tipo": "area",
           "codigo": "080"
+        }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "2.05",
+          "depth_m": "77.48",
+          "area_m2": "271.60"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "080",
+          "depth_m": "26.00",
+          "area_m2": "260.00",
+          "from_band": false,
+          "source": {
+            "page": 499,
+            "line": 42
+          }
+        },
+        "compared_depth_m": "77.48",
+        "expected": {
+          "frente": "con-demerito",
+          "fondo": "con-demerito",
+          "superficie": "con-demerito",
+          "fondoAl50": false
         }
       }
     },
@@ -575,6 +950,31 @@
           "codigos": [
             "388"
           ]
+        }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "11.04",
+          "depth_m": "25.00",
+          "area_m2": "276.00"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "030",
+          "depth_m": "25.00",
+          "area_m2": "300.00",
+          "from_band": true,
+          "source": {
+            "page": 52,
+            "line": 48
+          }
+        },
+        "compared_depth_m": "25.00",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "sin-demerito",
+          "fondoAl50": false
         }
       }
     },
@@ -642,6 +1042,31 @@
             "308"
           ]
         }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "10.92",
+          "depth_m": "24.90",
+          "area_m2": "271.91"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "001",
+          "depth_m": "30.00",
+          "area_m2": "360.00",
+          "from_band": true,
+          "source": {
+            "page": 94,
+            "line": 45
+          }
+        },
+        "compared_depth_m": "24.90",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "sin-demerito",
+          "fondoAl50": false
+        }
       }
     },
     {
@@ -687,6 +1112,31 @@
           "tipo": "area",
           "codigo": "029"
         }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "10.80",
+          "depth_m": "30.00",
+          "area_m2": "324.00"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "029",
+          "depth_m": "30.00",
+          "area_m2": "300.00",
+          "from_band": false,
+          "source": {
+            "page": 367,
+            "line": 26
+          }
+        },
+        "compared_depth_m": "30.00",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "con-demerito",
+          "fondoAl50": false
+        }
       }
     },
     {
@@ -731,6 +1181,31 @@
         "expected": {
           "tipo": "area",
           "codigo": "001"
+        }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "15.90",
+          "depth_m": "16.40",
+          "area_m2": "260.76"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "001",
+          "depth_m": "20.00",
+          "area_m2": "300.00",
+          "from_band": false,
+          "source": {
+            "page": 688,
+            "line": 45
+          }
+        },
+        "compared_depth_m": "16.40",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "sin-demerito",
+          "fondoAl50": false
         }
       }
     },
@@ -789,7 +1264,8 @@
             "721"
           ]
         }
-      }
+      },
+      "measure": null
     },
     {
       "synthetic_key": "SYN-2027-P021",
@@ -863,6 +1339,31 @@
             "300"
           ]
         }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "16.35",
+          "depth_m": "25.20",
+          "area_m2": "412.02"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "001",
+          "depth_m": "30.00",
+          "area_m2": "450.00",
+          "from_band": true,
+          "source": {
+            "page": 20,
+            "line": 27
+          }
+        },
+        "compared_depth_m": "25.20",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "sin-demerito",
+          "fondoAl50": false
+        }
       }
     },
     {
@@ -898,6 +1399,31 @@
           "tipo": "area",
           "codigo": "043"
         }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "15.60",
+          "depth_m": "20.00",
+          "area_m2": "312.00"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "043",
+          "depth_m": "25.00",
+          "area_m2": "375.00",
+          "from_band": false,
+          "source": {
+            "page": 368,
+            "line": 11
+          }
+        },
+        "compared_depth_m": "20.00",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "sin-demerito",
+          "fondoAl50": false
+        }
       }
     },
     {
@@ -924,7 +1450,8 @@
         "expected": {
           "tipo": "manzana-fuera-de-tabla"
         }
-      }
+      },
+      "measure": null
     },
     {
       "synthetic_key": "SYN-2027-P024",
@@ -958,6 +1485,31 @@
         "expected": {
           "tipo": "area",
           "codigo": "075"
+        }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "15.00",
+          "depth_m": "40.00",
+          "area_m2": "600.00"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "075",
+          "depth_m": "40.00",
+          "area_m2": "600.00",
+          "from_band": false,
+          "source": {
+            "page": 523,
+            "line": 48
+          }
+        },
+        "compared_depth_m": "40.00",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "sin-demerito",
+          "fondoAl50": false
         }
       }
     },
@@ -994,6 +1546,31 @@
           "tipo": "area",
           "codigo": "031"
         }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "14.55",
+          "depth_m": "19.80",
+          "area_m2": "288.09"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "031",
+          "depth_m": "20.00",
+          "area_m2": "300.00",
+          "from_band": false,
+          "source": {
+            "page": 353,
+            "line": 30
+          }
+        },
+        "compared_depth_m": "19.80",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "sin-demerito",
+          "fondoAl50": false
+        }
       }
     },
     {
@@ -1028,6 +1605,31 @@
         "expected": {
           "tipo": "area",
           "codigo": "067"
+        }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "11.10",
+          "depth_m": "19.60",
+          "area_m2": "217.56"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "067",
+          "depth_m": "20.00",
+          "area_m2": "200.00",
+          "from_band": false,
+          "source": {
+            "page": 525,
+            "line": 41
+          }
+        },
+        "compared_depth_m": "19.60",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "con-demerito",
+          "fondoAl50": false
         }
       }
     },
@@ -1064,6 +1666,31 @@
           "tipo": "area",
           "codigo": "002"
         }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "23.00",
+          "depth_m": "24.60",
+          "area_m2": "565.80"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "002",
+          "depth_m": "30.00",
+          "area_m2": "600.00",
+          "from_band": false,
+          "source": {
+            "page": 64,
+            "line": 20
+          }
+        },
+        "compared_depth_m": "24.60",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "sin-demerito",
+          "fondoAl50": false
+        }
       }
     },
     {
@@ -1098,6 +1725,31 @@
         "expected": {
           "tipo": "area",
           "codigo": "280"
+        }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "8.82",
+          "depth_m": "14.10",
+          "area_m2": "124.36"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "280",
+          "depth_m": "15.00",
+          "area_m2": "135.00",
+          "from_band": false,
+          "source": {
+            "page": 555,
+            "line": 26
+          }
+        },
+        "compared_depth_m": "14.10",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "sin-demerito",
+          "fondoAl50": false
         }
       }
     },
@@ -1134,6 +1786,31 @@
           "tipo": "area",
           "codigo": "081"
         }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "9.80",
+          "depth_m": "18.20",
+          "area_m2": "178.36"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "081",
+          "depth_m": "20.00",
+          "area_m2": "200.00",
+          "from_band": false,
+          "source": {
+            "page": 445,
+            "line": 43
+          }
+        },
+        "compared_depth_m": "18.20",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "sin-demerito",
+          "fondoAl50": false
+        }
       }
     },
     {
@@ -1168,6 +1845,31 @@
         "expected": {
           "tipo": "area",
           "codigo": "279"
+        }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "32.76",
+          "depth_m": "38.25",
+          "area_m2": "1253.07"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "279",
+          "depth_m": "45.00",
+          "area_m2": "1260.00",
+          "from_band": false,
+          "source": {
+            "page": 598,
+            "line": 38
+          }
+        },
+        "compared_depth_m": "38.25",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "sin-demerito",
+          "fondoAl50": false
         }
       }
     },
@@ -1204,6 +1906,31 @@
           "tipo": "area",
           "codigo": "012"
         }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "49.00",
+          "depth_m": "91.00",
+          "area_m2": "4459.00"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "012",
+          "depth_m": "100.00",
+          "area_m2": "5000.00",
+          "from_band": false,
+          "source": {
+            "page": 118,
+            "line": 53
+          }
+        },
+        "compared_depth_m": "91.00",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "sin-demerito",
+          "fondoAl50": false
+        }
       }
     },
     {
@@ -1238,6 +1965,31 @@
         "expected": {
           "tipo": "area",
           "codigo": "064"
+        }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "49.00",
+          "depth_m": "228.00",
+          "area_m2": "11172.00"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "064",
+          "depth_m": "200.00",
+          "area_m2": "10000.00",
+          "from_band": false,
+          "source": {
+            "page": 159,
+            "line": 60
+          }
+        },
+        "compared_depth_m": "228.00",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "con-demerito",
+          "superficie": "con-demerito",
+          "fondoAl50": false
         }
       }
     },
@@ -1285,6 +2037,31 @@
           "codigos": [
             "300"
           ]
+        }
+      },
+      "measure": {
+        "parcel": {
+          "frontage_m": "9.30",
+          "depth_m": "14.94",
+          "area_m2": "169.51"
+        },
+        "minimum_frontage_m": "3.50",
+        "lot_base": {
+          "area_code": "004",
+          "depth_m": "18.00",
+          "area_m2": "180.00",
+          "from_band": true,
+          "source": {
+            "page": 384,
+            "line": 55
+          }
+        },
+        "compared_depth_m": "14.94",
+        "expected": {
+          "frente": "sin-demerito",
+          "fondo": "sin-demerito",
+          "superficie": "sin-demerito",
+          "fondoAl50": false
         }
       }
     }

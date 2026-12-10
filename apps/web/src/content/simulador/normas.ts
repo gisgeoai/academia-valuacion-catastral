@@ -12,6 +12,29 @@ export interface NormaDelPaso {
   readonly paraQue: string;
 }
 
+export const NORMAS_PASO_MEDIR: readonly NormaDelPaso[] = [
+  {
+    norma: 'Manual',
+    referencias: 'apartado IV.4.1.2, núms. 2 y 3',
+    paraQue: 'Dice cómo se miden el frente y el fondo de un predio.',
+  },
+  {
+    norma: 'Manual',
+    referencias: 'apartado IV.4.1, paso TERCERO',
+    paraQue: 'Pide tomar de la tabla el lote base del área: su frente, su fondo y su superficie.',
+  },
+  {
+    norma: 'CFEM',
+    referencias: 'art. 190',
+    paraQue: 'Define el lote base como la referencia para comparar un predio con los de su área.',
+  },
+  {
+    norma: 'Manual',
+    referencias: 'apartado IV.4.1.1, núms. 1, 2, 4 y 6',
+    paraQue: 'Dicen cuándo el frente, el fondo y la superficie bajan el valor, y por qué un predio interior no se compara.',
+  },
+];
+
 export const NORMAS_PASO_UBICAR: readonly NormaDelPaso[] = [
   {
     norma: 'Manual',
