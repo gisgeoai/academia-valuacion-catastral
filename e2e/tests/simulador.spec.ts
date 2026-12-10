@@ -30,7 +30,7 @@ test('a wrong answer explains the rule, keeps the choice and takes the focus to 
   await fuera.check();
   await page.getByRole('button', { name: 'Comprobar' }).click();
   await expect(page.getByText('La manzana sí aparece en la tabla publicada.')).toBeVisible();
-  await expect(page.getByText('Manual IV.4.1, paso SEGUNDO')).toBeVisible();
+  await expect(page.locator('.error-explicado').getByText('Manual IV.4.1, paso SEGUNDO')).toBeVisible();
   await expect(page.getByText('PASO 1 · REVISAR').first()).toBeVisible();
   await expect(fuera).toBeChecked();
   await expect(fuera).toBeFocused();

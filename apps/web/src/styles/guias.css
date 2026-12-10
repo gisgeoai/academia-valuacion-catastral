@@ -1,0 +1,136 @@
+/*
+ * Guide of each step of the simulator (DESIGN.md section 8, `guia-paso`): ideas and formulas in native
+ * <details>. Every value comes from the tokens.
+ */
+.guia-paso {
+  margin: var(--espacio-sm) 0 var(--espacio-lg);
+  border-top: 1px solid var(--color-borde);
+}
+
+.guia-paso details {
+  border-bottom: 1px solid var(--color-borde);
+  font-size: var(--tipo-cuerpo-chico-tamano);
+  line-height: var(--tipo-cuerpo-chico-interlinea);
+  overflow-wrap: anywhere;
+}
+
+/* The native marker stays: it says that the block opens. */
+.guia-paso summary {
+  min-height: 44px;
+  padding: var(--espacio-sm) 0;
+  color: var(--color-acento);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.guia-paso p {
+  margin: var(--espacio-xxs) 0;
+}
+
+.guia-paso h3 {
+  margin: var(--espacio-md) 0 var(--espacio-sm);
+  font-family: var(--tipo-titulo-3-familia);
+  font-size: var(--tipo-titulo-3-tamano);
+  font-weight: var(--tipo-titulo-3-peso);
+  line-height: var(--tipo-titulo-3-interlinea);
+}
+
+.guia-ideas,
+.guia-etapas,
+.guia-formulas,
+.guia-mapa,
+.guia-mapa ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-sm);
+  margin: 0 0 var(--espacio-md);
+  padding: 0;
+  list-style: none;
+}
+
+.guia-ideas {
+  color: var(--color-texto-suave);
+}
+
+.guia-ideas strong {
+  color: var(--color-texto);
+  font-weight: 600;
+}
+
+/* The tree of the calculation: the indent and its rule say what is part of what. */
+.guia-mapa ul {
+  margin: var(--espacio-xs) 0 0;
+  padding-left: var(--espacio-sm);
+  border-left: 1px solid var(--color-borde-control);
+}
+
+.guia-nodo {
+  display: block;
+  padding-left: var(--espacio-xs);
+  border-left: 3px solid transparent;
+}
+
+.guia-nodo .etiqueta {
+  display: block;
+  margin: 0;
+}
+
+.guia-nodo-actual {
+  border-left-color: var(--color-texto);
+  background: var(--color-superficie-hundida);
+  font-weight: 500;
+}
+
+.guia-etapas {
+  gap: var(--espacio-lg);
+}
+
+.guia-paso .guia-etapa {
+  margin-bottom: var(--espacio-sm);
+  font-size: var(--tipo-etiqueta-campo-tamano);
+  font-weight: var(--tipo-etiqueta-campo-peso);
+}
+
+.guia-formulas {
+  gap: var(--espacio-md);
+  margin: 0;
+  padding-left: var(--espacio-sm);
+  border-left: 1px solid var(--color-borde);
+}
+
+.guia-formula-nombre {
+  font-weight: 500;
+}
+
+.guia-expresion {
+  padding: var(--espacio-xs) var(--espacio-sm);
+  background: var(--color-superficie-hundida);
+  font-family: var(--tipo-formula-familia);
+  font-size: var(--tipo-formula-tamano);
+  line-height: var(--tipo-formula-interlinea);
+}
+
+.guia-paso .guia-donde,
+.guia-simbolos {
+  color: var(--color-texto-suave);
+}
+
+.guia-simbolos {
+  display: grid;
+  gap: var(--espacio-xxs);
+  margin: 0;
+}
+
+.guia-simbolos div {
+  display: grid;
+  grid-template-columns: 3.5em minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.guia-simbolos dd {
+  margin: 0;
+}
+
+.guia-siguientes {
+  margin-top: var(--espacio-xl);
+}
