@@ -7,7 +7,7 @@ description: >-
   pizarra para la acción y el foco, y toda cifra en monoespaciado con cifras tabulares junto a la
   fuente que la publica. Claro y oscuro son iguales en jerarquía; el contraste se verifica con
   código, no a ojo.
-fecha: 2026-12-08
+fecha: 2026-12-10
 duenio: ulises-ux
 referencias: [IBM, Databricks, Tailwind CSS, GitBook, Linear]
 
@@ -27,6 +27,8 @@ colors:
   error: "#b3261e"
   criterio: "#8a5a00"
   sobre-acento: "#ffffff"
+  mapa-area: "#6a4a9c"
+  mapa-banda: "#b5480a"
 
 colors-dark:
   fondo: "#14171a"
@@ -44,6 +46,8 @@ colors-dark:
   error: "#f3a39d"
   criterio: "#e3c070"
   sobre-acento: "#14171a"
+  mapa-area: "#c3a9ee"
+  mapa-banda: "#f5a66b"
 
 typography:
   display:
@@ -152,6 +156,10 @@ rounded:
   xs: 2px
   sm: 4px
   md: 8px
+
+opacity:
+  mapa-area: 0.14
+  mapa-banda: 0.28
 
 spacing:
   xxs: 4px
@@ -321,6 +329,12 @@ components:
     rounded: "{rounded.none}"
     padding: 0px
     border: 1px solid {colors.borde}
+  croquis:
+    backgroundColor: "{colors.superficie}"
+    textColor: "{colors.texto}"
+    typography: "{typography.clave}"
+    rounded: "{rounded.none}"
+    padding: 0px
   panel-pasos:
     backgroundColor: "{colors.fondo}"
     textColor: "{colors.texto}"
@@ -421,11 +435,18 @@ un hex, siempre un papel.
 | `error` | `#b3261e` | `#f3a39d` | Paso con error, dato rechazado por el motor |
 | `criterio` | `#8a5a00` | `#e3c070` | Etiqueta **criterio** y aviso de modo de práctica |
 | `sobre-acento` | `#ffffff` | `#14171a` | Texto sobre relleno de acento |
+| `mapa-area` | `#6a4a9c` | `#c3a9ee` | Simbología: contorno y relleno translúcido del área homogénea |
+| `mapa-banda` | `#b5480a` | `#f5a66b` | Simbología: filetes y relleno translúcido de la banda de valor |
+
+Los dos colores de simbología viven **solo dentro de un dibujo** y su leyenda: nunca en texto, botones
+ni estados. El relleno usa la opacidad del token del mismo nombre (`opacity:` del encabezado): 0.14 en
+el área y 0.28 en la banda.
 
 ### Contraste medido, no estimado
 
 `scripts/check_contrast.py` lee los tokens de este archivo y calcula la razón de contraste de los
-**25 pares** que el sistema promete, en los dos temas. Al 8-dic-2026 los 50 pasan. Los más ajustados:
+**33 pares** que el sistema promete, en los dos temas, cuatro de ellos sobre los rellenos translúcidos del
+croquis ya compuestos. Al 10-dic-2026 los 66 pasan. Los más ajustados:
 
 | Par | Claro | Oscuro | Umbral |
 | --- | --- | --- | --- |
@@ -671,6 +692,13 @@ Cada uno existe en el `components:` del encabezado; aquí va lo que el token no 
   con etiqueta accesible. **Todo lo que se hace arrastrando se puede hacer sin arrastrar**: el
   polígono se traza con clic o con Enter vértice por vértice, y las medidas se pueden escribir en
   `campo-cifra` (WCAG 2.5.7). La superficie la calcula el motor, nunca el mapa.
+- **`croquis`** — el esquema de la manzana de cada caso del simulador. No es un mapa, y lo dice arriba
+  del dibujo: la tabla publica códigos y calles, no su ubicación. Cada capa se distingue **sin color**:
+  el área, relleno `mapa-area` y contorno de raya larga que sale por los bordes del dibujo; la banda,
+  franja `mapa-banda` a lo largo de la calle, de esquina a esquina, con filetes sólidos gruesos; las otras
+  manzanas, filete delgado; el predio, neutro y encima de todo. Una franja por calle, aunque la tabla
+  publique dos bandas en ella. Antes de resolver el paso 1 no muestra área, bandas ni códigos de otras manzanas.
+  El texto del dibujo mide al menos 13 px a 320 px de ancho.
 
 ## 9. Estados del paso y cómo se explica un error
 
@@ -732,7 +760,7 @@ criterio que lo exige:
 
 | Puerta | Herramienta | Criterio |
 | --- | --- | --- |
-| Contraste de los tokens | `python3 scripts/check_contrast.py` | Los 25 pares de los dos temas, sin fallas |
+| Contraste de los tokens | `python3 scripts/check_contrast.py` | Los 33 pares de los dos temas, sin fallas |
 | Accesibilidad automática | Playwright + axe en `e2e/` | 0 violaciones serias o críticas |
 | Rendimiento y buenas prácticas | Lighthouse | ≥ 90, accesibilidad 100 |
 | Teclado y lector | Revisión manual registrada en el PR | Recorrido completo del simulador sin ratón |
@@ -789,7 +817,7 @@ Reglas del tema oscuro:
 | --- | --- | --- |
 | D-01 | Conmutador manual de tema con memoria local, además del del sistema | Solo el del sistema operativo |
 | D-02 | Una serif para el cuerpo de las lecciones, como tercera familia | No: Inter carga lectura y datos |
-| D-03 | Un segundo color para la simbología del mapa (áreas, bandas, el predio) | Pendiente: la simbología se define con `gisela-gis` en el módulo 2 |
+| D-03 | Un segundo color para la simbología del mapa (áreas, bandas, el predio) | **Resuelto el 10-dic-2026** por el mantenedor: dos colores de simbología, `mapa-area` (violeta) y `mapa-banda` (naranja), solo dentro del dibujo y su leyenda; el predio sigue en neutros (§3, `croquis` en §8) |
 | D-04 | Cartografía base del mapa (OSM raster o vector propio) | Pendiente de ADR en el módulo 2 |
 | D-05 | Juego de iconos (propio mínimo o biblioteca con licencia libre) | Propio mínimo: 8 iconos de 24 px trazados a 1.5 px |
 | D-06 | Si `check_contrast` entra a los checks obligatorios de `main` | Hoy no existe el job; se corre a mano |
@@ -799,8 +827,8 @@ Reglas del tema oscuro:
 
 - **Los tokens ya están implementados; los componentes no.** `scripts/build_tokens.py` genera
   `packages/ui/src/tokens.css` desde el encabezado de este archivo (colores de los dos temas, los 16
-  estilos tipográficos, radios y espacio) y el CI falla si el CSS no coincide con el documento. El
-  sitio lo consume desde `apps/web/src/styles/global.css`. Los 27 componentes se implementan con la
+  estilos tipográficos, radios, espacio y opacidades) y el CI falla si el CSS no coincide con el documento. El
+  sitio lo consume desde `apps/web/src/styles/global.css`. Los 28 componentes se implementan con la
   interfaz de la fase 3.
 - **Sin maquetas.** El plan (§5) pide *wireframes* de las 8 pantallas en Figma, que requieren un
   asiento de edición. Este documento describe el sistema, no las pantallas.

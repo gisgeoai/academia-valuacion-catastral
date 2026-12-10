@@ -21,6 +21,8 @@
   --color-error: #b3261e;
   --color-criterio: #8a5a00;
   --color-sobre-acento: #ffffff;
+  --color-mapa-area: #6a4a9c;
+  --color-mapa-banda: #b5480a;
 
   --tipo-display-familia: Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
   --tipo-display-tamano: 2.5rem;
@@ -117,6 +119,9 @@
   --espacio-xxl: 48px;
   --espacio-seccion: 64px;
   --espacio-seccion-amplia: 96px;
+
+  --opacidad-mapa-area: 0.14;
+  --opacidad-mapa-banda: 0.28;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -136,6 +141,8 @@
     --color-error: #f3a39d;
     --color-criterio: #e3c070;
     --color-sobre-acento: #14171a;
+    --color-mapa-area: #c3a9ee;
+    --color-mapa-banda: #f5a66b;
   }
 }
 

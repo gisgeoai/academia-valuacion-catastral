@@ -15,7 +15,7 @@ What it emits:
   (DESIGN.md section 11: the theme follows the operating system; a manual switch is criterion D-01).
 - `--tipo-<token>-{familia,tamano,peso,interlinea,tracking}` and one `.tipo-<token>` class per type
   style, which also carries tabular figures and upper case where the document asks for them.
-- `--radio-<token>` and `--espacio-<token>`.
+- `--radio-<token>`, `--espacio-<token>` and `--opacidad-<token>` (translucent fills of the drawings).
 Components are not emitted: they are implementations, and they consume these properties.
 """
 
@@ -107,6 +107,12 @@ def length(key: str, token: str, value: str) -> str:
     return value
 
 
+def opacity(token: str, value: str) -> str:
+    if not re.fullmatch(r"0\.[0-9]+", value):
+        raise SystemExit(f"opacity.{token}: '{value}' is not between 0 and 1")
+    return value
+
+
 def render(front: str) -> str:
     light = colors(front, "colors")
     dark = colors(front, "colors-dark")
@@ -114,6 +120,7 @@ def render(front: str) -> str:
         raise SystemExit(f"the two themes name different tokens: {sorted(set(light) ^ set(dark))}")
     typography = nested(front, "typography")
     radii = {t: length("rounded", t, v) for t, v in flat(front, "rounded").items()}
+    opacities = {t: opacity(t, v) for t, v in flat(front, "opacity").items()}
     spacing = {t: length("spacing", t, v) for t, v in flat(front, "spacing").items()}
 
     out = [
@@ -142,6 +149,8 @@ def render(front: str) -> str:
     out += [f"  --radio-{token}: {value};" for token, value in radii.items()]
     out.append("")
     out += [f"  --espacio-{token}: {value};" for token, value in spacing.items()]
+    out.append("")
+    out += [f"  --opacidad-{token}: {value};" for token, value in opacities.items()]
     out += ["}", "", "@media (prefers-color-scheme: dark) {", "  :root {"]
     out += [f"    --color-{token}: {value};" for token, value in dark.items()]
     out += ["  }", "}"]
