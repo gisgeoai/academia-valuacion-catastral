@@ -702,7 +702,7 @@ a.chip-fuente {
     grid-row: 2;
   }
 
-  .simulador > * + * {
+  .paneles .simulador > * + * {
     margin-top: var(--espacio-lg);
   }
 }
