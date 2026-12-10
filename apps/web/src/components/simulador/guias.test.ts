@@ -12,7 +12,7 @@ import {
   factorRestriccion,
   factorTopografia,
 } from '../../../../../packages/motor-valuacion/src/terreno.ts';
-import { GUIAS, MAPA_DEL_CALCULO, SIMBOLOS, simbolosDe, type Formula, type Nodo, type NumeroDePaso } from '../../content/simulador/guias.ts';
+import { GUIAS, RUTA_DEL_CALCULO, SIMBOLOS, simbolosDe, type Formula, type NumeroDePaso } from '../../content/simulador/guias.ts';
 
 const PASOS: readonly NumeroDePaso[] = [1, 2, 3, 4, 5];
 const formulasDe = (paso: NumeroDePaso): readonly Formula[] => GUIAS[paso].etapas.flatMap((e) => e.formulas);
@@ -71,7 +71,10 @@ test('every abbreviation of a formula is explained', () => {
   assert.deepEqual(simbolosDe('FFo = 0.60 + ((FoB ÷ Fo) × 0.40)'), ['FoB', 'Fo']);
 });
 
-test('the map of the calculation has each step once', () => {
-  const pasos = (n: Nodo): number[] => [n.paso, ...(n.partes ?? []).flatMap(pasos)];
-  assert.deepEqual(pasos(MAPA_DEL_CALCULO).sort(), [...PASOS]);
+test('the route of the calculation goes from step 1 to step 5, and only uses earlier steps', () => {
+  assert.deepEqual(
+    RUTA_DEL_CALCULO.map((t) => t.paso),
+    [...PASOS],
+  );
+  for (const t of RUTA_DEL_CALCULO) for (const antes of t.usa ?? []) assert.ok(antes < t.paso, `${t.paso} uses ${antes}`);
 });

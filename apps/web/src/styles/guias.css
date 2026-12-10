@@ -37,9 +37,7 @@
 
 .guia-ideas,
 .guia-etapas,
-.guia-formulas,
-.guia-mapa,
-.guia-mapa ul {
+.guia-formulas {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--espacio-sm);
@@ -55,30 +53,6 @@
 .guia-ideas strong {
   color: var(--color-texto);
   font-weight: 600;
-}
-
-/* The tree of the calculation: the indent and its rule say what is part of what. */
-.guia-mapa ul {
-  margin: var(--espacio-xs) 0 0;
-  padding-left: var(--espacio-sm);
-  border-left: 1px solid var(--color-borde-control);
-}
-
-.guia-nodo {
-  display: block;
-  padding-left: var(--espacio-xs);
-  border-left: 3px solid transparent;
-}
-
-.guia-nodo .etiqueta {
-  display: block;
-  margin: 0;
-}
-
-.guia-nodo-actual {
-  border-left-color: var(--color-texto);
-  background: var(--color-superficie-hundida);
-  font-weight: 500;
 }
 
 .guia-etapas {
@@ -133,4 +107,45 @@
 
 .guia-siguientes {
   margin-top: var(--espacio-xl);
+}
+
+/*
+ * The route of the calculation, steps 1 to 5 in order (the one place to read ahead): an open step
+ * points to its guide; the others open here.
+ */
+.guia-ruta {
+  padding: 0;
+  list-style: none;
+}
+
+.guia-ruta > li {
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.guia-ruta details {
+  border-bottom: 0;
+}
+
+.guia-ruta-abierto {
+  padding-bottom: var(--espacio-xs);
+  font-size: var(--tipo-cuerpo-chico-tamano);
+  line-height: var(--tipo-cuerpo-chico-interlinea);
+}
+
+.guia-ruta-abierto a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+}
+
+.guia-paso .guia-ruta-abierto p,
+.guia-paso .guia-tramo {
+  margin: 0;
+  color: var(--color-texto-suave);
+}
+
+.guia-sin-practica {
+  color: var(--color-texto-tenue);
+  font-weight: 400;
 }

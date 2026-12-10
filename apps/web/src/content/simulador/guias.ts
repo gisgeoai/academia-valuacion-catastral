@@ -11,13 +11,12 @@ import type { Cita } from '../../../../../packages/motor-valuacion/src/ejercicio
 export const GUIA = {
   ideas: 'Ideas para entender este paso',
   formulas: 'Fórmulas de este paso, en orden',
-  mapa: 'Dónde encaja este paso',
-  aqui: 'Estás aquí',
-  esteEs: 'Es este paso',
   donde: 'Donde:',
-  siguientes: 'Conoce los pasos que siguen',
-  siguientesIntro: 'Abre cada uno para ver qué se hace y con qué fórmulas.',
-  siguientesDetenido: 'Este caso termina en el paso 1. Así sigue el cálculo cuando sí hay un valor por metro cuadrado.',
+  ruta: 'El cálculo en 5 pasos',
+  rutaIntro: 'Cada paso usa lo que resolviste antes. Abre los que siguen para ver qué se hace y con qué fórmulas.',
+  rutaDetenido: 'Así sigue el cálculo cuando sí hay un valor por metro cuadrado.',
+  verGuia: 'Su guía está en el paso',
+  sinPractica: 'aún sin práctica',
 } as const;
 
 export interface Idea {
@@ -85,28 +84,23 @@ export function simbolosDe(expresion: string): readonly string[] {
   return [...new Set(derecha.match(/\p{L}+/gu) ?? [])].filter((s) => s in SIMBOLOS);
 }
 
-/** The whole calculation as a tree, from the result to its parts. */
-export interface Nodo {
+/**
+ * What each step adds to the calculation, read from step 1 to step 5: the route of the case page.
+ * `usa` names the earlier steps whose result it takes, so the order never goes backwards.
+ */
+export interface TramoDelCalculo {
   readonly paso: NumeroDePaso;
   readonly texto: string;
-  readonly partes?: readonly Nodo[];
+  readonly usa?: readonly NumeroDePaso[];
 }
 
-export const MAPA_DEL_CALCULO: Nodo = {
-  paso: 5,
-  texto: 'Valor catastral = terreno + construcción',
-  partes: [
-    {
-      paso: 3,
-      texto: 'Valor del terreno = superficie × valor por m² × factores',
-      partes: [
-        { paso: 1, texto: 'Valor por m² del suelo, según la ubicación' },
-        { paso: 2, texto: 'Medidas del predio frente a su referencia' },
-      ],
-    },
-    { paso: 4, texto: 'Valor de la construcción = cantidad construida × valor por unidad × factores' },
-  ],
-};
+export const RUTA_DEL_CALCULO: readonly TramoDelCalculo[] = [
+  { paso: 1, texto: 'Valor por m² del suelo, según la ubicación.' },
+  { paso: 2, texto: 'Medidas del predio frente a su referencia.' },
+  { paso: 3, texto: 'Valor del terreno = superficie × valor por m² × factores. Usa los pasos 1 y 2.', usa: [1, 2] },
+  { paso: 4, texto: 'Valor de la construcción = cantidad construida × valor por unidad × factores.' },
+  { paso: 5, texto: 'Valor catastral = terreno + construcción. Suma los pasos 3 y 4.', usa: [3, 4] },
+];
 
 export const GUIAS: Readonly<Record<NumeroDePaso, GuiaDelPaso>> = {
   1: {

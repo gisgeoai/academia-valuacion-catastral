@@ -17,7 +17,7 @@ import { INTENTOS } from '../../content/simulador/intentos.ts';
 import { ERRORES_UBICAR, PASO_UBICAR } from '../../content/simulador/ubicar.ts';
 import type { CasoSimulador, Fuente } from '../../lib/casos.ts';
 import { valorUnitario } from '../../lib/formato.ts';
-import { ICONOS_PASOS } from '../../lib/iconos.ts';
+import { AvancePasos } from './AvancePasos.tsx';
 import { EVENTO_UBICADO } from './evento-ubicado.ts';
 import { GuiaPaso, PasosSiguientes } from './GuiaPaso.tsx';
 import { BotonReiniciar, claseOpcion, Marca, useReinicio } from './intentos.tsx';
@@ -96,21 +96,7 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
 
   return (
     <div className="simulador">
-      <nav aria-label="Pasos del simulador">
-        <p className="avance">Paso {avance.paso} de 5</p>
-        <ol className="rail-pasos">
-          {pasos.map((p) => (
-            <li key={p.numero} className={`rail-paso estado-${p.estado}`} aria-current={p.estado === 'en-curso' || p.estado === 'error' ? 'step' : undefined}>
-              <span className="etiqueta">{`PASO ${p.numero}${EPIGRAFE[p.estado]}`}</span>
-              <span className="rail-titulo con-icono">
-                <IconoSvg nombre={ICONOS_PASOS[p.numero - 1]!} />
-                <span>{p.titulo}</span>
-              </span>
-              {p.nota === undefined ? null : <span className="rail-nota">{p.nota}</span>}
-            </li>
-          ))}
-        </ol>
-      </nav>
+      <AvancePasos avance={avance} pasos={pasos} />
 
       <section ref={seccion} className={`paso estado-${pasos[0]?.estado}`} aria-labelledby={`${grupo}-titulo`}>
         <p className="etiqueta">{`PASO 1${EPIGRAFE[pasos[0]?.estado ?? 'en-curso']}`}</p>
