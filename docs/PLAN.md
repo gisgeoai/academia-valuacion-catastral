@@ -122,7 +122,7 @@ academia-valuacion-catastral/
 
 ## 6. Herramientas de Claude Code (instalar en WSL antes de empezar)
 
-Script: `scripts/setup_claude_code.sh`. Uso de cada una en este proyecto:
+Script: `scripts/setup_claude_code.sh`. Uso de cada una en este proyecto. **Desde el 14-dic-2026** solo se instalan las que dice `docs/agents.md` («Tools»); las demás quedan como recomendación y se instalan con aprobación del mantenedor:
 
 | Herramienta | Uso en el proyecto | Cuándo |
 | --- | --- | --- |

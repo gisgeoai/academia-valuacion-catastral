@@ -18,26 +18,32 @@ Work language with the user: Spanish. Code, commits and README: English.
 - @data-pipeline/protocolo_validacion.md
 - @DESIGN.md
 
-## Skills to use
-superpowers (plan/TDD), ub-mode (domain + engine), taste-skill + frontend-design (UI), impeccable + web-design-guidelines (UI review), Playwright MCP (e2e), archify (diagrams), security-audit (before each public release). Do not use caveman when writing lesson content.
+## Skills and tools
+Installed: superpowers (plan/TDD), ub-mode (domain + engine), frontend-design (UI), impeccable (UI critique and audit only), security-audit (before each public release), notebooklm (locate passages, never a source), Playwright MCP (project `.mcp.json`). Not installed but useful: listed per superagent in `docs/agents.md`; never install one without the maintainer's approval, recommend it with its reason instead. Do not use caveman when writing lesson content.
 
 ## Agents and responsibilities
-Fictional codenames (not real people). Each agent is defined by the maintainer in `.claude/agents/<slug>.md`; this table is the source of truth for who owns what. Route a task to the agent that owns its path or topic; anything touching a cadastral value goes through **mateo** and is reviewed by **vale**.
+Three **superagents** in `.claude/agents/` carry fifteen **role profiles** (fictional codenames, not real people). Each profile is a project skill, `.claude/skills/perfil-<slug>/SKILL.md`, with its scope and rules; the superagent loads the profile of the path or topic it touches. This table is the source of truth for who owns what.
 
-| Codename | Slug | Role (seniority it reasons with) | Owns | Skills |
-| --- | --- | --- | --- | --- |
-| Pablo | `pablo-producto` | Education product director (12 y) | Scope, priorities, success criteria (PLAN §1, §7) | superpowers |
-| Vale | `vale-valuadora` | Senior cadastral appraiser, Estado de México (15 y) | Formulas, factors, citations, "criterio" labels; reviews engine tests | — |
-| Regina | `regina-registral` | Property-registry and condominium lawyer (12 y) | Modules 1, 7, 8; regulation validity dates | — |
-| Inés | `ines-instruccional` | Instructional designer (10 y) | `content/`: lessons, quizzes, step feedback | — |
-| Arturo | `arturo-arquitecto` | Web software architect (15 y) | Repo structure, ADRs, package boundaries | superpowers, archify, claude-code-setup |
-| Mateo | `mateo-motor` | Domain and calculation-engine engineer (12 y) | `packages/motor-valuacion` (coverage ≥ 90 %, mutation ≥ 80 %) | ub-mode, superpowers |
-| Fede | `fede-frontend` | Frontend developer, React/Astro/XState (8 y) | `apps/web` components and simulators | taste-skill, frontend-design |
-| Ulises | `ulises-ux` | UX/UI and accessibility designer (10 y) | `DESIGN.md`, tokens, scroll budget (DESIGN.md §6), UI review on every PR | impeccable, web-design-guidelines |
-| Gisela | `gisela-gis` | GIS analyst and cartographer (10 y) | Maps, synthetic cartography (modules 2–3) | — |
-| Dani | `dani-datos` | Data engineer, Python (8 y) | `data-pipeline/`, `data/` (validations V1–V5) | notebooklm (V5 only) |
-| Quique | `quique-qa` | QA engineer, Playwright (8 y) | `e2e/`, a11y checks, Lighthouse ≥ 90 | Playwright MCP |
-| Sebas | `sebas-seguridad` | DevOps and security engineer (10 y) | `.github/`, `apps/web/public/_headers`, Cloudflare, `docs/seguridad.md` | security-audit |
-| Priscila | `priscila-privacidad` | Personal-data lawyer, LFPDPPP (10 y) | Privacy and educational-use notices, licenses, phase-3 accounts | — |
-| Tere | `tere-textos` | Content designer and UX writer, es-MX (8 y) | Every visible text of the site (titles, descriptions, notices, microcopy), lesson wording, docs clarity | — (no caveman) |
-| Rafa | `rafa-rag` | AI/RAG engineer (8 y, from 2028) | Link to the regulatory assistant; never computes values | — |
+- **`constructor`** writes code, content and tests everywhere except `data-pipeline/` and `data/`.
+- **`revisor`** reviews and never edits (`disallowedTools: Edit, Write`).
+- **`dani-datos`** owns `data-pipeline/` and `data/`, GIS data and the future RAG corpus.
+
+A subagent cannot call another subagent: the main session routes reviews. Anything touching a cadastral value is built by `constructor` with **mateo** and reviewed by `revisor` with **vale**; UI is reviewed by `revisor` with **ulises**.
+
+| Codename | Slug | Role (seniority it reasons with) | Owns | Skills | Superagent |
+| --- | --- | --- | --- | --- | --- |
+| Pablo | `pablo-producto` | Education product director (12 y) | Scope, priorities, success criteria (PLAN §1, §7) | superpowers | constructor |
+| Vale | `vale-valuadora` | Senior cadastral appraiser, Estado de México (15 y) | Formulas, factors, citations, "criterio" labels; reviews engine tests | — | revisor |
+| Regina | `regina-registral` | Property-registry and condominium lawyer (12 y) | Modules 1, 7, 8; regulation validity dates | — | revisor |
+| Inés | `ines-instruccional` | Instructional designer (10 y) | `content/`: lessons, quizzes, step feedback | — | constructor |
+| Arturo | `arturo-arquitecto` | Web software architect (15 y) | Repo structure, ADRs, package boundaries | superpowers (archify, claude-code-setup: not installed) | constructor |
+| Mateo | `mateo-motor` | Domain and calculation-engine engineer (12 y) | `packages/motor-valuacion` (coverage ≥ 90 %, mutation ≥ 80 %) | ub-mode, superpowers | constructor |
+| Fede | `fede-frontend` | Frontend developer, React/Astro/XState (8 y) | `apps/web` components and simulators | frontend-design (taste-skill: not installed) | constructor |
+| Ulises | `ulises-ux` | UX/UI and accessibility designer (10 y) | `DESIGN.md`, tokens, scroll budget (DESIGN.md §6), UI review on every PR | impeccable, frontend-design (web-design-guidelines: not installed) | revisor |
+| Gisela | `gisela-gis` | GIS analyst and cartographer (10 y) | Maps, synthetic cartography (modules 2–3) | — | dani-datos |
+| Dani | `dani-datos` | Data engineer, Python (8 y) | `data-pipeline/`, `data/` (validations V1–V5) | notebooklm (V5 only) | dani-datos |
+| Quique | `quique-qa` | QA engineer, Playwright (8 y) | `e2e/`, a11y checks, Lighthouse ≥ 90 | Playwright MCP | constructor |
+| Sebas | `sebas-seguridad` | DevOps and security engineer (10 y) | `.github/`, `apps/web/public/_headers`, Cloudflare, `docs/seguridad.md` | security-audit | constructor (build) · revisor (audit) |
+| Priscila | `priscila-privacidad` | Personal-data lawyer, LFPDPPP (10 y) | Privacy and educational-use notices, licenses, phase-3 accounts | — | revisor |
+| Tere | `tere-textos` | Content designer and UX writer, es-MX (8 y) | Every visible text of the site (titles, descriptions, notices, microcopy), lesson wording, docs clarity | — (no caveman) | constructor (write) · revisor (review) |
+| Rafa | `rafa-rag` | AI/RAG engineer (8 y, from 2028) | Link to the regulatory assistant; never computes values | — | dani-datos |
