@@ -1,42 +1,100 @@
 # Agents and responsibilities
 
 This project is built by one maintainer working with [Claude Code](https://claude.com/claude-code).
-The work is split among **AI agents with fictional codenames**: each one is a role with a scope, rules
-it cannot break and the agents it hands work to. They are not people. Every change still goes
-through a pull request that the maintainer reviews and merges, and every formula still needs review
-by a **certified appraiser** before it is published (`docs/PLAN.md` section 8).
+The work is split among **three superagents** that carry **fifteen role profiles** with fictional
+codenames. They are not people. Every change still goes through a pull request that the maintainer
+reviews and merges, and every formula still needs review by a **certified appraiser** before it is
+published (`docs/PLAN.md` section 8).
 
-The table of owners in [`CLAUDE.md`](../CLAUDE.md) is the source of truth. An agent is **defined**
-when its file exists in [`.claude/agents/`](../.claude/agents/); until then it is **planned**: the
-role and its rules are fixed, and the main Claude Code session follows them when it works in that
-area.
+The table of owners in [`CLAUDE.md`](../CLAUDE.md) is the source of truth. Status as of
+**14 Dec 2026**.
 
-Status as of **9 Dec 2026**.
+## Why superagents
 
-## Who owns what
+Until 9 Dec 2026 the plan was one subagent per role. Seven were defined, and in practice only the data
+agent was called often: one agent per role split the work into parts that were rarely used. Since
+14 Dec 2026:
 
-| Codename | Agent | Role | Owns | Skills | Status |
-| --- | --- | --- | --- | --- | --- |
-| Pablo | `pablo-producto` | Education product director | Scope, priorities, success criteria | superpowers | Planned |
-| Vale | [`vale-valuadora`](../.claude/agents/vale-valuadora.md) | Senior cadastral appraiser, State of Mexico | Formulas, factors, citations, "criterio" labels; reviews the engine tests. Never produces a value | notebooklm | **Defined** (#18) |
-| Regina | `regina-registral` | Property-registry and condominium lawyer | Modules 1, 7, 8; validity dates of the regulations | — | Planned |
-| Inés | `ines-instruccional` | Instructional designer | Lessons, quizzes, step feedback | — | Planned |
-| Arturo | `arturo-arquitecto` | Web software architect | Repo structure, ADRs, package boundaries | superpowers, archify | Planned |
-| Mateo | `mateo-motor` | Domain and calculation-engine engineer | `packages/motor-valuacion` (coverage ≥ 90 %, mutation ≥ 80 %) | ub-mode, superpowers | Planned |
-| Fede | [`fede-frontend`](../.claude/agents/fede-frontend.md) | Frontend developer, React/Astro/XState | `apps/web` components and simulators | frontend-design | **Defined** (#47) |
-| Ulises | [`ulises-ux`](../.claude/agents/ulises-ux.md) | UX/UI and accessibility designer | `DESIGN.md`, tokens, UI review on every PR. Reviews; does not edit | frontend-design | **Defined** (#47) |
-| Gisela | `gisela-gis` | GIS analyst and cartographer | Maps and synthetic cartography | — | Planned |
-| Dani | [`dani-datos`](../.claude/agents/dani-datos.md) | Data engineer, Python | `data-pipeline/`, `data/`, validation layers V1–V5 | notebooklm | **Defined** (#11) |
-| Quique | `quique-qa` | QA engineer, Playwright | `e2e/`, accessibility checks, Lighthouse ≥ 90 | Playwright | Planned |
-| Sebas | [`sebas-seguridad`](../.claude/agents/sebas-seguridad.md) | DevOps and security engineer | `.github/`, security headers, Cloudflare, `docs/seguridad.md`, dependencies of every lockfile | security-audit | **Defined** (#52) |
-| Priscila | `priscila-privacidad` | Personal-data lawyer (LFPDPPP) | Privacy and educational-use notices, licenses | — | Planned |
-| Tere | `tere-textos` | Technical writer, es-MX | Lesson wording, docs clarity | — | Planned |
-| Rafa | `rafa-rag` | AI/RAG engineer (from 2028) | Link to the regulatory assistant. Never computes values | — | Planned |
+- A **role profile** is a project skill, [`.claude/skills/perfil-<slug>/SKILL.md`](../.claude/skills/),
+  with the scope, rules and hand-offs of that role. A skill enters the context only when it is
+  needed, and the main session can use it too.
+- A **superagent** is a subagent in [`.claude/agents/`](../.claude/agents/) that carries several
+  profiles and loads the one for the path or topic it touches.
+- The builder and the reviewer are **separate agents** on purpose: `revisor` has no Edit or Write
+  tool, so whoever reviews a figure or a screen cannot change it. A subagent cannot call another
+  subagent, so the main session routes each review.
+
+## Superagents
+
+| Superagent | Can edit | Profiles it carries | Typical work |
+| --- | --- | --- | --- |
+| [`constructor`](../.claude/agents/constructor.md) | Yes | fede, ines, tere, mateo, quique, sebas, arturo, pablo | Pages, simulators, lessons and wording, the engine, e2e tests, CI and dependencies, ADRs and migrations |
+| [`revisor`](../.claude/agents/revisor.md) | **No** | vale, ulises, regina, priscila; tere and sebas in review mode | Valuation review, UI and accessibility review, validity of regulations, notices and licenses, security review |
+| [`dani-datos`](../.claude/agents/dani-datos.md) | Yes | dani, gisela, rafa | Extraction and validation V1–V5, catalogs, database loads, synthetic data and cartography, the future RAG corpus |
+
+Mandatory routes: a figure, formula or expected result goes `constructor` (mateo) → `revisor` (vale);
+a UI change goes `constructor` (fede) → e2e and axe → `revisor` (ulises); visible wording goes
+`constructor` (ines, tere), and to `revisor` (vale or priscila) when it carries a figure, a rule or a
+legal meaning.
+
+## Profiles
+
+| Codename | Profile skill | Role | Owns | Superagent |
+| --- | --- | --- | --- | --- |
+| Pablo | `perfil-pablo-producto` | Education product director | Scope, priorities, success criteria | constructor |
+| Vale | `perfil-vale-valuadora` | Senior cadastral appraiser, State of Mexico | Formulas, factors, citations, "criterio" labels; reviews the engine tests. Never produces a value | revisor |
+| Regina | `perfil-regina-registral` | Property-registry and condominium lawyer | Modules 1, 7, 8; validity dates of the regulations | revisor |
+| Inés | `perfil-ines-instruccional` | Instructional designer | Lessons, quizzes, step feedback | constructor |
+| Arturo | `perfil-arturo-arquitecto` | Web software architect | Repo structure, ADRs, package boundaries, database design | constructor |
+| Mateo | `perfil-mateo-motor` | Domain and calculation-engine engineer | `packages/motor-valuacion` (coverage ≥ 90 %, mutation ≥ 80 %) | constructor |
+| Fede | `perfil-fede-frontend` | Frontend developer, React/Astro/XState | `apps/web` components and simulators | constructor |
+| Ulises | `perfil-ulises-ux` | UX/UI and accessibility designer | `DESIGN.md`, tokens, UI review on every PR. Reviews; does not edit | revisor |
+| Gisela | `perfil-gisela-gis` | GIS analyst and cartographer | Maps and synthetic cartography | dani-datos |
+| Dani | `perfil-dani-datos` | Data engineer, Python | `data-pipeline/`, `data/`, validation layers V1–V5 | dani-datos |
+| Quique | `perfil-quique-qa` | QA engineer, Playwright | `e2e/`, accessibility checks, Lighthouse ≥ 90 | constructor |
+| Sebas | `perfil-sebas-seguridad` | DevOps and security engineer | `.github/`, security headers, Cloudflare, `docs/seguridad.md`, dependencies | constructor (build) · revisor (audit) |
+| Priscila | `perfil-priscila-privacidad` | Personal-data lawyer (LFPDPPP) | Privacy and educational-use notices, licenses | revisor |
+| Tere | `perfil-tere-textos` | Content designer and UX writer, es-MX | Every visible text, lesson wording | constructor (write) · revisor (review) |
+| Rafa | `perfil-rafa-rag` | AI/RAG engineer (from 2028) | Link to the regulatory assistant. Never computes values | dani-datos |
 
 Rules every agent shares (from `CLAUDE.md`): no institutional or personal data, only public
 regulations and synthetic parcels; **cadastral values are computed only by deterministic, tested
 code**, never by a language model; every formula cites its source; accessibility WCAG 2.2 AA is a
 merge gate; the maintainer approves every push and merges every pull request.
+
+## Tools
+
+### Installed (14 Dec 2026)
+
+| Tool | Kind | Used by | Notes |
+| --- | --- | --- | --- |
+| superpowers | Plugin (pinned local marketplace) | constructor | Planning and TDD |
+| frontend-design | Plugin (official) | constructor, revisor | Method for UI work; `DESIGN.md` is the brief |
+| ub-mode | Skill | constructor (mateo) | Engine and domain |
+| security-audit | Skill | constructor, revisor (sebas) | Before each public release |
+| notebooklm | Skill | dani-datos, revisor (vale) | Locates passages; never a source |
+| impeccable 4.13.8 | Skill, from `pbakaus/impeccable` at commit `c68ec86`; engine 0.1.42 checked by sha256 | revisor (ulises) | `critique` and `audit` only. Its hooks, `init` and `document` write settings, `PRODUCT.md` or `.impeccable/` and need the maintainer's approval |
+| Playwright MCP 0.0.86 | MCP server, project [`.mcp.json`](../.mcp.json) | constructor (quique, fede), revisor (ulises) | Headless and isolated. Blocks `file:` URLs: serve the build and open localhost. Output in `.playwright-mcp/` (git-ignored). It uses its own Chromium build: `npx @playwright/mcp@0.0.86 install-browser chrome-for-testing` |
+| Figma connector | claude.ai connector | revisor (ulises) | Layouts before building; the file link is not written in this repo |
+
+### Useful, not installed
+
+None of these is installed. A superagent that would use one does not install it: it finishes the
+task without it and recommends it in its report with the reason, the source, the license and the
+risk, and the maintainer approves or declines.
+
+| Tool | Superagent (profile) | What it would add | Recommend it when |
+| --- | --- | --- | --- |
+| web-design-guidelines (`vercel-labs/agent-skills`) | revisor (ulises) | UI and accessibility review as `file:line` findings against a published checklist | UI reviews keep missing issues that axe and impeccable do not catch |
+| taste-skill (`Leonxlnx/taste-skill`) | constructor (fede) | Visual judgment to avoid a templated look | A new screen with no `DESIGN.md` precedent (condominium editor, instructor panel) |
+| archify (`tt-a1i/archify`) | constructor (arturo) | Interactive architecture diagrams in `docs/` | A milestone needs an architecture diagram beyond Mermaid |
+| claude-code-setup (official plugin) | constructor (arturo) | Recommends hooks, skills and MCP servers for the repo | Reviewing this agent setup again |
+| Lighthouse CLI or Lighthouse CI | constructor (quique) | Measures the Lighthouse ≥ 90 gate, which today has no tool | Before the first release that claims that gate |
+| GDAL (`ogr2ogr`), shapely, pyproj | dani-datos (gisela) | Reprojection, geometry validity and areas in a projected CRS | Modules 2–3 need real geometry beyond what the standard library does today |
+| PostGIS | dani-datos (gisela), constructor (arturo) | Spatial queries in the lab database (ADR-09) | Synthetic cartography is loaded into the database |
+
+The `claude-api` skill comes with Claude Code and covers the model and API questions of the RAG
+(rafa); it needs no installation.
 
 ## What has been delivered, by area
 
@@ -58,9 +116,9 @@ student-facing texts, and the 2027 edition entering into force on 1 Jan 2027.
 
 ## Using the agents
 
-Clone the repository, open Claude Code **from its root folder** and run `/agents`: the defined
-agents are listed there. Their skills are installed with
-[`scripts/setup_claude_code.sh`](../scripts/setup_claude_code.sh); an agent whose skill is missing
-still works, without that guidance. Changes to an agent's rules are welcome by pull request, with
-the reason in its description. Changes to `.claude/` and `CLAUDE.md` are reviewed with special care,
-because they instruct the agents of everyone who opens the project.
+Clone the repository, open Claude Code **from its root folder** and run `/agents`: the three
+superagents are listed there, and the profiles appear as project skills. Install the tools with
+[`scripts/setup_claude_code.sh`](../scripts/setup_claude_code.sh). A superagent whose skill is
+missing still works, without that guidance. Changes to a profile or a superagent are welcome by pull
+request, with the reason in its description. Changes to `.claude/`, `.mcp.json` and `CLAUDE.md` are
+reviewed with special care, because they instruct the agents of everyone who opens the project.
