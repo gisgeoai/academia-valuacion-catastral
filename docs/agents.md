@@ -96,6 +96,46 @@ risk, and the maintainer approves or declines.
 The `claude-api` skill comes with Claude Code and covers the model and API questions of the RAG
 (rafa); it needs no installation.
 
+## Token guards
+
+Everything that Claude Code loads at the start of a prompt is paid again on every prompt and in
+every subagent. Measured on 14 Dec 2026 with `claude -p` and a one-word answer:
+
+| What was measured | Input tokens |
+| --- | ---: |
+| Main session, before the guards (`CLAUDE.md` imported four documents) | 86,166 |
+| Main session, after the guards | 19,282 |
+| Starting `revisor` with a minimal task, on top of the main session | ~16,300 |
+
+The guards, from the largest saving down:
+
+1. **No imports in `CLAUDE.md`.** `PLAN.md`, `reglas-valuacion.md`, `protocolo_validacion.md` and
+   `DESIGN.md` add up to about 34,000 tokens. `CLAUDE.md` lists them with when to read them, and
+   each profile names the sections it needs.
+2. **Profiles and working skills listed by name only** (`skillOverrides: "name-only"`). The
+   superagents call them by name from their routing tables, so the descriptions are not needed in
+   every prompt. Skills unrelated to this project are `off`.
+3. **Plugins and MCP servers off until a task needs them**: superpowers adds a session-start
+   context and fifteen skills; Playwright MCP starts a browser server. A superagent that needs one
+   says so in its report instead of working around it.
+4. **A cost notice before each subagent or skill** (a `PreToolUse` hook on `Agent|Task|Skill`): it
+   shows the estimated startup tokens (bytes / 4 of the agent and its preloaded skills, plus the
+   measured base) and logs the call.
+
+These settings are personal: they live in `.claude/settings.local.json`, which is not versioned.
+To reproduce them, start from this table:
+
+| Setting | Default in this project | Turn on for |
+| --- | --- | --- |
+| `disabledMcpjsonServers: ["playwright"]` | Off | Screenshots, e2e exploration, UI review |
+| `enabledPlugins["superpowers@…"]: false` | Off | Planning and TDD in the engine |
+| `enabledPlugins["frontend-design@claude-plugins-official"]` | On, name only | — |
+| `skillOverrides["perfil-*"]: "name-only"` | Name only | — (called by name) |
+| `skillOverrides` for impeccable, notebooklm, security-audit, ub-mode | Name only | `"on"` while UI review, V5, a release audit or engine work runs |
+
+A change takes effect in the next Claude Code session (`/reload-plugins` for plugins, `/mcp` for
+MCP servers).
+
 ## What has been delivered, by area
 
 Pull request numbers link to the history on GitHub.
