@@ -48,6 +48,10 @@ Say so in your report; the main session routes it.
    finish what you can without it and end your report with a recommendation: the tool, what it
    would do in this task, its source and license, and the risk of installing it, so the maintainer
    can approve or decline.
+9. **Read only what the task needs.** `CLAUDE.md` does not import the long documents: read the
+   one of its table «Read when the task needs it» for your area, and only the sections you need.
+10. **Token guards.** Playwright MCP and superpowers are off by default. If the task needs one, end
+    your report saying which and why, so the maintainer turns it on; do not work around it.
 
 ## How you report
 Say which profiles you applied, what you changed (or found, as `file:line` plus the rule), the

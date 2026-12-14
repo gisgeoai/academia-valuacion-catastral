@@ -12,11 +12,22 @@ Work language with the user: Spanish. Code, commits and README: English.
 7. **No personal names or emails** in files, commits or metadata. Commit as `gisgeoai` with the GitHub noreply address.
 8. Accessibility WCAG 2.2 AA; e2e + a11y tests with Playwright before merging UI. A change to a color token in `DESIGN.md` is not done until `python3 scripts/check_contrast.py` passes.
 
-## Read first
-- @docs/PLAN.md
-- @docs/reglas-valuacion.md
-- @data-pipeline/protocolo_validacion.md
-- @DESIGN.md
+## Read when the task needs it
+These documents are not imported: together they are about 34,000 tokens, and an import would load
+them into every prompt and every subagent. Read the one the task touches, and only the sections it
+needs, before changing anything in its area.
+
+| Document | Read it before |
+| --- | --- |
+| `docs/PLAN.md` | Changing scope, phases, architecture or the screens of the plan |
+| `docs/reglas-valuacion.md` | Any formula, factor, citation, "criterio" label or engine change |
+| `data-pipeline/protocolo_validacion.md` | Any extraction, validation (V1–V5) or data load |
+| `DESIGN.md` | Any visible change: colors, type, spacing, components, step states, accessibility |
+
+## Token guards
+Tools are off or listed by name only until a task needs them (`docs/agents.md`, «Token guards»).
+If a task needs one that is off (Playwright MCP, superpowers), say which and why, and ask the
+maintainer to turn it on; do not work around it.
 
 ## Skills and tools
 Installed: superpowers (plan/TDD), ub-mode (domain + engine), frontend-design (UI), impeccable (UI critique and audit only), security-audit (before each public release), notebooklm (locate passages, never a source), Playwright MCP (project `.mcp.json`). Not installed but useful: listed per superagent in `docs/agents.md`; never install one without the maintainer's approval, recommend it with its reason instead. Do not use caveman when writing lesson content.
