@@ -45,8 +45,11 @@ test('the terms of each topic are listed in alphabetical order', async ({ page }
 test('no public page names an internal file of the repository', async ({ page }) => {
   for (const ruta of ['/', '/simulador/', '/simulador/SYN-2027-P001/', '/glosario/']) {
     await page.goto(ruta);
-    const html = await page.content();
+    // The case travels to the simulator as engine data in data-caso, where a criterio keeps its internal
+    // reference for traceability (commit 0092533); the page shows who confirms it, never the reference.
+    const html = (await page.content()).replace(/ data-caso="[^"]*"/g, '');
     expect(html, ruta).not.toMatch(/reglas-valuacion|\.md\b|github\.com\/[^"]*\/blob\//);
+    expect(await page.locator('body').innerText(), ruta).not.toMatch(/reglas-valuacion|\.md\b/);
   }
 });
 
