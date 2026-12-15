@@ -19,7 +19,7 @@ export type Siguiente = { readonly tipo: 'paso'; readonly href: string; readonly
 interface Props {
   /** The case and the step, to choose the praise. */
   readonly clave: string;
-  readonly paso: 1 | 2;
+  readonly paso: 1 | 2 | 3;
   readonly logro: ComoSeResolvio;
   readonly avance: string;
   readonly siguiente: Siguiente;

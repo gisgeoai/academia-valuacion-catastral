@@ -47,6 +47,7 @@ test('no public page names an internal file of the repository', async ({ page })
     await page.goto(ruta);
     const html = await page.content();
     expect(html, ruta).not.toMatch(/reglas-valuacion|\.md\b|github\.com\/[^"]*\/blob\//);
+    expect(await page.locator('body').innerText(), ruta).not.toMatch(/reglas-valuacion|\.md\b/);
   }
 });
 

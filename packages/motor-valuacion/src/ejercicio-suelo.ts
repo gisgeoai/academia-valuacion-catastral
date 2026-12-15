@@ -160,6 +160,20 @@ export interface VistaPreviaPosicion {
   readonly cambioPorcentual: string | null;
 }
 
+/** The rules of the results of step 3, for the page to show beside each figure. */
+export interface CitasDelSuelo {
+  /** The product of the seven factors (CUARTO núm. 2). */
+  readonly producto: readonly Cita[];
+  /** The floor of 0.50000 (CUARTO núm. 3). */
+  readonly piso: readonly Cita[];
+  /** The applicable unit value (CUARTO núm. 4). */
+  readonly unitario: readonly Cita[];
+  /** The VCT (CUARTO núm. 5), and the criterio that rounds it to two decimals (section 5). */
+  readonly terreno: readonly Cita[];
+  /** The table of positions and their factors (IV.4.1.1 núm. 6). */
+  readonly posiciones: readonly Cita[];
+}
+
 /** The engine's answer to step 3 for a parcel. */
 export interface SueloEsperado {
   /** The position of the parcel: the answer to the choice of FP. */
@@ -176,6 +190,7 @@ export interface SueloEsperado {
   readonly valorTerreno: string;
   /** The six positions of the table in its order, with the other six factors of the parcel. */
   readonly vistaPrevia: readonly VistaPreviaPosicion[];
+  readonly citas: CitasDelSuelo;
 }
 
 const DECIMALES_FACTOR = 5;
@@ -203,6 +218,13 @@ const cuarto = (numeral: number): Cita => manual(`IV.4.1, paso CUARTO, núm. ${n
  * Manual gives no decimals, is rounded to two.
  */
 const CRITERIO_REDONDEO: Cita = { fuente: 'criterio', referencia: 'docs/reglas-valuacion.md §5' };
+const CITAS_DEL_SUELO: CitasDelSuelo = {
+  producto: [cuarto(2)],
+  piso: [cuarto(3)],
+  unitario: [cuarto(4)],
+  terreno: [cuarto(5), CRITERIO_REDONDEO],
+  posiciones: [citaDe('posicion')],
+};
 /** The floor of FR is the value with no usable area left (IV.4.1.1 núm. 7, procedimiento núm. 4). */
 const MINIMO_RESTRICCION = manual('IV.4.1.1 núm. 7, procedimiento núm. 4');
 
@@ -355,6 +377,7 @@ export function sueloEsperado(predio: Predio, valorUnitarioSuelo: Numeric): Suel
     valorUnitarioAplicable: toFixed(valor.valorUnitarioAplicable, DECIMALES_PESOS),
     valorTerreno: toFixed(valor.valorCatastralTerreno, DECIMALES_PESOS),
     vistaPrevia: POSICIONES_DE_LA_TABLA.map((posicion) => vistaPrevia(posicion, f, predio, valorUnitarioSuelo)),
+    citas: CITAS_DEL_SUELO,
   };
 }
 

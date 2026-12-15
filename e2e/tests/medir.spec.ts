@@ -68,7 +68,7 @@ test('wrong answers explain their rule next to the question, keep the choice and
   await expect(resultado).toBeFocused();
   await expect(resultado).toContainText('El frente no baja el valor.');
   await expect(page.getByText('PASO 2 · LISTO').first()).toBeVisible();
-  await expect(page.getByText('Este paso llega en la siguiente versión del simulador.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Calcular el valor del terreno' })).toBeVisible();
   await sinViolacionesGraves(page);
 });
 
