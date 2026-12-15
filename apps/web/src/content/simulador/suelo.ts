@@ -90,7 +90,7 @@ export const RESULTADOS = {
  */
 export const OPCIONES_RESULTADO = {
   /** Once, above the three results. */
-  instruccion: 'En cada resultado, elige la cifra que sigue la regla y mira qué efecto tiene. Si tu cálculo no aparece, revisa tus factores.',
+  instruccion: 'Elige la cifra que sigue la regla y mira su efecto. Si tu cálculo no aparece, revisa tus factores.',
   /** After the formula of a result with a single choice. */
   unaSola: 'Con los datos de este predio solo hay un resultado posible.',
   vacio: 'Elige una opción.',

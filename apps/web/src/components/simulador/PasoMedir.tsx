@@ -145,7 +145,7 @@ export default function PasoMedir(props: Props) {
           <p className="nota">{PASO_MEDIR.medidasFicticias}</p>
           {base.from_band ? (
             <p className="nota">
-              {PASO_MEDIR.loteBaseDeBanda} <CitaNormativa cita={{ fuente: 'criterio', referencia: 'docs/reglas-valuacion.md §10 núm. 2' }} />
+              {PASO_MEDIR.loteBaseDeBanda} <CitaNormativa cita={{ fuente: 'criterio', referencia: 'pendiente-2' }} />
             </p>
           ) : null}
           {MEDIDAS.map((m) => {

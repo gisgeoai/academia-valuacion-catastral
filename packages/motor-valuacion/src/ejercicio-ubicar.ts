@@ -37,6 +37,12 @@ export type UbicacionEsperada =
   | { readonly tipo: 'manzana-fuera-de-tabla' };
 
 /** A citation: the source and where in it, as `cita-normativa` shows it (DESIGN.md section 5). */
+/**
+ * A citation. For a criterio, `referencia` is a public key, never a path of the repository, because
+ * the pages that carry it are public: `seccion-N-tema` is the criterio «tema» of section N of
+ * docs/reglas-valuacion.md, and `pendiente-N` its open question number N (section 10), with the
+ * authority that would settle it.
+ */
 export interface Cita {
   readonly fuente: 'CFEM' | 'RCAT' | 'Manual' | 'criterio';
   readonly referencia: string;
@@ -67,7 +73,8 @@ const ART_191: Cita = { fuente: 'CFEM', referencia: 'art. 191, segundo párrafo'
 const PASO_PRIMERO: Cita = { fuente: 'Manual', referencia: 'IV.4.1, paso PRIMERO' };
 const PASO_SEGUNDO: Cita = { fuente: 'Manual', referencia: 'IV.4.1, paso SEGUNDO' };
 const ART_198_BIS: Cita = { fuente: 'CFEM', referencia: 'art. 198 Bis' };
-const PENDIENTE_4: Cita = { fuente: 'criterio', referencia: 'docs/reglas-valuacion.md §10 núm. 4' };
+/** docs/reglas-valuacion.md §10 núm. 4. */
+const PENDIENTE_4: Cita = { fuente: 'criterio', referencia: 'pendiente-4' };
 
 const CORRECTA: EvaluacionUbicacion = { correcta: true };
 

@@ -90,7 +90,7 @@ describe('evaluarUbicacion: what each wrong pick breaks', () => {
       expect(e.candidatos).toEqual(['711', '721']);
       expect(e.citas).toEqual([
         { fuente: 'CFEM', referencia: 'art. 191, segundo párrafo' },
-        { fuente: 'criterio', referencia: 'docs/reglas-valuacion.md §10 núm. 4' },
+        { fuente: 'criterio', referencia: 'pendiente-4' },
       ]);
     }
   });

@@ -163,7 +163,7 @@ describe('sueloEsperado', () => {
       producto: [cuarto(2)],
       piso: [cuarto(3)],
       unitario: [cuarto(4)],
-      terreno: [cuarto(5), { fuente: 'criterio', referencia: 'docs/reglas-valuacion.md §5' }],
+      terreno: [cuarto(5), { fuente: 'criterio', referencia: 'seccion-5-decimales' }],
       posiciones: [{ fuente: 'Manual', referencia: 'IV.4.1.1 núm. 6' }],
     });
   });
@@ -688,7 +688,7 @@ describe('evaluarSuelo', () => {
       expect(errorDe(e, 'area', '0.70562')?.citas).toEqual([
         { fuente: 'Manual', referencia: 'IV.4.1, paso CUARTO, núm. 1' },
         { fuente: 'Manual', referencia: 'IV.4.1.1, encabezado' },
-        { fuente: 'criterio', referencia: 'docs/reglas-valuacion.md §5' },
+        { fuente: 'criterio', referencia: 'seccion-5-desempate' },
       ]);
     });
 
@@ -924,7 +924,7 @@ describe('evaluarSuelo', () => {
       expect(ev.errores[2]).toEqual({
         campo: 'factorAplicable',
         codigo: 'producto-sin-redondeo',
-        citas: [{ fuente: 'Manual', referencia: 'IV.4.1, paso CUARTO, núm. 2' }, { fuente: 'criterio', referencia: 'docs/reglas-valuacion.md §5' }],
+        citas: [{ fuente: 'Manual', referencia: 'IV.4.1, paso CUARTO, núm. 2' }, { fuente: 'criterio', referencia: 'seccion-5-desempate' }],
         contra: 'tus-valores',
       });
       // P007 with a VUS of 10.25: 10.25 x 1.02 = 10.455, a tie -> 10.46; cut 10.45.
@@ -932,7 +932,7 @@ describe('evaluarSuelo', () => {
       expect(e.valorUnitarioAplicable).toBe('10.46');
       expect(evaluarSuelo(con(e, { valorUnitario: '10.45' }), e).errores[0]?.citas).toEqual([
         { fuente: 'Manual', referencia: 'IV.4.1, paso CUARTO, núm. 4' },
-        { fuente: 'criterio', referencia: 'docs/reglas-valuacion.md §5' },
+        { fuente: 'criterio', referencia: 'seccion-5-desempate' },
       ]);
     });
   });
@@ -959,7 +959,7 @@ describe('evaluarSuelo', () => {
         {
           campo: 'valorTerreno',
           codigo: 'terreno-sin-redondeo',
-          citas: [{ fuente: 'criterio', referencia: 'docs/reglas-valuacion.md §5' }],
+          citas: [{ fuente: 'criterio', referencia: 'seccion-5-decimales' }],
           contra: 'valores-correctos',
         },
       ]);

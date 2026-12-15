@@ -239,16 +239,18 @@ const ENCABEZADO = manual('IV.4.1.1, encabezado');
 /** Manual IV.4.1, paso CUARTO, núm. n: 1 factors to five decimals, 2 product, 3 floor, 4 unit value, 5 VCT. */
 const cuarto = (numeral: number): Cita => manual(`IV.4.1, paso CUARTO, núm. ${numeral}`);
 /**
- * Criterio of section 5: a figure exactly on a 5 is rounded half away from zero (the norm says
- * «redondeado», which settles rounding against cutting but not the tie), and the VCT, which the
- * Manual gives no decimals, is rounded to two.
+ * The two criterios of section 5 (docs/reglas-valuacion.md §5), each with its own public key: a
+ * figure exactly on a 5 is rounded half away from zero (the norm says «redondeado», which settles
+ * rounding against cutting but not the tie), and the VCT, which the Manual gives no decimals, is
+ * rounded to two.
  */
-const CRITERIO_REDONDEO: Cita = { fuente: 'criterio', referencia: 'docs/reglas-valuacion.md §5' };
+const CRITERIO_DESEMPATE: Cita = { fuente: 'criterio', referencia: 'seccion-5-desempate' };
+const CRITERIO_DECIMALES_VCT: Cita = { fuente: 'criterio', referencia: 'seccion-5-decimales' };
 const CITAS_DEL_SUELO: CitasDelSuelo = {
   producto: [cuarto(2)],
   piso: [cuarto(3)],
   unitario: [cuarto(4)],
-  terreno: [cuarto(5), CRITERIO_REDONDEO],
+  terreno: [cuarto(5), CRITERIO_DECIMALES_VCT],
   posiciones: [citaDe('posicion')],
 };
 /** The floor of FR is the value with no usable area left (IV.4.1.1 núm. 7, procedimiento núm. 4). */
@@ -644,7 +646,7 @@ interface Referente {
 
 const igual = (a: Decimal, b: Decimal): boolean => compare(a, b) === 0;
 const conEmpate = (citas: readonly Cita[], exacto: Decimal, decimales: number): readonly Cita[] =>
-  esEmpate(exacto, decimales) ? [...citas, CRITERIO_REDONDEO] : citas;
+  esEmpate(exacto, decimales) ? [...citas, CRITERIO_DESEMPATE] : citas;
 /** Equal to `exacto` rounded or cut to `decimales`. */
 const redondeadoOCortado = (valor: Decimal, exacto: Decimal, decimales: number): boolean =>
   igual(valor, round(exacto, decimales)) || igual(valor, truncate(exacto, decimales));
@@ -667,7 +669,7 @@ function hallazgoDelFactor(f: FactorEsperado, v: Decimal): Hallazgo | null {
   const confusion = f.confusiones.find((c) => c.valores.some((x) => igual(v, decimal(x))));
   if (confusion !== undefined) return { codigo: confusion.codigo, citas: CITAS_CONFUSION[confusion.codigo](f) };
   if (f.truncado !== null && igual(v, decimal(f.truncado))) {
-    return { codigo: 'factor-sin-redondeo', citas: [cuarto(1), ENCABEZADO, ...(f.empate ? [CRITERIO_REDONDEO] : [])] };
+    return { codigo: 'factor-sin-redondeo', citas: [cuarto(1), ENCABEZADO, ...(f.empate ? [CRITERIO_DESEMPATE] : [])] };
   }
   return { codigo: 'factor-fuera-de-formula', citas: [f.cita] };
 }
@@ -730,7 +732,7 @@ function referenciaDelTerreno(superficie: Decimal, vus: Decimal, unitario: Decim
     hallazgo = { codigo: 'terreno-con-unitario-sin-redondear', citas: [cuarto(4), cuarto(5)] };
   } else if (igual(valor, truncate(exacto, DECIMALES_PESOS))) {
     // The Manual gives the VCT no decimals: rounding it to two is a criterio (section 5).
-    hallazgo = { codigo: 'terreno-sin-redondeo', citas: [CRITERIO_REDONDEO] };
+    hallazgo = { codigo: 'terreno-sin-redondeo', citas: [CRITERIO_DECIMALES_VCT] };
   }
   return { esperado: round(exacto, DECIMALES_PESOS), hallazgo };
 }
