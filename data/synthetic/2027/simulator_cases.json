@@ -93,7 +93,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -113,7 +114,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -133,7 +135,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -153,7 +156,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "topografia",
@@ -173,7 +177,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -187,7 +192,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -207,7 +213,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "1.00000",
@@ -381,7 +388,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -401,7 +409,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -421,7 +430,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -441,7 +451,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "topografia",
@@ -461,7 +472,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -475,7 +487,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -495,7 +508,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "1.00000",
@@ -669,7 +683,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -686,10 +701,15 @@
               },
               "minimo": "0.60000",
               "truncado": "0.88368",
-              "otroFondo": {
-                "codigo": "mitad-del-fondo-sin-posicion",
-                "valor": "1.00000"
-              }
+              "empate": false,
+              "confusiones": [
+                {
+                  "codigo": "mitad-del-fondo-sin-posicion",
+                  "valores": [
+                    "1.00000"
+                  ]
+                }
+              ]
             },
             {
               "factor": "irregularidad",
@@ -709,7 +729,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -726,7 +747,15 @@
               },
               "minimo": "0.70000",
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": [
+                {
+                  "codigo": "area-cociente-invertido",
+                  "valores": [
+                    "1.13146"
+                  ]
+                }
+              ]
             },
             {
               "factor": "topografia",
@@ -746,7 +775,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -760,7 +790,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -780,7 +811,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "0.80291",
@@ -950,7 +982,8 @@
               },
               "minimo": "0.50000",
               "truncado": "0.93142",
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -970,7 +1003,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -990,7 +1024,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -1010,7 +1045,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "topografia",
@@ -1030,7 +1066,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -1044,7 +1081,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -1064,7 +1102,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "0.93143",
@@ -1238,7 +1277,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -1255,10 +1295,15 @@
               },
               "minimo": "0.60000",
               "truncado": "0.83809",
-              "otroFondo": {
-                "codigo": "mitad-del-fondo-sin-posicion",
-                "valor": "1.00000"
-              }
+              "empate": false,
+              "confusiones": [
+                {
+                  "codigo": "mitad-del-fondo-sin-posicion",
+                  "valores": [
+                    "1.00000"
+                  ]
+                }
+              ]
             },
             {
               "factor": "irregularidad",
@@ -1278,7 +1323,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -1295,7 +1341,15 @@
               },
               "minimo": "0.70000",
               "truncado": "0.80692",
-              "otroFondo": null
+              "empate": false,
+              "confusiones": [
+                {
+                  "codigo": "area-cociente-invertido",
+                  "valores": [
+                    "1.54168"
+                  ]
+                }
+              ]
             },
             {
               "factor": "topografia",
@@ -1315,7 +1369,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -1329,7 +1384,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -1349,7 +1405,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "0.67629",
@@ -1523,7 +1580,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -1543,7 +1601,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -1563,7 +1622,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -1583,7 +1643,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "topografia",
@@ -1603,7 +1664,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -1617,7 +1679,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -1637,7 +1700,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "1.10000",
@@ -1811,7 +1875,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -1831,7 +1896,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -1851,7 +1917,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -1868,7 +1935,15 @@
               },
               "minimo": "0.70000",
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": [
+                {
+                  "codigo": "area-cociente-invertido",
+                  "valores": [
+                    "1.30000"
+                  ]
+                }
+              ]
             },
             {
               "factor": "topografia",
@@ -1888,7 +1963,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -1902,7 +1978,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -1922,7 +1999,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "1.02000",
@@ -2096,7 +2174,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -2116,7 +2195,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -2136,7 +2216,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -2153,7 +2234,15 @@
               },
               "minimo": "0.70000",
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": [
+                {
+                  "codigo": "area-cociente-invertido",
+                  "valores": [
+                    "1.58146"
+                  ]
+                }
+              ]
             },
             {
               "factor": "topografia",
@@ -2173,7 +2262,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -2187,7 +2277,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -2207,7 +2298,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "1.04273",
@@ -2381,7 +2473,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -2401,7 +2494,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -2421,7 +2515,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -2438,7 +2533,15 @@
               },
               "minimo": "0.70000",
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": [
+                {
+                  "codigo": "area-cociente-invertido",
+                  "valores": [
+                    "1.10740"
+                  ]
+                }
+              ]
             },
             {
               "factor": "topografia",
@@ -2458,7 +2561,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -2472,7 +2576,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -2492,7 +2597,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "1.01300",
@@ -2666,7 +2772,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -2686,7 +2793,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -2706,7 +2814,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -2726,7 +2835,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "topografia",
@@ -2746,7 +2856,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -2760,7 +2871,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -2780,7 +2892,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "0.50000",
@@ -2924,7 +3037,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -2944,7 +3058,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -2961,7 +3076,8 @@
               },
               "minimo": "0.50000",
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -2978,7 +3094,16 @@
               },
               "minimo": "0.70000",
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": [
+                {
+                  "codigo": "area-cociente-invertido",
+                  "valores": [
+                    "1.05492",
+                    "1.05491"
+                  ]
+                }
+              ]
             },
             {
               "factor": "topografia",
@@ -2998,7 +3123,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -3012,7 +3138,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -3032,7 +3159,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "0.85821",
@@ -3206,7 +3334,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -3226,7 +3355,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -3246,7 +3376,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -3266,7 +3397,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "topografia",
@@ -3283,7 +3415,8 @@
               },
               "minimo": "0.50000",
               "truncado": "0.87703",
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -3297,7 +3430,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -3317,7 +3451,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "0.87704",
@@ -3491,7 +3626,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -3511,7 +3647,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -3531,7 +3668,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -3551,7 +3689,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "topografia",
@@ -3571,7 +3710,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -3585,7 +3725,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -3602,7 +3743,8 @@
               },
               "minimo": "0.50000",
               "truncado": "0.79001",
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "0.79002",
@@ -3776,7 +3918,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -3796,7 +3939,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -3816,7 +3960,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -3836,7 +3981,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "topografia",
@@ -3856,7 +4002,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -3870,7 +4017,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -3887,7 +4035,8 @@
               },
               "minimo": "0.50000",
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "0.50000",
@@ -4057,7 +4206,8 @@
               },
               "minimo": "0.50000",
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -4074,10 +4224,15 @@
               },
               "minimo": "0.60000",
               "truncado": "0.73422",
-              "otroFondo": {
-                "codigo": "mitad-del-fondo-sin-posicion",
-                "valor": "0.86846"
-              }
+              "empate": false,
+              "confusiones": [
+                {
+                  "codigo": "mitad-del-fondo-sin-posicion",
+                  "valores": [
+                    "0.86846"
+                  ]
+                }
+              ]
             },
             {
               "factor": "irregularidad",
@@ -4094,7 +4249,8 @@
               },
               "minimo": "0.50000",
               "truncado": "0.79239",
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -4111,7 +4267,15 @@
               },
               "minimo": "0.70000",
               "truncado": "0.98718",
-              "otroFondo": null
+              "empate": false,
+              "confusiones": [
+                {
+                  "codigo": "area-cociente-invertido",
+                  "valores": [
+                    "1.01338"
+                  ]
+                }
+              ]
             },
             {
               "factor": "topografia",
@@ -4128,7 +4292,8 @@
               },
               "minimo": "0.50000",
               "truncado": "0.98586",
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -4142,7 +4307,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -4162,7 +4328,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "0.33165",
@@ -4348,7 +4515,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -4368,7 +4536,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -4388,7 +4557,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -4408,7 +4578,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "topografia",
@@ -4428,7 +4599,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -4442,7 +4614,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -4462,7 +4635,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "1.00000",
@@ -4667,7 +4841,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -4687,7 +4862,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -4707,7 +4883,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -4727,7 +4904,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "topografia",
@@ -4747,7 +4925,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -4761,7 +4940,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -4781,7 +4961,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "1.00000",
@@ -4965,7 +5146,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -4985,7 +5167,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -5005,7 +5188,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -5022,7 +5206,15 @@
               },
               "minimo": "0.70000",
               "truncado": "0.97777",
-              "otroFondo": null
+              "empate": false,
+              "confusiones": [
+                {
+                  "codigo": "area-cociente-invertido",
+                  "valores": [
+                    "1.02400"
+                  ]
+                }
+              ]
             },
             {
               "factor": "topografia",
@@ -5042,7 +5234,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -5056,7 +5249,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -5076,7 +5270,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "0.97778",
@@ -5260,7 +5455,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -5280,7 +5476,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -5300,7 +5497,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -5320,7 +5518,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "topografia",
@@ -5340,7 +5539,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -5354,7 +5554,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -5374,7 +5575,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "1.00000",
@@ -5652,7 +5854,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -5672,7 +5875,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -5692,7 +5896,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -5712,7 +5917,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "topografia",
@@ -5732,7 +5938,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -5746,7 +5953,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -5766,7 +5974,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "1.00000",
@@ -5940,7 +6149,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -5960,7 +6170,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -5980,7 +6191,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -6000,7 +6212,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "topografia",
@@ -6020,7 +6233,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -6034,7 +6248,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -6054,7 +6269,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "1.00000",
@@ -6257,7 +6473,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -6277,7 +6494,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -6297,7 +6515,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -6317,7 +6536,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "topografia",
@@ -6337,7 +6557,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -6351,7 +6572,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -6371,7 +6593,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "1.00000",
@@ -6545,7 +6768,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -6565,7 +6789,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -6585,7 +6810,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -6605,7 +6831,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "topografia",
@@ -6625,7 +6852,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -6639,7 +6867,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -6659,7 +6888,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "1.00000",
@@ -6833,7 +7063,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -6853,7 +7084,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -6873,7 +7105,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -6890,7 +7123,15 @@
               },
               "minimo": "0.70000",
               "truncado": "0.97578",
-              "otroFondo": null
+              "empate": false,
+              "confusiones": [
+                {
+                  "codigo": "area-cociente-invertido",
+                  "valores": [
+                    "1.02634"
+                  ]
+                }
+              ]
             },
             {
               "factor": "topografia",
@@ -6910,7 +7151,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -6924,7 +7166,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -6944,7 +7187,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "0.97579",
@@ -7118,7 +7362,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -7138,7 +7383,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -7158,7 +7404,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -7178,7 +7425,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "topografia",
@@ -7198,7 +7446,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -7212,7 +7461,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -7232,7 +7482,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "1.00000",
@@ -7406,7 +7657,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -7426,7 +7678,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -7446,7 +7699,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -7466,7 +7720,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "topografia",
@@ -7486,7 +7741,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -7500,7 +7756,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -7520,7 +7777,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "1.00000",
@@ -7694,7 +7952,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -7714,7 +7973,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -7734,7 +7994,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -7754,7 +8015,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "topografia",
@@ -7774,7 +8036,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -7788,7 +8051,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -7808,7 +8072,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "1.00000",
@@ -7977,7 +8242,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -7997,7 +8263,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -8017,7 +8284,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -8037,7 +8305,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "topografia",
@@ -8057,7 +8326,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -8071,7 +8341,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -8091,7 +8362,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "1.10000",
@@ -8265,7 +8537,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -8285,7 +8558,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -8305,7 +8579,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -8325,7 +8600,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "topografia",
@@ -8345,7 +8621,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -8359,7 +8636,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -8379,7 +8657,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "1.00000",
@@ -8553,7 +8832,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -8570,10 +8850,15 @@
               },
               "minimo": "0.60000",
               "truncado": "0.95087",
-              "otroFondo": {
-                "codigo": "mitad-del-fondo-sin-posicion",
-                "valor": "1.00000"
-              }
+              "empate": false,
+              "confusiones": [
+                {
+                  "codigo": "mitad-del-fondo-sin-posicion",
+                  "valores": [
+                    "1.00000"
+                  ]
+                }
+              ]
             },
             {
               "factor": "irregularidad",
@@ -8593,7 +8878,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -8610,7 +8896,15 @@
               },
               "minimo": "0.70000",
               "truncado": "0.96852",
-              "otroFondo": null
+              "empate": false,
+              "confusiones": [
+                {
+                  "codigo": "area-cociente-invertido",
+                  "valores": [
+                    "1.03516"
+                  ]
+                }
+              ]
             },
             {
               "factor": "topografia",
@@ -8630,7 +8924,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -8644,7 +8939,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -8664,7 +8960,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "0.92096",
@@ -8850,7 +9147,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "fondo",
@@ -8870,7 +9168,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "irregularidad",
@@ -8887,7 +9186,8 @@
               },
               "minimo": "0.50000",
               "truncado": "0.90982",
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "area",
@@ -8907,7 +9207,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "topografia",
@@ -8924,7 +9225,8 @@
               },
               "minimo": "0.50000",
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "posicion",
@@ -8938,7 +9240,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             },
             {
               "factor": "restriccion",
@@ -8958,7 +9261,8 @@
               "entradas": null,
               "minimo": null,
               "truncado": null,
-              "otroFondo": null
+              "empate": false,
+              "confusiones": []
             }
           ],
           "producto": "0.92913",
