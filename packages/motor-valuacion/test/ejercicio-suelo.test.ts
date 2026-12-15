@@ -14,6 +14,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   CAMPOS_SUELO,
+  cambioPorcentual,
   evaluarSuelo,
   leerCifra,
   sueloEsperado,
@@ -327,6 +328,104 @@ describe('the preview of the six positions', () => {
       ['cabecero', '1.20000', 'no-calculables', null],
       ['manzanero', '1.30000', 'no-calculables', null],
     ]);
+  });
+
+  const porcentajes = (e: SueloEsperado) => e.vistaPrevia.map((v) => [v.posicion, v.cambioPorcentual]);
+
+  it('P001: each row carries its change of VCT against intermedio, in whole percent with sign', () => {
+    // Python Decimal, (VCT / VCT intermedio - 1) x 100, rounded half away from zero to a whole percent:
+    // 62900.00 / 125800.00 -> -50.0 -> -50; 138380.00 -> 10.0 -> +10; 150960.00 -> 20.0 -> +20; 163540.00 -> 30.0 -> +30.
+    const P001: Predio = {
+      posicion: 'intermedio',
+      forma: 'regular',
+      frenteM: '10.00',
+      fondoM: '20.00',
+      superficieM2: '200.00',
+      loteBase: { fondoBaseM: '20.00', areaBaseM2: '200.00' },
+    };
+    expect(porcentajes(sueloEsperado(P001, '629.00'))).toEqual([
+      ['interior', '-50'],
+      ['intermedio', '0'],
+      ['esquinero', '+10'],
+      ['frentes-no-contiguos', '+10'],
+      ['cabecero', '+20'],
+      ['manzanero', '+30'],
+    ]);
+  });
+
+  it('P006 (esquinero): the percent is on the rounded VCT, so the centavos leave it near but not on 10', () => {
+    // VCT intermedio 169089.69. 84544.85 -> -49.99999704... -> -50; 185998.66 -> 10.00000059... -> +10;
+    // 202907.63 -> 20.00000118... -> +20; 219816.60 -> 30.00000177... -> +30.
+    const P006: Predio = {
+      posicion: 'esquinero',
+      forma: 'regular',
+      frenteM: '9.81',
+      fondoM: '10.66',
+      superficieM2: '104.57',
+      loteBase: { fondoBaseM: '13.00', areaBaseM2: '117.00' },
+    };
+    expect(porcentajes(sueloEsperado(P006, '1617.00'))).toEqual([
+      ['interior', '-50'],
+      ['intermedio', '0'],
+      ['esquinero', '+10'],
+      ['frentes-no-contiguos', '+10'],
+      ['cabecero', '+20'],
+      ['manzanero', '+30'],
+    ]);
+  });
+
+  it('P007: interior drops the FA of 0.85000 too, so it is not -50 but -41', () => {
+    // VCT intermedio 500140.00. 294200.00 -> -41.17647... -> -41; 550156.00 -> 10.00039988... -> +10;
+    // 600168.00 -> 20.0 -> +20; 650184.00 -> 30.00039988... -> +30.
+    expect(porcentajes(sueloEsperado(P007, '1471.00'))).toEqual([
+      ['interior', '-41'],
+      ['intermedio', '0'],
+      ['esquinero', '+10'],
+      ['frentes-no-contiguos', '+10'],
+      ['cabecero', '+20'],
+      ['manzanero', '+30'],
+    ]);
+  });
+
+  it('P015: under the floor of 0.50000 every row gives the same VCT, so every change is 0 (expected)', () => {
+    // 592088.00 / 592088.00 -> 0 in all six rows.
+    expect(porcentajes(sueloEsperado(P015, '4360.00')).map(([, p]) => p)).toEqual(['0', '0', '0', '0', '0', '0']);
+  });
+
+  it('P033: the percents of the integrating case', () => {
+    // VCT intermedio 254195.50. 150470.64 -> -40.80515194... -> -41; 279613.53 -> 9.99940203... -> +10;
+    // 305033.25 -> 19.99946891... -> +20; 330454.66 -> 30.00020063... -> +30.
+    expect(porcentajes(e033)).toEqual([
+      ['interior', '-41'],
+      ['intermedio', '0'],
+      ['esquinero', '+10'],
+      ['frentes-no-contiguos', '+10'],
+      ['cabecero', '+20'],
+      ['manzanero', '+30'],
+    ]);
+  });
+
+  it('P010 (interior): with no intermedio figures there is nothing to compare against, so every row is null', () => {
+    // The interior row has figures (74602.50) but no base: null too.
+    expect(porcentajes(sueloEsperado(P010, '245.00')).map(([, p]) => p)).toEqual([null, null, null, null, null, null]);
+  });
+
+  it('a VCT of intermedio of 0.00 (symbolic VUS on a tiny lot) gives no percent: null in every row', () => {
+    // VUS 0.01 x 1.00 = 0.01; x 0.40 m2 = 0.004 -> 0.00. Dividing by zero has no meaning.
+    const diminuto: Predio = { ...P007, posicion: 'intermedio', fondoM: '20.00', superficieM2: '0.40' };
+    const e = sueloEsperado(diminuto, '0.01');
+    expect(e.vistaPrevia.find((v) => v.posicion === 'intermedio')?.cifras?.valorTerreno).toBe('0.00');
+    expect(porcentajes(e).map(([, p]) => p)).toEqual([null, null, null, null, null, null]);
+  });
+
+  it('cambioPorcentual rounds a tie half away from zero and writes the sign', () => {
+    // 201.00 / 200.00 -> +0.5 -> +1; 199.00 / 200.00 -> -0.5 -> -1; 200.80 -> +0.4 -> 0; 199.20 -> -0.4 -> 0 (no sign);
+    // 301.00 -> +50.5 -> +51; 99.00 -> -50.5 -> -51; 0.00 -> -100.
+    const base = '200.00';
+    expect(['201.00', '199.00', '200.80', '199.20', '301.00', '99.00', '0.00', '200.00'].map((v) => cambioPorcentual(v, base))).toEqual([
+      '+1', '-1', '0', '0', '+51', '-51', '-100', '0',
+    ]);
+    expect(cambioPorcentual('5.00', '0.00')).toBeNull();
   });
 
   it('the row of the parcel\'s own position is the expected answer', () => {
