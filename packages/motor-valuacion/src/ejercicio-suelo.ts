@@ -11,7 +11,8 @@
  *    for each factor, whether the rule already fixes it at 1.00000 (so the page writes it, with the
  *    reason and the citation) or the student must compute it, with the inputs of its formula. FP is
  *    never given: the student chooses a position of the table, and the preview carries, for each of
- *    the six, the product, unit value and VCT it would give (design of step 3, section 2.1).
+ *    the six, the product, unit value and VCT it would give, and the percent change of that VCT
+ *    against «intermedio», the only thing the page shows before checking (design of step 3, 2.1).
  *  - `evaluarSuelo` compares the student's figures with it and names the rule each wrong one broke.
  *    A wrong figure does not cascade: each result is also checked against the student's own previous
  *    figures (design of step 3, section 2.4), and the error says which reference it was found on.
@@ -20,7 +21,7 @@
  * the step asks for, is a notice to fix the input, not a broken rule.
  */
 
-import { compare, decimal, mul, ONE, product, round, sub, toFixed, truncate, type Decimal, type Numeric, numeric } from './decimal.ts';
+import { compare, decimal, div, mul, ONE, product, round, sub, toFixed, truncate, ZERO, type Decimal, type Numeric, numeric } from './decimal.ts';
 import { medidasEsperadas } from './ejercicio-medir.ts';
 import type { Cita } from './ejercicio-ubicar.ts';
 import {
@@ -141,12 +142,22 @@ export interface CifrasConPosicion {
  */
 export type OtrosFactores = 'del-predio' | 'excluidos-por-interior' | 'no-calculables';
 
-/** One row of the preview of FP: a position of the table and what it would give. */
+/**
+ * One row of the preview of FP: a position of the table and what it would give. Before «Comprobar»
+ * the page shows only `factorPosicion` and `cambioPorcentual`, so the figures of the right position
+ * do not give the answer away; `cifras` appear after checking (design of step 3, section 2.1).
+ */
 export interface VistaPreviaPosicion {
   readonly posicion: PosicionEnManzana;
   readonly factorPosicion: string;
   readonly otrosFactores: OtrosFactores;
   readonly cifras: CifrasConPosicion | null;
+  /**
+   * Change of this row's VCT against the VCT of the «intermedio» row, in whole percent with sign
+   * («+10», «0», «-50»): see {@link cambioPorcentual}. Null when the row has no figures, or when the
+   * «intermedio» row has none (interior parcel) or its VCT is 0.00: there is no base to compare with.
+   */
+  readonly cambioPorcentual: string | null;
 }
 
 /** The engine's answer to step 3 for a parcel. */
@@ -347,6 +358,26 @@ export function sueloEsperado(predio: Predio, valorUnitarioSuelo: Numeric): Suel
   };
 }
 
+/**
+ * (valor / base - 1) x 100, rounded to a whole percent half away from zero and written with its sign:
+ * «+10», «0», «-50». Both figures are VCTs as the preview shows them, in pesos to two decimals.
+ *
+ * Criterio didáctico, not a cadastral rule: the Manual computes no such percent. It exists so the
+ * preview of FP can show the effect of each position without showing the figures that would reveal
+ * the answer (design of step 3, section 2.1). Whole percents and the tie half away from zero follow
+ * the engine's rounding criterio (docs/reglas-valuacion.md §5) only as a display convention.
+ *
+ * Null when the base is 0.00 (a symbolic VUS on a tiny lot): a change against nothing has no meaning.
+ */
+export function cambioPorcentual(valor: Numeric, base: Numeric): string | null {
+  const b = numeric(base);
+  if (compare(b, ZERO) === 0) return null;
+  const texto = toFixed(mul(sub(div(numeric(valor), b), ONE), CIEN), 0);
+  return compare(decimal(texto), ZERO) > 0 ? `+${texto}` : texto;
+}
+
+const CIEN = decimal('100');
+
 const TODOS_EN_UNO: SieteFactores = {
   frente: ONE,
   fondo: ONE,
@@ -357,25 +388,37 @@ const TODOS_EN_UNO: SieteFactores = {
   restriccion: ONE,
 };
 
-/** One row of the preview: the sequence of `valorConFactores` with the FP of a position of the table. */
+/**
+ * One row of the preview: the sequence of `valorConFactores` with the FP of a position of the table,
+ * and its change against the row of «intermedio». An interior parcel has no figures for a position
+ * with frontage, «intermedio» included, so none of its rows has a base to compare with: every
+ * `cambioPorcentual` of an interior parcel is null, its own interior row too.
+ */
 function vistaPrevia(posicion: PosicionEnManzana, delPredio: SieteFactores, predio: Predio, vus: Numeric): VistaPreviaPosicion {
-  const fp = factorPosicion(posicion);
-  const base = { posicion, factorPosicion: cinco(fp) };
-  let otrosFactores: OtrosFactores = 'del-predio';
-  if (posicion === 'interior') otrosFactores = 'excluidos-por-interior';
-  else if (predio.posicion === 'interior') return { ...base, otrosFactores: 'no-calculables', cifras: null };
-  const otros = posicion === 'interior' ? TODOS_EN_UNO : delPredio;
-  const v = valorConFactores({ ...otros, posicion: fp }, vus, predio.superficieM2);
+  const base = { posicion, factorPosicion: cinco(factorPosicion(posicion)) };
+  if (predio.posicion === 'interior' && posicion !== 'interior') {
+    return { ...base, otrosFactores: 'no-calculables', cifras: null, cambioPorcentual: null };
+  }
+  const cifras = cifrasCon(posicion, delPredio, predio, vus);
   return {
     ...base,
-    otrosFactores,
-    cifras: {
-      producto: cinco(v.factores.producto),
-      pisoAplicado: v.factores.pisoAplicado,
-      factorAplicable: cinco(v.factores.aplicable),
-      valorUnitarioAplicable: toFixed(v.valorUnitarioAplicable, DECIMALES_PESOS),
-      valorTerreno: toFixed(v.valorCatastralTerreno, DECIMALES_PESOS),
-    },
+    otrosFactores: posicion === 'interior' ? 'excluidos-por-interior' : 'del-predio',
+    cifras,
+    cambioPorcentual:
+      predio.posicion === 'interior' ? null : cambioPorcentual(cifras.valorTerreno, cifrasCon('intermedio', delPredio, predio, vus).valorTerreno),
+  };
+}
+
+/** The figures of the sequence with the FP of a position; interior takes the other six as 1.00000. */
+function cifrasCon(posicion: PosicionEnManzana, delPredio: SieteFactores, predio: Predio, vus: Numeric): CifrasConPosicion {
+  const otros = posicion === 'interior' ? TODOS_EN_UNO : delPredio;
+  const v = valorConFactores({ ...otros, posicion: factorPosicion(posicion) }, vus, predio.superficieM2);
+  return {
+    producto: cinco(v.factores.producto),
+    pisoAplicado: v.factores.pisoAplicado,
+    factorAplicable: cinco(v.factores.aplicable),
+    valorUnitarioAplicable: toFixed(v.valorUnitarioAplicable, DECIMALES_PESOS),
+    valorTerreno: toFixed(v.valorCatastralTerreno, DECIMALES_PESOS),
   };
 }
 

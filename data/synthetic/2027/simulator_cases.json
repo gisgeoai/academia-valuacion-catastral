@@ -235,7 +235,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "314.50",
                 "valorTerreno": "62900.00"
-              }
+              },
+              "cambioPorcentual": "-50"
             },
             {
               "posicion": "intermedio",
@@ -247,7 +248,8 @@
                 "factorAplicable": "1.00000",
                 "valorUnitarioAplicable": "629.00",
                 "valorTerreno": "125800.00"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -259,7 +261,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "691.90",
                 "valorTerreno": "138380.00"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -271,7 +274,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "691.90",
                 "valorTerreno": "138380.00"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -283,7 +287,8 @@
                 "factorAplicable": "1.20000",
                 "valorUnitarioAplicable": "754.80",
                 "valorTerreno": "150960.00"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -295,7 +300,8 @@
                 "factorAplicable": "1.30000",
                 "valorUnitarioAplicable": "817.70",
                 "valorTerreno": "163540.00"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -530,7 +536,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "801.50",
                 "valorTerreno": "74331.11"
-              }
+              },
+              "cambioPorcentual": "-50"
             },
             {
               "posicion": "intermedio",
@@ -542,7 +549,8 @@
                 "factorAplicable": "1.00000",
                 "valorUnitarioAplicable": "1603.00",
                 "valorTerreno": "148662.22"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -554,7 +562,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "1763.30",
                 "valorTerreno": "163528.44"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -566,7 +575,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "1763.30",
                 "valorTerreno": "163528.44"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -578,7 +588,8 @@
                 "factorAplicable": "1.20000",
                 "valorUnitarioAplicable": "1923.60",
                 "valorTerreno": "178394.66"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -590,7 +601,8 @@
                 "factorAplicable": "1.30000",
                 "valorUnitarioAplicable": "2083.90",
                 "valorTerreno": "193260.89"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -833,7 +845,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "180.50",
                 "valorTerreno": "140181.72"
-              }
+              },
+              "cambioPorcentual": "-38"
             },
             {
               "posicion": "intermedio",
@@ -845,7 +858,8 @@
                 "factorAplicable": "0.80291",
                 "valorUnitarioAplicable": "289.85",
                 "valorTerreno": "225106.21"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -857,7 +871,8 @@
                 "factorAplicable": "0.88320",
                 "valorUnitarioAplicable": "318.84",
                 "valorTerreno": "247620.71"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -869,7 +884,8 @@
                 "factorAplicable": "0.88320",
                 "valorUnitarioAplicable": "318.84",
                 "valorTerreno": "247620.71"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -881,7 +897,8 @@
                 "factorAplicable": "0.96349",
                 "valorUnitarioAplicable": "347.82",
                 "valorTerreno": "270127.45"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -893,7 +910,8 @@
                 "factorAplicable": "1.04379",
                 "valorUnitarioAplicable": "376.81",
                 "valorTerreno": "292641.95"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -1124,7 +1142,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "1481.50",
                 "valorTerreno": "96593.80"
-              }
+              },
+              "cambioPorcentual": "-46"
             },
             {
               "posicion": "intermedio",
@@ -1136,7 +1155,8 @@
                 "factorAplicable": "0.93143",
                 "valorUnitarioAplicable": "2759.83",
                 "valorTerreno": "179940.92"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -1148,7 +1168,8 @@
                 "factorAplicable": "1.02457",
                 "valorUnitarioAplicable": "3035.80",
                 "valorTerreno": "197934.16"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -1160,7 +1181,8 @@
                 "factorAplicable": "1.02457",
                 "valorUnitarioAplicable": "3035.80",
                 "valorTerreno": "197934.16"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -1172,7 +1194,8 @@
                 "factorAplicable": "1.11772",
                 "valorUnitarioAplicable": "3311.80",
                 "valorTerreno": "215929.36"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -1184,7 +1207,8 @@
                 "factorAplicable": "1.21086",
                 "valorUnitarioAplicable": "3587.78",
                 "valorTerreno": "233923.26"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -1427,7 +1451,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "951.00",
                 "valorTerreno": "1280702.19"
-              }
+              },
+              "cambioPorcentual": "-26"
             },
             {
               "posicion": "intermedio",
@@ -1439,7 +1464,8 @@
                 "factorAplicable": "0.67629",
                 "valorUnitarioAplicable": "1286.30",
                 "valorTerreno": "1732247.35"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -1451,7 +1477,8 @@
                 "factorAplicable": "0.74392",
                 "valorUnitarioAplicable": "1414.94",
                 "valorTerreno": "1905485.55"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -1463,7 +1490,8 @@
                 "factorAplicable": "0.74392",
                 "valorUnitarioAplicable": "1414.94",
                 "valorTerreno": "1905485.55"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -1475,7 +1503,8 @@
                 "factorAplicable": "0.81155",
                 "valorUnitarioAplicable": "1543.57",
                 "valorTerreno": "2078710.28"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -1487,7 +1516,8 @@
                 "factorAplicable": "0.87917",
                 "valorUnitarioAplicable": "1672.18",
                 "valorTerreno": "2251908.08"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -1722,7 +1752,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "808.50",
                 "valorTerreno": "84544.85"
-              }
+              },
+              "cambioPorcentual": "-50"
             },
             {
               "posicion": "intermedio",
@@ -1734,7 +1765,8 @@
                 "factorAplicable": "1.00000",
                 "valorUnitarioAplicable": "1617.00",
                 "valorTerreno": "169089.69"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -1746,7 +1778,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "1778.70",
                 "valorTerreno": "185998.66"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -1758,7 +1791,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "1778.70",
                 "valorTerreno": "185998.66"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -1770,7 +1804,8 @@
                 "factorAplicable": "1.20000",
                 "valorUnitarioAplicable": "1940.40",
                 "valorTerreno": "202907.63"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -1782,7 +1817,8 @@
                 "factorAplicable": "1.30000",
                 "valorUnitarioAplicable": "2102.10",
                 "valorTerreno": "219816.60"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -2021,7 +2057,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "735.50",
                 "valorTerreno": "294200.00"
-              }
+              },
+              "cambioPorcentual": "-41"
             },
             {
               "posicion": "intermedio",
@@ -2033,7 +2070,8 @@
                 "factorAplicable": "0.85000",
                 "valorUnitarioAplicable": "1250.35",
                 "valorTerreno": "500140.00"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -2045,7 +2083,8 @@
                 "factorAplicable": "0.93500",
                 "valorUnitarioAplicable": "1375.39",
                 "valorTerreno": "550156.00"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -2057,7 +2096,8 @@
                 "factorAplicable": "0.93500",
                 "valorUnitarioAplicable": "1375.39",
                 "valorTerreno": "550156.00"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -2069,7 +2109,8 @@
                 "factorAplicable": "1.02000",
                 "valorUnitarioAplicable": "1500.42",
                 "valorTerreno": "600168.00"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -2081,7 +2122,8 @@
                 "factorAplicable": "1.10500",
                 "valorUnitarioAplicable": "1625.46",
                 "valorTerreno": "650184.00"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -2320,7 +2362,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "1304.00",
                 "valorTerreno": "3065130.24"
-              }
+              },
+              "cambioPorcentual": "-38"
             },
             {
               "posicion": "intermedio",
@@ -2332,7 +2375,8 @@
                 "factorAplicable": "0.80210",
                 "valorUnitarioAplicable": "2091.88",
                 "valorTerreno": "4917089.45"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -2344,7 +2388,8 @@
                 "factorAplicable": "0.88231",
                 "valorUnitarioAplicable": "2301.06",
                 "valorTerreno": "5408779.59"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -2356,7 +2401,8 @@
                 "factorAplicable": "0.88231",
                 "valorUnitarioAplicable": "2301.06",
                 "valorTerreno": "5408779.59"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -2368,7 +2414,8 @@
                 "factorAplicable": "0.96252",
                 "valorUnitarioAplicable": "2510.25",
                 "valorTerreno": "5900493.24"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -2380,7 +2427,8 @@
                 "factorAplicable": "1.04273",
                 "valorUnitarioAplicable": "2719.44",
                 "valorTerreno": "6392206.89"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -2619,7 +2667,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "936.50",
                 "valorTerreno": "419683.11"
-              }
+              },
+              "cambioPorcentual": "-46"
             },
             {
               "posicion": "intermedio",
@@ -2631,7 +2680,8 @@
                 "factorAplicable": "0.92091",
                 "valorUnitarioAplicable": "1724.86",
                 "valorTerreno": "772978.76"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -2643,7 +2693,8 @@
                 "factorAplicable": "1.01300",
                 "valorUnitarioAplicable": "1897.35",
                 "valorTerreno": "850278.43"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -2655,7 +2706,8 @@
                 "factorAplicable": "1.01300",
                 "valorUnitarioAplicable": "1897.35",
                 "valorTerreno": "850278.43"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -2667,7 +2719,8 @@
                 "factorAplicable": "1.10509",
                 "valorUnitarioAplicable": "2069.83",
                 "valorTerreno": "927573.62"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -2679,7 +2732,8 @@
                 "factorAplicable": "1.19718",
                 "valorUnitarioAplicable": "2242.32",
                 "valorTerreno": "1004873.28"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -2914,37 +2968,43 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "122.50",
                 "valorTerreno": "74602.50"
-              }
+              },
+              "cambioPorcentual": null
             },
             {
               "posicion": "intermedio",
               "factorPosicion": "1.00000",
               "otrosFactores": "no-calculables",
-              "cifras": null
+              "cifras": null,
+              "cambioPorcentual": null
             },
             {
               "posicion": "esquinero",
               "factorPosicion": "1.10000",
               "otrosFactores": "no-calculables",
-              "cifras": null
+              "cifras": null,
+              "cambioPorcentual": null
             },
             {
               "posicion": "frentes-no-contiguos",
               "factorPosicion": "1.10000",
               "otrosFactores": "no-calculables",
-              "cifras": null
+              "cifras": null,
+              "cambioPorcentual": null
             },
             {
               "posicion": "cabecero",
               "factorPosicion": "1.20000",
               "otrosFactores": "no-calculables",
-              "cifras": null
+              "cifras": null,
+              "cambioPorcentual": null
             },
             {
               "posicion": "manzanero",
               "factorPosicion": "1.30000",
               "otrosFactores": "no-calculables",
-              "cifras": null
+              "cifras": null,
+              "cambioPorcentual": null
             }
           ]
         }
@@ -3181,7 +3241,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "862.00",
                 "valorTerreno": "193760.36"
-              }
+              },
+              "cambioPorcentual": "-42"
             },
             {
               "posicion": "intermedio",
@@ -3193,7 +3254,8 @@
                 "factorAplicable": "0.85821",
                 "valorUnitarioAplicable": "1479.55",
                 "valorTerreno": "332573.25"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -3205,7 +3267,8 @@
                 "factorAplicable": "0.94403",
                 "valorUnitarioAplicable": "1627.51",
                 "valorTerreno": "365831.70"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -3217,7 +3280,8 @@
                 "factorAplicable": "0.94403",
                 "valorUnitarioAplicable": "1627.51",
                 "valorTerreno": "365831.70"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -3229,7 +3293,8 @@
                 "factorAplicable": "1.02985",
                 "valorUnitarioAplicable": "1775.46",
                 "valorTerreno": "399087.90"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -3241,7 +3306,8 @@
                 "factorAplicable": "1.11568",
                 "valorUnitarioAplicable": "1923.43",
                 "valorTerreno": "432348.60"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -3473,7 +3539,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "2293.00",
                 "valorTerreno": "262709.01"
-              }
+              },
+              "cambioPorcentual": "-43"
             },
             {
               "posicion": "intermedio",
@@ -3485,7 +3552,8 @@
                 "factorAplicable": "0.87704",
                 "valorUnitarioAplicable": "4022.11",
                 "valorTerreno": "460813.14"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -3497,7 +3565,8 @@
                 "factorAplicable": "0.96474",
                 "valorUnitarioAplicable": "4424.30",
                 "valorTerreno": "506892.05"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -3509,7 +3578,8 @@
                 "factorAplicable": "0.96474",
                 "valorUnitarioAplicable": "4424.30",
                 "valorTerreno": "506892.05"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -3521,7 +3591,8 @@
                 "factorAplicable": "1.05245",
                 "valorUnitarioAplicable": "4826.54",
                 "valorTerreno": "552976.69"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -3533,7 +3604,8 @@
                 "factorAplicable": "1.14015",
                 "valorUnitarioAplicable": "5228.73",
                 "valorTerreno": "599055.60"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -3765,7 +3837,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "1042.20",
                 "valorTerreno": "110035.48"
-              }
+              },
+              "cambioPorcentual": "-37"
             },
             {
               "posicion": "intermedio",
@@ -3777,7 +3850,8 @@
                 "factorAplicable": "0.79002",
                 "valorUnitarioAplicable": "1646.72",
                 "valorTerreno": "173860.70"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -3789,7 +3863,8 @@
                 "factorAplicable": "0.86902",
                 "valorUnitarioAplicable": "1811.39",
                 "valorTerreno": "191246.56"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -3801,7 +3876,8 @@
                 "factorAplicable": "0.86902",
                 "valorUnitarioAplicable": "1811.39",
                 "valorTerreno": "191246.56"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -3813,7 +3889,8 @@
                 "factorAplicable": "0.94802",
                 "valorUnitarioAplicable": "1976.05",
                 "valorTerreno": "208631.36"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -3825,7 +3902,8 @@
                 "factorAplicable": "1.02703",
                 "valorUnitarioAplicable": "2140.74",
                 "valorTerreno": "226019.33"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -4057,7 +4135,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "718.50",
                 "valorTerreno": "136170.12"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "intermedio",
@@ -4069,7 +4148,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "718.50",
                 "valorTerreno": "136170.12"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -4081,7 +4161,8 @@
                 "factorAplicable": "0.55000",
                 "valorUnitarioAplicable": "790.35",
                 "valorTerreno": "149787.13"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -4093,7 +4174,8 @@
                 "factorAplicable": "0.55000",
                 "valorUnitarioAplicable": "790.35",
                 "valorTerreno": "149787.13"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -4105,7 +4187,8 @@
                 "factorAplicable": "0.60000",
                 "valorUnitarioAplicable": "862.20",
                 "valorTerreno": "163404.14"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -4117,7 +4200,8 @@
                 "factorAplicable": "0.65000",
                 "valorUnitarioAplicable": "934.05",
                 "valorTerreno": "177021.16"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -4350,7 +4434,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "2180.00",
                 "valorTerreno": "592088.00"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "intermedio",
@@ -4362,7 +4447,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "2180.00",
                 "valorTerreno": "592088.00"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -4374,7 +4460,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "2180.00",
                 "valorTerreno": "592088.00"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -4386,7 +4473,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "2180.00",
                 "valorTerreno": "592088.00"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "cabecero",
@@ -4398,7 +4486,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "2180.00",
                 "valorTerreno": "592088.00"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "manzanero",
@@ -4410,7 +4499,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "2180.00",
                 "valorTerreno": "592088.00"
-              }
+              },
+              "cambioPorcentual": "0"
             }
           ]
         }
@@ -4657,7 +4747,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "445.50",
                 "valorTerreno": "122958.00"
-              }
+              },
+              "cambioPorcentual": "-50"
             },
             {
               "posicion": "intermedio",
@@ -4669,7 +4760,8 @@
                 "factorAplicable": "1.00000",
                 "valorUnitarioAplicable": "891.00",
                 "valorTerreno": "245916.00"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -4681,7 +4773,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "980.10",
                 "valorTerreno": "270507.60"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -4693,7 +4786,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "980.10",
                 "valorTerreno": "270507.60"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -4705,7 +4799,8 @@
                 "factorAplicable": "1.20000",
                 "valorUnitarioAplicable": "1069.20",
                 "valorTerreno": "295099.20"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -4717,7 +4812,8 @@
                 "factorAplicable": "1.30000",
                 "valorUnitarioAplicable": "1158.30",
                 "valorTerreno": "319690.80"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -4983,7 +5079,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "490.00",
                 "valorTerreno": "133235.90"
-              }
+              },
+              "cambioPorcentual": "-50"
             },
             {
               "posicion": "intermedio",
@@ -4995,7 +5092,8 @@
                 "factorAplicable": "1.00000",
                 "valorUnitarioAplicable": "980.00",
                 "valorTerreno": "266471.80"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -5007,7 +5105,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "1078.00",
                 "valorTerreno": "293118.98"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -5019,7 +5118,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "1078.00",
                 "valorTerreno": "293118.98"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -5031,7 +5131,8 @@
                 "factorAplicable": "1.20000",
                 "valorUnitarioAplicable": "1176.00",
                 "valorTerreno": "319766.16"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -5043,7 +5144,8 @@
                 "factorAplicable": "1.30000",
                 "valorUnitarioAplicable": "1274.00",
                 "valorTerreno": "346413.34"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -5292,7 +5394,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "552.00",
                 "valorTerreno": "178848.00"
-              }
+              },
+              "cambioPorcentual": "-49"
             },
             {
               "posicion": "intermedio",
@@ -5304,7 +5407,8 @@
                 "factorAplicable": "0.97778",
                 "valorUnitarioAplicable": "1079.47",
                 "valorTerreno": "349748.28"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -5316,7 +5420,8 @@
                 "factorAplicable": "1.07556",
                 "valorUnitarioAplicable": "1187.42",
                 "valorTerreno": "384724.08"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -5328,7 +5433,8 @@
                 "factorAplicable": "1.07556",
                 "valorUnitarioAplicable": "1187.42",
                 "valorTerreno": "384724.08"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -5340,7 +5446,8 @@
                 "factorAplicable": "1.17334",
                 "valorUnitarioAplicable": "1295.37",
                 "valorTerreno": "419699.88"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -5352,7 +5459,8 @@
                 "factorAplicable": "1.27111",
                 "valorUnitarioAplicable": "1403.31",
                 "valorTerreno": "454672.44"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -5597,7 +5705,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "228.42",
                 "valorTerreno": "59562.80"
-              }
+              },
+              "cambioPorcentual": "-50"
             },
             {
               "posicion": "intermedio",
@@ -5609,7 +5718,8 @@
                 "factorAplicable": "1.00000",
                 "valorUnitarioAplicable": "456.83",
                 "valorTerreno": "119122.99"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -5621,7 +5731,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "502.51",
                 "valorTerreno": "131034.51"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -5633,7 +5744,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "502.51",
                 "valorTerreno": "131034.51"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -5645,7 +5757,8 @@
                 "factorAplicable": "1.20000",
                 "valorUnitarioAplicable": "548.20",
                 "valorTerreno": "142948.63"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -5657,7 +5770,8 @@
                 "factorAplicable": "1.30000",
                 "valorUnitarioAplicable": "593.88",
                 "valorTerreno": "154860.15"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -5996,7 +6110,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "895.00",
                 "valorTerreno": "368757.90"
-              }
+              },
+              "cambioPorcentual": "-50"
             },
             {
               "posicion": "intermedio",
@@ -6008,7 +6123,8 @@
                 "factorAplicable": "1.00000",
                 "valorUnitarioAplicable": "1790.00",
                 "valorTerreno": "737515.80"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -6020,7 +6136,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "1969.00",
                 "valorTerreno": "811267.38"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -6032,7 +6149,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "1969.00",
                 "valorTerreno": "811267.38"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -6044,7 +6162,8 @@
                 "factorAplicable": "1.20000",
                 "valorUnitarioAplicable": "2148.00",
                 "valorTerreno": "885018.96"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -6056,7 +6175,8 @@
                 "factorAplicable": "1.30000",
                 "valorUnitarioAplicable": "2327.00",
                 "valorTerreno": "958770.54"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -6291,7 +6411,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "733.50",
                 "valorTerreno": "228852.00"
-              }
+              },
+              "cambioPorcentual": "-50"
             },
             {
               "posicion": "intermedio",
@@ -6303,7 +6424,8 @@
                 "factorAplicable": "1.00000",
                 "valorUnitarioAplicable": "1467.00",
                 "valorTerreno": "457704.00"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -6315,7 +6437,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "1613.70",
                 "valorTerreno": "503474.40"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -6327,7 +6450,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "1613.70",
                 "valorTerreno": "503474.40"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -6339,7 +6463,8 @@
                 "factorAplicable": "1.20000",
                 "valorUnitarioAplicable": "1760.40",
                 "valorTerreno": "549244.80"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -6351,7 +6476,8 @@
                 "factorAplicable": "1.30000",
                 "valorUnitarioAplicable": "1907.10",
                 "valorTerreno": "595015.20"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -6615,7 +6741,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "2661.00",
                 "valorTerreno": "1596600.00"
-              }
+              },
+              "cambioPorcentual": "-50"
             },
             {
               "posicion": "intermedio",
@@ -6627,7 +6754,8 @@
                 "factorAplicable": "1.00000",
                 "valorUnitarioAplicable": "5322.00",
                 "valorTerreno": "3193200.00"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -6639,7 +6767,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "5854.20",
                 "valorTerreno": "3512520.00"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -6651,7 +6780,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "5854.20",
                 "valorTerreno": "3512520.00"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -6663,7 +6793,8 @@
                 "factorAplicable": "1.20000",
                 "valorUnitarioAplicable": "6386.40",
                 "valorTerreno": "3831840.00"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -6675,7 +6806,8 @@
                 "factorAplicable": "1.30000",
                 "valorUnitarioAplicable": "6918.60",
                 "valorTerreno": "4151160.00"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -6910,7 +7042,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "291.50",
                 "valorTerreno": "83978.24"
-              }
+              },
+              "cambioPorcentual": "-50"
             },
             {
               "posicion": "intermedio",
@@ -6922,7 +7055,8 @@
                 "factorAplicable": "1.00000",
                 "valorUnitarioAplicable": "583.00",
                 "valorTerreno": "167956.47"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -6934,7 +7068,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "641.30",
                 "valorTerreno": "184752.12"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -6946,7 +7081,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "641.30",
                 "valorTerreno": "184752.12"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -6958,7 +7094,8 @@
                 "factorAplicable": "1.20000",
                 "valorUnitarioAplicable": "699.60",
                 "valorTerreno": "201547.76"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -6970,7 +7107,8 @@
                 "factorAplicable": "1.30000",
                 "valorUnitarioAplicable": "757.90",
                 "valorTerreno": "218343.41"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -7209,7 +7347,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "850.00",
                 "valorTerreno": "184926.00"
-              }
+              },
+              "cambioPorcentual": "-49"
             },
             {
               "posicion": "intermedio",
@@ -7221,7 +7360,8 @@
                 "factorAplicable": "0.97579",
                 "valorUnitarioAplicable": "1658.84",
                 "valorTerreno": "360897.23"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -7233,7 +7373,8 @@
                 "factorAplicable": "1.07337",
                 "valorUnitarioAplicable": "1824.73",
                 "valorTerreno": "396988.26"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -7245,7 +7386,8 @@
                 "factorAplicable": "1.07337",
                 "valorUnitarioAplicable": "1824.73",
                 "valorTerreno": "396988.26"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -7257,7 +7399,8 @@
                 "factorAplicable": "1.17095",
                 "valorUnitarioAplicable": "1990.62",
                 "valorTerreno": "433079.29"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -7269,7 +7412,8 @@
                 "factorAplicable": "1.26853",
                 "valorUnitarioAplicable": "2156.50",
                 "valorTerreno": "469168.14"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -7504,7 +7648,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "183.00",
                 "valorTerreno": "103541.40"
-              }
+              },
+              "cambioPorcentual": "-50"
             },
             {
               "posicion": "intermedio",
@@ -7516,7 +7661,8 @@
                 "factorAplicable": "1.00000",
                 "valorUnitarioAplicable": "366.00",
                 "valorTerreno": "207082.80"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -7528,7 +7674,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "402.60",
                 "valorTerreno": "227791.08"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -7540,7 +7687,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "402.60",
                 "valorTerreno": "227791.08"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -7552,7 +7700,8 @@
                 "factorAplicable": "1.20000",
                 "valorUnitarioAplicable": "439.20",
                 "valorTerreno": "248499.36"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -7564,7 +7713,8 @@
                 "factorAplicable": "1.30000",
                 "valorUnitarioAplicable": "475.80",
                 "valorTerreno": "269207.64"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -7799,7 +7949,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "1165.50",
                 "valorTerreno": "144941.58"
-              }
+              },
+              "cambioPorcentual": "-50"
             },
             {
               "posicion": "intermedio",
@@ -7811,7 +7962,8 @@
                 "factorAplicable": "1.00000",
                 "valorUnitarioAplicable": "2331.00",
                 "valorTerreno": "289883.16"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -7823,7 +7975,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "2564.10",
                 "valorTerreno": "318871.48"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -7835,7 +7988,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "2564.10",
                 "valorTerreno": "318871.48"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -7847,7 +8001,8 @@
                 "factorAplicable": "1.20000",
                 "valorUnitarioAplicable": "2797.20",
                 "valorTerreno": "347859.79"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -7859,7 +8014,8 @@
                 "factorAplicable": "1.30000",
                 "valorUnitarioAplicable": "3030.30",
                 "valorTerreno": "376848.11"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -8094,7 +8250,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "775.00",
                 "valorTerreno": "138229.00"
-              }
+              },
+              "cambioPorcentual": "-50"
             },
             {
               "posicion": "intermedio",
@@ -8106,7 +8263,8 @@
                 "factorAplicable": "1.00000",
                 "valorUnitarioAplicable": "1550.00",
                 "valorTerreno": "276458.00"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -8118,7 +8276,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "1705.00",
                 "valorTerreno": "304103.80"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -8130,7 +8289,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "1705.00",
                 "valorTerreno": "304103.80"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -8142,7 +8302,8 @@
                 "factorAplicable": "1.20000",
                 "valorUnitarioAplicable": "1860.00",
                 "valorTerreno": "331749.60"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -8154,7 +8315,8 @@
                 "factorAplicable": "1.30000",
                 "valorUnitarioAplicable": "2015.00",
                 "valorTerreno": "359395.40"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -8384,7 +8546,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "2473.50",
                 "valorTerreno": "3099468.65"
-              }
+              },
+              "cambioPorcentual": "-50"
             },
             {
               "posicion": "intermedio",
@@ -8396,7 +8559,8 @@
                 "factorAplicable": "1.00000",
                 "valorUnitarioAplicable": "4947.00",
                 "valorTerreno": "6198937.29"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -8408,7 +8572,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "5441.70",
                 "valorTerreno": "6818831.02"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -8420,7 +8585,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "5441.70",
                 "valorTerreno": "6818831.02"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -8432,7 +8598,8 @@
                 "factorAplicable": "1.20000",
                 "valorUnitarioAplicable": "5936.40",
                 "valorTerreno": "7438724.75"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -8444,7 +8611,8 @@
                 "factorAplicable": "1.30000",
                 "valorUnitarioAplicable": "6431.10",
                 "valorTerreno": "8058618.48"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -8679,7 +8847,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "70.00",
                 "valorTerreno": "312130.00"
-              }
+              },
+              "cambioPorcentual": "-50"
             },
             {
               "posicion": "intermedio",
@@ -8691,7 +8860,8 @@
                 "factorAplicable": "1.00000",
                 "valorUnitarioAplicable": "140.00",
                 "valorTerreno": "624260.00"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -8703,7 +8873,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "154.00",
                 "valorTerreno": "686686.00"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -8715,7 +8886,8 @@
                 "factorAplicable": "1.10000",
                 "valorUnitarioAplicable": "154.00",
                 "valorTerreno": "686686.00"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -8727,7 +8899,8 @@
                 "factorAplicable": "1.20000",
                 "valorUnitarioAplicable": "168.00",
                 "valorTerreno": "749112.00"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -8739,7 +8912,8 @@
                 "factorAplicable": "1.30000",
                 "valorUnitarioAplicable": "182.00",
                 "valorTerreno": "811538.00"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -8982,7 +9156,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "3.15",
                 "valorTerreno": "35191.80"
-              }
+              },
+              "cambioPorcentual": "-46"
             },
             {
               "posicion": "intermedio",
@@ -8994,7 +9169,8 @@
                 "factorAplicable": "0.92096",
                 "valorUnitarioAplicable": "5.80",
                 "valorTerreno": "64797.60"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -9006,7 +9182,8 @@
                 "factorAplicable": "1.01305",
                 "valorUnitarioAplicable": "6.38",
                 "valorTerreno": "71277.36"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -9018,7 +9195,8 @@
                 "factorAplicable": "1.01305",
                 "valorUnitarioAplicable": "6.38",
                 "valorTerreno": "71277.36"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -9030,7 +9208,8 @@
                 "factorAplicable": "1.10515",
                 "valorUnitarioAplicable": "6.96",
                 "valorTerreno": "77757.12"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -9042,7 +9221,8 @@
                 "factorAplicable": "1.19724",
                 "valorUnitarioAplicable": "7.54",
                 "valorTerreno": "84236.88"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
@@ -9283,7 +9463,8 @@
                 "factorAplicable": "0.50000",
                 "valorUnitarioAplicable": "887.68",
                 "valorTerreno": "150470.64"
-              }
+              },
+              "cambioPorcentual": "-41"
             },
             {
               "posicion": "intermedio",
@@ -9295,7 +9476,8 @@
                 "factorAplicable": "0.84467",
                 "valorUnitarioAplicable": "1499.59",
                 "valorTerreno": "254195.50"
-              }
+              },
+              "cambioPorcentual": "0"
             },
             {
               "posicion": "esquinero",
@@ -9307,7 +9489,8 @@
                 "factorAplicable": "0.92913",
                 "valorUnitarioAplicable": "1649.54",
                 "valorTerreno": "279613.53"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "frentes-no-contiguos",
@@ -9319,7 +9502,8 @@
                 "factorAplicable": "0.92913",
                 "valorUnitarioAplicable": "1649.54",
                 "valorTerreno": "279613.53"
-              }
+              },
+              "cambioPorcentual": "+10"
             },
             {
               "posicion": "cabecero",
@@ -9331,7 +9515,8 @@
                 "factorAplicable": "1.01360",
                 "valorUnitarioAplicable": "1799.50",
                 "valorTerreno": "305033.25"
-              }
+              },
+              "cambioPorcentual": "+20"
             },
             {
               "posicion": "manzanero",
@@ -9343,7 +9528,8 @@
                 "factorAplicable": "1.09807",
                 "valorUnitarioAplicable": "1949.47",
                 "valorTerreno": "330454.66"
-              }
+              },
+              "cambioPorcentual": "+30"
             }
           ]
         }
