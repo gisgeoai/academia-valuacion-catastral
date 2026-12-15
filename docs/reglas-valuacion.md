@@ -336,8 +336,10 @@ CDA) y la escala de cinco grados de RCAT art. 48 y Manual IV.4.2.1.
 - **Sin mínimo de valor.** Las normas consultadas no fijan un valor catastral mínimo por predio; los
   únicos mínimos son los pisos de los factores. La tarifa por rangos del impuesto predial (CFEM art.
   109) es impuesto, no valor catastral.
-- **Valores de centavos.** En el suelo no ocurre: con el piso de 0.50000 y un VUS de al menos
-  $0.01, el valor unitario aplicable es al menos 0.005, que redondea a $0.01. Con un VUC simbólico y
+- **Valores de centavos.** En el valor unitario aplicable del suelo no ocurre: con el piso de 0.50000 y
+  un VUS de al menos $0.01, es al menos 0.005, que redondea a $0.01 con el desempate de la mitad
+  alejándose del cero (**criterio**, abajo). El VCT sí puede quedar en $0.00 si la superficie es menor
+  de 0.50 m² con un unitario de $0.01. Con un VUC simbólico y
   el piso de 0.40000 de la construcción, el redondeo a 2 decimales puede dejar el valor unitario
   aplicable en $0.00; es el resultado correcto de la secuencia y no se corrige (§6).
 
@@ -358,8 +360,9 @@ aritmética decimal exacta y redondeo a 5 decimales:
 
 **Consecuencia para el motor:** las pruebas toman como valor esperado el que resulta de la fórmula y
 el redondeo del texto normativo, no el dígito impreso en esos 8 ejemplos. Los 8 casos quedan
-documentados aquí para que el contenido educativo no reproduzca la diferencia sin explicarla, y la
-elección entre redondear y truncar se consulta ante el IGECEM (§10).
+documentados aquí para que el contenido educativo no reproduzca la diferencia sin explicarla, y ante el
+IGECEM se consultan esos 8 ejemplos impresos y el desempate del 5 exacto, no la regla: redondear es
+norma (§10).
 
 **El ejemplo de condominio (Manual IV.4.3.4, págs. 67–73).** Es el único ejemplo resuelto de
 condominio del Manual: un mixto de 25 unidades. El motor lo reproduce **exacto** en los 25
@@ -622,7 +625,7 @@ oficial se consulta además ante el IGECEM.
 
 | # | Pendiente | Ante quién |
 | --- | --- | --- |
-| 1 | Redondear o truncar a 5 decimales, y el desempate del 5 exacto, a la luz de los 8 ejemplos no reproducibles del Manual (§5.1) | IGECEM |
+| 1 | El desempate del 5 exacto, y por qué 8 ejemplos impresos del Manual truncan si el texto manda redondear (IV.4.1, paso CUARTO, núms. 1, 2 y 4) (§5.1) | IGECEM |
 | 2 | Lote base de los predios en banda: usar el del área contenedora (§3.3) | Valuador certificado · IGECEM |
 | 3 | Unicidad del número de área por municipio en todas las ediciones (§9 núm. 2) | IGECEM |
 | 4 | Clasificación de las 18 bandas que tocan varios códigos de área: margen, error de impresión u otro; requiere el gráfico de bandas municipal (§6) | Valuador certificado · catastro municipal |
@@ -644,7 +647,7 @@ oficial se consulta además ante el IGECEM.
 | 20 | ~~Qué vida útil opera para las **9 tipologías con valor publicado 2027 y sin vida útil en el RCAT art. 48 fr. I** (EQ1, EQ2, ER1, ER2, ES1, ES2, IK4, IQ2, QE3)~~ · **Resuelto el 09-12-2026 por cotejo documental**: el cuadro del Manual IV.4.2.1 núm. 1 (folio 61, Gaceta 29-may-2024), impreso como imagen, las incluye con vidas de 15, 20, 40 y 60 años, y coincide con el Reglamento en las otras 110; cargado en `src/vida-util.ts` (§4.2) | Cotejo documental |
 | 21 | Qué fórmula opera para el indiviso de un condominio **mixto cuyas unidades todas tienen construcción**: la del Reglamento, `(TP o CP) / (ΣTP + ΣCP)`, que es la que aplica el ejemplo resuelto del Manual, o la fr. III del Manual, `CP / ΣCP`, que daría otro indiviso para las mismas superficies (§7.2) | **IGECEM** · valuador certificado |
 | 22 | Quién absorbe el **residuo del redondeo** de las áreas comunes repartidas por indiviso: las superficies por unidad, redondeadas a 2 decimales, no suman TC (en el ejemplo del Manual faltan 0.05 m², es decir **500 cm²**, que el cuadro impreso carga a las casas: 5 casas × 0.01 m²). Lo mismo aplica a los valores (§5.1) | Valuador certificado · IGECEM |
-| 23 | Si el **valor unitario aplicable se redondea antes** de multiplicar por la superficie: el texto del Manual lo redondea a 2 decimales (IV.4.1, paso CUARTO, núms. 4 y 5), mientras que la expresión compacta `VCT = SP (VUS (FFe × … × FR))` y el ejemplo resuelto de IV.4.3.4 multiplican sin redondearlo (§5.1). El motor sigue el texto | **IGECEM** |
+| 23 | Si el **valor unitario aplicable se redondea antes** de multiplicar por la superficie: el texto del Manual lo redondea a 2 decimales (IV.4.1, paso CUARTO, núms. 4 y 5), mientras que la expresión compacta `VCT = SP (VUS (FFe × … × FR))` lo multiplica sin redondear. Caso análogo en construcción: el ejemplo resuelto de IV.4.3.4 multiplica sin redondear los valores unitarios de construcción del estacionamiento y la barda (§5.1), contra IV.4.2, paso QUINTO, núms. 3 y 4. El motor sigue el texto | **IGECEM** |
 | 24 | Cómo se redondea el **VCT final**: el Manual no le fija decimales (IV.4.1, paso CUARTO, núm. 5); la Academia lo redondea a 2 decimales (§5) | **IGECEM** |
 | 25 | Redondear a 2 decimales la **mitad del fondo** en manzanero, cabecero y frentes no contiguos antes de compararla y de usarla en FFo (§3.4, §5) | Valuador certificado |
 
