@@ -73,6 +73,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "intermedio",
           "factores": [
             {
               "factor": "frente",
@@ -182,13 +183,7 @@
                 "fuente": "Manual",
                 "referencia": "IV.4.1.1 núm. 6"
               },
-              "dado": {
-                "razon": "posicion-intermedia",
-                "cita": {
-                  "fuente": "Manual",
-                  "referencia": "IV.4.1.1 núm. 6"
-                }
-              },
+              "dado": null,
               "entradas": null,
               "minimo": null,
               "truncado": null,
@@ -221,7 +216,81 @@
           "valorUnitarioSuelo": "629.00",
           "superficieM2": "200.00",
           "valorUnitarioAplicable": "629.00",
-          "valorTerreno": "125800.00"
+          "valorTerreno": "125800.00",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "314.50",
+                "valorTerreno": "62900.00"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.00000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.00000",
+                "valorUnitarioAplicable": "629.00",
+                "valorTerreno": "125800.00"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "691.90",
+                "valorTerreno": "138380.00"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "691.90",
+                "valorTerreno": "138380.00"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.20000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.20000",
+                "valorUnitarioAplicable": "754.80",
+                "valorTerreno": "150960.00"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.30000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.30000",
+                "valorUnitarioAplicable": "817.70",
+                "valorTerreno": "163540.00"
+              }
+            }
+          ]
         }
       }
     },
@@ -292,6 +361,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "intermedio",
           "factores": [
             {
               "factor": "frente",
@@ -401,13 +471,7 @@
                 "fuente": "Manual",
                 "referencia": "IV.4.1.1 núm. 6"
               },
-              "dado": {
-                "razon": "posicion-intermedia",
-                "cita": {
-                  "fuente": "Manual",
-                  "referencia": "IV.4.1.1 núm. 6"
-                }
-              },
+              "dado": null,
               "entradas": null,
               "minimo": null,
               "truncado": null,
@@ -440,7 +504,81 @@
           "valorUnitarioSuelo": "1603.00",
           "superficieM2": "92.74",
           "valorUnitarioAplicable": "1603.00",
-          "valorTerreno": "148662.22"
+          "valorTerreno": "148662.22",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "801.50",
+                "valorTerreno": "74331.11"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.00000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.00000",
+                "valorUnitarioAplicable": "1603.00",
+                "valorTerreno": "148662.22"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "1763.30",
+                "valorTerreno": "163528.44"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "1763.30",
+                "valorTerreno": "163528.44"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.20000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.20000",
+                "valorUnitarioAplicable": "1923.60",
+                "valorTerreno": "178394.66"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.30000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.30000",
+                "valorUnitarioAplicable": "2083.90",
+                "valorTerreno": "193260.89"
+              }
+            }
+          ]
         }
       }
     },
@@ -511,6 +649,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "intermedio",
           "factores": [
             {
               "factor": "frente",
@@ -617,13 +756,7 @@
                 "fuente": "Manual",
                 "referencia": "IV.4.1.1 núm. 6"
               },
-              "dado": {
-                "razon": "posicion-intermedia",
-                "cita": {
-                  "fuente": "Manual",
-                  "referencia": "IV.4.1.1 núm. 6"
-                }
-              },
+              "dado": null,
               "entradas": null,
               "minimo": null,
               "truncado": null,
@@ -656,7 +789,81 @@
           "valorUnitarioSuelo": "361.00",
           "superficieM2": "776.63",
           "valorUnitarioAplicable": "289.85",
-          "valorTerreno": "225106.21"
+          "valorTerreno": "225106.21",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "180.50",
+                "valorTerreno": "140181.72"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.80291",
+                "pisoAplicado": false,
+                "factorAplicable": "0.80291",
+                "valorUnitarioAplicable": "289.85",
+                "valorTerreno": "225106.21"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.88320",
+                "pisoAplicado": false,
+                "factorAplicable": "0.88320",
+                "valorUnitarioAplicable": "318.84",
+                "valorTerreno": "247620.71"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.88320",
+                "pisoAplicado": false,
+                "factorAplicable": "0.88320",
+                "valorUnitarioAplicable": "318.84",
+                "valorTerreno": "247620.71"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.96349",
+                "pisoAplicado": false,
+                "factorAplicable": "0.96349",
+                "valorUnitarioAplicable": "347.82",
+                "valorTerreno": "270127.45"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.04379",
+                "pisoAplicado": false,
+                "factorAplicable": "1.04379",
+                "valorUnitarioAplicable": "376.81",
+                "valorTerreno": "292641.95"
+              }
+            }
+          ]
         }
       }
     },
@@ -727,6 +934,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "intermedio",
           "factores": [
             {
               "factor": "frente",
@@ -832,13 +1040,7 @@
                 "fuente": "Manual",
                 "referencia": "IV.4.1.1 núm. 6"
               },
-              "dado": {
-                "razon": "posicion-intermedia",
-                "cita": {
-                  "fuente": "Manual",
-                  "referencia": "IV.4.1.1 núm. 6"
-                }
-              },
+              "dado": null,
               "entradas": null,
               "minimo": null,
               "truncado": null,
@@ -871,7 +1073,81 @@
           "valorUnitarioSuelo": "2963.00",
           "superficieM2": "65.20",
           "valorUnitarioAplicable": "2759.83",
-          "valorTerreno": "179940.92"
+          "valorTerreno": "179940.92",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "1481.50",
+                "valorTerreno": "96593.80"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.93143",
+                "pisoAplicado": false,
+                "factorAplicable": "0.93143",
+                "valorUnitarioAplicable": "2759.83",
+                "valorTerreno": "179940.92"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.02457",
+                "pisoAplicado": false,
+                "factorAplicable": "1.02457",
+                "valorUnitarioAplicable": "3035.80",
+                "valorTerreno": "197934.16"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.02457",
+                "pisoAplicado": false,
+                "factorAplicable": "1.02457",
+                "valorUnitarioAplicable": "3035.80",
+                "valorTerreno": "197934.16"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.11772",
+                "pisoAplicado": false,
+                "factorAplicable": "1.11772",
+                "valorUnitarioAplicable": "3311.80",
+                "valorTerreno": "215929.36"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.21086",
+                "pisoAplicado": false,
+                "factorAplicable": "1.21086",
+                "valorUnitarioAplicable": "3587.78",
+                "valorTerreno": "233923.26"
+              }
+            }
+          ]
         }
       }
     },
@@ -942,6 +1218,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "intermedio",
           "factores": [
             {
               "factor": "frente",
@@ -1048,13 +1325,7 @@
                 "fuente": "Manual",
                 "referencia": "IV.4.1.1 núm. 6"
               },
-              "dado": {
-                "razon": "posicion-intermedia",
-                "cita": {
-                  "fuente": "Manual",
-                  "referencia": "IV.4.1.1 núm. 6"
-                }
-              },
+              "dado": null,
               "entradas": null,
               "minimo": null,
               "truncado": null,
@@ -1087,7 +1358,81 @@
           "valorUnitarioSuelo": "1902.00",
           "superficieM2": "1346.69",
           "valorUnitarioAplicable": "1286.30",
-          "valorTerreno": "1732247.35"
+          "valorTerreno": "1732247.35",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "951.00",
+                "valorTerreno": "1280702.19"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.67629",
+                "pisoAplicado": false,
+                "factorAplicable": "0.67629",
+                "valorUnitarioAplicable": "1286.30",
+                "valorTerreno": "1732247.35"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.74392",
+                "pisoAplicado": false,
+                "factorAplicable": "0.74392",
+                "valorUnitarioAplicable": "1414.94",
+                "valorTerreno": "1905485.55"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.74392",
+                "pisoAplicado": false,
+                "factorAplicable": "0.74392",
+                "valorUnitarioAplicable": "1414.94",
+                "valorTerreno": "1905485.55"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.81155",
+                "pisoAplicado": false,
+                "factorAplicable": "0.81155",
+                "valorUnitarioAplicable": "1543.57",
+                "valorTerreno": "2078710.28"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.87917",
+                "pisoAplicado": false,
+                "factorAplicable": "0.87917",
+                "valorUnitarioAplicable": "1672.18",
+                "valorTerreno": "2251908.08"
+              }
+            }
+          ]
         }
       }
     },
@@ -1158,6 +1503,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "esquinero",
           "factores": [
             {
               "factor": "frente",
@@ -1268,9 +1614,7 @@
                 "referencia": "IV.4.1.1 núm. 6"
               },
               "dado": null,
-              "entradas": {
-                "posicion": "esquinero"
-              },
+              "entradas": null,
               "minimo": null,
               "truncado": null,
               "otroFondo": null
@@ -1302,7 +1646,81 @@
           "valorUnitarioSuelo": "1617.00",
           "superficieM2": "104.57",
           "valorUnitarioAplicable": "1778.70",
-          "valorTerreno": "185998.66"
+          "valorTerreno": "185998.66",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "808.50",
+                "valorTerreno": "84544.85"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.00000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.00000",
+                "valorUnitarioAplicable": "1617.00",
+                "valorTerreno": "169089.69"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "1778.70",
+                "valorTerreno": "185998.66"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "1778.70",
+                "valorTerreno": "185998.66"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.20000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.20000",
+                "valorUnitarioAplicable": "1940.40",
+                "valorTerreno": "202907.63"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.30000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.30000",
+                "valorUnitarioAplicable": "2102.10",
+                "valorTerreno": "219816.60"
+              }
+            }
+          ]
         }
       }
     },
@@ -1373,6 +1791,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "cabecero",
           "factores": [
             {
               "factor": "frente",
@@ -1480,9 +1899,7 @@
                 "referencia": "IV.4.1.1 núm. 6"
               },
               "dado": null,
-              "entradas": {
-                "posicion": "cabecero"
-              },
+              "entradas": null,
               "minimo": null,
               "truncado": null,
               "otroFondo": null
@@ -1514,7 +1931,81 @@
           "valorUnitarioSuelo": "1471.00",
           "superficieM2": "400.00",
           "valorUnitarioAplicable": "1500.42",
-          "valorTerreno": "600168.00"
+          "valorTerreno": "600168.00",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "735.50",
+                "valorTerreno": "294200.00"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.85000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.85000",
+                "valorUnitarioAplicable": "1250.35",
+                "valorTerreno": "500140.00"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.93500",
+                "pisoAplicado": false,
+                "factorAplicable": "0.93500",
+                "valorUnitarioAplicable": "1375.39",
+                "valorTerreno": "550156.00"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.93500",
+                "pisoAplicado": false,
+                "factorAplicable": "0.93500",
+                "valorUnitarioAplicable": "1375.39",
+                "valorTerreno": "550156.00"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.02000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.02000",
+                "valorUnitarioAplicable": "1500.42",
+                "valorTerreno": "600168.00"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10500",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10500",
+                "valorUnitarioAplicable": "1625.46",
+                "valorTerreno": "650184.00"
+              }
+            }
+          ]
         }
       }
     },
@@ -1585,6 +2076,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "manzanero",
           "factores": [
             {
               "factor": "frente",
@@ -1692,9 +2184,7 @@
                 "referencia": "IV.4.1.1 núm. 6"
               },
               "dado": null,
-              "entradas": {
-                "posicion": "manzanero"
-              },
+              "entradas": null,
               "minimo": null,
               "truncado": null,
               "otroFondo": null
@@ -1726,7 +2216,81 @@
           "valorUnitarioSuelo": "2608.00",
           "superficieM2": "2350.56",
           "valorUnitarioAplicable": "2719.44",
-          "valorTerreno": "6392206.89"
+          "valorTerreno": "6392206.89",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "1304.00",
+                "valorTerreno": "3065130.24"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.80210",
+                "pisoAplicado": false,
+                "factorAplicable": "0.80210",
+                "valorUnitarioAplicable": "2091.88",
+                "valorTerreno": "4917089.45"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.88231",
+                "pisoAplicado": false,
+                "factorAplicable": "0.88231",
+                "valorUnitarioAplicable": "2301.06",
+                "valorTerreno": "5408779.59"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.88231",
+                "pisoAplicado": false,
+                "factorAplicable": "0.88231",
+                "valorUnitarioAplicable": "2301.06",
+                "valorTerreno": "5408779.59"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.96252",
+                "pisoAplicado": false,
+                "factorAplicable": "0.96252",
+                "valorUnitarioAplicable": "2510.25",
+                "valorTerreno": "5900493.24"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.04273",
+                "pisoAplicado": false,
+                "factorAplicable": "1.04273",
+                "valorUnitarioAplicable": "2719.44",
+                "valorTerreno": "6392206.89"
+              }
+            }
+          ]
         }
       }
     },
@@ -1797,6 +2361,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "frentes-no-contiguos",
           "factores": [
             {
               "factor": "frente",
@@ -1904,9 +2469,7 @@
                 "referencia": "IV.4.1.1 núm. 6"
               },
               "dado": null,
-              "entradas": {
-                "posicion": "frentes-no-contiguos"
-              },
+              "entradas": null,
               "minimo": null,
               "truncado": null,
               "otroFondo": null
@@ -1938,7 +2501,81 @@
           "valorUnitarioSuelo": "1873.00",
           "superficieM2": "448.14",
           "valorUnitarioAplicable": "1897.35",
-          "valorTerreno": "850278.43"
+          "valorTerreno": "850278.43",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "936.50",
+                "valorTerreno": "419683.11"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.92091",
+                "pisoAplicado": false,
+                "factorAplicable": "0.92091",
+                "valorUnitarioAplicable": "1724.86",
+                "valorTerreno": "772978.76"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.01300",
+                "pisoAplicado": false,
+                "factorAplicable": "1.01300",
+                "valorUnitarioAplicable": "1897.35",
+                "valorTerreno": "850278.43"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.01300",
+                "pisoAplicado": false,
+                "factorAplicable": "1.01300",
+                "valorUnitarioAplicable": "1897.35",
+                "valorTerreno": "850278.43"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10509",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10509",
+                "valorUnitarioAplicable": "2069.83",
+                "valorTerreno": "927573.62"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.19718",
+                "pisoAplicado": false,
+                "factorAplicable": "1.19718",
+                "valorUnitarioAplicable": "2242.32",
+                "valorTerreno": "1004873.28"
+              }
+            }
+          ]
         }
       }
     },
@@ -2009,6 +2646,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "interior",
           "factores": [
             {
               "factor": "frente",
@@ -2119,9 +2757,7 @@
                 "referencia": "IV.4.1.1 núm. 6"
               },
               "dado": null,
-              "entradas": {
-                "posicion": "interior"
-              },
+              "entradas": null,
               "minimo": null,
               "truncado": null,
               "otroFondo": null
@@ -2153,7 +2789,51 @@
           "valorUnitarioSuelo": "245.00",
           "superficieM2": "609.00",
           "valorUnitarioAplicable": "122.50",
-          "valorTerreno": "74602.50"
+          "valorTerreno": "74602.50",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "122.50",
+                "valorTerreno": "74602.50"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "no-calculables",
+              "cifras": null
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "no-calculables",
+              "cifras": null
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "no-calculables",
+              "cifras": null
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "no-calculables",
+              "cifras": null
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "no-calculables",
+              "cifras": null
+            }
+          ]
         }
       }
     },
@@ -2224,6 +2904,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "intermedio",
           "factores": [
             {
               "factor": "frente",
@@ -2327,13 +3008,7 @@
                 "fuente": "Manual",
                 "referencia": "IV.4.1.1 núm. 6"
               },
-              "dado": {
-                "razon": "posicion-intermedia",
-                "cita": {
-                  "fuente": "Manual",
-                  "referencia": "IV.4.1.1 núm. 6"
-                }
-              },
+              "dado": null,
               "entradas": null,
               "minimo": null,
               "truncado": null,
@@ -2366,7 +3041,81 @@
           "valorUnitarioSuelo": "1724.00",
           "superficieM2": "224.78",
           "valorUnitarioAplicable": "1479.55",
-          "valorTerreno": "332573.25"
+          "valorTerreno": "332573.25",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "862.00",
+                "valorTerreno": "193760.36"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.85821",
+                "pisoAplicado": false,
+                "factorAplicable": "0.85821",
+                "valorUnitarioAplicable": "1479.55",
+                "valorTerreno": "332573.25"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.94403",
+                "pisoAplicado": false,
+                "factorAplicable": "0.94403",
+                "valorUnitarioAplicable": "1627.51",
+                "valorTerreno": "365831.70"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.94403",
+                "pisoAplicado": false,
+                "factorAplicable": "0.94403",
+                "valorUnitarioAplicable": "1627.51",
+                "valorTerreno": "365831.70"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.02985",
+                "pisoAplicado": false,
+                "factorAplicable": "1.02985",
+                "valorUnitarioAplicable": "1775.46",
+                "valorTerreno": "399087.90"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.11568",
+                "pisoAplicado": false,
+                "factorAplicable": "1.11568",
+                "valorUnitarioAplicable": "1923.43",
+                "valorTerreno": "432348.60"
+              }
+            }
+          ]
         }
       }
     },
@@ -2437,6 +3186,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "intermedio",
           "factores": [
             {
               "factor": "frente",
@@ -2543,13 +3293,7 @@
                 "fuente": "Manual",
                 "referencia": "IV.4.1.1 núm. 6"
               },
-              "dado": {
-                "razon": "posicion-intermedia",
-                "cita": {
-                  "fuente": "Manual",
-                  "referencia": "IV.4.1.1 núm. 6"
-                }
-              },
+              "dado": null,
               "entradas": null,
               "minimo": null,
               "truncado": null,
@@ -2582,7 +3326,81 @@
           "valorUnitarioSuelo": "4586.00",
           "superficieM2": "114.57",
           "valorUnitarioAplicable": "4022.11",
-          "valorTerreno": "460813.14"
+          "valorTerreno": "460813.14",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "2293.00",
+                "valorTerreno": "262709.01"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.87704",
+                "pisoAplicado": false,
+                "factorAplicable": "0.87704",
+                "valorUnitarioAplicable": "4022.11",
+                "valorTerreno": "460813.14"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.96474",
+                "pisoAplicado": false,
+                "factorAplicable": "0.96474",
+                "valorUnitarioAplicable": "4424.30",
+                "valorTerreno": "506892.05"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.96474",
+                "pisoAplicado": false,
+                "factorAplicable": "0.96474",
+                "valorUnitarioAplicable": "4424.30",
+                "valorTerreno": "506892.05"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.05245",
+                "pisoAplicado": false,
+                "factorAplicable": "1.05245",
+                "valorUnitarioAplicable": "4826.54",
+                "valorTerreno": "552976.69"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.14015",
+                "pisoAplicado": false,
+                "factorAplicable": "1.14015",
+                "valorUnitarioAplicable": "5228.73",
+                "valorTerreno": "599055.60"
+              }
+            }
+          ]
         }
       }
     },
@@ -2653,6 +3471,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "intermedio",
           "factores": [
             {
               "factor": "frente",
@@ -2762,13 +3581,7 @@
                 "fuente": "Manual",
                 "referencia": "IV.4.1.1 núm. 6"
               },
-              "dado": {
-                "razon": "posicion-intermedia",
-                "cita": {
-                  "fuente": "Manual",
-                  "referencia": "IV.4.1.1 núm. 6"
-                }
-              },
+              "dado": null,
               "entradas": null,
               "minimo": null,
               "truncado": null,
@@ -2798,7 +3611,81 @@
           "valorUnitarioSuelo": "2084.40",
           "superficieM2": "105.58",
           "valorUnitarioAplicable": "1646.72",
-          "valorTerreno": "173860.70"
+          "valorTerreno": "173860.70",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "1042.20",
+                "valorTerreno": "110035.48"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.79002",
+                "pisoAplicado": false,
+                "factorAplicable": "0.79002",
+                "valorUnitarioAplicable": "1646.72",
+                "valorTerreno": "173860.70"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.86902",
+                "pisoAplicado": false,
+                "factorAplicable": "0.86902",
+                "valorUnitarioAplicable": "1811.39",
+                "valorTerreno": "191246.56"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.86902",
+                "pisoAplicado": false,
+                "factorAplicable": "0.86902",
+                "valorUnitarioAplicable": "1811.39",
+                "valorTerreno": "191246.56"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.94802",
+                "pisoAplicado": false,
+                "factorAplicable": "0.94802",
+                "valorUnitarioAplicable": "1976.05",
+                "valorTerreno": "208631.36"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.02703",
+                "pisoAplicado": false,
+                "factorAplicable": "1.02703",
+                "valorUnitarioAplicable": "2140.74",
+                "valorTerreno": "226019.33"
+              }
+            }
+          ]
         }
       }
     },
@@ -2869,6 +3756,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "intermedio",
           "factores": [
             {
               "factor": "frente",
@@ -2978,13 +3866,7 @@
                 "fuente": "Manual",
                 "referencia": "IV.4.1.1 núm. 6"
               },
-              "dado": {
-                "razon": "posicion-intermedia",
-                "cita": {
-                  "fuente": "Manual",
-                  "referencia": "IV.4.1.1 núm. 6"
-                }
-              },
+              "dado": null,
               "entradas": null,
               "minimo": null,
               "truncado": null,
@@ -3014,7 +3896,81 @@
           "valorUnitarioSuelo": "1437.00",
           "superficieM2": "189.52",
           "valorUnitarioAplicable": "718.50",
-          "valorTerreno": "136170.12"
+          "valorTerreno": "136170.12",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "718.50",
+                "valorTerreno": "136170.12"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "718.50",
+                "valorTerreno": "136170.12"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.55000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.55000",
+                "valorUnitarioAplicable": "790.35",
+                "valorTerreno": "149787.13"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.55000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.55000",
+                "valorUnitarioAplicable": "790.35",
+                "valorTerreno": "149787.13"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.60000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.60000",
+                "valorUnitarioAplicable": "862.20",
+                "valorTerreno": "163404.14"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.65000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.65000",
+                "valorUnitarioAplicable": "934.05",
+                "valorTerreno": "177021.16"
+              }
+            }
+          ]
         }
       }
     },
@@ -3085,6 +4041,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "intermedio",
           "factores": [
             {
               "factor": "frente",
@@ -3181,13 +4138,7 @@
                 "fuente": "Manual",
                 "referencia": "IV.4.1.1 núm. 6"
               },
-              "dado": {
-                "razon": "posicion-intermedia",
-                "cita": {
-                  "fuente": "Manual",
-                  "referencia": "IV.4.1.1 núm. 6"
-                }
-              },
+              "dado": null,
               "entradas": null,
               "minimo": null,
               "truncado": null,
@@ -3220,7 +4171,81 @@
           "valorUnitarioSuelo": "4360.00",
           "superficieM2": "271.60",
           "valorUnitarioAplicable": "2180.00",
-          "valorTerreno": "592088.00"
+          "valorTerreno": "592088.00",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "2180.00",
+                "valorTerreno": "592088.00"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.33165",
+                "pisoAplicado": true,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "2180.00",
+                "valorTerreno": "592088.00"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.36481",
+                "pisoAplicado": true,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "2180.00",
+                "valorTerreno": "592088.00"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.36481",
+                "pisoAplicado": true,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "2180.00",
+                "valorTerreno": "592088.00"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.39798",
+                "pisoAplicado": true,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "2180.00",
+                "valorTerreno": "592088.00"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.43114",
+                "pisoAplicado": true,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "2180.00",
+                "valorTerreno": "592088.00"
+              }
+            }
+          ]
         }
       }
     },
@@ -3303,6 +4328,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "intermedio",
           "factores": [
             {
               "factor": "frente",
@@ -3412,13 +4438,7 @@
                 "fuente": "Manual",
                 "referencia": "IV.4.1.1 núm. 6"
               },
-              "dado": {
-                "razon": "posicion-intermedia",
-                "cita": {
-                  "fuente": "Manual",
-                  "referencia": "IV.4.1.1 núm. 6"
-                }
-              },
+              "dado": null,
               "entradas": null,
               "minimo": null,
               "truncado": null,
@@ -3451,7 +4471,81 @@
           "valorUnitarioSuelo": "891.00",
           "superficieM2": "276.00",
           "valorUnitarioAplicable": "891.00",
-          "valorTerreno": "245916.00"
+          "valorTerreno": "245916.00",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "445.50",
+                "valorTerreno": "122958.00"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.00000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.00000",
+                "valorUnitarioAplicable": "891.00",
+                "valorTerreno": "245916.00"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "980.10",
+                "valorTerreno": "270507.60"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "980.10",
+                "valorTerreno": "270507.60"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.20000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.20000",
+                "valorUnitarioAplicable": "1069.20",
+                "valorTerreno": "295099.20"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.30000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.30000",
+                "valorUnitarioAplicable": "1158.30",
+                "valorTerreno": "319690.80"
+              }
+            }
+          ]
         }
       }
     },
@@ -3553,6 +4647,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "intermedio",
           "factores": [
             {
               "factor": "frente",
@@ -3662,13 +4757,7 @@
                 "fuente": "Manual",
                 "referencia": "IV.4.1.1 núm. 6"
               },
-              "dado": {
-                "razon": "posicion-intermedia",
-                "cita": {
-                  "fuente": "Manual",
-                  "referencia": "IV.4.1.1 núm. 6"
-                }
-              },
+              "dado": null,
               "entradas": null,
               "minimo": null,
               "truncado": null,
@@ -3701,7 +4790,81 @@
           "valorUnitarioSuelo": "980.00",
           "superficieM2": "271.91",
           "valorUnitarioAplicable": "980.00",
-          "valorTerreno": "266471.80"
+          "valorTerreno": "266471.80",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "490.00",
+                "valorTerreno": "133235.90"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.00000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.00000",
+                "valorUnitarioAplicable": "980.00",
+                "valorTerreno": "266471.80"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "1078.00",
+                "valorTerreno": "293118.98"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "1078.00",
+                "valorTerreno": "293118.98"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.20000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.20000",
+                "valorUnitarioAplicable": "1176.00",
+                "valorTerreno": "319766.16"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.30000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.30000",
+                "valorUnitarioAplicable": "1274.00",
+                "valorTerreno": "346413.34"
+              }
+            }
+          ]
         }
       }
     },
@@ -3782,6 +4945,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "intermedio",
           "factores": [
             {
               "factor": "frente",
@@ -3888,13 +5052,7 @@
                 "fuente": "Manual",
                 "referencia": "IV.4.1.1 núm. 6"
               },
-              "dado": {
-                "razon": "posicion-intermedia",
-                "cita": {
-                  "fuente": "Manual",
-                  "referencia": "IV.4.1.1 núm. 6"
-                }
-              },
+              "dado": null,
               "entradas": null,
               "minimo": null,
               "truncado": null,
@@ -3927,7 +5085,81 @@
           "valorUnitarioSuelo": "1104.00",
           "superficieM2": "324.00",
           "valorUnitarioAplicable": "1079.47",
-          "valorTerreno": "349748.28"
+          "valorTerreno": "349748.28",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "552.00",
+                "valorTerreno": "178848.00"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.97778",
+                "pisoAplicado": false,
+                "factorAplicable": "0.97778",
+                "valorUnitarioAplicable": "1079.47",
+                "valorTerreno": "349748.28"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.07556",
+                "pisoAplicado": false,
+                "factorAplicable": "1.07556",
+                "valorUnitarioAplicable": "1187.42",
+                "valorTerreno": "384724.08"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.07556",
+                "pisoAplicado": false,
+                "factorAplicable": "1.07556",
+                "valorUnitarioAplicable": "1187.42",
+                "valorTerreno": "384724.08"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.17334",
+                "pisoAplicado": false,
+                "factorAplicable": "1.17334",
+                "valorUnitarioAplicable": "1295.37",
+                "valorTerreno": "419699.88"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.27111",
+                "pisoAplicado": false,
+                "factorAplicable": "1.27111",
+                "valorUnitarioAplicable": "1403.31",
+                "valorTerreno": "454672.44"
+              }
+            }
+          ]
         }
       }
     },
@@ -4008,6 +5240,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "intermedio",
           "factores": [
             {
               "factor": "frente",
@@ -4117,13 +5350,7 @@
                 "fuente": "Manual",
                 "referencia": "IV.4.1.1 núm. 6"
               },
-              "dado": {
-                "razon": "posicion-intermedia",
-                "cita": {
-                  "fuente": "Manual",
-                  "referencia": "IV.4.1.1 núm. 6"
-                }
-              },
+              "dado": null,
               "entradas": null,
               "minimo": null,
               "truncado": null,
@@ -4156,7 +5383,81 @@
           "valorUnitarioSuelo": "456.83",
           "superficieM2": "260.76",
           "valorUnitarioAplicable": "456.83",
-          "valorTerreno": "119122.99"
+          "valorTerreno": "119122.99",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "228.42",
+                "valorTerreno": "59562.80"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.00000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.00000",
+                "valorUnitarioAplicable": "456.83",
+                "valorTerreno": "119122.99"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "502.51",
+                "valorTerreno": "131034.51"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "502.51",
+                "valorTerreno": "131034.51"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.20000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.20000",
+                "valorUnitarioAplicable": "548.20",
+                "valorTerreno": "142948.63"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.30000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.30000",
+                "valorUnitarioAplicable": "593.88",
+                "valorTerreno": "154860.15"
+              }
+            }
+          ]
         }
       }
     },
@@ -4331,6 +5632,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "intermedio",
           "factores": [
             {
               "factor": "frente",
@@ -4440,13 +5742,7 @@
                 "fuente": "Manual",
                 "referencia": "IV.4.1.1 núm. 6"
               },
-              "dado": {
-                "razon": "posicion-intermedia",
-                "cita": {
-                  "fuente": "Manual",
-                  "referencia": "IV.4.1.1 núm. 6"
-                }
-              },
+              "dado": null,
               "entradas": null,
               "minimo": null,
               "truncado": null,
@@ -4479,7 +5775,81 @@
           "valorUnitarioSuelo": "1790.00",
           "superficieM2": "412.02",
           "valorUnitarioAplicable": "1790.00",
-          "valorTerreno": "737515.80"
+          "valorTerreno": "737515.80",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "895.00",
+                "valorTerreno": "368757.90"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.00000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.00000",
+                "valorUnitarioAplicable": "1790.00",
+                "valorTerreno": "737515.80"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "1969.00",
+                "valorTerreno": "811267.38"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "1969.00",
+                "valorTerreno": "811267.38"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.20000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.20000",
+                "valorUnitarioAplicable": "2148.00",
+                "valorTerreno": "885018.96"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.30000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.30000",
+                "valorUnitarioAplicable": "2327.00",
+                "valorTerreno": "958770.54"
+              }
+            }
+          ]
         }
       }
     },
@@ -4550,6 +5920,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "intermedio",
           "factores": [
             {
               "factor": "frente",
@@ -4659,13 +6030,7 @@
                 "fuente": "Manual",
                 "referencia": "IV.4.1.1 núm. 6"
               },
-              "dado": {
-                "razon": "posicion-intermedia",
-                "cita": {
-                  "fuente": "Manual",
-                  "referencia": "IV.4.1.1 núm. 6"
-                }
-              },
+              "dado": null,
               "entradas": null,
               "minimo": null,
               "truncado": null,
@@ -4698,7 +6063,81 @@
           "valorUnitarioSuelo": "1467.00",
           "superficieM2": "312.00",
           "valorUnitarioAplicable": "1467.00",
-          "valorTerreno": "457704.00"
+          "valorTerreno": "457704.00",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "733.50",
+                "valorTerreno": "228852.00"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.00000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.00000",
+                "valorUnitarioAplicable": "1467.00",
+                "valorTerreno": "457704.00"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "1613.70",
+                "valorTerreno": "503474.40"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "1613.70",
+                "valorTerreno": "503474.40"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.20000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.20000",
+                "valorUnitarioAplicable": "1760.40",
+                "valorTerreno": "549244.80"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.30000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.30000",
+                "valorUnitarioAplicable": "1907.10",
+                "valorTerreno": "595015.20"
+              }
+            }
+          ]
         }
       }
     },
@@ -4798,6 +6237,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "intermedio",
           "factores": [
             {
               "factor": "frente",
@@ -4907,13 +6347,7 @@
                 "fuente": "Manual",
                 "referencia": "IV.4.1.1 núm. 6"
               },
-              "dado": {
-                "razon": "posicion-intermedia",
-                "cita": {
-                  "fuente": "Manual",
-                  "referencia": "IV.4.1.1 núm. 6"
-                }
-              },
+              "dado": null,
               "entradas": null,
               "minimo": null,
               "truncado": null,
@@ -4946,7 +6380,81 @@
           "valorUnitarioSuelo": "5322.00",
           "superficieM2": "600.00",
           "valorUnitarioAplicable": "5322.00",
-          "valorTerreno": "3193200.00"
+          "valorTerreno": "3193200.00",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "2661.00",
+                "valorTerreno": "1596600.00"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.00000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.00000",
+                "valorUnitarioAplicable": "5322.00",
+                "valorTerreno": "3193200.00"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "5854.20",
+                "valorTerreno": "3512520.00"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "5854.20",
+                "valorTerreno": "3512520.00"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.20000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.20000",
+                "valorUnitarioAplicable": "6386.40",
+                "valorTerreno": "3831840.00"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.30000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.30000",
+                "valorUnitarioAplicable": "6918.60",
+                "valorTerreno": "4151160.00"
+              }
+            }
+          ]
         }
       }
     },
@@ -5017,6 +6525,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "intermedio",
           "factores": [
             {
               "factor": "frente",
@@ -5126,13 +6635,7 @@
                 "fuente": "Manual",
                 "referencia": "IV.4.1.1 núm. 6"
               },
-              "dado": {
-                "razon": "posicion-intermedia",
-                "cita": {
-                  "fuente": "Manual",
-                  "referencia": "IV.4.1.1 núm. 6"
-                }
-              },
+              "dado": null,
               "entradas": null,
               "minimo": null,
               "truncado": null,
@@ -5165,7 +6668,81 @@
           "valorUnitarioSuelo": "583.00",
           "superficieM2": "288.09",
           "valorUnitarioAplicable": "583.00",
-          "valorTerreno": "167956.47"
+          "valorTerreno": "167956.47",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "291.50",
+                "valorTerreno": "83978.24"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.00000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.00000",
+                "valorUnitarioAplicable": "583.00",
+                "valorTerreno": "167956.47"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "641.30",
+                "valorTerreno": "184752.12"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "641.30",
+                "valorTerreno": "184752.12"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.20000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.20000",
+                "valorUnitarioAplicable": "699.60",
+                "valorTerreno": "201547.76"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.30000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.30000",
+                "valorUnitarioAplicable": "757.90",
+                "valorTerreno": "218343.41"
+              }
+            }
+          ]
         }
       }
     },
@@ -5236,6 +6813,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "intermedio",
           "factores": [
             {
               "factor": "frente",
@@ -5342,13 +6920,7 @@
                 "fuente": "Manual",
                 "referencia": "IV.4.1.1 núm. 6"
               },
-              "dado": {
-                "razon": "posicion-intermedia",
-                "cita": {
-                  "fuente": "Manual",
-                  "referencia": "IV.4.1.1 núm. 6"
-                }
-              },
+              "dado": null,
               "entradas": null,
               "minimo": null,
               "truncado": null,
@@ -5381,7 +6953,81 @@
           "valorUnitarioSuelo": "1700.00",
           "superficieM2": "217.56",
           "valorUnitarioAplicable": "1658.84",
-          "valorTerreno": "360897.23"
+          "valorTerreno": "360897.23",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "850.00",
+                "valorTerreno": "184926.00"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.97579",
+                "pisoAplicado": false,
+                "factorAplicable": "0.97579",
+                "valorUnitarioAplicable": "1658.84",
+                "valorTerreno": "360897.23"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.07337",
+                "pisoAplicado": false,
+                "factorAplicable": "1.07337",
+                "valorUnitarioAplicable": "1824.73",
+                "valorTerreno": "396988.26"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.07337",
+                "pisoAplicado": false,
+                "factorAplicable": "1.07337",
+                "valorUnitarioAplicable": "1824.73",
+                "valorTerreno": "396988.26"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.17095",
+                "pisoAplicado": false,
+                "factorAplicable": "1.17095",
+                "valorUnitarioAplicable": "1990.62",
+                "valorTerreno": "433079.29"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.26853",
+                "pisoAplicado": false,
+                "factorAplicable": "1.26853",
+                "valorUnitarioAplicable": "2156.50",
+                "valorTerreno": "469168.14"
+              }
+            }
+          ]
         }
       }
     },
@@ -5452,6 +7098,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "intermedio",
           "factores": [
             {
               "factor": "frente",
@@ -5561,13 +7208,7 @@
                 "fuente": "Manual",
                 "referencia": "IV.4.1.1 núm. 6"
               },
-              "dado": {
-                "razon": "posicion-intermedia",
-                "cita": {
-                  "fuente": "Manual",
-                  "referencia": "IV.4.1.1 núm. 6"
-                }
-              },
+              "dado": null,
               "entradas": null,
               "minimo": null,
               "truncado": null,
@@ -5600,7 +7241,81 @@
           "valorUnitarioSuelo": "366.00",
           "superficieM2": "565.80",
           "valorUnitarioAplicable": "366.00",
-          "valorTerreno": "207082.80"
+          "valorTerreno": "207082.80",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "183.00",
+                "valorTerreno": "103541.40"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.00000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.00000",
+                "valorUnitarioAplicable": "366.00",
+                "valorTerreno": "207082.80"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "402.60",
+                "valorTerreno": "227791.08"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "402.60",
+                "valorTerreno": "227791.08"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.20000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.20000",
+                "valorUnitarioAplicable": "439.20",
+                "valorTerreno": "248499.36"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.30000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.30000",
+                "valorUnitarioAplicable": "475.80",
+                "valorTerreno": "269207.64"
+              }
+            }
+          ]
         }
       }
     },
@@ -5671,6 +7386,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "intermedio",
           "factores": [
             {
               "factor": "frente",
@@ -5780,13 +7496,7 @@
                 "fuente": "Manual",
                 "referencia": "IV.4.1.1 núm. 6"
               },
-              "dado": {
-                "razon": "posicion-intermedia",
-                "cita": {
-                  "fuente": "Manual",
-                  "referencia": "IV.4.1.1 núm. 6"
-                }
-              },
+              "dado": null,
               "entradas": null,
               "minimo": null,
               "truncado": null,
@@ -5819,7 +7529,81 @@
           "valorUnitarioSuelo": "2331.00",
           "superficieM2": "124.36",
           "valorUnitarioAplicable": "2331.00",
-          "valorTerreno": "289883.16"
+          "valorTerreno": "289883.16",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "1165.50",
+                "valorTerreno": "144941.58"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.00000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.00000",
+                "valorUnitarioAplicable": "2331.00",
+                "valorTerreno": "289883.16"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "2564.10",
+                "valorTerreno": "318871.48"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "2564.10",
+                "valorTerreno": "318871.48"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.20000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.20000",
+                "valorUnitarioAplicable": "2797.20",
+                "valorTerreno": "347859.79"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.30000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.30000",
+                "valorUnitarioAplicable": "3030.30",
+                "valorTerreno": "376848.11"
+              }
+            }
+          ]
         }
       }
     },
@@ -5890,6 +7674,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "intermedio",
           "factores": [
             {
               "factor": "frente",
@@ -5999,13 +7784,7 @@
                 "fuente": "Manual",
                 "referencia": "IV.4.1.1 núm. 6"
               },
-              "dado": {
-                "razon": "posicion-intermedia",
-                "cita": {
-                  "fuente": "Manual",
-                  "referencia": "IV.4.1.1 núm. 6"
-                }
-              },
+              "dado": null,
               "entradas": null,
               "minimo": null,
               "truncado": null,
@@ -6038,7 +7817,81 @@
           "valorUnitarioSuelo": "1550.00",
           "superficieM2": "178.36",
           "valorUnitarioAplicable": "1550.00",
-          "valorTerreno": "276458.00"
+          "valorTerreno": "276458.00",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "775.00",
+                "valorTerreno": "138229.00"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.00000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.00000",
+                "valorUnitarioAplicable": "1550.00",
+                "valorTerreno": "276458.00"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "1705.00",
+                "valorTerreno": "304103.80"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "1705.00",
+                "valorTerreno": "304103.80"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.20000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.20000",
+                "valorUnitarioAplicable": "1860.00",
+                "valorTerreno": "331749.60"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.30000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.30000",
+                "valorUnitarioAplicable": "2015.00",
+                "valorTerreno": "359395.40"
+              }
+            }
+          ]
         }
       }
     },
@@ -6104,6 +7957,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "esquinero",
           "factores": [
             {
               "factor": "frente",
@@ -6214,9 +8068,7 @@
                 "referencia": "IV.4.1.1 núm. 6"
               },
               "dado": null,
-              "entradas": {
-                "posicion": "esquinero"
-              },
+              "entradas": null,
               "minimo": null,
               "truncado": null,
               "otroFondo": null
@@ -6248,7 +8100,81 @@
           "valorUnitarioSuelo": "4947.00",
           "superficieM2": "1253.07",
           "valorUnitarioAplicable": "5441.70",
-          "valorTerreno": "6818831.02"
+          "valorTerreno": "6818831.02",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "2473.50",
+                "valorTerreno": "3099468.65"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.00000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.00000",
+                "valorUnitarioAplicable": "4947.00",
+                "valorTerreno": "6198937.29"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "5441.70",
+                "valorTerreno": "6818831.02"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "5441.70",
+                "valorTerreno": "6818831.02"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.20000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.20000",
+                "valorUnitarioAplicable": "5936.40",
+                "valorTerreno": "7438724.75"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.30000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.30000",
+                "valorUnitarioAplicable": "6431.10",
+                "valorTerreno": "8058618.48"
+              }
+            }
+          ]
         }
       }
     },
@@ -6319,6 +8245,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "intermedio",
           "factores": [
             {
               "factor": "frente",
@@ -6428,13 +8355,7 @@
                 "fuente": "Manual",
                 "referencia": "IV.4.1.1 núm. 6"
               },
-              "dado": {
-                "razon": "posicion-intermedia",
-                "cita": {
-                  "fuente": "Manual",
-                  "referencia": "IV.4.1.1 núm. 6"
-                }
-              },
+              "dado": null,
               "entradas": null,
               "minimo": null,
               "truncado": null,
@@ -6467,7 +8388,81 @@
           "valorUnitarioSuelo": "140.00",
           "superficieM2": "4459.00",
           "valorUnitarioAplicable": "140.00",
-          "valorTerreno": "624260.00"
+          "valorTerreno": "624260.00",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "70.00",
+                "valorTerreno": "312130.00"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.00000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.00000",
+                "valorUnitarioAplicable": "140.00",
+                "valorTerreno": "624260.00"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "154.00",
+                "valorTerreno": "686686.00"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10000",
+                "valorUnitarioAplicable": "154.00",
+                "valorTerreno": "686686.00"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.20000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.20000",
+                "valorUnitarioAplicable": "168.00",
+                "valorTerreno": "749112.00"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.30000",
+                "pisoAplicado": false,
+                "factorAplicable": "1.30000",
+                "valorUnitarioAplicable": "182.00",
+                "valorTerreno": "811538.00"
+              }
+            }
+          ]
         }
       }
     },
@@ -6538,6 +8533,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "intermedio",
           "factores": [
             {
               "factor": "frente",
@@ -6644,13 +8640,7 @@
                 "fuente": "Manual",
                 "referencia": "IV.4.1.1 núm. 6"
               },
-              "dado": {
-                "razon": "posicion-intermedia",
-                "cita": {
-                  "fuente": "Manual",
-                  "referencia": "IV.4.1.1 núm. 6"
-                }
-              },
+              "dado": null,
               "entradas": null,
               "minimo": null,
               "truncado": null,
@@ -6683,7 +8673,81 @@
           "valorUnitarioSuelo": "6.30",
           "superficieM2": "11172.00",
           "valorUnitarioAplicable": "5.80",
-          "valorTerreno": "64797.60"
+          "valorTerreno": "64797.60",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "3.15",
+                "valorTerreno": "35191.80"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.92096",
+                "pisoAplicado": false,
+                "factorAplicable": "0.92096",
+                "valorUnitarioAplicable": "5.80",
+                "valorTerreno": "64797.60"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.01305",
+                "pisoAplicado": false,
+                "factorAplicable": "1.01305",
+                "valorUnitarioAplicable": "6.38",
+                "valorTerreno": "71277.36"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.01305",
+                "pisoAplicado": false,
+                "factorAplicable": "1.01305",
+                "valorUnitarioAplicable": "6.38",
+                "valorTerreno": "71277.36"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.10515",
+                "pisoAplicado": false,
+                "factorAplicable": "1.10515",
+                "valorUnitarioAplicable": "6.96",
+                "valorTerreno": "77757.12"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.19724",
+                "pisoAplicado": false,
+                "factorAplicable": "1.19724",
+                "valorUnitarioAplicable": "7.54",
+                "valorTerreno": "84236.88"
+              }
+            }
+          ]
         }
       }
     },
@@ -6766,6 +8830,7 @@
       },
       "land": {
         "expected": {
+          "posicion": "esquinero",
           "factores": [
             {
               "factor": "frente",
@@ -6870,9 +8935,7 @@
                 "referencia": "IV.4.1.1 núm. 6"
               },
               "dado": null,
-              "entradas": {
-                "posicion": "esquinero"
-              },
+              "entradas": null,
               "minimo": null,
               "truncado": null,
               "otroFondo": null
@@ -6904,7 +8967,81 @@
           "valorUnitarioSuelo": "1775.36",
           "superficieM2": "169.51",
           "valorUnitarioAplicable": "1649.54",
-          "valorTerreno": "279613.53"
+          "valorTerreno": "279613.53",
+          "vistaPrevia": [
+            {
+              "posicion": "interior",
+              "factorPosicion": "0.50000",
+              "otrosFactores": "excluidos-por-interior",
+              "cifras": {
+                "producto": "0.50000",
+                "pisoAplicado": false,
+                "factorAplicable": "0.50000",
+                "valorUnitarioAplicable": "887.68",
+                "valorTerreno": "150470.64"
+              }
+            },
+            {
+              "posicion": "intermedio",
+              "factorPosicion": "1.00000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.84467",
+                "pisoAplicado": false,
+                "factorAplicable": "0.84467",
+                "valorUnitarioAplicable": "1499.59",
+                "valorTerreno": "254195.50"
+              }
+            },
+            {
+              "posicion": "esquinero",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.92913",
+                "pisoAplicado": false,
+                "factorAplicable": "0.92913",
+                "valorUnitarioAplicable": "1649.54",
+                "valorTerreno": "279613.53"
+              }
+            },
+            {
+              "posicion": "frentes-no-contiguos",
+              "factorPosicion": "1.10000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "0.92913",
+                "pisoAplicado": false,
+                "factorAplicable": "0.92913",
+                "valorUnitarioAplicable": "1649.54",
+                "valorTerreno": "279613.53"
+              }
+            },
+            {
+              "posicion": "cabecero",
+              "factorPosicion": "1.20000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.01360",
+                "pisoAplicado": false,
+                "factorAplicable": "1.01360",
+                "valorUnitarioAplicable": "1799.50",
+                "valorTerreno": "305033.25"
+              }
+            },
+            {
+              "posicion": "manzanero",
+              "factorPosicion": "1.30000",
+              "otrosFactores": "del-predio",
+              "cifras": {
+                "producto": "1.09807",
+                "pisoAplicado": false,
+                "factorAplicable": "1.09807",
+                "valorUnitarioAplicable": "1949.47",
+                "valorTerreno": "330454.66"
+              }
+            }
+          ]
         }
       }
     }
