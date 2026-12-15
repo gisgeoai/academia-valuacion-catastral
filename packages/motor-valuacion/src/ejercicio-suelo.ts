@@ -8,7 +8,9 @@
  * Two pieces, both pure:
  *  - `sueloEsperado` runs when the cases are written. It takes every figure from `terreno.ts` and says,
  *    for each factor, whether the rule already fixes it at 1.00000 (so the page writes it, with the
- *    reason and the citation) or the student must compute it, with the inputs of its formula.
+ *    reason and the citation) or the student must compute it, with the inputs of its formula. FP is
+ *    never given: the student chooses a position of the table, and the preview carries, for each of
+ *    the six, the product, unit value and VCT it would give (design of step 3, section 2.1).
  *  - `evaluarSuelo` compares the student's figures with it and names the rule each wrong one broke.
  *    A wrong figure does not cascade: each result is also checked against the student's own previous
  *    figures (design of step 3, section 2.4), and the error says which reference it was found on.
@@ -22,6 +24,7 @@ import { medidasEsperadas } from './ejercicio-medir.ts';
 import type { Cita } from './ejercicio-ubicar.ts';
 import {
   factorFondo,
+  factorPosicion,
   fondoParaFactor,
   formulaArea,
   formulaFrente,
@@ -32,10 +35,23 @@ import {
   MINIMO_DEL_FACTOR,
   PISO_FACTOR_TERRENO,
   usaMitadDelFondo,
+  valorConFactores,
   valorTerreno,
   type FactorDelTerreno,
+  type PosicionEnManzana,
   type Predio,
+  type SieteFactores,
 } from './terreno.ts';
+
+/** The six positions in the order of the table of Manual IV.4.1.1 num. 6. */
+export const POSICIONES_DE_LA_TABLA = [
+  'interior',
+  'intermedio',
+  'esquinero',
+  'frentes-no-contiguos',
+  'cabecero',
+  'manzanero',
+] as const satisfies readonly PosicionEnManzana[];
 
 /** The seven factors in the order of the Manual (IV.4.1.1 núms. 1 to 7). */
 export const FACTORES_SUELO = ['frente', 'fondo', 'irregularidad', 'area', 'topografia', 'posicion', 'restriccion'] as const satisfies readonly FactorDelTerreno[];
@@ -64,7 +80,6 @@ export type RazonDado =
   | 'forma-regular'
   | 'superficie-no-excede'
   | 'a-nivel'
-  | 'posicion-intermedia'
   | 'sin-dictamen-de-restriccion';
 
 type CodigoOtroFondo = 'fondo-completo-en-posicion' | 'mitad-del-fondo-sin-posicion';
@@ -92,8 +107,34 @@ export interface FactorEsperado {
   readonly otroFondo: { readonly codigo: CodigoOtroFondo; readonly valor: string } | null;
 }
 
+/** The figures of the sequence with one factor of position. */
+export interface CifrasConPosicion {
+  readonly producto: string;
+  readonly pisoAplicado: boolean;
+  readonly factorAplicable: string;
+  readonly valorUnitarioAplicable: string;
+  readonly valorTerreno: string;
+}
+
+/**
+ * Where the other six factors of a row of the preview come from: the parcel's correct ones; all
+ * 1.00000 because interior excludes them (num. 6, final paragraph); or not computable, for a
+ * non-interior position of an interior parcel, which has no frontage on a street to measure.
+ */
+export type OtrosFactores = 'del-predio' | 'excluidos-por-interior' | 'no-calculables';
+
+/** One row of the preview of FP: a position of the table and what it would give. */
+export interface VistaPreviaPosicion {
+  readonly posicion: PosicionEnManzana;
+  readonly factorPosicion: string;
+  readonly otrosFactores: OtrosFactores;
+  readonly cifras: CifrasConPosicion | null;
+}
+
 /** The engine's answer to step 3 for a parcel. */
 export interface SueloEsperado {
+  /** The position of the parcel: the answer to the choice of FP. */
+  readonly posicion: PosicionEnManzana;
   readonly factores: readonly FactorEsperado[];
   /** Product of the seven factors, to five decimals. */
   readonly producto: string;
@@ -104,6 +145,8 @@ export interface SueloEsperado {
   readonly superficieM2: string;
   readonly valorUnitarioAplicable: string;
   readonly valorTerreno: string;
+  /** The six positions of the table in its order, with the other six factors of the parcel. */
+  readonly vistaPrevia: readonly VistaPreviaPosicion[];
 }
 
 const DECIMALES_FACTOR = 5;
@@ -147,14 +190,15 @@ function razonDado(factor: FactorDelTerreno, predio: Predio): RazonDado | null {
     case 'topografia':
       return compare(round(numeric(predio.alturaM ?? 0), DECIMALES_MEDIDA), decimal('0')) > 0 ? null : 'a-nivel';
     case 'posicion':
-      return predio.posicion === 'intermedio' ? 'posicion-intermedia' : null;
+      // Never given, in any position (design of step 3, section 2.1): the student chooses it.
+      return null;
     case 'restriccion':
       return predio.areaAprovechableM2 === undefined ? 'sin-dictamen-de-restriccion' : null;
   }
 }
 
 /** The inputs of the formula of a factor the student computes, and its value before rounding. */
-function formulaDe(factor: FactorDelTerreno, predio: Predio): { entradas: Record<string, string>; sinRedondeo: Decimal | null } {
+function formulaDe(factor: FactorDelTerreno, predio: Predio): { entradas: Record<string, string> | null; sinRedondeo: Decimal | null } {
   const SP = predio.superficieM2;
   // The rule of each factor makes these present whenever the factor is not given (see razonDado).
   const AI = predio.areaInscritaM2 as Numeric;
@@ -178,7 +222,8 @@ function formulaDe(factor: FactorDelTerreno, predio: Predio): { entradas: Record
     case 'topografia':
       return { entradas: { H: dos(H), Fo: dos(predio.fondoM) }, sinRedondeo: formulaTopografia({ fondoM: predio.fondoM, alturaM: H }) };
     case 'posicion':
-      return { entradas: { posicion: predio.posicion }, sinRedondeo: null };
+      // Chosen from the table, not computed: there is no formula to fill.
+      return { entradas: null, sinRedondeo: null };
     case 'restriccion':
       return { entradas: { AA: dos(AA), SP: dos(SP) }, sinRedondeo: formulaRestriccion({ superficieM2: SP, areaAprovechableM2: AA }) };
   }
@@ -224,6 +269,7 @@ export function sueloEsperado(predio: Predio, valorUnitarioSuelo: Numeric): Suel
   const valor = valorTerreno(predio, valorUnitarioSuelo);
   const f = valor.factores;
   return {
+    posicion: predio.posicion,
     factores: FACTORES_SUELO.map((factor) => factorEsperado(factor, f[factor], predio)),
     producto: cinco(f.producto),
     pisoAplicado: f.pisoAplicado,
@@ -232,6 +278,39 @@ export function sueloEsperado(predio: Predio, valorUnitarioSuelo: Numeric): Suel
     superficieM2: dos(predio.superficieM2),
     valorUnitarioAplicable: toFixed(valor.valorUnitarioAplicable, DECIMALES_PESOS),
     valorTerreno: toFixed(valor.valorCatastralTerreno, DECIMALES_PESOS),
+    vistaPrevia: POSICIONES_DE_LA_TABLA.map((posicion) => vistaPrevia(posicion, f, predio, valorUnitarioSuelo)),
+  };
+}
+
+const TODOS_EN_UNO: SieteFactores = {
+  frente: ONE,
+  fondo: ONE,
+  irregularidad: ONE,
+  area: ONE,
+  topografia: ONE,
+  posicion: ONE,
+  restriccion: ONE,
+};
+
+/** One row of the preview: the sequence of `valorConFactores` with the FP of a position of the table. */
+function vistaPrevia(posicion: PosicionEnManzana, delPredio: SieteFactores, predio: Predio, vus: Numeric): VistaPreviaPosicion {
+  const fp = factorPosicion(posicion);
+  const base = { posicion, factorPosicion: cinco(fp) };
+  let otrosFactores: OtrosFactores = 'del-predio';
+  if (posicion === 'interior') otrosFactores = 'excluidos-por-interior';
+  else if (predio.posicion === 'interior') return { ...base, otrosFactores: 'no-calculables', cifras: null };
+  const otros = posicion === 'interior' ? TODOS_EN_UNO : delPredio;
+  const v = valorConFactores({ ...otros, posicion: fp }, vus, predio.superficieM2);
+  return {
+    ...base,
+    otrosFactores,
+    cifras: {
+      producto: cinco(v.factores.producto),
+      pisoAplicado: v.factores.pisoAplicado,
+      factorAplicable: cinco(v.factores.aplicable),
+      valorUnitarioAplicable: toFixed(v.valorUnitarioAplicable, DECIMALES_PESOS),
+      valorTerreno: toFixed(v.valorCatastralTerreno, DECIMALES_PESOS),
+    },
   };
 }
 
@@ -277,9 +356,13 @@ function partesDe(t: string, moneda: boolean): [string, string] | null {
 
 // --- Evaluating the student's answer ------------------------------------------------------------
 
-/** What the student answers. A given factor needs no answer, and any that arrives is ignored. */
+/**
+ * What the student answers. A given factor needs no answer, and any that arrives is ignored. FP is
+ * not typed: it is the position chosen from the table, null while none is chosen.
+ */
 export interface RespuestaSuelo {
-  readonly factores: Readonly<Partial<Record<FactorDelTerreno, string>>>;
+  readonly factores: Readonly<Partial<Record<Exclude<FactorDelTerreno, 'posicion'>, string>>>;
+  readonly posicion: PosicionEnManzana | null;
   readonly factorAplicable: string;
   readonly valorUnitario: string;
   readonly valorTerreno: string;
@@ -348,9 +431,10 @@ const igual = (a: Decimal, b: Decimal): boolean => compare(a, b) === 0;
 /** The rule a wrong factor broke. Only a factor the student computes is evaluated. */
 function codigoDelFactor(f: FactorEsperado, v: Decimal): CodigoErrorSuelo | null {
   if (igual(v, decimal(f.valor))) return null;
+  // Stryker disable next-line ConditionalExpression: equivalent mutant. Only FP has no minimum, and FP
+  // is chosen, never evaluated here.
   if (f.minimo !== null && compare(v, decimal(f.minimo)) < 0) return 'factor-bajo-su-minimo';
   if (f.factor === 'area' && compare(v, ONE) > 0) return 'area-sin-tope';
-  if (f.factor === 'posicion') return 'posicion-de-tabla';
   if (f.otroFondo !== null && igual(v, decimal(f.otroFondo.valor))) return f.otroFondo.codigo;
   if (f.truncado !== null && igual(v, decimal(f.truncado))) return 'factor-sin-redondeo';
   return 'factor-fuera-de-formula';
@@ -433,6 +517,20 @@ export function evaluarSuelo(respuesta: RespuestaSuelo, esperado: SueloEsperado)
       propios?.push(decimal(f.valor));
       continue;
     }
+    if (f.factor === 'posicion') {
+      const elegida = respuesta.posicion;
+      if (elegida === null) {
+        avisos.push({ campo: 'posicion', codigo: 'vacio' });
+        propios = null;
+        continue;
+      }
+      propios?.push(factorPosicion(elegida));
+      if (elegida !== esperado.posicion) {
+        propiosDistintos = true;
+        errores.push({ campo: 'posicion', codigo: 'posicion-de-tabla', citas: [f.cita], contra: 'valores-correctos' });
+      }
+      continue;
+    }
     const v = leer(f.factor, respuesta.factores[f.factor], DECIMALES_FACTOR, false);
     if (v === null) {
       propios = null;
@@ -449,7 +547,10 @@ export function evaluarSuelo(respuesta: RespuestaSuelo, esperado: SueloEsperado)
 
   const aplicable = leer('factorAplicable', respuesta.factorAplicable, DECIMALES_FACTOR, false);
   if (aplicable !== null) {
-    const propia = propios !== null && propiosDistintos ? referenciaDelProducto(propios, aplicable) : null;
+    // Interior excludes the other six factors (num. 6, final paragraph), whatever the student wrote,
+    // so a factor that cannot be read does not matter then.
+    const conjunto = respuesta.posicion === 'interior' ? [factorPosicion('interior')] : propios;
+    const propia = conjunto !== null && propiosDistintos ? referenciaDelProducto(conjunto, aplicable) : null;
     anotar(evaluarResultado('factorAplicable', aplicable, referenciaDelProducto(correctos, aplicable), propia, 'producto-incorrecto'), 'factorAplicable');
   }
 

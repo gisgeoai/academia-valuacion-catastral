@@ -200,12 +200,14 @@ describe('the cases of the parcel simulator', () => {
       if (land === null) continue;
       const e = land.expected;
       const respuesta = {
-        factores: Object.fromEntries(e.factores.filter((x) => x.dado === null).map((x) => [x.factor, x.valor])),
+        factores: Object.fromEntries(e.factores.filter((x) => x.dado === null && x.factor !== 'posicion').map((x) => [x.factor, x.valor])),
+        posicion: e.posicion,
         factorAplicable: e.factorAplicable,
         valorUnitario: e.valorUnitarioAplicable,
         valorTerreno: e.valorTerreno,
       };
       expect(evaluarSuelo(respuesta, e), synthetic_key).toEqual({ avisos: [], errores: [], conTusValores: [] });
+      expect(e.vistaPrevia.find((v) => v.posicion === e.posicion)?.cifras?.valorTerreno, synthetic_key).toBe(e.valorTerreno);
     }
   });
 
