@@ -423,6 +423,8 @@ function opcionesDe(regla: Decimal, candidatos: readonly Decimal[], decimales: n
     const valor = toFixed(candidato, decimales);
     // One choice per mistake: the first candidate that names it, in the order given.
     const hallazgo = referente(candidato).hallazgo;
+    // Stryker disable next-line ConditionalExpression: equivalent mutant. A candidate with no mistake
+    // is the figure of the rule, the first choice, so the figure test skips it first.
     if (hallazgo === null || opciones.some((o) => o.valor === valor || o.como === hallazgo.codigo)) continue;
     opciones.push({ valor, como: hallazgo.codigo });
   }
@@ -438,6 +440,8 @@ function opcionesDe(regla: Decimal, candidatos: readonly Decimal[], decimales: n
 function opcionesDelSuelo(factores: readonly Decimal[], vus: Decimal, superficie: Decimal): OpcionesDelSuelo {
   const exacto = product(factores);
   const producto = round(exacto, DECIMALES_FACTOR);
+  // Stryker disable next-line EqualityOperator: equivalent mutant. A product of exactly 0.50000 is
+  // its own floor, and its candidate is then the figure of the rule.
   const bajoElPiso = compare(producto, PISO_FACTOR_TERRENO) < 0;
   const aplicable = bajoElPiso ? PISO_FACTOR_TERRENO : producto;
   const unitario = round(mul(vus, aplicable), DECIMALES_PESOS);
