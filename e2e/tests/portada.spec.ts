@@ -14,8 +14,8 @@ test('the home page says which simulator steps exist, in words and not only by c
   const pasos = page.getByRole('list', { name: 'Pasos del simulador' }).getByRole('listitem');
   await expect(pasos).toHaveCount(5);
   await expect(pasos.nth(0)).toContainText('Paso 1 · Ubicar');
-  for (const i of [0, 1]) await expect(pasos.nth(i)).toContainText('Disponible');
-  for (const i of [2, 3, 4]) await expect(pasos.nth(i)).toContainText('En preparación');
+  for (const i of [0, 1, 2]) await expect(pasos.nth(i)).toContainText('Disponible');
+  for (const i of [3, 4]) await expect(pasos.nth(i)).toContainText('En preparación');
   await expect(page.getByText(/Elige entre 33 predios ficticios/)).toBeVisible();
   await expect(page.locator('.nota-practica')).toContainText('Resultados de práctica: las tablas 2027');
   await expect(page.locator('.nota-practica')).toContainText('entran en vigor el 1 de enero de 2027.');

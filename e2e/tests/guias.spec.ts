@@ -34,7 +34,7 @@ test('the guide stays open when step 1 is right, and step 2 brings its own', asy
 test('the steps that are not open yet can be read ahead, in order and with their citation', async ({ page }) => {
   await page.goto('/simulador/SYN-2027-P001/');
   const siguientes = page.getByRole('region', { name: 'El cálculo en 5 pasos' });
-  await expect(siguientes.locator('summary')).toHaveText(['Paso 2: Medir', 'Paso 3: Suelo · aún sin práctica', 'Paso 4: Construcción · aún sin práctica', 'Paso 5: Total · aún sin práctica']);
+  await expect(siguientes.locator('summary')).toHaveText(['Paso 2: Medir', 'Paso 3: Suelo', 'Paso 4: Construcción · aún sin práctica', 'Paso 5: Total · aún sin práctica']);
   await siguientes.getByText('Paso 3: Suelo').click();
   await expect(guia(page, 3).locator('.guia-formula-nombre .clave')).toHaveText(['3.1', '3.2', '3.3', '3.4', '3.5', '3.6', '3.7', '3.8', '3.9', '3.10']);
   for (const f of await guia(page, 3).locator('.guia-formulas > li').all()) await expect(f.getByRole('link')).toHaveCount(1);

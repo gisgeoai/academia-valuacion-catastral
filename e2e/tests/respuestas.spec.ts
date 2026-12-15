@@ -109,7 +109,7 @@ test('first-try success: the praise says so and points to step 2', async ({ page
   await expect(page.locator('#paso-medir')).toBeInViewport();
 });
 
-test('success after errors: a different praise, the progress, and the next case as the only primary action', async ({ page }) => {
+test('success after errors: a different praise, the progress, and step 3 as what comes next', async ({ page }) => {
   await ubicar(page, 'SYN-2027-P003', /Área homogénea 011/);
   await contestarTodas(page, /^No:/);
   await comprobar(page);
@@ -120,9 +120,10 @@ test('success after errors: a different praise, the progress, and the next case 
   await expect(resultado).toHaveAttribute('data-logro', 'con-intentos');
   await expect(resultado.locator('.logro-elogio')).not.toContainText('a la primera');
   await expect(resultado).toContainText('Paso 2 de 5 listo.');
-  const siguiente = resultado.getByRole('link', { name: /^Siguiente caso: .+ SYN-2027-P004$/ });
-  await expect(siguiente).toHaveAttribute('href', '/simulador/SYN-2027-P004/');
-  await expect(siguiente).toHaveClass(/boton-primario/);
+  const siguiente = resultado.getByRole('link', { name: 'Sigue con el paso 3: calcular el valor del terreno' });
+  await expect(siguiente).toHaveAttribute('href', '#paso-suelo');
+  await expect(siguiente).not.toHaveClass(/boton-primario/);
+  // The only primary action left is «Comprobar» of step 3.
   await expect(page.locator('.boton-primario:visible')).toHaveCount(1);
 });
 
@@ -147,7 +148,17 @@ test('the next case follows the position filter of the URL, and the last case le
   await ubicar(page, 'SYN-2027-P033', /^Banda 300/);
   await contestarTodas(page, /^No:/);
   await comprobar(page);
-  await expect(page.getByRole('status').last().getByRole('link', { name: 'Elige otro caso de la lista' })).toHaveAttribute('href', '/simulador/');
+  const paso3 = page.locator('#paso-suelo');
+  await paso3.getByLabel('FI Irregularidad').fill('0.90983');
+  await paso3.getByLabel('FT Topografía').fill('0.92838');
+  await paso3.getByRole('radio', { name: /^Esquinero/ }).check();
+  await paso3.getByLabel('Factor aplicable', { exact: true }).fill('0.92913');
+  await paso3.getByLabel('Valor unitario aplicable, en pesos por m²').fill('1649.54');
+  await paso3.getByLabel('Valor del terreno, en pesos').fill('279613.53');
+  await comprobar(page);
+  const ultimo = paso3.getByRole('status').getByRole('link', { name: 'Elige otro caso de la lista' });
+  await expect(ultimo).toHaveAttribute('href', '/simulador/');
+  await expect(ultimo).toHaveClass(/boton-primario/);
 });
 
 test('the check is animated for under a second, and not at all with reduced motion', async ({ page }) => {
