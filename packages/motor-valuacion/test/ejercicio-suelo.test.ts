@@ -154,6 +154,20 @@ describe('sueloEsperado', () => {
     expect(porFactor.fondo?.dado?.cita).toEqual({ fuente: 'Manual', referencia: 'IV.4.1.1 núm. 2' });
   });
 
+  it('cites the rule of each result, so that the page never writes a citation of its own', () => {
+    // Manual IV.4.1, paso CUARTO: núm. 2 the product, núm. 3 the floor of 0.50000, núm. 4 the unit
+    // value, núm. 5 the VCT. The Manual gives the VCT no decimals: two is the criterio of section 5.
+    // The positions and their factors are the table of IV.4.1.1 núm. 6.
+    const cuarto = (n: number) => ({ fuente: 'Manual', referencia: `IV.4.1, paso CUARTO, núm. ${n}` });
+    expect(e033.citas).toEqual({
+      producto: [cuarto(2)],
+      piso: [cuarto(3)],
+      unitario: [cuarto(4)],
+      terreno: [cuarto(5), { fuente: 'criterio', referencia: 'docs/reglas-valuacion.md §5' }],
+      posiciones: [{ fuente: 'Manual', referencia: 'IV.4.1.1 núm. 6' }],
+    });
+  });
+
   it('P007 (cabecero): FFo is 1.00000 with half of the depth, 20.00 m on a base of 20.00 m', () => {
     // FA = 0.70 + (200 / 400) x 0.30 = 0.85000. FP cabecero = 1.20. Product 1.02000.
     // 1471.00 x 1.02 = 1500.42. VCT = 1500.42 x 400.00 = 600168.00.

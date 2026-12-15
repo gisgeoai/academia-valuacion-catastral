@@ -303,7 +303,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -604,7 +640,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -913,7 +985,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -1210,7 +1318,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -1519,7 +1663,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -1820,7 +2000,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -2125,7 +2341,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -2430,7 +2682,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -2735,7 +3023,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -3006,7 +3330,43 @@
               "cifras": null,
               "cambioPorcentual": null
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -3309,7 +3669,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -3607,7 +4003,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -3905,7 +4337,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -4203,7 +4671,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -4502,7 +5006,43 @@
               },
               "cambioPorcentual": "0"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -4815,7 +5355,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -5147,7 +5723,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -5462,7 +6074,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -5773,7 +6421,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -6178,7 +6862,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -6479,7 +7199,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -6809,7 +7565,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -7110,7 +7902,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -7415,7 +8243,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -7716,7 +8580,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -8017,7 +8917,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -8318,7 +9254,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -8614,7 +9586,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -8915,7 +9923,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -9224,7 +10268,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     },
@@ -9531,7 +10611,43 @@
               },
               "cambioPorcentual": "+30"
             }
-          ]
+          ],
+          "citas": {
+            "producto": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 2"
+              }
+            ],
+            "piso": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 3"
+              }
+            ],
+            "unitario": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 4"
+              }
+            ],
+            "terreno": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1, paso CUARTO, núm. 5"
+              },
+              {
+                "fuente": "criterio",
+                "referencia": "docs/reglas-valuacion.md §5"
+              }
+            ],
+            "posiciones": [
+              {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              }
+            ]
+          }
         }
       }
     }
