@@ -1,6 +1,6 @@
 /**
- * The steps panel of the parcel simulator (screen 3 of PLAN §5): step 1 «ubicar» and, once it is
- * valid, step 2 «medir» (PasoMedir.tsx) below it.
+ * The steps panel of the parcel simulator (screen 3 of PLAN §5): step 1 «ubicar» and, once each step
+ * is valid, step 2 «medir» (PasoMedir.tsx) and step 3 «suelo» (PasoSuelo.tsx) below it.
  *
  * It renders what the machine and the engine say and computes nothing: every figure is a published
  * record copied by the engine into simulator_cases.json, shown with its source chip (DESIGN.md §5),
@@ -25,6 +25,7 @@ import { BotonReiniciar, BotonRevelar, claseOpcion, Marca, RespuestaRevelada, us
 import { Logro } from './Logro.tsx';
 import { esRespuestaEsperada, logroDelPaso, maquinaSimulador, pasosDelSimulador, type Avance } from './maquina.ts';
 import PasoMedir, { ID_PASO_MEDIR } from './PasoMedir.tsx';
+import PasoSuelo, { ID_PASO_SUELO } from './PasoSuelo.tsx';
 import { ChipFuente, EPIGRAFE, ErrorExplicado, IconoSvg } from './piezas.tsx';
 
 interface Props {
@@ -46,14 +47,15 @@ function respuestaDe(valor: string): RespuestaUbicacion {
 
 export default function SimuladorPredio({ caso, ejercicio }: Props) {
   const [estado, enviar] = useMachine(maquinaSimulador, {
-    input: { esperada: caso.locate.expected, medidas: caso.measure?.expected ?? null },
+    input: { esperada: caso.locate.expected, medidas: caso.measure?.expected ?? null, suelo: caso.land?.expected ?? null },
   });
   const { seleccion, error, descartadas, faltaSeleccion, comparaciones, erroresMedidas, marcasMedidas, ubicarRevelada, medidasReveladas } = estado.context;
+  const { textosSuelo, posicionSuelo, evaluacionSuelo, comprobadosSuelo, marcasPosicion, intentosSuelo, sueloRevelado } = estado.context;
   const avance: Avance = estado.matches('detenido')
     ? { paso: 1, situacion: 'detenido' }
     : {
-        paso: estado.matches('ubicar') ? 1 : estado.matches('medir') ? 2 : 3,
-        situacion: estado.matches({ ubicar: 'error' }) || estado.matches({ medir: 'error' }) ? 'error' : 'en-curso',
+        paso: estado.matches('ubicar') ? 1 : estado.matches('medir') ? 2 : estado.matches('suelo') ? 3 : 4,
+        situacion: estado.matches({ ubicar: 'error' }) || estado.matches({ medir: 'error' }) || estado.matches({ suelo: 'error' }) ? 'error' : 'en-curso',
       };
   const pasos = pasosDelSimulador(avance);
   const grupo = useId();
@@ -86,6 +88,8 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
   const terminado = !estado.matches('ubicar');
   /** Step 2, once it is open. */
   const medir = terminado ? caso.measure : null;
+  /** Step 3, once step 2 is valid. */
+  const suelo = estado.matches('suelo') || estado.matches('construccion') ? caso.land : null;
 
   // The form goes away when step 1 is valid: the focus moves to its result instead of being lost. The
   // sketch is completed first, so that on a phone, where it sits above, it cannot push the focus away.
@@ -240,6 +244,7 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
           reveladas={medidasReveladas}
           clave={caso.synthetic_key}
           logro={logroDelPaso(estado.context, 2)}
+          siguiente={caso.land === null ? { tipo: 'caso' } : { tipo: 'paso', href: `#${ID_PASO_SUELO}`, texto: LOGRO.siguientePasoSuelo }}
           falta={faltaSeleccion}
           alComparar={(medida, comparacion) => enviar({ type: 'COMPARAR', medida, comparacion })}
           alComprobar={() => enviar({ type: 'COMPROBAR' })}
@@ -248,7 +253,31 @@ export default function SimuladorPredio({ caso, ejercicio }: Props) {
         />
       )}
 
-      <PasosSiguientes pasos={medir === null ? [2, 3, 4, 5] : [3, 4, 5]} detenido={detenido} />
+      {suelo === null || medir === null ? null : (
+        <PasoSuelo
+          suelo={suelo.expected}
+          ejercicio={ejercicio}
+          estado={pasos[2]?.estado ?? 'en-curso'}
+          fuenteVus={elegidaOpcion?.fuente}
+          fuenteLoteBase={medir.lot_base.source}
+          textos={textosSuelo}
+          posicion={posicionSuelo}
+          evaluacion={evaluacionSuelo}
+          comprobados={comprobadosSuelo}
+          marcasPosicion={marcasPosicion}
+          intentos={intentosSuelo}
+          revelado={sueloRevelado}
+          clave={caso.synthetic_key}
+          logro={logroDelPaso(estado.context, 3)}
+          alEscribir={(campo, texto) => enviar({ type: 'ESCRIBIR', campo, texto })}
+          alElegir={(posicion) => enviar({ type: 'ELEGIR_POSICION', posicion })}
+          alComprobar={() => enviar({ type: 'COMPROBAR' })}
+          alRevelar={() => enviar({ type: 'REVELAR_SUELO' })}
+          alReiniciar={() => enviar({ type: 'REINICIAR_SUELO' })}
+        />
+      )}
+
+      <PasosSiguientes pasos={medir === null ? [2, 3, 4, 5] : suelo === null ? [3, 4, 5] : [4, 5]} detenido={detenido} />
     </div>
   );
 }

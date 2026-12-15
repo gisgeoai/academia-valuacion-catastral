@@ -21,7 +21,7 @@ import type { MedirCaso } from '../../lib/casos.ts';
 import { medida as conUnidad } from '../../lib/formato.ts';
 import { GuiaPaso } from './GuiaPaso.tsx';
 import { BotonReiniciar, BotonRevelar, claseOpcion, Marca, RespuestaRevelada, useReinicio, useRevelar } from './intentos.tsx';
-import { Logro as LogroPaso } from './Logro.tsx';
+import { Logro as LogroPaso, type Siguiente } from './Logro.tsx';
 import type { EstadoPaso, Logro, MarcasMedidas } from './maquina.ts';
 import { ChipFuente, CitaNormativa, EPIGRAFE, ErrorExplicado, IconoSvg } from './piezas.tsx';
 
@@ -37,6 +37,8 @@ interface Props {
   /** The case, and how the step was solved, for its celebration. */
   readonly clave: string;
   readonly logro: Logro;
+  /** Where the celebration leads: step 3 when the case has one, else the next case. */
+  readonly siguiente: Siguiente;
   readonly falta: boolean;
   readonly alComparar: (medida: Medida, comparacion: Comparacion) => void;
   readonly alComprobar: () => void;
@@ -57,7 +59,7 @@ function explicacion(medir: MedirCaso, m: Medida): RespuestaExplicada {
 }
 
 export default function PasoMedir(props: Props) {
-  const { medir, ejercicio, estado, comparaciones, errores, marcas, reveladas, clave, logro, falta, alComparar, alComprobar, alReiniciar, alRevelar } = props;
+  const { medir, ejercicio, estado, comparaciones, errores, marcas, reveladas, clave, logro, siguiente, falta, alComparar, alComprobar, alReiniciar, alRevelar } = props;
   const grupo = useId();
   const formulario = useRef<HTMLFormElement | null>(null);
   const resultado = useRef<HTMLDivElement | null>(null);
@@ -109,7 +111,7 @@ export default function PasoMedir(props: Props) {
 
       {terminado ? (
         <>
-          <LogroPaso ref={resultado} clave={clave} paso={2} logro={logro} avance={LOGRO.avance.medir} siguiente={{ tipo: 'caso' }}>
+          <LogroPaso ref={resultado} clave={clave} paso={2} logro={logro} avance={LOGRO.avance.medir} siguiente={siguiente}>
             <ul>
               {MEDIDAS.map((m) => (
                 <li key={m}>
