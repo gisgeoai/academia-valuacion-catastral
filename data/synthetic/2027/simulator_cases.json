@@ -70,6 +70,159 @@
           "superficie": "sin-demerito",
           "fondoAl50": false
         }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": {
+                "razon": "superficie-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 4"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": {
+                "razon": "posicion-intermedia",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "1.00000",
+          "pisoAplicado": false,
+          "factorAplicable": "1.00000",
+          "valorUnitarioSuelo": "629.00",
+          "superficieM2": "200.00",
+          "valorUnitarioAplicable": "629.00",
+          "valorTerreno": "125800.00"
+        }
       }
     },
     {
@@ -135,6 +288,159 @@
           "fondo": "sin-demerito",
           "superficie": "sin-demerito",
           "fondoAl50": false
+        }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": {
+                "razon": "superficie-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 4"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": {
+                "razon": "posicion-intermedia",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "1.00000",
+          "pisoAplicado": false,
+          "factorAplicable": "1.00000",
+          "valorUnitarioSuelo": "1603.00",
+          "superficieM2": "92.74",
+          "valorUnitarioAplicable": "1603.00",
+          "valorTerreno": "148662.22"
         }
       }
     },
@@ -202,6 +508,156 @@
           "superficie": "con-demerito",
           "fondoAl50": false
         }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "0.88369",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": null,
+              "entradas": {
+                "FoB": "30.00",
+                "Fo": "42.30"
+              },
+              "minimo": "0.60000",
+              "truncado": "0.88368",
+              "otroFondo": {
+                "codigo": "mitad-del-fondo-sin-posicion",
+                "valor": "1.00000"
+              }
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "0.90859",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": null,
+              "entradas": {
+                "AB": "540.00",
+                "SP": "776.63"
+              },
+              "minimo": "0.70000",
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": {
+                "razon": "posicion-intermedia",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "0.80291",
+          "pisoAplicado": false,
+          "factorAplicable": "0.80291",
+          "valorUnitarioSuelo": "361.00",
+          "superficieM2": "776.63",
+          "valorUnitarioAplicable": "289.85",
+          "valorTerreno": "225106.21"
+        }
       }
     },
     {
@@ -267,6 +723,155 @@
           "fondo": "sin-demerito",
           "superficie": "sin-demerito",
           "fondoAl50": false
+        }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "0.93143",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": null,
+              "entradas": {
+                "Fe": "3.26"
+              },
+              "minimo": "0.50000",
+              "truncado": "0.93142",
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": {
+                "razon": "superficie-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 4"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": {
+                "razon": "posicion-intermedia",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "0.93143",
+          "pisoAplicado": false,
+          "factorAplicable": "0.93143",
+          "valorUnitarioSuelo": "2963.00",
+          "superficieM2": "65.20",
+          "valorUnitarioAplicable": "2759.83",
+          "valorTerreno": "179940.92"
         }
       }
     },
@@ -334,6 +939,156 @@
           "superficie": "con-demerito",
           "fondoAl50": false
         }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "0.83810",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": null,
+              "entradas": {
+                "FoB": "24.00",
+                "Fo": "40.32"
+              },
+              "minimo": "0.60000",
+              "truncado": "0.83809",
+              "otroFondo": {
+                "codigo": "mitad-del-fondo-sin-posicion",
+                "valor": "1.00000"
+              }
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "0.80693",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": null,
+              "entradas": {
+                "AB": "480.00",
+                "SP": "1346.69"
+              },
+              "minimo": "0.70000",
+              "truncado": "0.80692",
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": {
+                "razon": "posicion-intermedia",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "0.67629",
+          "pisoAplicado": false,
+          "factorAplicable": "0.67629",
+          "valorUnitarioSuelo": "1902.00",
+          "superficieM2": "1346.69",
+          "valorUnitarioAplicable": "1286.30",
+          "valorTerreno": "1732247.35"
+        }
       }
     },
     {
@@ -399,6 +1154,155 @@
           "fondo": "sin-demerito",
           "superficie": "sin-demerito",
           "fondoAl50": false
+        }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": {
+                "razon": "superficie-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 4"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.10000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": null,
+              "entradas": {
+                "posicion": "esquinero"
+              },
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "1.10000",
+          "pisoAplicado": false,
+          "factorAplicable": "1.10000",
+          "valorUnitarioSuelo": "1617.00",
+          "superficieM2": "104.57",
+          "valorUnitarioAplicable": "1778.70",
+          "valorTerreno": "185998.66"
         }
       }
     },
@@ -466,6 +1370,152 @@
           "superficie": "con-demerito",
           "fondoAl50": true
         }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "mitad-del-fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "0.85000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": null,
+              "entradas": {
+                "AB": "200.00",
+                "SP": "400.00"
+              },
+              "minimo": "0.70000",
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.20000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": null,
+              "entradas": {
+                "posicion": "cabecero"
+              },
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "1.02000",
+          "pisoAplicado": false,
+          "factorAplicable": "1.02000",
+          "valorUnitarioSuelo": "1471.00",
+          "superficieM2": "400.00",
+          "valorUnitarioAplicable": "1500.42",
+          "valorTerreno": "600168.00"
+        }
       }
     },
     {
@@ -531,6 +1581,152 @@
           "fondo": "sin-demerito",
           "superficie": "con-demerito",
           "fondoAl50": true
+        }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "mitad-del-fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "0.80210",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": null,
+              "entradas": {
+                "AB": "800.00",
+                "SP": "2350.56"
+              },
+              "minimo": "0.70000",
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.30000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": null,
+              "entradas": {
+                "posicion": "manzanero"
+              },
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "1.04273",
+          "pisoAplicado": false,
+          "factorAplicable": "1.04273",
+          "valorUnitarioSuelo": "2608.00",
+          "superficieM2": "2350.56",
+          "valorUnitarioAplicable": "2719.44",
+          "valorTerreno": "6392206.89"
         }
       }
     },
@@ -598,6 +1794,152 @@
           "superficie": "con-demerito",
           "fondoAl50": true
         }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "mitad-del-fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "0.92091",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": null,
+              "entradas": {
+                "AB": "330.00",
+                "SP": "448.14"
+              },
+              "minimo": "0.70000",
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.10000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": null,
+              "entradas": {
+                "posicion": "frentes-no-contiguos"
+              },
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "1.01300",
+          "pisoAplicado": false,
+          "factorAplicable": "1.01300",
+          "valorUnitarioSuelo": "1873.00",
+          "superficieM2": "448.14",
+          "valorUnitarioAplicable": "1897.35",
+          "valorTerreno": "850278.43"
+        }
       }
     },
     {
@@ -663,6 +2005,155 @@
           "fondo": "no-se-compara",
           "superficie": "no-se-compara",
           "fondoAl50": false
+        }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "interior",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6, párrafo final"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "interior",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6, párrafo final"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "interior",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6, párrafo final"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": {
+                "razon": "interior",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6, párrafo final"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "interior",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6, párrafo final"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "0.50000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": null,
+              "entradas": {
+                "posicion": "interior"
+              },
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "interior",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6, párrafo final"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "0.50000",
+          "pisoAplicado": false,
+          "factorAplicable": "0.50000",
+          "valorUnitarioSuelo": "245.00",
+          "superficieM2": "609.00",
+          "valorUnitarioAplicable": "122.50",
+          "valorTerreno": "74602.50"
         }
       }
     },
@@ -730,6 +2221,153 @@
           "superficie": "con-demerito",
           "fondoAl50": false
         }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "0.89999",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": null,
+              "entradas": {
+                "AI": "179.82",
+                "SP": "224.78"
+              },
+              "minimo": "0.50000",
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "0.95358",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": null,
+              "entradas": {
+                "AB": "190.00",
+                "SP": "224.78"
+              },
+              "minimo": "0.70000",
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": {
+                "razon": "posicion-intermedia",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "0.85821",
+          "pisoAplicado": false,
+          "factorAplicable": "0.85821",
+          "valorUnitarioSuelo": "1724.00",
+          "superficieM2": "224.78",
+          "valorUnitarioAplicable": "1479.55",
+          "valorTerreno": "332573.25"
+        }
       }
     },
     {
@@ -795,6 +2433,156 @@
           "fondo": "sin-demerito",
           "superficie": "sin-demerito",
           "fondoAl50": false
+        }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": {
+                "razon": "superficie-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 4"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "0.87704",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": null,
+              "entradas": {
+                "H": "3.47",
+                "Fo": "14.11"
+              },
+              "minimo": "0.50000",
+              "truncado": "0.87703",
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": {
+                "razon": "posicion-intermedia",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "0.87704",
+          "pisoAplicado": false,
+          "factorAplicable": "0.87704",
+          "valorUnitarioSuelo": "4586.00",
+          "superficieM2": "114.57",
+          "valorUnitarioAplicable": "4022.11",
+          "valorTerreno": "460813.14"
         }
       }
     },
@@ -862,6 +2650,156 @@
           "superficie": "sin-demerito",
           "fondoAl50": false
         }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": {
+                "razon": "superficie-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 4"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": {
+                "razon": "posicion-intermedia",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "0.79002",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": null,
+              "entradas": {
+                "AA": "61.24",
+                "SP": "105.58"
+              },
+              "minimo": "0.50000",
+              "truncado": "0.79001",
+              "otroFondo": null
+            }
+          ],
+          "producto": "0.79002",
+          "pisoAplicado": false,
+          "factorAplicable": "0.79002",
+          "valorUnitarioSuelo": "2084.40",
+          "superficieM2": "105.58",
+          "valorUnitarioAplicable": "1646.72",
+          "valorTerreno": "173860.70"
+        }
       }
     },
     {
@@ -928,6 +2866,156 @@
           "superficie": "sin-demerito",
           "fondoAl50": false
         }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": {
+                "razon": "superficie-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 4"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": {
+                "razon": "posicion-intermedia",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "0.50000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": null,
+              "entradas": {
+                "AA": "0.00",
+                "SP": "189.52"
+              },
+              "minimo": "0.50000",
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "0.50000",
+          "pisoAplicado": false,
+          "factorAplicable": "0.50000",
+          "valorUnitarioSuelo": "1437.00",
+          "superficieM2": "189.52",
+          "valorUnitarioAplicable": "718.50",
+          "valorTerreno": "136170.12"
+        }
       }
     },
     {
@@ -993,6 +3081,146 @@
           "fondo": "con-demerito",
           "superficie": "con-demerito",
           "fondoAl50": false
+        }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "0.58571",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": null,
+              "entradas": {
+                "Fe": "2.05"
+              },
+              "minimo": "0.50000",
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "0.73423",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": null,
+              "entradas": {
+                "FoB": "26.00",
+                "Fo": "77.48"
+              },
+              "minimo": "0.60000",
+              "truncado": "0.73422",
+              "otroFondo": {
+                "codigo": "mitad-del-fondo-sin-posicion",
+                "valor": "0.86846"
+              }
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "0.79240",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": null,
+              "entradas": {
+                "AI": "158.83",
+                "SP": "271.60"
+              },
+              "minimo": "0.50000",
+              "truncado": "0.79239",
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "0.98719",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": null,
+              "entradas": {
+                "AB": "260.00",
+                "SP": "271.60"
+              },
+              "minimo": "0.70000",
+              "truncado": "0.98718",
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "0.98587",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": null,
+              "entradas": {
+                "H": "2.19",
+                "Fo": "77.48"
+              },
+              "minimo": "0.50000",
+              "truncado": "0.98586",
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": {
+                "razon": "posicion-intermedia",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "0.33165",
+          "pisoAplicado": true,
+          "factorAplicable": "0.50000",
+          "valorUnitarioSuelo": "4360.00",
+          "superficieM2": "271.60",
+          "valorUnitarioAplicable": "2180.00",
+          "valorTerreno": "592088.00"
         }
       }
     },
@@ -1071,6 +3299,159 @@
           "fondo": "sin-demerito",
           "superficie": "sin-demerito",
           "fondoAl50": false
+        }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": {
+                "razon": "superficie-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 4"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": {
+                "razon": "posicion-intermedia",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "1.00000",
+          "pisoAplicado": false,
+          "factorAplicable": "1.00000",
+          "valorUnitarioSuelo": "891.00",
+          "superficieM2": "276.00",
+          "valorUnitarioAplicable": "891.00",
+          "valorTerreno": "245916.00"
         }
       }
     },
@@ -1169,6 +3550,159 @@
           "superficie": "sin-demerito",
           "fondoAl50": false
         }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": {
+                "razon": "superficie-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 4"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": {
+                "razon": "posicion-intermedia",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "1.00000",
+          "pisoAplicado": false,
+          "factorAplicable": "1.00000",
+          "valorUnitarioSuelo": "980.00",
+          "superficieM2": "271.91",
+          "valorUnitarioAplicable": "980.00",
+          "valorTerreno": "266471.80"
+        }
       }
     },
     {
@@ -1244,6 +3778,156 @@
           "fondo": "sin-demerito",
           "superficie": "con-demerito",
           "fondoAl50": false
+        }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "0.97778",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": null,
+              "entradas": {
+                "AB": "300.00",
+                "SP": "324.00"
+              },
+              "minimo": "0.70000",
+              "truncado": "0.97777",
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": {
+                "razon": "posicion-intermedia",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "0.97778",
+          "pisoAplicado": false,
+          "factorAplicable": "0.97778",
+          "valorUnitarioSuelo": "1104.00",
+          "superficieM2": "324.00",
+          "valorUnitarioAplicable": "1079.47",
+          "valorTerreno": "349748.28"
         }
       }
     },
@@ -1321,6 +4005,159 @@
           "superficie": "sin-demerito",
           "fondoAl50": false
         }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": {
+                "razon": "superficie-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 4"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": {
+                "razon": "posicion-intermedia",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "1.00000",
+          "pisoAplicado": false,
+          "factorAplicable": "1.00000",
+          "valorUnitarioSuelo": "456.83",
+          "superficieM2": "260.76",
+          "valorUnitarioAplicable": "456.83",
+          "valorTerreno": "119122.99"
+        }
       }
     },
     {
@@ -1385,7 +4222,8 @@
           ]
         }
       },
-      "measure": null
+      "measure": null,
+      "land": null
     },
     {
       "synthetic_key": "SYN-2027-P021",
@@ -1490,6 +4328,159 @@
           "superficie": "sin-demerito",
           "fondoAl50": false
         }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": {
+                "razon": "superficie-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 4"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": {
+                "razon": "posicion-intermedia",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "1.00000",
+          "pisoAplicado": false,
+          "factorAplicable": "1.00000",
+          "valorUnitarioSuelo": "1790.00",
+          "superficieM2": "412.02",
+          "valorUnitarioAplicable": "1790.00",
+          "valorTerreno": "737515.80"
+        }
       }
     },
     {
@@ -1556,6 +4547,159 @@
           "superficie": "sin-demerito",
           "fondoAl50": false
         }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": {
+                "razon": "superficie-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 4"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": {
+                "razon": "posicion-intermedia",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "1.00000",
+          "pisoAplicado": false,
+          "factorAplicable": "1.00000",
+          "valorUnitarioSuelo": "1467.00",
+          "superficieM2": "312.00",
+          "valorUnitarioAplicable": "1467.00",
+          "valorTerreno": "457704.00"
+        }
       }
     },
     {
@@ -1584,7 +4728,8 @@
           "tipo": "manzana-fuera-de-tabla"
         }
       },
-      "measure": null
+      "measure": null,
+      "land": null
     },
     {
       "synthetic_key": "SYN-2027-P024",
@@ -1649,6 +4794,159 @@
           "fondo": "sin-demerito",
           "superficie": "sin-demerito",
           "fondoAl50": false
+        }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": {
+                "razon": "superficie-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 4"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": {
+                "razon": "posicion-intermedia",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "1.00000",
+          "pisoAplicado": false,
+          "factorAplicable": "1.00000",
+          "valorUnitarioSuelo": "5322.00",
+          "superficieM2": "600.00",
+          "valorUnitarioAplicable": "5322.00",
+          "valorTerreno": "3193200.00"
         }
       }
     },
@@ -1716,6 +5014,159 @@
           "superficie": "sin-demerito",
           "fondoAl50": false
         }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": {
+                "razon": "superficie-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 4"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": {
+                "razon": "posicion-intermedia",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "1.00000",
+          "pisoAplicado": false,
+          "factorAplicable": "1.00000",
+          "valorUnitarioSuelo": "583.00",
+          "superficieM2": "288.09",
+          "valorUnitarioAplicable": "583.00",
+          "valorTerreno": "167956.47"
+        }
       }
     },
     {
@@ -1781,6 +5232,156 @@
           "fondo": "sin-demerito",
           "superficie": "con-demerito",
           "fondoAl50": false
+        }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "0.97579",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": null,
+              "entradas": {
+                "AB": "200.00",
+                "SP": "217.56"
+              },
+              "minimo": "0.70000",
+              "truncado": "0.97578",
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": {
+                "razon": "posicion-intermedia",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "0.97579",
+          "pisoAplicado": false,
+          "factorAplicable": "0.97579",
+          "valorUnitarioSuelo": "1700.00",
+          "superficieM2": "217.56",
+          "valorUnitarioAplicable": "1658.84",
+          "valorTerreno": "360897.23"
         }
       }
     },
@@ -1848,6 +5449,159 @@
           "superficie": "sin-demerito",
           "fondoAl50": false
         }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": {
+                "razon": "superficie-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 4"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": {
+                "razon": "posicion-intermedia",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "1.00000",
+          "pisoAplicado": false,
+          "factorAplicable": "1.00000",
+          "valorUnitarioSuelo": "366.00",
+          "superficieM2": "565.80",
+          "valorUnitarioAplicable": "366.00",
+          "valorTerreno": "207082.80"
+        }
       }
     },
     {
@@ -1913,6 +5667,159 @@
           "fondo": "sin-demerito",
           "superficie": "sin-demerito",
           "fondoAl50": false
+        }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": {
+                "razon": "superficie-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 4"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": {
+                "razon": "posicion-intermedia",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "1.00000",
+          "pisoAplicado": false,
+          "factorAplicable": "1.00000",
+          "valorUnitarioSuelo": "2331.00",
+          "superficieM2": "124.36",
+          "valorUnitarioAplicable": "2331.00",
+          "valorTerreno": "289883.16"
         }
       }
     },
@@ -1980,6 +5887,159 @@
           "superficie": "sin-demerito",
           "fondoAl50": false
         }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": {
+                "razon": "superficie-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 4"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": {
+                "razon": "posicion-intermedia",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "1.00000",
+          "pisoAplicado": false,
+          "factorAplicable": "1.00000",
+          "valorUnitarioSuelo": "1550.00",
+          "superficieM2": "178.36",
+          "valorUnitarioAplicable": "1550.00",
+          "valorTerreno": "276458.00"
+        }
       }
     },
     {
@@ -2040,6 +6100,155 @@
           "fondo": "sin-demerito",
           "superficie": "sin-demerito",
           "fondoAl50": false
+        }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": {
+                "razon": "superficie-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 4"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.10000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": null,
+              "entradas": {
+                "posicion": "esquinero"
+              },
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "1.10000",
+          "pisoAplicado": false,
+          "factorAplicable": "1.10000",
+          "valorUnitarioSuelo": "4947.00",
+          "superficieM2": "1253.07",
+          "valorUnitarioAplicable": "5441.70",
+          "valorTerreno": "6818831.02"
         }
       }
     },
@@ -2107,6 +6316,159 @@
           "superficie": "sin-demerito",
           "fondoAl50": false
         }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": {
+                "razon": "superficie-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 4"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": {
+                "razon": "posicion-intermedia",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "1.00000",
+          "pisoAplicado": false,
+          "factorAplicable": "1.00000",
+          "valorUnitarioSuelo": "140.00",
+          "superficieM2": "4459.00",
+          "valorUnitarioAplicable": "140.00",
+          "valorTerreno": "624260.00"
+        }
       }
     },
     {
@@ -2172,6 +6534,156 @@
           "fondo": "con-demerito",
           "superficie": "con-demerito",
           "fondoAl50": false
+        }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "0.95088",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": null,
+              "entradas": {
+                "FoB": "200.00",
+                "Fo": "228.00"
+              },
+              "minimo": "0.60000",
+              "truncado": "0.95087",
+              "otroFondo": {
+                "codigo": "mitad-del-fondo-sin-posicion",
+                "valor": "1.00000"
+              }
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": {
+                "razon": "forma-regular",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 3"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "0.96853",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": null,
+              "entradas": {
+                "AB": "10000.00",
+                "SP": "11172.00"
+              },
+              "minimo": "0.70000",
+              "truncado": "0.96852",
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": {
+                "razon": "a-nivel",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 5"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": {
+                "razon": "posicion-intermedia",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 6"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "0.92096",
+          "pisoAplicado": false,
+          "factorAplicable": "0.92096",
+          "valorUnitarioSuelo": "6.30",
+          "superficieM2": "11172.00",
+          "valorUnitarioAplicable": "5.80",
+          "valorTerreno": "64797.60"
         }
       }
     },
@@ -2250,6 +6762,149 @@
           "fondo": "sin-demerito",
           "superficie": "sin-demerito",
           "fondoAl50": false
+        }
+      },
+      "land": {
+        "expected": {
+          "factores": [
+            {
+              "factor": "frente",
+              "simbolo": "FFe",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 1"
+              },
+              "dado": {
+                "razon": "frente-alcanza-el-minimo",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 1"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "fondo",
+              "simbolo": "FFo",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 2"
+              },
+              "dado": {
+                "razon": "fondo-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 2"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "irregularidad",
+              "simbolo": "FI",
+              "valor": "0.90983",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 3"
+              },
+              "dado": null,
+              "entradas": {
+                "AI": "138.94",
+                "SP": "169.51"
+              },
+              "minimo": "0.50000",
+              "truncado": "0.90982",
+              "otroFondo": null
+            },
+            {
+              "factor": "area",
+              "simbolo": "FA",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 4"
+              },
+              "dado": {
+                "razon": "superficie-no-excede",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 4"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "topografia",
+              "simbolo": "FT",
+              "valor": "0.92838",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 5"
+              },
+              "dado": null,
+              "entradas": {
+                "H": "2.14",
+                "Fo": "14.94"
+              },
+              "minimo": "0.50000",
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "posicion",
+              "simbolo": "FP",
+              "valor": "1.10000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 6"
+              },
+              "dado": null,
+              "entradas": {
+                "posicion": "esquinero"
+              },
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            },
+            {
+              "factor": "restriccion",
+              "simbolo": "FR",
+              "valor": "1.00000",
+              "cita": {
+                "fuente": "Manual",
+                "referencia": "IV.4.1.1 núm. 7"
+              },
+              "dado": {
+                "razon": "sin-dictamen-de-restriccion",
+                "cita": {
+                  "fuente": "Manual",
+                  "referencia": "IV.4.1.1 núm. 7"
+                }
+              },
+              "entradas": null,
+              "minimo": null,
+              "truncado": null,
+              "otroFondo": null
+            }
+          ],
+          "producto": "0.92913",
+          "pisoAplicado": false,
+          "factorAplicable": "0.92913",
+          "valorUnitarioSuelo": "1775.36",
+          "superficieM2": "169.51",
+          "valorUnitarioAplicable": "1649.54",
+          "valorTerreno": "279613.53"
         }
       }
     }

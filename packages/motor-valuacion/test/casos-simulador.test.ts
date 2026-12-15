@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
-import { evaluarMedidas, evaluarUbicacion, type RespuestaUbicacion, type UbicacionEsperada } from '../src/index.ts';
+import { evaluarMedidas, evaluarSuelo, evaluarUbicacion, type RespuestaUbicacion, type UbicacionEsperada } from '../src/index.ts';
 import { tablasEnMemoria } from '../src/adaptadores/tablas-en-memoria.ts';
 import { casosDelSimulador, manzanasDeAlrededor, rutaCasosDelSimulador, ubicacionEsperada } from '../scripts/casos-simulador.ts';
 import {
@@ -170,6 +170,49 @@ describe('the cases of the parcel simulator', () => {
 
   it('an interior parcel shows no frontage', () => {
     for (const c of simulador.cases) if (c.measure !== null) expect(c.measure.parcel.frontage_m === null).toBe(c.sketch.position === 'interior');
+  });
+
+  it('has step 3 exactly when it has step 2', () => {
+    for (const c of simulador.cases) expect(c.land === null, c.synthetic_key).toBe(c.measure === null);
+  });
+
+  it('step 3 carries the figures of the expected results, never others', () => {
+    const porClave = new Map(resultados.results.map((r) => [r.synthetic_key, r]));
+    for (const { synthetic_key, land } of simulador.cases) {
+      const r = porClave.get(synthetic_key);
+      if (land === null || r === undefined || !('land' in r)) continue;
+      const f = r.land.factors;
+      const e = land.expected;
+      expect(e.factores.map((x) => x.valor), synthetic_key).toEqual([f.frontage, f.depth, f.irregularity, f.area, f.topography, f.position, f.restriction]);
+      expect([e.producto, e.factorAplicable, e.pisoAplicado, e.valorUnitarioSuelo, e.valorUnitarioAplicable, e.valorTerreno], synthetic_key).toEqual([
+        f.product,
+        f.applicable,
+        f.floor_applied,
+        r.land.unit_value,
+        r.land.applicable_unit_value,
+        r.land.value,
+      ]);
+    }
+  });
+
+  it('step 3 accepts its own answer in every case', () => {
+    for (const { synthetic_key, land } of simulador.cases) {
+      if (land === null) continue;
+      const e = land.expected;
+      const respuesta = {
+        factores: Object.fromEntries(e.factores.filter((x) => x.dado === null).map((x) => [x.factor, x.valor])),
+        factorAplicable: e.factorAplicable,
+        valorUnitario: e.valorUnitarioAplicable,
+        valorTerreno: e.valorTerreno,
+      };
+      expect(evaluarSuelo(respuesta, e), synthetic_key).toEqual({ avisos: [], errores: [], conTusValores: [] });
+    }
+  });
+
+  it('step 3 of P010 (interior) leaves only FP to write; P015 applies the floor', () => {
+    const caso = (clave: string) => simulador.cases.find((c) => c.synthetic_key === clave)?.land?.expected;
+    expect(caso('SYN-2027-P010')?.factores.filter((x) => x.dado === null).map((x) => x.simbolo)).toEqual(['FP']);
+    expect(caso('SYN-2027-P015')?.pisoAplicado).toBe(true);
   });
 
   it('refuses an outcome that step 1 cannot answer', () => {
