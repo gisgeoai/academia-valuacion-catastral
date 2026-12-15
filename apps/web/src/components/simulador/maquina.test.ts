@@ -8,7 +8,7 @@ import { esRespuestaEsperada, logroDelPaso, maquinaSimulador, pasosDelSimulador 
 
 const esperada = { tipo: 'area', codigo: '111' } as const;
 const medidas = { frente: 'sin-demerito', fondo: 'con-demerito', superficie: 'con-demerito', fondoAl50: false } as const;
-const iniciar = () => createActor(maquinaSimulador, { input: { esperada, medidas } }).start();
+const iniciar = () => createActor(maquinaSimulador, { input: { esperada, medidas, suelo: null } }).start();
 /** An actor that already finished step 1. */
 const enMedir = () => {
   const actor = iniciar();
@@ -54,7 +54,7 @@ test('changing the answer after an error clears it, and the right one finishes s
 });
 
 test('a case without a VUS stops at step 1 once its answer is right', () => {
-  const actor = createActor(maquinaSimulador, { input: { esperada: { tipo: 'manzana-fuera-de-tabla' }, medidas: null } }).start();
+  const actor = createActor(maquinaSimulador, { input: { esperada: { tipo: 'manzana-fuera-de-tabla' }, medidas: null, suelo: null } }).start();
   actor.send({ type: 'ELEGIR', respuesta: { tipo: 'banda-ambigua' } });
   actor.send({ type: 'COMPROBAR' });
   assert.equal(actor.getSnapshot().matches({ ubicar: 'error' }), true);
@@ -136,7 +136,7 @@ test('restarting step 1 from step 2 closes it and keeps its answers', () => {
 });
 
 test('a case that stopped at step 1 can be restarted', () => {
-  const actor = createActor(maquinaSimulador, { input: { esperada: { tipo: 'manzana-fuera-de-tabla' }, medidas: null } }).start();
+  const actor = createActor(maquinaSimulador, { input: { esperada: { tipo: 'manzana-fuera-de-tabla' }, medidas: null, suelo: null } }).start();
   actor.send({ type: 'ELEGIR', respuesta: { tipo: 'manzana-fuera-de-tabla' } });
   actor.send({ type: 'COMPROBAR' });
   actor.send({ type: 'REINICIAR_UBICAR' });
@@ -149,8 +149,10 @@ test('the rail: the step in progress, the valid ones before it and the blocked o
   assert.deepEqual(estados(1, 'error'), ['error', 'bloqueado', 'bloqueado', 'bloqueado', 'bloqueado']);
   assert.deepEqual(estados(1, 'detenido'), ['valido', 'bloqueado', 'bloqueado', 'bloqueado', 'bloqueado']);
   assert.deepEqual(estados(2, 'error'), ['valido', 'error', 'bloqueado', 'bloqueado', 'bloqueado']);
-  assert.deepEqual(estados(3, 'en-curso'), ['valido', 'valido', 'pendiente', 'bloqueado', 'bloqueado']);
-  assert.match(pasosDelSimulador({ paso: 3, situacion: 'en-curso' })[2]?.nota ?? '', /siguiente versión/);
+  assert.deepEqual(estados(3, 'en-curso'), ['valido', 'valido', 'en-curso', 'bloqueado', 'bloqueado']);
+  assert.deepEqual(estados(3, 'error'), ['valido', 'valido', 'error', 'bloqueado', 'bloqueado']);
+  assert.deepEqual(estados(4, 'en-curso'), ['valido', 'valido', 'valido', 'pendiente', 'bloqueado']);
+  assert.match(pasosDelSimulador({ paso: 4, situacion: 'en-curso' })[3]?.nota ?? '', /siguiente versión/);
   assert.match(pasosDelSimulador({ paso: 1, situacion: 'en-curso' })[2]?.nota ?? '', /paso 2/);
   assert.match(pasosDelSimulador({ paso: 1, situacion: 'detenido' })[1]?.nota ?? '', /termina en el paso 1/);
 });

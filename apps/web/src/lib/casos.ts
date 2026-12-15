@@ -4,6 +4,7 @@
  * The site reads the file at build time; nothing here computes a figure.
  */
 
+import type { SueloEsperado } from '../../../../packages/motor-valuacion/src/ejercicio-suelo.ts';
 import type { MedidasEsperadas } from '../../../../packages/motor-valuacion/src/ejercicio-medir.ts';
 import type { UbicacionEsperada } from '../../../../packages/motor-valuacion/src/ejercicio-ubicar.ts';
 import type { FormaDelPredio, PosicionEnManzana } from '../../../../packages/motor-valuacion/src/terreno.ts';
@@ -76,6 +77,13 @@ export interface CasoSimulador {
   };
   /** Null when step 1 ends without a VUS: the case stops there. */
   readonly measure: MedirCaso | null;
+  /** Step 3, as the engine writes it (ejercicio-suelo.ts); null when the case stops at step 1. */
+  readonly land: SueloCaso | null;
+}
+
+/** Step 3: the engine's answer, with the figures of the preview of each position. */
+export interface SueloCaso {
+  readonly expected: SueloEsperado;
 }
 
 export interface ArchivoDelSimulador {
