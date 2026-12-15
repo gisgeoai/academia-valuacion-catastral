@@ -6,9 +6,10 @@
  * The rules, their citations and the open "criterio" points are written out in
  * docs/reglas-valuacion.md sections 3 and 5; this module implements them and nothing else.
  *
- * `VCT = SP × VUS × (FFe × FFo × FI × FA × FT × FP × FR)`, computed in the order the Manual fixes:
- * each factor to five decimals, the product to five with a floor of 0.50000, the applicable unit
- * value to two, and the VCT to two.
+ * `VCT = SP × VUS × (FFe × FFo × FI × FA × FT × FP × FR)`, computed in the order the Manual fixes
+ * (IV.4.1, paso CUARTO, núms. 1 to 5): each factor to five decimals, the product to five with a floor
+ * of 0.50000, the applicable unit value to two, and the VCT. The Manual gives the VCT no decimals;
+ * rounding it to two, pesos with centavos, is a criterio of the Academy (section 5).
  *
  * Everything here is a pure function on exact decimals. Judgment inputs (position, shape, height,
  * usable area) arrive as data: the engine never infers them (docs/reglas-valuacion.md section 3.5).
@@ -75,9 +76,23 @@ const PISO_IRREGULARIDAD = decimal('0.50');
 const PISO_AREA = decimal('0.70');
 const PISO_TOPOGRAFIA = decimal('0.50');
 const PISO_RESTRICCION = decimal('0.50');
-/** Floor of the product of the land factors (Manual IV.4.1, secuencia, num. 3). */
+/** Floor of the product of the land factors (Manual IV.4.1, paso CUARTO, núm. 3). */
 export const PISO_FACTOR_TERRENO = decimal('0.50');
 const DOS = decimal('2');
+
+/** The factors of the land, by the field names of {@link FactoresTerreno}. */
+export type FactorDelTerreno = 'frente' | 'fondo' | 'irregularidad' | 'area' | 'topografia' | 'posicion' | 'restriccion';
+
+/** The floor of each factor (Manual IV.4.1.1 núms. 1 to 7). The table of positions has none. */
+export const MINIMO_DEL_FACTOR: Readonly<Record<FactorDelTerreno, Decimal | null>> = {
+  frente: PISO_FRENTE,
+  fondo: PISO_FONDO,
+  irregularidad: PISO_IRREGULARIDAD,
+  area: PISO_AREA,
+  topografia: PISO_TOPOGRAFIA,
+  posicion: null,
+  restriccion: PISO_RESTRICCION,
+};
 
 /** The lot base of the homogeneous area: the prototype the factors compare against (CFEM art. 190). */
 export interface LoteBase {
@@ -97,7 +112,10 @@ export interface Predio {
   readonly fondoM: Numeric;
   readonly posicion: PosicionEnManzana;
   readonly loteBase: LoteBase;
-  /** Regular when absent (Manual IV.4.1.2 num. 1). */
+  /**
+   * Regular when absent. An engine convention, not a rule of the Manual: a shape left undeclared is
+   * read as regular, the case of IV.4.1.2 num. 1 in which FI is 1.00000.
+   */
   readonly forma?: FormaDelPredio;
   /** AI, inscribed area in square metres. Required when the shape is irregular. */
   readonly areaInscritaM2?: Numeric;
@@ -129,7 +147,7 @@ export interface ValorTerreno {
   readonly factores: FactoresTerreno;
   /** VUS × applicable factor, to two decimals. */
   readonly valorUnitarioAplicable: Decimal;
-  /** VCT = applicable unit value × SP, to two decimals. */
+  /** VCT = applicable unit value × SP, to two decimals (the two decimals are a criterio, section 5). */
   readonly valorCatastralTerreno: Decimal;
 }
 
@@ -149,6 +167,11 @@ function superficieRestante(value: Numeric, name: string): Decimal {
   return rounded;
 }
 
+/** Fe / 3.50 before rounding and floor (Manual IV.4.1.1 num. 1). */
+export function formulaFrente(frenteM: Numeric): Decimal {
+  return div(medida(frenteM, 'frenteM'), FRENTE_MINIMO);
+}
+
 /**
  * FFe = Fe / 3.50, the factor of frontage (Manual IV.4.1.1 num. 1).
  *
@@ -162,7 +185,7 @@ export function factorFrente(frenteM: Numeric): Decimal {
   if (compare(frente, FRENTE_MINIMO) >= 0) return ONE;
   // Stryker disable next-line EqualityOperator: equivalent mutant, as above.
   if (compare(frente, FRENTE_MEDIO_MINIMO) <= 0) return PISO_FRENTE;
-  return max(round(div(frente, FRENTE_MINIMO), DECIMALES_FACTOR), PISO_FRENTE);
+  return max(round(formulaFrente(frente), DECIMALES_FACTOR), PISO_FRENTE);
 }
 
 /** Whether the position compares half of the measured depth (Manual IV.4.1.1 num. 2). */
@@ -170,10 +193,27 @@ export function usaMitadDelFondo(posicion: PosicionEnManzana): boolean {
   return FONDO_AL_50.has(posicion);
 }
 
-/** The depth that is compared with the base depth: the measured one, or half of it by position. */
+/**
+ * The depth that is compared with the base depth: the measured one, or half of it by position.
+ *
+ * criterio (docs/reglas-valuacion.md section 5): half of the depth is rounded to two decimals, as a
+ * measurement, before it enters the formula and the 1.00000 guard, although section 5 leaves the
+ * other intermediate quotients unrounded. Pending confirmation by a certified appraiser.
+ */
 export function fondoParaFactor(fondoM: Numeric, posicion: PosicionEnManzana): Decimal {
   const medido = medida(fondoM, 'fondoM');
   return usaMitadDelFondo(posicion) ? round(div(medido, DOS), DECIMALES_MEDIDA) : medido;
+}
+
+/** 0.60 + ((FoB / Fo) × 0.40) before rounding, floor and the 1.00000 guard (Manual IV.4.1.1 num. 2). */
+export function formulaFondo(input: {
+  readonly fondoM: Numeric;
+  readonly fondoBaseM: Numeric;
+  readonly posicion: PosicionEnManzana;
+}): Decimal {
+  const fondoBase = medida(input.fondoBaseM, 'fondoBaseM');
+  const fondo = fondoParaFactor(input.fondoM, input.posicion);
+  return add(PISO_FONDO, mul(div(fondoBase, fondo), decimal('0.40')));
 }
 
 /**
@@ -193,8 +233,13 @@ export function factorFondo(input: {
   // shallower than the base one, where the formula would go above 1; at exactly the base depth the
   // formula already gives 0.60 + (1 x 0.40) = 1.00000.
   if (compare(fondo, fondoBase) <= 0) return ONE;
-  const factor = add(PISO_FONDO, mul(div(fondoBase, fondo), decimal('0.40')));
-  return max(round(factor, DECIMALES_FACTOR), PISO_FONDO);
+  return max(round(formulaFondo(input), DECIMALES_FACTOR), PISO_FONDO);
+}
+
+/** 0.50 + ((AI / 2) / SP) before rounding and floor (Manual IV.4.1.1 num. 3). */
+export function formulaIrregularidad(input: { readonly superficieM2: Numeric; readonly areaInscritaM2: Numeric }): Decimal {
+  const superficie = medida(input.superficieM2, 'superficieM2');
+  return add(PISO_IRREGULARIDAD, div(div(medida(input.areaInscritaM2, 'areaInscritaM2'), DOS), superficie));
 }
 
 /**
@@ -217,8 +262,15 @@ export function factorIrregularidad(input: {
   if (compare(inscrita, superficie) >= 0) {
     throw new RangeError('areaInscritaM2 must be smaller than superficieM2: it is the regular fraction of the parcel');
   }
-  const factor = add(PISO_IRREGULARIDAD, div(div(inscrita, DOS), superficie));
+  const factor = formulaIrregularidad({ superficieM2: superficie, areaInscritaM2: inscrita });
   return max(round(factor, DECIMALES_FACTOR), PISO_IRREGULARIDAD);
+}
+
+/** 0.70 + ((AB / SP) × 0.30) before rounding, floor and cap (Manual IV.4.1.1 num. 4). */
+export function formulaArea(input: { readonly superficieM2: Numeric; readonly areaBaseM2: Numeric }): Decimal {
+  const superficie = medida(input.superficieM2, 'superficieM2');
+  const areaBase = medida(input.areaBaseM2, 'areaBaseM2');
+  return add(PISO_AREA, mul(div(areaBase, superficie), decimal('0.30')));
 }
 
 /**
@@ -234,8 +286,13 @@ export function factorArea(input: { readonly superficieM2: Numeric; readonly are
   // smaller than the base one, where the formula would go above 1 before the 1.00000 cap; at
   // exactly the base area the formula already gives 0.70 + (1 x 0.30) = 1.00000.
   if (compare(superficie, areaBase) <= 0) return ONE;
-  const factor = add(PISO_AREA, mul(div(areaBase, superficie), decimal('0.30')));
-  return min(max(round(factor, DECIMALES_FACTOR), PISO_AREA), ONE);
+  return min(max(round(formulaArea({ superficieM2: superficie, areaBaseM2: areaBase }), DECIMALES_FACTOR), PISO_AREA), ONE);
+}
+
+/** 1.00 − ((H / 2) / Fo) before rounding and floor (Manual IV.4.1.1 num. 5). */
+export function formulaTopografia(input: { readonly fondoM: Numeric; readonly alturaM: Numeric }): Decimal {
+  const altura = superficieRestante(input.alturaM, 'alturaM');
+  return sub(ONE, div(div(altura, DOS), medida(input.fondoM, 'fondoM')));
 }
 
 /**
@@ -246,9 +303,7 @@ export function factorArea(input: { readonly superficieM2: Numeric; readonly are
 export function factorTopografia(input: { readonly fondoM: Numeric; readonly alturaM?: Numeric }): Decimal {
   const altura = superficieRestante(input.alturaM ?? 0, 'alturaM');
   if (!isPositive(altura)) return ONE;
-  const fondo = medida(input.fondoM, 'fondoM');
-  const factor = sub(ONE, div(div(altura, DOS), fondo));
-  return max(round(factor, DECIMALES_FACTOR), PISO_TOPOGRAFIA);
+  return max(round(formulaTopografia({ fondoM: input.fondoM, alturaM: altura }), DECIMALES_FACTOR), PISO_TOPOGRAFIA);
 }
 
 /** FP, the factor of position inside the block (Manual IV.4.1.1 num. 6). */
@@ -258,11 +313,19 @@ export function factorPosicion(posicion: PosicionEnManzana): Decimal {
   return decimal(factor);
 }
 
+/** 0.50 + ((AA / 2) / SP) before rounding and floor (Manual IV.4.1.1 num. 7). */
+export function formulaRestriccion(input: { readonly superficieM2: Numeric; readonly areaAprovechableM2: Numeric }): Decimal {
+  const superficie = medida(input.superficieM2, 'superficieM2');
+  const aprovechable = superficieRestante(input.areaAprovechableM2, 'areaAprovechableM2');
+  return add(PISO_RESTRICCION, div(div(aprovechable, DOS), superficie));
+}
+
 /**
  * FR = 0.50 + ((AA / 2) / SP), the factor of restriction (Manual IV.4.1.1 num. 7).
  *
  * 1.00000 without an official ruling that delimits a restricted surface; 0.50 when the parcel has no
- * usable area left; never below 0.50000. The usable area is smaller than the total surface.
+ * usable area left (procedimiento núm. 4), which is its minimum. The usable area is smaller than the
+ * total surface.
  */
 export function factorRestriccion(input: {
   readonly superficieM2: Numeric;
@@ -275,7 +338,7 @@ export function factorRestriccion(input: {
     throw new RangeError('areaAprovechableM2 must be smaller than superficieM2: a restricted parcel loses surface');
   }
   if (!isPositive(aprovechable)) return PISO_RESTRICCION;
-  const factor = add(PISO_RESTRICCION, div(div(aprovechable, DOS), superficie));
+  const factor = formulaRestriccion({ superficieM2: superficie, areaAprovechableM2: aprovechable });
   return max(round(factor, DECIMALES_FACTOR), PISO_RESTRICCION);
 }
 
@@ -319,22 +382,38 @@ export function factoresTerreno(predio: Predio): FactoresTerreno {
         ...(predio.areaAprovechableM2 === undefined ? {} : { areaAprovechableM2: predio.areaAprovechableM2 }),
       });
 
+  return conProducto({ frente, fondo, irregularidad, area, topografia, posicion, restriccion });
+}
+
+/** The seven factors of the land, each already to five decimals. */
+export type SieteFactores = Readonly<Record<FactorDelTerreno, Decimal>>;
+
+/** The product of the seven to five decimals and the 0.50000 floor (Manual IV.4.1, secuencia). */
+function conProducto(f: SieteFactores): FactoresTerreno {
   const producto = round(
-    product([frente, fondo, irregularidad, area, topografia, posicion, restriccion]),
+    product([f.frente, f.fondo, f.irregularidad, f.area, f.topografia, f.posicion, f.restriccion]),
     DECIMALES_FACTOR,
   );
   const pisoAplicado = compare(producto, PISO_FACTOR_TERRENO) < 0;
+  return { ...f, producto, aplicable: pisoAplicado ? PISO_FACTOR_TERRENO : producto, pisoAplicado };
+}
+
+/**
+ * The rest of the sequence of Manual IV.4.1 from seven factors already determined: product, floor,
+ * applicable unit value and VCT. `valorTerreno` is this with the factors of the parcel; the preview of
+ * step 3 of the simulator uses it with another factor of position.
+ *
+ * @throws {RangeError} When the unit value or the surface is not a positive figure.
+ */
+export function valorConFactores(factores: SieteFactores, valorUnitarioSuelo: Numeric, superficieM2: Numeric): ValorTerreno {
+  const vus = medida(valorUnitarioSuelo, 'valorUnitarioSuelo');
+  const superficie = medida(superficieM2, 'superficieM2');
+  const conjunto = conProducto(factores);
+  const valorUnitarioAplicable = round(mul(vus, conjunto.aplicable), DECIMALES_VALOR);
   return {
-    frente,
-    fondo,
-    irregularidad,
-    area,
-    topografia,
-    posicion,
-    restriccion,
-    producto,
-    aplicable: pisoAplicado ? PISO_FACTOR_TERRENO : producto,
-    pisoAplicado,
+    factores: conjunto,
+    valorUnitarioAplicable,
+    valorCatastralTerreno: round(mul(valorUnitarioAplicable, superficie), DECIMALES_VALOR),
   };
 }
 
@@ -349,13 +428,7 @@ export function factoresTerreno(predio: Predio): FactoresTerreno {
  * @throws {RangeError} When the unit value or a measurement is not a positive figure.
  */
 export function valorTerreno(predio: Predio, valorUnitarioSuelo: Numeric): ValorTerreno {
-  const vus = medida(valorUnitarioSuelo, 'valorUnitarioSuelo');
-  const superficie = medida(predio.superficieM2, 'superficieM2');
-  const factores = factoresTerreno(predio);
-  const valorUnitarioAplicable = round(mul(vus, factores.aplicable), DECIMALES_VALOR);
-  return {
-    factores,
-    valorUnitarioAplicable,
-    valorCatastralTerreno: round(mul(valorUnitarioAplicable, superficie), DECIMALES_VALOR),
-  };
+  medida(valorUnitarioSuelo, 'valorUnitarioSuelo');
+  const { producto: _p, aplicable: _a, pisoAplicado: _f, ...siete } = factoresTerreno(predio);
+  return valorConFactores(siete, valorUnitarioSuelo, predio.superficieM2);
 }

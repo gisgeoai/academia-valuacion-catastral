@@ -67,7 +67,8 @@ VCC = Σ por unidad constructiva [ SC × VUC × (FEC × FGC × FN) ]
 5. **Factor aplicable del predio** = producto de los factores, redondeado a 5 decimales.
 6. **Piso.** Si el factor aplicable es inferior a **0.50000**, se emplea 0.50000.
 7. **Valor unitario aplicable** = VUS × factor aplicable, a 2 decimales.
-8. **VCT** = valor unitario aplicable × SP, a 2 decimales.
+8. **VCT** = valor unitario aplicable × SP (Manual IV.4.1, paso CUARTO, núm. 5). El Manual no fija
+   decimales para el VCT; **criterio:** se redondea a 2 decimales, pesos con centavos (§5, §10).
 
 ### 3.2 Área o banda
 
@@ -165,7 +166,7 @@ Todos los resultados se obtienen con **cinco decimales** (Manual IV.4.1.1, encab
 | **FFo** fondo | `FFo = 0.60 + ((FoB / Fo) × 0.40)` | Fo ≤ FoB → 1.00000; nunca < 0.60000; en manzanero, cabecero y frentes no contiguos se usa el **50 % del fondo** | IV.4.1.1 núm. 2 |
 | **FI** irregularidad | `FI = 0.50 + ((AI / 2) / SP)` | Forma regular → 1.00000; nunca < 0.50000. AI = área inscrita (fracción regular) | IV.4.1.1 núm. 3; IV.4.1.2 |
 | **FA** área | `FA = 0.70 + ((AB / SP) × 0.30)` | SP ≤ AB → 1.00000; el resultado **se topa en 1.00000**; nunca < 0.70000 | IV.4.1.1 núm. 4 |
-| **FT** topografía | `FT = 1.00 − ((H / 2) / Fo)` | A nivel, o pendiente longitudinal al acceso → 1.00000; nunca < 0.50000 | IV.4.1.1 núm. 5; IV.4.1.2 |
+| **FT** topografía | `FT = 1.00 − ((H / 2) / Fo)` | A nivel, o pendiente longitudinal al acceso → 1.00000; nunca < 0.50000. Fo es el fondo **medido**: el 50 % es solo de FFo | IV.4.1.1 núm. 5; IV.4.1.2 |
 | **FP** posición | tabla | Interior 0.50 · Intermedio 1.00 · Esquinero 1.10 · Frentes no contiguos 1.10 · Cabecero 1.20 · Manzanero 1.30 | IV.4.1.1 núm. 6 |
 | **FR** restricción | `FR = 0.50 + ((AA / 2) / SP)` | AA = área aprovechable (SP menos el área restringida, o la suma de fracciones libres); sin área aprovechable → 0.50; exige **documento oficial** de la autoridad competente | IV.4.1.1 núm. 7 |
 
@@ -176,6 +177,13 @@ Reglas de interacción:
   aplicable de un predio interior es exactamente el 50 % del VUS.
 - **Fondo al 50 %** en manzanero, cabecero y frentes no contiguos. El esquinero no tiene esa
   reducción. Un cabecero con fondo del doble del fondo base llega a FFo = 1.00000.
+  **criterio:** la regla de FFo = 1.00000 cuando el fondo no excede el fondo base se aplica
+  comparando **la mitad** del fondo con el fondo base en esas tres posiciones (la mitad, redondeada a
+  2 decimales, §5); el Manual dice que se usa el 50 % del fondo, pero no lo dice expresamente de la
+  comparación con el fondo base.
+- **Pendiente longitudinal no modelada.** El Manual da FT = 1.00000 cuando la pendiente corre a lo
+  largo del acceso (IV.4.1.1 núm. 5). El predio sintético no declara la dirección de la pendiente: el
+  motor aplica la fórmula a toda altura H mayor que cero. Es un hueco conocido (§8).
 - El producto **no tiene tope expreso**: un manzanero sin deméritos llega a 1.30. Sí tiene **piso de
   0.50000** (§3.1 paso 6).
 - Las **superficies restringidas** son las determinadas por autoridad federal, estatal o municipal:
@@ -311,20 +319,29 @@ CDA) y la escala de cinco grados de RCAT art. 48 y Manual IV.4.2.1.
 | Producto de factores (factor aplicable) | 5 decimales | Manual IV.4.1 y IV.4.2, secuencias |
 | Valor unitario aplicable (suelo y construcción) | 2 decimales | Manual IV.4.1 y IV.4.2, secuencias |
 | Superficie construida | 2 decimales | Manual IV, expresión del VCC |
-| Valores (VCT, cada unidad, total) | 2 decimales, **pesos con centavos** | Manual IV.4.1 y IV.4.2, secuencias |
+| Valores (VCT, cada unidad, total) | 2 decimales, **pesos con centavos** | **criterio:** el Manual no fija decimales para el VCT (IV.4.1, paso CUARTO, núm. 5) ni para el VCC (IV.4.2, paso QUINTO, núm. 4) (§10) |
 
 - **Aritmética decimal exacta**, nunca punto flotante binario. El redondeo se aplica **solo** en esos
   pasos y en ese orden; los cocientes intermedios no se redondean.
-- **criterio.** La norma dice «redondeado», no truncado, y no resuelve el 5 exacto. La Academia usa
-  **redondeo aritmético con la mitad alejándose del cero** (§10).
+- **Redondear, no truncar, es norma:** el Manual dice «redondeados a cinco decimales» (IV.4.1, paso
+  CUARTO, núm. 1) y «redondeado» en el producto y el valor unitario (núms. 2 y 4). **criterio:** la
+  norma no resuelve el 5 exacto; la Academia redondea **con la mitad alejándose del cero** (§10).
+- **Mitad del fondo.** **criterio:** en manzanero, cabecero y frentes no contiguos la mitad del fondo
+  se redondea a 2 decimales, como una medida, antes de entrar a FFo y a la comparación con el fondo
+  base (un fondo de 40.01 m compara 20.01 m, no 20.005 m), aunque los demás cocientes intermedios no
+  se redondean. Lo confirma un valuador certificado (§10).
 - **Superficies y medidas de terreno:** el Manual precisa 2 decimales para la superficie construida y
   no los precisa para el terreno. **criterio:** se normalizan a 2 decimales también el terreno, el
   frente, el fondo y el área inscrita, por coherencia con las medidas del levantamiento.
 - **Sin mínimo de valor.** Las normas consultadas no fijan un valor catastral mínimo por predio; los
   únicos mínimos son los pisos de los factores. La tarifa por rangos del impuesto predial (CFEM art.
   109) es impuesto, no valor catastral.
-- **Valores de centavos.** Con un VUS simbólico el redondeo a 2 decimales puede dejar el valor
-  unitario aplicable en $0.00; es el resultado correcto de la secuencia y no se corrige (§6).
+- **Valores de centavos.** En el valor unitario aplicable del suelo no ocurre: con el piso de 0.50000 y
+  un VUS de al menos $0.01, es al menos 0.005, que redondea a $0.01 con el desempate de la mitad
+  alejándose del cero (**criterio**, abajo). El VCT sí puede quedar en $0.00 si la superficie es menor
+  de 0.50 m² con un unitario de $0.01. Con un VUC simbólico y
+  el piso de 0.40000 de la construcción, el redondeo a 2 decimales puede dejar el valor unitario
+  aplicable en $0.00; es el resultado correcto de la secuencia y no se corrige (§6).
 
 ### 5.1 Los ejemplos impresos del Manual no son todos reproducibles
 
@@ -343,8 +360,9 @@ aritmética decimal exacta y redondeo a 5 decimales:
 
 **Consecuencia para el motor:** las pruebas toman como valor esperado el que resulta de la fórmula y
 el redondeo del texto normativo, no el dígito impreso en esos 8 ejemplos. Los 8 casos quedan
-documentados aquí para que el contenido educativo no reproduzca la diferencia sin explicarla, y la
-elección entre redondear y truncar se consulta ante el IGECEM (§10).
+documentados aquí para que el contenido educativo no reproduzca la diferencia sin explicarla, y ante el
+IGECEM se consultan esos 8 ejemplos impresos y el desempate del 5 exacto, no la regla: redondear es
+norma (§10).
 
 **El ejemplo de condominio (Manual IV.4.3.4, págs. 67–73).** Es el único ejemplo resuelto de
 condominio del Manual: un mixto de 25 unidades. El motor lo reproduce **exacto** en los 25
@@ -507,6 +525,7 @@ sigue siendo **común** y entra por indiviso. Cada elemento del condominio sint�
 | **Predio en dos áreas o dos zonas** | No debería ocurrir: las áreas se integran por manzanas completas y la clave catastral pertenece a una sola manzana (CFEM art. 188). **criterio:** se valúa con el área de la manzana de su clave; la superficie no se parte ni se promedia, y el caso se resuelve actualizando el padrón, no valuando (§10) |
 | **Predio con frente a más de una vialidad, sin banda** | Cambian la posición (esquinero 1.10, frentes no contiguos 1.10, cabecero 1.20, manzanero 1.30) y el fondo (50 % en manzanero, cabecero y frentes no contiguos). El VUS no cambia. Con dos o más frentes, el área inscrita es un solo rectángulo (Manual IV.4.1.1 núm. 2 y 6; IV.4.1.2) |
 | **Predios en litigio** | Sin tratamiento en las normas consultadas (§10) |
+| **Pendiente longitudinal al acceso** | FT = 1.00000 por el Manual (IV.4.1.1 núm. 5), pero el predio sintético no declara la dirección de la pendiente y el motor no la modela: hueco conocido (§3.4) |
 | **Construcciones no manifestadas** | Los capítulos de manifestación catastral y actualización del padrón no se han cotejado; el motor valúa lo que el predio sintético declara (§10) |
 
 ### 8.1 El medio rural en el Manual (pendiente núm. 17)
@@ -550,7 +569,7 @@ para proponer valores**, nunca como paso del cálculo del valor catastral.
    al 50 % en manzanero, cabecero y frentes no contiguos; FA topado en 1.00000.
 7. **Factor aplicable del terreno:** producto a 5 decimales con piso de 0.50000.
 8. **Suelo:** valor unitario aplicable = VUS × factor, a 2 decimales; **VCT** = valor unitario
-   aplicable × SP, a 2 decimales.
+   aplicable × SP, a 2 decimales (**criterio**, §5).
 9. **Por unidad constructiva:** cantidad a 2 decimales en la unidad de su tipología; FEC con piso de
    0.60000; FGC; FN, que no se aplica con conservación mala o ruinosa; producto a 5 decimales con
    piso de 0.40000 salvo malo o ruinoso; valor unitario aplicable y valor a 2 decimales.
@@ -606,7 +625,7 @@ oficial se consulta además ante el IGECEM.
 
 | # | Pendiente | Ante quién |
 | --- | --- | --- |
-| 1 | Redondear o truncar a 5 decimales, y el desempate del 5 exacto, a la luz de los 8 ejemplos no reproducibles del Manual (§5.1) | IGECEM |
+| 1 | El desempate del 5 exacto, y por qué 8 ejemplos impresos del Manual truncan si el texto manda redondear (IV.4.1, paso CUARTO, núms. 1, 2 y 4) (§5.1) | IGECEM |
 | 2 | Lote base de los predios en banda: usar el del área contenedora (§3.3) | Valuador certificado · IGECEM |
 | 3 | Unicidad del número de área por municipio en todas las ediciones (§9 núm. 2) | IGECEM |
 | 4 | Clasificación de las 18 bandas que tocan varios códigos de área: margen, error de impresión u otro; requiere el gráfico de bandas municipal (§6) | Valuador certificado · catastro municipal |
@@ -628,6 +647,9 @@ oficial se consulta además ante el IGECEM.
 | 20 | ~~Qué vida útil opera para las **9 tipologías con valor publicado 2027 y sin vida útil en el RCAT art. 48 fr. I** (EQ1, EQ2, ER1, ER2, ES1, ES2, IK4, IQ2, QE3)~~ · **Resuelto el 09-12-2026 por cotejo documental**: el cuadro del Manual IV.4.2.1 núm. 1 (folio 61, Gaceta 29-may-2024), impreso como imagen, las incluye con vidas de 15, 20, 40 y 60 años, y coincide con el Reglamento en las otras 110; cargado en `src/vida-util.ts` (§4.2) | Cotejo documental |
 | 21 | Qué fórmula opera para el indiviso de un condominio **mixto cuyas unidades todas tienen construcción**: la del Reglamento, `(TP o CP) / (ΣTP + ΣCP)`, que es la que aplica el ejemplo resuelto del Manual, o la fr. III del Manual, `CP / ΣCP`, que daría otro indiviso para las mismas superficies (§7.2) | **IGECEM** · valuador certificado |
 | 22 | Quién absorbe el **residuo del redondeo** de las áreas comunes repartidas por indiviso: las superficies por unidad, redondeadas a 2 decimales, no suman TC (en el ejemplo del Manual faltan 0.05 m², es decir **500 cm²**, que el cuadro impreso carga a las casas: 5 casas × 0.01 m²). Lo mismo aplica a los valores (§5.1) | Valuador certificado · IGECEM |
+| 23 | Si el **valor unitario aplicable se redondea antes** de multiplicar por la superficie: el texto del Manual lo redondea a 2 decimales (IV.4.1, paso CUARTO, núms. 4 y 5), mientras que la expresión compacta `VCT = SP (VUS (FFe × … × FR))` lo multiplica sin redondear. Caso análogo en construcción: el ejemplo resuelto de IV.4.3.4 multiplica sin redondear los valores unitarios de construcción del estacionamiento y la barda (§5.1), contra IV.4.2, paso QUINTO, núms. 3 y 4. El motor sigue el texto | **IGECEM** |
+| 24 | Cómo se redondea el **VCT final**: el Manual no le fija decimales (IV.4.1, paso CUARTO, núm. 5); la Academia lo redondea a 2 decimales (§5) | **IGECEM** |
+| 25 | Redondear a 2 decimales la **mitad del fondo** en manzanero, cabecero y frentes no contiguos antes de compararla y de usarla en FFo (§3.4, §5) | Valuador certificado |
 
 ## 11. Trazabilidad
 

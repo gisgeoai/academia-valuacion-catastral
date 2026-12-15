@@ -15,6 +15,7 @@ import {
   sub,
   toFixed,
   toText,
+  truncate,
   ZERO,
 } from '../src/decimal.ts';
 
@@ -84,6 +85,18 @@ describe('decimal', () => {
     expect(toText(round(decimal('2.5'), 0))).toBe('3');
     expect(toText(round(decimal('-2.5'), 0))).toBe('-3');
     expect(toText(round(decimal('0.025'), 2))).toBe('0.03');
+  });
+
+  it('truncates toward zero, to name the mistake of a student who cut instead of rounding', () => {
+    // The Manual says "redondeado"; truncating is the error the evaluators of the simulator detect.
+    expect(toText(truncate(decimal('0.909828'), 5))).toBe('0.90982');
+    expect(toText(truncate(decimal('-2.59'), 1))).toBe('-2.5');
+    expect(toText(truncate(decimal('1649.5402368'), 2))).toBe('1649.54');
+    expect(toText(truncate(decimal('7'), 20))).toBe('7');
+    expect(toText(truncate(decimal('2.9'), 0))).toBe('2');
+    expect(() => truncate(decimal('1'), 21)).toThrow(RangeError);
+    expect(() => truncate(decimal('1'), 1.5)).toThrow(RangeError);
+    expect(() => truncate(decimal('1'), -1)).toThrow(RangeError);
   });
 
   it('rounding is idempotent and keeps an exact value', () => {

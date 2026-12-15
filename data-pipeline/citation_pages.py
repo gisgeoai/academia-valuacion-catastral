@@ -60,6 +60,9 @@ def citations_in_source(text: str) -> set[tuple[str, str]]:
             record = re.search(rf"const\s+{c[2]}\b[^=]*=\s*\{{([^}}]*)\}}", text)
             values = re.findall(r"\w+:\s*'?([\w.]+)'?", record[1]) if record else []
             found |= {(fuente, prefix + c[1] + value) for value in values}
+        # const cuarto = (n: number): Cita => manual(`IV.4.1, paso CUARTO, núm. ${n}`); cuarto(3)
+        for w in re.finditer(rf"const\s+(\w+)\s*=\s*\((\w+):\s*number\):\s*Cita\s*=>\s*{name}\(`([^`$]*)\$\{{\2\}}`\)", text):
+            found |= {(fuente, prefix + w[3] + n[1]) for n in re.finditer(rf"\b{w[1]}\((\d+)\)", text)}
     found |= {(m[1], m[2]) for m in _STEP_NORM.finditer(text)}
     found |= {("Manual", m[1]) for m in _MEASURE.finditer(text)}
     found |= {(m[1], m[2]) for m in _LABEL.finditer(text)}

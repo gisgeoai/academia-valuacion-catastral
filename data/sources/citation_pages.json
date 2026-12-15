@@ -419,6 +419,48 @@
    "anchor": null,
    "status": "per_record",
    "note": "Each municipality has its own pages: link each record with its source_page (enlaceAlDecreto). The general link has no single page."
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.1, paso CUARTO, núm. 1",
+   "page": 44,
+   "anchor": "1. Determinar de manera independiente cada uno de los factores de mérito o de demérito aplicables",
+   "status": "verified"
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.1, paso CUARTO, núm. 2",
+   "page": 44,
+   "anchor": "2. Calcular el producto de los factores de mérito o de demérito aplicables, redondeado a cinco decimales",
+   "status": "verified"
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.1, paso CUARTO, núm. 3",
+   "page": 44,
+   "anchor": "3. En caso de que el factor aplicable del predio sea inferior a 0.50000",
+   "status": "verified"
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.1, paso CUARTO, núm. 4",
+   "page": 44,
+   "anchor": "4. Multiplicar el factor aplicable del predio por el valor unitario de suelo (VUS)",
+   "status": "verified"
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.1, paso CUARTO, núm. 5",
+   "page": 44,
+   "anchor": "5. Finalmente, obtener el valor total catastral del terreno (VCT)",
+   "status": "verified"
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.1.1 núm. 7, procedimiento núm. 4",
+   "page": 52,
+   "anchor": "4. Cuando la superficie total de un inmueble se localice en área de restricción, no tiene área aprovechable",
+   "status": "verified"
   }
  ]
 }

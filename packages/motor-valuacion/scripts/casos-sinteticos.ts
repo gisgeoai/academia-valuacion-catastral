@@ -242,7 +242,8 @@ export function sinAvisoDeEdicion(avisos: readonly { readonly codigo: string }[]
   return avisos.filter((aviso) => aviso.codigo !== 'edicion-en-practica').map((aviso) => ({ ...aviso }));
 }
 
-function predioDe(caso: CasoSintetico, loteBase: { fondoBaseM: Decimal; areaBaseM2: Decimal }): Predio {
+/** The parcel of an exercise, with the lot base of its area, as the engine appraises it. */
+export function predioDe(caso: CasoSintetico, loteBase: { fondoBaseM: Numeric; areaBaseM2: Numeric }): Predio {
   const t = caso.land;
   return {
     superficieM2: t.area_m2,

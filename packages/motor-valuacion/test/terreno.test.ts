@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { toFixed, toText } from '../src/decimal.ts';
+import { decimal, toFixed, toText } from '../src/decimal.ts';
 import {
   factorArea,
   factorFondo,
@@ -9,6 +9,14 @@ import {
   factorRestriccion,
   factorTopografia,
   factoresTerreno,
+  formulaArea,
+  formulaFondo,
+  formulaFrente,
+  formulaIrregularidad,
+  formulaRestriccion,
+  formulaTopografia,
+  MINIMO_DEL_FACTOR,
+  valorConFactores,
   valorTerreno,
   type PosicionEnManzana,
   type Predio,
@@ -354,5 +362,92 @@ describe('valorTerreno', () => {
     // A row published as 0.0 stays in quarantine and is never appraised
     // (docs/reglas-valuacion.md section 6: Tultitlán zona 01 COD 060).
     expect(() => valorTerreno(intermedio, '0')).toThrow(RangeError);
+  });
+});
+
+describe('the formulas before rounding, floor and cap', () => {
+  // The step-3 evaluator of the simulator compares a student's figure with these to recognize a
+  // truncated factor or a forgotten floor. Each value is the formula of docs/reglas-valuacion.md
+  // section 3.4 with exact arithmetic, and the factor is that value rounded, floored and capped.
+  it('FFe = Fe / 3.50, below its floor too: 1.00 / 3.50 = 0.285714...', () => {
+    expect(toFixed(formulaFrente('1.00'), 10)).toBe('0.2857142857');
+    expect(toFixed(factorFrente('2.00'), 5)).toBe(toFixed(formulaFrente('2.00'), 5));
+  });
+
+  it('FFo = 0.60 + (FoB / Fo) x 0.40 with the depth of the position', () => {
+    // 0.60 + 20 / 50 x 0.40 = 0.76; a cabecero compares 25 m: 0.60 + 20 / 25 x 0.40 = 0.92.
+    expect(toText(formulaFondo({ fondoM: '50.00', fondoBaseM: '20.00', posicion: 'intermedio' }))).toBe('0.76');
+    expect(toText(formulaFondo({ fondoM: '50.00', fondoBaseM: '20.00', posicion: 'cabecero' }))).toBe('0.92');
+  });
+
+  it('FI = 0.50 + (AI / 2) / SP: 0.50 + 69.47 / 169.51 = 0.909828...', () => {
+    expect(toFixed(formulaIrregularidad({ superficieM2: '169.51', areaInscritaM2: '138.94' }), 7)).toBe('0.9098283');
+  });
+
+  it('FA = 0.70 + (AB / SP) x 0.30, above its cap when SP < AB: 0.70 + 2 x 0.30 = 1.30', () => {
+    expect(toText(formulaArea({ superficieM2: '100.00', areaBaseM2: '200.00' }))).toBe('1.3');
+  });
+
+  it('FT = 1.00 - (H / 2) / Fo: 1 - 1.07 / 14.94 = 0.928380...', () => {
+    expect(toFixed(formulaTopografia({ fondoM: '14.94', alturaM: '2.14' }), 7)).toBe('0.9283802');
+  });
+
+  it('FR = 0.50 + (AA / 2) / SP: 0.50 + 30.62 / 105.58 = 0.790017...', () => {
+    expect(toFixed(formulaRestriccion({ superficieM2: '105.58', areaAprovechableM2: '61.24' }), 7)).toBe('0.7900170');
+  });
+
+  it('names the measurement it refuses', () => {
+    expect(() => formulaFrente('0')).toThrow(/frenteM/);
+    expect(() => formulaFondo({ fondoM: '10', fondoBaseM: '0', posicion: 'intermedio' })).toThrow(/fondoBaseM/);
+    expect(() => formulaIrregularidad({ superficieM2: '0', areaInscritaM2: '1' })).toThrow(/superficieM2/);
+    expect(() => formulaIrregularidad({ superficieM2: '10', areaInscritaM2: '0' })).toThrow(/areaInscritaM2/);
+    expect(() => formulaArea({ superficieM2: '0', areaBaseM2: '1' })).toThrow(/superficieM2/);
+    expect(() => formulaArea({ superficieM2: '10', areaBaseM2: '0' })).toThrow(/areaBaseM2/);
+    expect(() => formulaTopografia({ fondoM: '10', alturaM: '-1' })).toThrow(/alturaM/);
+    expect(() => formulaTopografia({ fondoM: '0', alturaM: '1' })).toThrow(/fondoM/);
+    expect(() => formulaRestriccion({ superficieM2: '0', areaAprovechableM2: '1' })).toThrow(/superficieM2/);
+    expect(() => formulaRestriccion({ superficieM2: '10', areaAprovechableM2: '-1' })).toThrow(/areaAprovechableM2/);
+  });
+
+  it('the minimum of each factor, and none for the table of positions', () => {
+    expect(Object.fromEntries(Object.entries(MINIMO_DEL_FACTOR).map(([k, v]) => [k, v === null ? null : toFixed(v, 2)]))).toEqual({
+      frente: '0.50',
+      fondo: '0.60',
+      irregularidad: '0.50',
+      area: '0.70',
+      topografia: '0.50',
+      posicion: null,
+      restriccion: '0.50',
+    });
+  });
+});
+
+describe('valorConFactores: the sequence of Manual IV.4.1 from seven given factors', () => {
+  // Used by the preview of step 3, which swaps FP and keeps the other six factors.
+  const sieteDe = (fp: string) => ({
+    frente: decimal('1'), fondo: decimal('1'), irregularidad: decimal('0.90983'), area: decimal('1'),
+    topografia: decimal('0.92838'), posicion: decimal(fp), restriccion: decimal('1'),
+  });
+
+  it('P033 as intermedio: 0.90983 x 0.92838 = 0.8446681... -> 0.84467; 1775.36 x 0.84467 = 1499.59; x 169.51 = 254195.50', () => {
+    const v = valorConFactores(sieteDe('1.00'), '1775.36', '169.51');
+    expect([v.factores.producto, v.factores.aplicable, v.valorUnitarioAplicable, v.valorCatastralTerreno].map((x) => toText(x))).toEqual([
+      '0.84467', '0.84467', '1499.59', '254195.5',
+    ]);
+    expect(v.factores.pisoAplicado).toBe(false);
+  });
+
+  it('applies the floor: x 0.50 = 0.42233 -> 0.50000; 1775.36 x 0.50 = 887.68; x 169.51 = 150470.64', () => {
+    const v = valorConFactores(sieteDe('0.50'), '1775.36', '169.51');
+    expect([v.factores.producto, v.factores.aplicable, v.valorUnitarioAplicable, v.valorCatastralTerreno].map((x) => toText(x))).toEqual([
+      '0.42233', '0.5', '887.68', '150470.64',
+    ]);
+    expect(v.factores.pisoAplicado).toBe(true);
+  });
+
+  it('agrees with valorTerreno for a whole parcel', () => {
+    const v = valorTerreno(intermedio, '1000.00');
+    const { producto: _p, aplicable: _a, pisoAplicado: _f, ...siete } = v.factores;
+    expect(valorConFactores(siete, '1000.00', intermedio.superficieM2)).toEqual(v);
   });
 });

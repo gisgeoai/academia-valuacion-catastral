@@ -4,12 +4,13 @@
  * The simulator does not run the engine in the browser (session 9, maintainer decision): it reads
  * this file, which the engine writes next to the expected results. For each synthetic parcel it
  * carries what the student sees (the location as the exercise declares it, never the answer) and,
- * per step, the published records to choose from and the engine's answer. Steps 1 («ubicar») and 2
- * («medir») so far.
+ * per step, the published records to choose from and the engine's answer. Steps 1 («ubicar»), 2
+ * («medir») and 3 («suelo») so far.
  *
  * Like casos-sinteticos.ts it composes and does not calculate: the records are copied from the
  * published tables through the port (`opcionesDeUbicacion`), the answer of step 1 is read from the
- * expected result the engine already wrote, and the one of step 2 comes from `medidasEsperadas`.
+ * expected result the engine already wrote, the one of step 2 comes from `medidasEsperadas` and the one
+ * of step 3 from `sueloEsperado`, with the VUS and lot base of that expected result.
  */
 
 import { join } from 'node:path';
@@ -18,6 +19,7 @@ import {
   FRENTE_MINIMO,
   medidasEsperadas,
   numeric,
+  sueloEsperado,
   type FormaDelPredio,
   type PosicionEnManzana,
   opcionesDeUbicacion,
@@ -25,6 +27,7 @@ import {
   toText,
   type MedidasEsperadas,
   type Numeric,
+  type SueloEsperado,
   type TablasDeValores,
   type UbicacionEsperada,
 } from '../src/index.ts';
@@ -38,6 +41,7 @@ import type {
   ResultadoCaso,
   ResultadoOk,
 } from './casos-sinteticos.ts';
+import { predioDe } from './casos-sinteticos.ts';
 
 const RAIZ_DATOS = '../../data';
 
@@ -115,6 +119,13 @@ export interface CasoSimulador {
   };
   /** Null when step 1 ends without a VUS: there is nothing to value, so the case stops there. */
   readonly measure: MedirCaso | null;
+  /** Step 3: the factors, which ones the rule gives, the results. Null exactly when `measure` is. */
+  readonly land: SueloCaso | null;
+}
+
+/** Step 3, «suelo»: the engine's answer, which the page compares with through `evaluarSuelo`. */
+export interface SueloCaso {
+  readonly expected: SueloEsperado;
 }
 
 export interface ArchivoDelSimulador {
@@ -172,6 +183,14 @@ function medirDelCaso(caso: CasoSintetico, resultado: ResultadoCaso, fuenteDelAr
     compared_depth_m: toFixed(fondoComparadoM, 2),
     expected: esperadas,
   };
+}
+
+/** Step 3 of a parcel, with the VUS and lot base of the expected result; null when the engine gave no VUS. */
+function sueloDelCaso(caso: CasoSintetico, resultado: ResultadoCaso): SueloCaso | null {
+  if (resultado.outcome !== 'ok') return null;
+  const suelo = (resultado as ResultadoOk).land;
+  const predio = predioDe(caso, { fondoBaseM: suelo.lot_base.depth_m, areaBaseM2: suelo.lot_base.area_m2 });
+  return { expected: sueloEsperado(predio, suelo.unit_value) };
 }
 
 const MANZANAS_ALREDEDOR = 4;
@@ -232,6 +251,7 @@ function casoDelSimulador(caso: CasoSintetico, resultado: ResultadoCaso, tablas:
       expected: ubicacionEsperada(resultado),
     },
     measure: medirDelCaso(caso, resultado, fuente(area?.fuente)),
+    land: sueloDelCaso(caso, resultado),
   };
 }
 
