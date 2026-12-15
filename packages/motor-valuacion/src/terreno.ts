@@ -6,9 +6,10 @@
  * The rules, their citations and the open "criterio" points are written out in
  * docs/reglas-valuacion.md sections 3 and 5; this module implements them and nothing else.
  *
- * `VCT = SP × VUS × (FFe × FFo × FI × FA × FT × FP × FR)`, computed in the order the Manual fixes:
- * each factor to five decimals, the product to five with a floor of 0.50000, the applicable unit
- * value to two, and the VCT to two.
+ * `VCT = SP × VUS × (FFe × FFo × FI × FA × FT × FP × FR)`, computed in the order the Manual fixes
+ * (IV.4.1, paso CUARTO, núms. 1 to 5): each factor to five decimals, the product to five with a floor
+ * of 0.50000, the applicable unit value to two, and the VCT. The Manual gives the VCT no decimals;
+ * rounding it to two, pesos with centavos, is a criterio of the Academy (section 5).
  *
  * Everything here is a pure function on exact decimals. Judgment inputs (position, shape, height,
  * usable area) arrive as data: the engine never infers them (docs/reglas-valuacion.md section 3.5).
@@ -75,7 +76,7 @@ const PISO_IRREGULARIDAD = decimal('0.50');
 const PISO_AREA = decimal('0.70');
 const PISO_TOPOGRAFIA = decimal('0.50');
 const PISO_RESTRICCION = decimal('0.50');
-/** Floor of the product of the land factors (Manual IV.4.1, secuencia, num. 3). */
+/** Floor of the product of the land factors (Manual IV.4.1, paso CUARTO, núm. 3). */
 export const PISO_FACTOR_TERRENO = decimal('0.50');
 const DOS = decimal('2');
 
@@ -111,7 +112,10 @@ export interface Predio {
   readonly fondoM: Numeric;
   readonly posicion: PosicionEnManzana;
   readonly loteBase: LoteBase;
-  /** Regular when absent (Manual IV.4.1.2 num. 1). */
+  /**
+   * Regular when absent. An engine convention, not a rule of the Manual: a shape left undeclared is
+   * read as regular, the case of IV.4.1.2 num. 1 in which FI is 1.00000.
+   */
   readonly forma?: FormaDelPredio;
   /** AI, inscribed area in square metres. Required when the shape is irregular. */
   readonly areaInscritaM2?: Numeric;
@@ -143,7 +147,7 @@ export interface ValorTerreno {
   readonly factores: FactoresTerreno;
   /** VUS × applicable factor, to two decimals. */
   readonly valorUnitarioAplicable: Decimal;
-  /** VCT = applicable unit value × SP, to two decimals. */
+  /** VCT = applicable unit value × SP, to two decimals (the two decimals are a criterio, section 5). */
   readonly valorCatastralTerreno: Decimal;
 }
 
@@ -189,7 +193,13 @@ export function usaMitadDelFondo(posicion: PosicionEnManzana): boolean {
   return FONDO_AL_50.has(posicion);
 }
 
-/** The depth that is compared with the base depth: the measured one, or half of it by position. */
+/**
+ * The depth that is compared with the base depth: the measured one, or half of it by position.
+ *
+ * criterio (docs/reglas-valuacion.md section 5): half of the depth is rounded to two decimals, as a
+ * measurement, before it enters the formula and the 1.00000 guard, although section 5 leaves the
+ * other intermediate quotients unrounded. Pending confirmation by a certified appraiser.
+ */
 export function fondoParaFactor(fondoM: Numeric, posicion: PosicionEnManzana): Decimal {
   const medido = medida(fondoM, 'fondoM');
   return usaMitadDelFondo(posicion) ? round(div(medido, DOS), DECIMALES_MEDIDA) : medido;
@@ -314,7 +324,8 @@ export function formulaRestriccion(input: { readonly superficieM2: Numeric; read
  * FR = 0.50 + ((AA / 2) / SP), the factor of restriction (Manual IV.4.1.1 num. 7).
  *
  * 1.00000 without an official ruling that delimits a restricted surface; 0.50 when the parcel has no
- * usable area left; never below 0.50000. The usable area is smaller than the total surface.
+ * usable area left (procedimiento núm. 4), which is its minimum. The usable area is smaller than the
+ * total surface.
  */
 export function factorRestriccion(input: {
   readonly superficieM2: Numeric;

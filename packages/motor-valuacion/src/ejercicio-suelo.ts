@@ -1,9 +1,10 @@
 /**
  * Step 3 of the parcel simulator, «suelo»: from the measures of the parcel to the value of its land.
  *
- * The sequence is the one of Manual IV.4.1 (docs/reglas-valuacion.md sections 3.1, 3.4 and 5): each
- * factor by itself to five decimals, their product to five, the floor of 0.50000, the applicable unit
- * value to two and the VCT to two.
+ * The sequence is the one of Manual IV.4.1, paso CUARTO, núms. 1 to 5 (docs/reglas-valuacion.md
+ * sections 3.1, 3.4 and 5): each factor by itself to five decimals, their product to five, the floor
+ * of 0.50000, the applicable unit value to two, and the VCT. The Manual gives the VCT no decimals: the
+ * engine rounds it to two, pesos with centavos, as a criterio of the Academy (section 5).
  *
  * Two pieces, both pure:
  *  - `sueloEsperado` runs when the cases are written. It takes every figure from `terreno.ts` and says,
@@ -19,12 +20,13 @@
  * the step asks for, is a notice to fix the input, not a broken rule.
  */
 
-import { compare, decimal, mul, ONE, product, round, toFixed, truncate, type Decimal, type Numeric, numeric } from './decimal.ts';
+import { compare, decimal, mul, ONE, product, round, sub, toFixed, truncate, type Decimal, type Numeric, numeric } from './decimal.ts';
 import { medidasEsperadas } from './ejercicio-medir.ts';
 import type { Cita } from './ejercicio-ubicar.ts';
 import {
   factorFondo,
   factorPosicion,
+  factorTopografia,
   fondoParaFactor,
   formulaArea,
   formulaFrente,
@@ -82,7 +84,18 @@ export type RazonDado =
   | 'a-nivel'
   | 'sin-dictamen-de-restriccion';
 
-type CodigoOtroFondo = 'fondo-completo-en-posicion' | 'mitad-del-fondo-sin-posicion';
+/** A known wrong reading of a factor's rule, recognized by the figure it gives. */
+export type CodigoConfusion =
+  | 'fondo-completo-en-posicion'
+  | 'mitad-del-fondo-sin-posicion'
+  | 'area-cociente-invertido'
+  | 'topografia-con-mitad-del-fondo';
+
+/** The figures a confusion gives for a factor, to five decimals: rounded and, if different, cut. */
+export interface Confusion {
+  readonly codigo: CodigoConfusion;
+  readonly valores: readonly string[];
+}
 
 /** One factor as the engine expects it. Figures are text with the decimals of their step. */
 export interface FactorEsperado {
@@ -103,8 +116,13 @@ export interface FactorEsperado {
   readonly minimo: string | null;
   /** The formula cut instead of rounded at five decimals, when that gives another figure. */
   readonly truncado: string | null;
-  /** FFo only: the factor the other reading of the position would give, and the mistake it names. */
-  readonly otroFondo: { readonly codigo: CodigoOtroFondo; readonly valor: string } | null;
+  /**
+   * True when the formula lands exactly on a 5 at the sixth decimal: only then does rounding half
+   * away from zero, a criterio (section 5), decide the figure.
+   */
+  readonly empate: boolean;
+  /** The figures of the known wrong readings of this factor's rule, each with its mistake. */
+  readonly confusiones: readonly Confusion[];
 }
 
 /** The figures of the sequence with one factor of position. */
@@ -166,9 +184,16 @@ const NUMERAL: Readonly<Record<FactorDelTerreno, number>> = {
 const citaDe = (factor: FactorDelTerreno): Cita => manual(`IV.4.1.1 núm. ${NUMERAL[factor]}`);
 const POSICION_INTERIOR = manual('IV.4.1.1 núm. 6, párrafo final');
 const ENCABEZADO = manual('IV.4.1.1, encabezado');
-const PASO_CUARTO = manual('IV.4.1, paso CUARTO');
-/** Half away from zero is the Academy's reading of «redondeado» (docs/reglas-valuacion.md §5). */
-const REDONDEO: Cita = { fuente: 'criterio', referencia: 'docs/reglas-valuacion.md §5' };
+/** Manual IV.4.1, paso CUARTO, núm. n: 1 factors to five decimals, 2 product, 3 floor, 4 unit value, 5 VCT. */
+const cuarto = (numeral: number): Cita => manual(`IV.4.1, paso CUARTO, núm. ${numeral}`);
+/**
+ * Criterio of section 5: a figure exactly on a 5 is rounded half away from zero (the norm says
+ * «redondeado», which settles rounding against cutting but not the tie), and the VCT, which the
+ * Manual gives no decimals, is rounded to two.
+ */
+const CRITERIO_REDONDEO: Cita = { fuente: 'criterio', referencia: 'docs/reglas-valuacion.md §5' };
+/** The floor of FR is the value with no usable area left (IV.4.1.1 núm. 7, procedimiento núm. 4). */
+const MINIMO_RESTRICCION = manual('IV.4.1.1 núm. 7, procedimiento núm. 4');
 
 const cinco = (valor: Decimal): string => toFixed(valor, DECIMALES_FACTOR);
 const dos = (valor: Numeric): string => toFixed(numeric(valor), DECIMALES_MEDIDA);
@@ -229,15 +254,54 @@ function formulaDe(factor: FactorDelTerreno, predio: Predio): { entradas: Record
   }
 }
 
+/** True when `exacto` sits exactly halfway between two figures of `decimales` decimals. */
+function esEmpate(exacto: Decimal, decimales: number): boolean {
+  return igual(sub(exacto, truncate(exacto, decimales)), decimal(`0.${'0'.repeat(decimales)}5`));
+}
+
+/** A figure to five decimals, and its truncation when that differs. */
+function redondeadoYCortado(exacto: Decimal): readonly string[] {
+  const redondeado = cinco(round(exacto, DECIMALES_FACTOR));
+  const cortado = cinco(truncate(exacto, DECIMALES_FACTOR));
+  return redondeado === cortado ? [redondeado] : [redondeado, cortado];
+}
+
+/** The known wrong readings of the rule of a factor the student computes. */
+function confusionesDe(factor: FactorDelTerreno, predio: Predio): Confusion[] {
+  switch (factor) {
+    case 'fondo':
+      return [otroFondo(predio)];
+    case 'area':
+      // SP / AB instead of AB / SP: above 1, where the right quotient of a larger plot is always below.
+      return [
+        {
+          codigo: 'area-cociente-invertido',
+          valores: redondeadoYCortado(formulaArea({ superficieM2: predio.loteBase.areaBaseM2, areaBaseM2: predio.superficieM2 })),
+        },
+      ];
+    case 'topografia':
+      // The 50 % of the depth belongs to FFo only (num. 2); FT takes the measured depth (num. 5).
+      if (!usaMitadDelFondo(predio.posicion)) return [];
+      return [
+        {
+          codigo: 'topografia-con-mitad-del-fondo',
+          valores: [cinco(factorTopografia({ fondoM: fondoParaFactor(predio.fondoM, predio.posicion), alturaM: predio.alturaM as Numeric }))],
+        },
+      ];
+    default:
+      return [];
+  }
+}
+
 /** FFo with the other reading of the position: the whole depth where half applies, and the reverse. */
-function otroFondo(predio: Predio): FactorEsperado['otroFondo'] {
+function otroFondo(predio: Predio): Confusion {
   const alCincuenta = usaMitadDelFondo(predio.posicion);
   // factorFondo reads the reduction from the position: a manzanero halves the depth, an intermedio
   // does not. Asking with the other one gives the factor of the other reading, with the same formula.
   // Stryker disable next-line StringLiteral: equivalent mutant. Any position that does not halve the
   // depth gives the same factor as 'intermedio'.
   const valor = factorFondo({ fondoM: predio.fondoM, fondoBaseM: predio.loteBase.fondoBaseM, posicion: alCincuenta ? 'intermedio' : 'manzanero' });
-  return { codigo: alCincuenta ? 'fondo-completo-en-posicion' : 'mitad-del-fondo-sin-posicion', valor: cinco(valor) };
+  return { codigo: alCincuenta ? 'fondo-completo-en-posicion' : 'mitad-del-fondo-sin-posicion', valores: [cinco(valor)] };
 }
 
 function factorEsperado(factor: FactorDelTerreno, valor: Decimal, predio: Predio): FactorEsperado {
@@ -245,7 +309,7 @@ function factorEsperado(factor: FactorDelTerreno, valor: Decimal, predio: Predio
   const base = { factor, simbolo: SIMBOLO[factor], valor: cinco(valor), cita: citaDe(factor) };
   if (razon !== null) {
     const cita = razon === 'interior' ? POSICION_INTERIOR : citaDe(factor);
-    return { ...base, dado: { razon, cita }, entradas: null, minimo: null, truncado: null, otroFondo: null };
+    return { ...base, dado: { razon, cita }, entradas: null, minimo: null, truncado: null, empate: false, confusiones: [] };
   }
   const { entradas, sinRedondeo } = formulaDe(factor, predio);
   const minimo = MINIMO_DEL_FACTOR[factor];
@@ -256,7 +320,8 @@ function factorEsperado(factor: FactorDelTerreno, valor: Decimal, predio: Predio
     entradas,
     minimo: minimo === null ? null : cinco(minimo),
     truncado: cortado === null || compare(cortado, round(sinRedondeo as Decimal, DECIMALES_FACTOR)) === 0 ? null : cinco(cortado),
-    otroFondo: factor === 'fondo' ? otroFondo(predio) : null,
+    empate: sinRedondeo !== null && esEmpate(sinRedondeo, DECIMALES_FACTOR),
+    confusiones: confusionesDe(factor, predio),
   };
 }
 
@@ -371,18 +436,19 @@ export interface RespuestaSuelo {
 export type CodigoErrorSuelo =
   | 'factor-fuera-de-formula'
   | 'factor-sin-redondeo'
-  | CodigoOtroFondo
+  | CodigoConfusion
   | 'factor-bajo-su-minimo'
-  | 'area-sin-tope'
   | 'posicion-de-tabla'
   | 'producto-incorrecto'
   | 'producto-sin-redondeo'
   | 'falta-el-piso'
   | 'piso-indebido'
   | 'unitario-sin-factor'
+  | 'unitario-sin-piso'
   | 'unitario-incorrecto'
   | 'unitario-sin-redondeo'
   | 'terreno-con-vus'
+  | 'terreno-con-unitario-sin-redondear'
   | 'terreno-incorrecto'
   | 'terreno-sin-redondeo';
 
@@ -413,83 +479,109 @@ export interface EvaluacionSuelo {
   readonly conTusValores: readonly CampoSuelo[];
 }
 
-const CITAS: Readonly<Record<Exclude<CodigoErrorSuelo, `factor-${string}` | CodigoOtroFondo | 'area-sin-tope' | 'posicion-de-tabla'>, readonly Cita[]>> = {
-  'producto-incorrecto': [PASO_CUARTO],
-  'producto-sin-redondeo': [PASO_CUARTO, REDONDEO],
-  'falta-el-piso': [PASO_CUARTO],
-  'piso-indebido': [PASO_CUARTO],
-  'unitario-sin-factor': [PASO_CUARTO],
-  'unitario-incorrecto': [PASO_CUARTO],
-  'unitario-sin-redondeo': [PASO_CUARTO, REDONDEO],
-  'terreno-con-vus': [PASO_CUARTO],
-  'terreno-incorrecto': [PASO_CUARTO],
-  'terreno-sin-redondeo': [PASO_CUARTO, REDONDEO],
-};
+/** A mistake found against a reference, with the rules it broke. */
+interface Hallazgo {
+  readonly codigo: CodigoErrorSuelo;
+  readonly citas: readonly Cita[];
+}
+
+/** What a result is checked against: the figure it should be, and the mistake the student's one makes. */
+interface Referente {
+  readonly esperado: Decimal;
+  readonly hallazgo: Hallazgo | null;
+}
 
 const igual = (a: Decimal, b: Decimal): boolean => compare(a, b) === 0;
+const conEmpate = (citas: readonly Cita[], exacto: Decimal, decimales: number): readonly Cita[] =>
+  esEmpate(exacto, decimales) ? [...citas, CRITERIO_REDONDEO] : citas;
+/** Equal to `exacto` rounded or cut to `decimales`. */
+const redondeadoOCortado = (valor: Decimal, exacto: Decimal, decimales: number): boolean =>
+  igual(valor, round(exacto, decimales)) || igual(valor, truncate(exacto, decimales));
+
+const CITAS_CONFUSION: Readonly<Record<CodigoConfusion, (f: FactorEsperado) => readonly Cita[]>> = {
+  'fondo-completo-en-posicion': (f) => [f.cita],
+  'mitad-del-fondo-sin-posicion': (f) => [f.cita],
+  'area-cociente-invertido': (f) => [f.cita],
+  'topografia-con-mitad-del-fondo': (f) => [f.cita, citaDe('fondo')],
+};
 
 /** The rule a wrong factor broke. Only a factor the student computes is evaluated. */
-function codigoDelFactor(f: FactorEsperado, v: Decimal): CodigoErrorSuelo | null {
+function hallazgoDelFactor(f: FactorEsperado, v: Decimal): Hallazgo | null {
   if (igual(v, decimal(f.valor))) return null;
   // Stryker disable next-line ConditionalExpression: equivalent mutant. Only FP has no minimum, and FP
   // is chosen, never evaluated here.
-  if (f.minimo !== null && compare(v, decimal(f.minimo)) < 0) return 'factor-bajo-su-minimo';
-  if (f.factor === 'area' && compare(v, ONE) > 0) return 'area-sin-tope';
-  if (f.otroFondo !== null && igual(v, decimal(f.otroFondo.valor))) return f.otroFondo.codigo;
-  if (f.truncado !== null && igual(v, decimal(f.truncado))) return 'factor-sin-redondeo';
-  return 'factor-fuera-de-formula';
+  if (f.minimo !== null && compare(v, decimal(f.minimo)) < 0) {
+    return { codigo: 'factor-bajo-su-minimo', citas: [f.factor === 'restriccion' ? MINIMO_RESTRICCION : f.cita] };
+  }
+  const confusion = f.confusiones.find((c) => c.valores.some((x) => igual(v, decimal(x))));
+  if (confusion !== undefined) return { codigo: confusion.codigo, citas: CITAS_CONFUSION[confusion.codigo](f) };
+  if (f.truncado !== null && igual(v, decimal(f.truncado))) {
+    return { codigo: 'factor-sin-redondeo', citas: [cuarto(1), ENCABEZADO, ...(f.empate ? [CRITERIO_REDONDEO] : [])] };
+  }
+  return { codigo: 'factor-fuera-de-formula', citas: [f.cita] };
 }
 
 /** A result checked against the reference of the correct figures and, if it differs, the student's own. */
 function evaluarResultado(
   campo: CampoSuelo,
   valor: Decimal,
-  correcta: { readonly esperado: Decimal; readonly codigo: CodigoErrorSuelo | null },
-  propia: { readonly esperado: Decimal; readonly codigo: CodigoErrorSuelo | null } | null,
-  general: CodigoErrorSuelo,
+  correcta: Referente,
+  propia: Referente | null,
+  general: Hallazgo,
 ): { readonly error: ErrorSuelo | null; readonly conTusValores: boolean } {
-  const error = (codigo: CodigoErrorSuelo, contra: Referencia) => ({
-    error: { campo, codigo, citas: CITAS[codigo as keyof typeof CITAS], contra },
-    conTusValores: false,
-  });
+  const error = (h: Hallazgo, contra: Referencia) => ({ error: { campo, codigo: h.codigo, citas: h.citas, contra }, conTusValores: false });
   if (igual(valor, correcta.esperado)) return { error: null, conTusValores: false };
   if (propia !== null && igual(valor, propia.esperado)) return { error: null, conTusValores: true };
-  if (correcta.codigo !== null) return error(correcta.codigo, 'valores-correctos');
-  if (propia !== null && propia.codigo !== null) return error(propia.codigo, 'tus-valores');
+  if (correcta.hallazgo !== null) return error(correcta.hallazgo, 'valores-correctos');
+  if (propia !== null && propia.hallazgo !== null) return error(propia.hallazgo, 'tus-valores');
   return error(general, propia === null ? 'valores-correctos' : 'ambos');
 }
 
-/** The applicable factor of a set of factors, and the mistake a student's figure makes against it. */
-function referenciaDelProducto(factores: readonly Decimal[], valor: Decimal) {
+/** The applicable factor of a set of factors (CUARTO núms. 2 and 3), and the mistake a figure makes against it. */
+function referenciaDelProducto(factores: readonly Decimal[], valor: Decimal): Referente {
   const exacto = product(factores);
   const producto = round(exacto, DECIMALES_FACTOR);
   const bajoElPiso = compare(producto, PISO_FACTOR_TERRENO) < 0;
   const cortado = truncate(exacto, DECIMALES_FACTOR);
-  let codigo: CodigoErrorSuelo | null = null;
-  if (bajoElPiso && (igual(valor, producto) || igual(valor, cortado))) codigo = 'falta-el-piso';
-  else if (!bajoElPiso && igual(valor, PISO_FACTOR_TERRENO)) codigo = 'piso-indebido';
-  else if (igual(valor, cortado)) codigo = 'producto-sin-redondeo';
-  return { esperado: bajoElPiso ? PISO_FACTOR_TERRENO : producto, codigo };
+  let hallazgo: Hallazgo | null = null;
+  if (bajoElPiso && (igual(valor, producto) || igual(valor, cortado))) hallazgo = { codigo: 'falta-el-piso', citas: [cuarto(3)] };
+  else if (!bajoElPiso && igual(valor, PISO_FACTOR_TERRENO)) hallazgo = { codigo: 'piso-indebido', citas: [cuarto(3)] };
+  else if (igual(valor, cortado)) hallazgo = { codigo: 'producto-sin-redondeo', citas: conEmpate([cuarto(2)], exacto, DECIMALES_FACTOR) };
+  return { esperado: bajoElPiso ? PISO_FACTOR_TERRENO : producto, hallazgo };
 }
 
-/** The applicable unit value with a given applicable factor, and the mistake a figure makes against it. */
-function referenciaDelUnitario(vus: Decimal, aplicable: Decimal, valor: Decimal) {
+/**
+ * The applicable unit value with an applicable factor (CUARTO núm. 4), and the mistake a figure makes
+ * against it. `productoBajoElPiso` is the product the floor replaced, if it did.
+ */
+function referenciaDelUnitario(vus: Decimal, aplicable: Decimal, productoBajoElPiso: Decimal | null, valor: Decimal): Referente {
   const exacto = mul(vus, aplicable);
-  let codigo: CodigoErrorSuelo | null = null;
-  if (igual(valor, vus)) codigo = 'unitario-sin-factor';
-  else if (igual(valor, truncate(exacto, DECIMALES_PESOS))) codigo = 'unitario-sin-redondeo';
-  return { esperado: round(exacto, DECIMALES_PESOS), codigo };
+  let hallazgo: Hallazgo | null = null;
+  if (igual(valor, vus)) hallazgo = { codigo: 'unitario-sin-factor', citas: [cuarto(4)] };
+  else if (productoBajoElPiso !== null && redondeadoOCortado(valor, mul(vus, productoBajoElPiso), DECIMALES_PESOS)) {
+    hallazgo = { codigo: 'unitario-sin-piso', citas: [cuarto(3)] };
+  } else if (igual(valor, truncate(exacto, DECIMALES_PESOS))) {
+    hallazgo = { codigo: 'unitario-sin-redondeo', citas: conEmpate([cuarto(4)], exacto, DECIMALES_PESOS) };
+  }
+  return { esperado: round(exacto, DECIMALES_PESOS), hallazgo };
 }
 
-/** The VCT with a given applicable unit value, and the mistake a figure makes against it. */
-function referenciaDelTerreno(superficie: Decimal, vus: Decimal, unitario: Decimal, valor: Decimal) {
+/**
+ * The VCT with an applicable unit value (CUARTO núm. 5), and the mistake a figure makes against it.
+ * `aplicable` is the applicable factor behind that unit value, when it is known.
+ */
+function referenciaDelTerreno(superficie: Decimal, vus: Decimal, unitario: Decimal, aplicable: Decimal | null, valor: Decimal): Referente {
   const exacto = mul(unitario, superficie);
-  const conVus = mul(vus, superficie);
-  let codigo: CodigoErrorSuelo | null = null;
-  if (!igual(unitario, vus) && (igual(valor, round(conVus, DECIMALES_PESOS)) || igual(valor, truncate(conVus, DECIMALES_PESOS)))) {
-    codigo = 'terreno-con-vus';
-  } else if (igual(valor, truncate(exacto, DECIMALES_PESOS))) codigo = 'terreno-sin-redondeo';
-  return { esperado: round(exacto, DECIMALES_PESOS), codigo };
+  let hallazgo: Hallazgo | null = null;
+  if (!igual(unitario, vus) && redondeadoOCortado(valor, mul(vus, superficie), DECIMALES_PESOS)) {
+    hallazgo = { codigo: 'terreno-con-vus', citas: [cuarto(5)] };
+  } else if (aplicable !== null && redondeadoOCortado(valor, mul(mul(vus, aplicable), superficie), DECIMALES_PESOS)) {
+    hallazgo = { codigo: 'terreno-con-unitario-sin-redondear', citas: [cuarto(4), cuarto(5)] };
+  } else if (igual(valor, truncate(exacto, DECIMALES_PESOS))) {
+    // The Manual gives the VCT no decimals: rounding it to two is a criterio (section 5).
+    hallazgo = { codigo: 'terreno-sin-redondeo', citas: [CRITERIO_REDONDEO] };
+  }
+  return { esperado: round(exacto, DECIMALES_PESOS), hallazgo };
 }
 
 /** Compares the student's step 3 with the engine's answer. */
@@ -537,11 +629,10 @@ export function evaluarSuelo(respuesta: RespuestaSuelo, esperado: SueloEsperado)
       continue;
     }
     propios?.push(v);
-    const codigo = codigoDelFactor(f, v);
-    if (codigo !== null) {
+    const hallazgo = hallazgoDelFactor(f, v);
+    if (hallazgo !== null) {
       propiosDistintos = true;
-      const citas = codigo === 'factor-sin-redondeo' ? [ENCABEZADO, REDONDEO] : [f.cita];
-      errores.push({ campo: f.factor, codigo, citas, contra: 'valores-correctos' });
+      errores.push({ campo: f.factor, ...hallazgo, contra: 'valores-correctos' });
     }
   }
 
@@ -551,26 +642,28 @@ export function evaluarSuelo(respuesta: RespuestaSuelo, esperado: SueloEsperado)
     // so a factor that cannot be read does not matter then.
     const conjunto = respuesta.posicion === 'interior' ? [factorPosicion('interior')] : propios;
     const propia = conjunto !== null && propiosDistintos ? referenciaDelProducto(conjunto, aplicable) : null;
-    anotar(evaluarResultado('factorAplicable', aplicable, referenciaDelProducto(correctos, aplicable), propia, 'producto-incorrecto'), 'factorAplicable');
+    const general: Hallazgo = { codigo: 'producto-incorrecto', citas: [cuarto(2)] };
+    anotar(evaluarResultado('factorAplicable', aplicable, referenciaDelProducto(correctos, aplicable), propia, general), 'factorAplicable');
   }
 
   const vus = decimal(esperado.valorUnitarioSuelo);
   const aplicableCorrecto = decimal(esperado.factorAplicable);
   const unitario = leer('valorUnitario', respuesta.valorUnitario, DECIMALES_PESOS, true);
   if (unitario !== null) {
-    const propia = aplicable !== null && !igual(aplicable, aplicableCorrecto) ? referenciaDelUnitario(vus, aplicable, unitario) : null;
-    anotar(evaluarResultado('valorUnitario', unitario, referenciaDelUnitario(vus, aplicableCorrecto, unitario), propia, 'unitario-incorrecto'), 'valorUnitario');
+    const propia = aplicable !== null && !igual(aplicable, aplicableCorrecto) ? referenciaDelUnitario(vus, aplicable, null, unitario) : null;
+    const bajoElPiso = esperado.pisoAplicado ? decimal(esperado.producto) : null;
+    const correcta = referenciaDelUnitario(vus, aplicableCorrecto, bajoElPiso, unitario);
+    anotar(evaluarResultado('valorUnitario', unitario, correcta, propia, { codigo: 'unitario-incorrecto', citas: [cuarto(4)] }), 'valorUnitario');
   }
 
   const superficie = decimal(esperado.superficieM2);
   const unitarioCorrecto = decimal(esperado.valorUnitarioAplicable);
   const terreno = leer('valorTerreno', respuesta.valorTerreno, DECIMALES_PESOS, true);
   if (terreno !== null) {
-    const propia = unitario !== null && !igual(unitario, unitarioCorrecto) ? referenciaDelTerreno(superficie, vus, unitario, terreno) : null;
-    anotar(
-      evaluarResultado('valorTerreno', terreno, referenciaDelTerreno(superficie, vus, unitarioCorrecto, terreno), propia, 'terreno-incorrecto'),
-      'valorTerreno',
-    );
+    const propia =
+      unitario !== null && !igual(unitario, unitarioCorrecto) ? referenciaDelTerreno(superficie, vus, unitario, aplicable, terreno) : null;
+    const correcta = referenciaDelTerreno(superficie, vus, unitarioCorrecto, aplicableCorrecto, terreno);
+    anotar(evaluarResultado('valorTerreno', terreno, correcta, propia, { codigo: 'terreno-incorrecto', citas: [cuarto(5)] }), 'valorTerreno');
   }
 
   return { avisos, errores, conTusValores };
