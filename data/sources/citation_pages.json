@@ -1,0 +1,424 @@
+{
+ "schema_version": 1,
+ "description": "PDF page (1-based, as #page= expects) where each citation shown to students starts, in the file each official URL serves.",
+ "verified_on": "2026-12-15",
+ "method": "Each official URL downloaded on 2026-12-15 and its sha256 recorded; text layer read page by page with poppler pdftotext -layout; the anchor (heading or first words of the cited part, copied from the text layer) found on the page with whitespace collapsed. Re-checked by data-pipeline/citation_pages.py against the backups in ~/dev/datos/fuentes-catastro (MANIFEST.sha256). NotebookLM not used.",
+ "documents": {
+  "CFEM": {
+   "title": "Código Financiero del Estado de México y Municipios (Título Quinto «Del Catastro», arts. 168 a 200)",
+   "publication": "Gaceta del Gobierno, 9-mar-1999; última reforma POGG 1-oct-2026",
+   "url": "https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/cod/vig/codvig007.pdf",
+   "sha256": "c64741f00243049569bd4a5c4dec3a81244214e09afc0e3512d75e5840f149f5",
+   "pages": 388,
+   "in_source_document": false,
+   "backup_file": "codigo-financiero-edomex/CFEM_codvig007_ref20261001.pdf",
+   "backup_sha256": "c64741f00243049569bd4a5c4dec3a81244214e09afc0e3512d75e5840f149f5",
+   "backup_page_offset": 0
+  },
+  "RCAT": {
+   "title": "Reglamento del Título Quinto del Código Financiero del Estado de México y Municipios",
+   "publication": "Gaceta del Gobierno, 1-ene-2009; última reforma 17-mar-2023",
+   "url": "https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/rgl/vig/rglvig117.pdf",
+   "sha256": "9148c922329ff4f7309462bdd4ed6a17e6fde18a607b690f241b66c47eeb346d",
+   "pages": 221,
+   "in_source_document": true,
+   "backup_file": "reglamento-titulo-quinto/rglvig117_reglamento_titulo_quinto.pdf",
+   "backup_sha256": "9148c922329ff4f7309462bdd4ed6a17e6fde18a607b690f241b66c47eeb346d",
+   "backup_page_offset": 0
+  },
+  "Manual": {
+   "title": "Manual Catastral del Estado de México",
+   "publication": "Gaceta del Gobierno, 29-may-2024, Sección Segunda, Tomo CCXVII No. 95",
+   "url": "https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/gct/2024/may292.pdf",
+   "sha256": "a8a90c9adef871197cf066225d99da0a217bf912c12e6da01895879a6550833a",
+   "pages": 262,
+   "in_source_document": false,
+   "backup_file": "manual-catastral-2024/manual_catastral_2024.pdf",
+   "backup_sha256": "a6532e5fa8d2d4fab7a374a3b7827fdd44816849e0ebd6bcbe5fd06b348173dd",
+   "backup_page_offset": 3,
+   "note": "The URL serves the whole Gaceta issue (262 pages; the Manual starts on PDF page 4). The backup is a 174-page extract of the Manual only, another file (different sha256): its page n has the same text layer as page n + 3 of the served file (174 of 174 pages compared on 2026-12-15). Pages here are the served file's, which match the folio printed on each page."
+  },
+  "Decreto386": {
+   "title": "Decreto 386: Tablas de valores unitarios de suelo y construcciones 2027",
+   "publication": "Gaceta del Gobierno, 2-dic-2026, Sección Segunda, Tomo CCXXII No. 101",
+   "url": "https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/gct/2026/dic022.pdf",
+   "sha256": "98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292",
+   "pages": 747,
+   "in_source_document": true,
+   "backup_file": "decreto-386/dic022.pdf",
+   "backup_sha256": "98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292",
+   "backup_page_offset": 0,
+   "note": "Land-value records carry their own source_page; the site links them with enlaceAlDecreto."
+  }
+ },
+ "citations": [
+  {
+   "norma": "CFEM",
+   "referencia": "art. 168",
+   "page": 205,
+   "anchor": "Artículo 168.- Catastro es el sistema de información territorial",
+   "status": "verified"
+  },
+  {
+   "norma": "CFEM",
+   "referencia": "art. 169",
+   "page": 205,
+   "anchor": "Artículo 169.- Son autoridades en materia de catastro:",
+   "status": "verified",
+   "note": "The article starts at the foot of the page; its fractions are on page 206."
+  },
+  {
+   "norma": "CFEM",
+   "referencia": "art. 179, fr. I",
+   "page": 211,
+   "anchor": "I. Clave catastral.- El código alfanumérico único e irrepetible",
+   "status": "verified"
+  },
+  {
+   "norma": "CFEM",
+   "referencia": "art. 179, fr. III",
+   "page": 211,
+   "anchor": "III. Zona catastral.- La delimitación del territorio del municipio",
+   "status": "verified"
+  },
+  {
+   "norma": "CFEM",
+   "referencia": "art. 179, fr. IV",
+   "page": 211,
+   "anchor": "IV. Manzana catastral. La delimitación del terreno por vialidades",
+   "status": "verified"
+  },
+  {
+   "norma": "CFEM",
+   "referencia": "art. 179, fr. V",
+   "page": 211,
+   "anchor": "V. Predio.- El inmueble urbano o rústico con o sin construcciones",
+   "status": "verified"
+  },
+  {
+   "norma": "CFEM",
+   "referencia": "art. 186",
+   "page": 213,
+   "anchor": "Artículo 186.- Las Tablas de Valores Unitarios de Suelo y de Construcciones",
+   "status": "verified"
+  },
+  {
+   "norma": "CFEM",
+   "referencia": "art. 187",
+   "page": 213,
+   "anchor": "Artículo 187.- El área homogénea es la delimitación constituida",
+   "status": "verified"
+  },
+  {
+   "norma": "CFEM",
+   "referencia": "art. 189",
+   "page": 213,
+   "anchor": "Artículo 189.- Las bandas de valor son tramos de vialidad",
+   "status": "verified"
+  },
+  {
+   "norma": "CFEM",
+   "referencia": "art. 190",
+   "page": 213,
+   "anchor": "Artículo 190.- El área, frente y fondo bases, son la superficie",
+   "status": "verified",
+   "note": "The article starts at the foot of the page and continues on page 214."
+  },
+  {
+   "norma": "CFEM",
+   "referencia": "art. 191, segundo párrafo",
+   "page": 214,
+   "anchor": "Cuando un inmueble esté afectado por dos o más bandas, para efectos de valuación catastral",
+   "status": "verified"
+  },
+  {
+   "norma": "CFEM",
+   "referencia": "art. 195, fr. III, último párrafo",
+   "page": 220,
+   "anchor": "Los valores unitarios aprobados iniciarán su vigencia a partir del primer día del mes de enero del siguiente año.",
+   "status": "verified",
+   "note": "Art. 195 starts on page 218 and fr. III on page 219; the cited last paragraph is on page 220."
+  },
+  {
+   "norma": "CFEM",
+   "referencia": "art. 198",
+   "page": 221,
+   "anchor": "Artículo 198.- Con base en los criterios de clasificación de áreas homogéneas",
+   "status": "verified"
+  },
+  {
+   "norma": "CFEM",
+   "referencia": "art. 198 Bis",
+   "page": 222,
+   "anchor": "Artículo 198 Bis.- Cuando en el transcurso de un ejercicio fiscal se requiera la creación de nuevas manzanas",
+   "status": "verified"
+  },
+  {
+   "norma": "CFEM",
+   "referencia": "art. 199",
+   "page": 222,
+   "anchor": "Artículo 199.- El valor del terreno de un inmueble se obtiene",
+   "status": "verified"
+  },
+  {
+   "norma": "CFEM",
+   "referencia": "art. 200",
+   "page": 222,
+   "anchor": "Artículo 200.- El valor de la construcción de un inmueble",
+   "status": "verified"
+  },
+  {
+   "norma": "CFEM",
+   "referencia": "arts. 187, 189 y 191",
+   "page": 213,
+   "anchor": "Artículo 187.- El área homogénea es la delimitación constituida",
+   "status": "verified",
+   "note": "Page of the first article; art. 189 is on page 213 and art. 191 on page 214."
+  },
+  {
+   "norma": "RCAT",
+   "referencia": "art. 2, fr. I",
+   "page": 2,
+   "anchor": "I. Avalúo Catastral.- Al documento en el que se establece el valor catastral",
+   "status": "verified"
+  },
+  {
+   "norma": "RCAT",
+   "referencia": "art. 63, frs. II y III",
+   "page": 207,
+   "anchor": "II. Área privativa de terreno (TP).- A la superficie de terreno del inmueble en condominio",
+   "status": "verified",
+   "note": "Art. 63 starts on the same page; fr. III is on it too."
+  },
+  {
+   "norma": "RCAT",
+   "referencia": "art. 63, fr. IV",
+   "page": 207,
+   "anchor": "IV. Indiviso o pro indiviso (PIN).- Al porcentaje determinado para cada unidad condominal",
+   "status": "verified"
+  },
+  {
+   "norma": "RCAT",
+   "referencia": "art. 63, frs. V y VII",
+   "page": 209,
+   "anchor": "V. Área común del terreno (TC).- A la superficie de terreno del inmueble en condominio",
+   "status": "verified",
+   "note": "Page of fr. V; fr. VII starts on the same page."
+  },
+  {
+   "norma": "Manual",
+   "referencia": "apartado IV.4",
+   "page": 44,
+   "anchor": "IV.4. PROCEDIMIENTO",
+   "status": "verified"
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.1, paso PRIMERO",
+   "page": 44,
+   "anchor": "PRIMERO: A través de la clave catastral del inmueble, a nivel manzana",
+   "status": "verified"
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.1, paso SEGUNDO",
+   "page": 44,
+   "anchor": "SEGUNDO: Obtener de las Tablas de Valores Unitarios de Suelo aprobadas por la Legislatura",
+   "status": "verified"
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.1, paso TERCERO",
+   "page": 44,
+   "anchor": "TERCERO: Identificar y obtener en las Tablas de Valores Unitarios de Suelo",
+   "status": "verified"
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.1, paso CUARTO",
+   "page": 44,
+   "anchor": "CUARTO: Calcular el valor del terreno, conforme a la secuencia siguiente:",
+   "status": "verified",
+   "note": "The step continues on page 45 (list of factors of the formula)."
+  },
+  {
+   "norma": "Manual",
+   "referencia": "apartado IV.4.1, paso TERCERO",
+   "page": 44,
+   "anchor": "TERCERO: Identificar y obtener en las Tablas de Valores Unitarios de Suelo",
+   "status": "verified"
+  },
+  {
+   "norma": "Manual",
+   "referencia": "apartado IV.4.1, pasos PRIMERO y SEGUNDO",
+   "page": 44,
+   "anchor": "PRIMERO: A través de la clave catastral del inmueble, a nivel manzana",
+   "status": "verified",
+   "note": "Both steps are on this page."
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.1.1, encabezado",
+   "page": 45,
+   "anchor": "IV.4.1.1. FACTORES DE MÉRITO O DE DEMÉRITO PARA EL TERRENO.",
+   "status": "verified"
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.1.1 núm. 1",
+   "page": 45,
+   "anchor": "1. FACTOR DE FRENTE (FFe)",
+   "status": "verified"
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.1.1 núm. 2",
+   "page": 45,
+   "anchor": "2. FACTOR DE FONDO (FFo)",
+   "status": "verified",
+   "note": "The numeral starts at the foot of the page and continues on page 46."
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.1.1 núm. 3",
+   "page": 47,
+   "anchor": "3. FACTOR DE IRREGULARIDAD (FI)",
+   "status": "verified"
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.1.1 núm. 4",
+   "page": 48,
+   "anchor": "4. FACTOR DE ÁREA (FA)",
+   "status": "verified"
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.1.1 núm. 5",
+   "page": 49,
+   "anchor": "5. FACTOR DE TOPOGRAFIA (FT)",
+   "status": "verified",
+   "note": "Printed without the accent: «TOPOGRAFIA»."
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.1.1 núm. 6",
+   "page": 51,
+   "anchor": "6. FACTOR DE POSICIÓN (FP)",
+   "status": "verified"
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.1.1 núm. 6, párrafo final",
+   "page": 51,
+   "anchor": "La aplicación del factor de posición interior excluye la de los factores por frente",
+   "status": "verified"
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.1.1 núm. 7",
+   "page": 52,
+   "anchor": "7.- FACTOR DE RESTRICCIÓN (FR)",
+   "status": "verified"
+  },
+  {
+   "norma": "Manual",
+   "referencia": "apartado IV.4.1.1, núm. 6",
+   "page": 51,
+   "anchor": "6. FACTOR DE POSICIÓN (FP)",
+   "status": "verified"
+  },
+  {
+   "norma": "Manual",
+   "referencia": "apartado IV.4.1.1, núms. 1, 2, 4 y 6",
+   "page": 45,
+   "anchor": "1. FACTOR DE FRENTE (FFe)",
+   "status": "verified",
+   "note": "Page of núm. 1; núm. 2 is on page 45, núm. 4 on page 48 and núm. 6 on page 51."
+  },
+  {
+   "norma": "Manual",
+   "referencia": "apartados IV.4.1.1 y IV.4.2.1",
+   "page": 45,
+   "anchor": "IV.4.1.1. FACTORES DE MÉRITO O DE DEMÉRITO PARA EL TERRENO.",
+   "status": "verified",
+   "note": "Page of IV.4.1.1; IV.4.2.1 starts on page 61."
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.1.2 núm. 2",
+   "page": 54,
+   "anchor": "2. FRENTE DE UN PREDIO",
+   "status": "verified",
+   "note": "IV.4.1.2 (GRÁFICOS DE TERRENOS) starts on page 53."
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.1.2 núm. 3",
+   "page": 55,
+   "anchor": "3. FONDO DE UN PREDIO",
+   "status": "verified"
+  },
+  {
+   "norma": "Manual",
+   "referencia": "apartado IV.4.1.2, núms. 2 y 3",
+   "page": 54,
+   "anchor": "2. FRENTE DE UN PREDIO",
+   "status": "verified",
+   "note": "Page of núm. 2; núm. 3 is on page 55."
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.2, pasos PRIMERO a TERCERO",
+   "page": 60,
+   "anchor": "PRIMERO.- Identificar la tipología de construcción de cada una de las unidades constructivas",
+   "status": "verified",
+   "note": "The three steps are on this page."
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.2, paso QUINTO",
+   "page": 60,
+   "anchor": "QUINTO.- Calcular individualmente el valor catastral de cada una de las unidades constructivas",
+   "status": "verified",
+   "note": "The step continues on page 61."
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.2, paso QUINTO, y IV.4.2.1",
+   "page": 60,
+   "anchor": "QUINTO.- Calcular individualmente el valor catastral de cada una de las unidades constructivas",
+   "status": "verified",
+   "note": "Page of paso QUINTO; IV.4.2.1 starts on page 61."
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.2.1 núm. 1",
+   "page": 61,
+   "anchor": "1. FACTOR DE EDAD (FEC)",
+   "status": "verified"
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.2.1 núm. 2",
+   "page": 63,
+   "anchor": "2. FACTOR DE GRADO DE CONSERVACIÓN (FGC)",
+   "status": "verified"
+  },
+  {
+   "norma": "Manual",
+   "referencia": "IV.4.2.1 núm. 3",
+   "page": 63,
+   "anchor": "3. FACTOR DE NÚMERO DE NIVELES (FN)",
+   "status": "verified"
+  },
+  {
+   "norma": "Decreto386",
+   "referencia": "tablas del municipio",
+   "page": null,
+   "anchor": null,
+   "status": "per_record",
+   "note": "Each municipality has its own pages: link each record with its source_page (enlaceAlDecreto). The general link has no single page."
+  }
+ ]
+}
