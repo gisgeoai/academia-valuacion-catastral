@@ -371,22 +371,38 @@ export function factoresTerreno(predio: Predio): FactoresTerreno {
         ...(predio.areaAprovechableM2 === undefined ? {} : { areaAprovechableM2: predio.areaAprovechableM2 }),
       });
 
+  return conProducto({ frente, fondo, irregularidad, area, topografia, posicion, restriccion });
+}
+
+/** The seven factors of the land, each already to five decimals. */
+export type SieteFactores = Readonly<Record<FactorDelTerreno, Decimal>>;
+
+/** The product of the seven to five decimals and the 0.50000 floor (Manual IV.4.1, secuencia). */
+function conProducto(f: SieteFactores): FactoresTerreno {
   const producto = round(
-    product([frente, fondo, irregularidad, area, topografia, posicion, restriccion]),
+    product([f.frente, f.fondo, f.irregularidad, f.area, f.topografia, f.posicion, f.restriccion]),
     DECIMALES_FACTOR,
   );
   const pisoAplicado = compare(producto, PISO_FACTOR_TERRENO) < 0;
+  return { ...f, producto, aplicable: pisoAplicado ? PISO_FACTOR_TERRENO : producto, pisoAplicado };
+}
+
+/**
+ * The rest of the sequence of Manual IV.4.1 from seven factors already determined: product, floor,
+ * applicable unit value and VCT. `valorTerreno` is this with the factors of the parcel; the preview of
+ * step 3 of the simulator uses it with another factor of position.
+ *
+ * @throws {RangeError} When the unit value or the surface is not a positive figure.
+ */
+export function valorConFactores(factores: SieteFactores, valorUnitarioSuelo: Numeric, superficieM2: Numeric): ValorTerreno {
+  const vus = medida(valorUnitarioSuelo, 'valorUnitarioSuelo');
+  const superficie = medida(superficieM2, 'superficieM2');
+  const conjunto = conProducto(factores);
+  const valorUnitarioAplicable = round(mul(vus, conjunto.aplicable), DECIMALES_VALOR);
   return {
-    frente,
-    fondo,
-    irregularidad,
-    area,
-    topografia,
-    posicion,
-    restriccion,
-    producto,
-    aplicable: pisoAplicado ? PISO_FACTOR_TERRENO : producto,
-    pisoAplicado,
+    factores: conjunto,
+    valorUnitarioAplicable,
+    valorCatastralTerreno: round(mul(valorUnitarioAplicable, superficie), DECIMALES_VALOR),
   };
 }
 
@@ -401,13 +417,7 @@ export function factoresTerreno(predio: Predio): FactoresTerreno {
  * @throws {RangeError} When the unit value or a measurement is not a positive figure.
  */
 export function valorTerreno(predio: Predio, valorUnitarioSuelo: Numeric): ValorTerreno {
-  const vus = medida(valorUnitarioSuelo, 'valorUnitarioSuelo');
-  const superficie = medida(predio.superficieM2, 'superficieM2');
-  const factores = factoresTerreno(predio);
-  const valorUnitarioAplicable = round(mul(vus, factores.aplicable), DECIMALES_VALOR);
-  return {
-    factores,
-    valorUnitarioAplicable,
-    valorCatastralTerreno: round(mul(valorUnitarioAplicable, superficie), DECIMALES_VALOR),
-  };
+  medida(valorUnitarioSuelo, 'valorUnitarioSuelo');
+  const { producto: _p, aplicable: _a, pisoAplicado: _f, ...siete } = factoresTerreno(predio);
+  return valorConFactores(siete, valorUnitarioSuelo, predio.superficieM2);
 }

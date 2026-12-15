@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { toFixed, toText } from '../src/decimal.ts';
+import { decimal, toFixed, toText } from '../src/decimal.ts';
 import {
   factorArea,
   factorFondo,
@@ -16,6 +16,7 @@ import {
   formulaRestriccion,
   formulaTopografia,
   MINIMO_DEL_FACTOR,
+  valorConFactores,
   valorTerreno,
   type PosicionEnManzana,
   type Predio,
@@ -418,5 +419,35 @@ describe('the formulas before rounding, floor and cap', () => {
       posicion: null,
       restriccion: '0.50',
     });
+  });
+});
+
+describe('valorConFactores: the sequence of Manual IV.4.1 from seven given factors', () => {
+  // Used by the preview of step 3, which swaps FP and keeps the other six factors.
+  const sieteDe = (fp: string) => ({
+    frente: decimal('1'), fondo: decimal('1'), irregularidad: decimal('0.90983'), area: decimal('1'),
+    topografia: decimal('0.92838'), posicion: decimal(fp), restriccion: decimal('1'),
+  });
+
+  it('P033 as intermedio: 0.90983 x 0.92838 = 0.8446681... -> 0.84467; 1775.36 x 0.84467 = 1499.59; x 169.51 = 254195.50', () => {
+    const v = valorConFactores(sieteDe('1.00'), '1775.36', '169.51');
+    expect([v.factores.producto, v.factores.aplicable, v.valorUnitarioAplicable, v.valorCatastralTerreno].map((x) => toText(x))).toEqual([
+      '0.84467', '0.84467', '1499.59', '254195.5',
+    ]);
+    expect(v.factores.pisoAplicado).toBe(false);
+  });
+
+  it('applies the floor: x 0.50 = 0.42233 -> 0.50000; 1775.36 x 0.50 = 887.68; x 169.51 = 150470.64', () => {
+    const v = valorConFactores(sieteDe('0.50'), '1775.36', '169.51');
+    expect([v.factores.producto, v.factores.aplicable, v.valorUnitarioAplicable, v.valorCatastralTerreno].map((x) => toText(x))).toEqual([
+      '0.42233', '0.5', '887.68', '150470.64',
+    ]);
+    expect(v.factores.pisoAplicado).toBe(true);
+  });
+
+  it('agrees with valorTerreno for a whole parcel', () => {
+    const v = valorTerreno(intermedio, '1000.00');
+    const { producto: _p, aplicable: _a, pisoAplicado: _f, ...siete } = v.factores;
+    expect(valorConFactores(siete, '1000.00', intermedio.superficieM2)).toEqual(v);
   });
 });

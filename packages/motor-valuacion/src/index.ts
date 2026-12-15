@@ -109,6 +109,7 @@ export {
   FRENTE_MINIMO,
   PISO_FACTOR_TERRENO,
   usaMitadDelFondo,
+  valorConFactores,
   valorTerreno,
   type FactorDelTerreno,
   type FactoresTerreno,
@@ -116,6 +117,7 @@ export {
   type LoteBase,
   type PosicionEnManzana,
   type Predio,
+  type SieteFactores,
   type ValorTerreno,
 } from './terreno.ts';
 export {
