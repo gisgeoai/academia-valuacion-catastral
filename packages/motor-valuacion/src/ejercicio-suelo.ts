@@ -190,7 +190,33 @@ export interface SueloEsperado {
   readonly valorTerreno: string;
   /** The six positions of the table in its order, with the other six factors of the parcel. */
   readonly vistaPrevia: readonly VistaPreviaPosicion[];
+  /** The choices the page offers for each of the three results. */
+  readonly opciones: OpcionesDelSuelo;
   readonly citas: CitasDelSuelo;
+}
+
+/**
+ * How a choice of a result is reached: by the rule, or by a named mistake, the code `evaluarSuelo`
+ * gives that figure.
+ */
+export type ComoSeObtiene = 'regla' | CodigoErrorSuelo;
+
+/** One choice of a result: a figure with the decimals of its step, and how it is reached. */
+export interface OpcionResultado {
+  readonly valor: string;
+  readonly como: ComoSeObtiene;
+}
+
+/**
+ * The choices of the three results (session 14): the figure of the rule and the figures of the named
+ * mistakes that apply to the parcel, each built from the correct previous figures and in ascending
+ * order, so the place of a choice says nothing. A mistake that gives the figure of the rule or of
+ * another choice is left out: a parcel whose factors are all 1.00000 has one choice per result.
+ */
+export interface OpcionesDelSuelo {
+  readonly factorAplicable: readonly OpcionResultado[];
+  readonly valorUnitario: readonly OpcionResultado[];
+  readonly valorTerreno: readonly OpcionResultado[];
 }
 
 const DECIMALES_FACTOR = 5;
@@ -377,7 +403,62 @@ export function sueloEsperado(predio: Predio, valorUnitarioSuelo: Numeric): Suel
     valorUnitarioAplicable: toFixed(valor.valorUnitarioAplicable, DECIMALES_PESOS),
     valorTerreno: toFixed(valor.valorCatastralTerreno, DECIMALES_PESOS),
     vistaPrevia: POSICIONES_DE_LA_TABLA.map((posicion) => vistaPrevia(posicion, f, predio, valorUnitarioSuelo)),
+    opciones: opcionesDelSuelo(
+      FACTORES_SUELO.map((factor) => round(f[factor], DECIMALES_FACTOR)),
+      numeric(valorUnitarioSuelo),
+      numeric(predio.superficieM2),
+    ),
     citas: CITAS_DEL_SUELO,
+  };
+}
+
+/**
+ * The choices of a result: the figure of the rule, and each candidate the reference names as a
+ * mistake, classified by that same reference, so a choice and the evaluator never disagree. A
+ * candidate already taken, by figure or by mistake, is left out.
+ */
+function opcionesDe(regla: Decimal, candidatos: readonly Decimal[], decimales: number, referente: (valor: Decimal) => Referente): OpcionResultado[] {
+  const opciones: OpcionResultado[] = [{ valor: toFixed(regla, decimales), como: 'regla' }];
+  for (const candidato of candidatos) {
+    const valor = toFixed(candidato, decimales);
+    // One choice per mistake: the first candidate that names it, in the order given.
+    const hallazgo = referente(candidato).hallazgo;
+    if (hallazgo === null || opciones.some((o) => o.valor === valor || o.como === hallazgo.codigo)) continue;
+    opciones.push({ valor, como: hallazgo.codigo });
+  }
+  return opciones.sort((a, b) => compare(decimal(a.valor), decimal(b.valor)));
+}
+
+/**
+ * The three lists of choices, from the factors of the parcel to five decimals (CUARTO núm. 1). The
+ * candidates are the figures of the named mistakes of each result: the product cut or under the
+ * floor; the VUS alone, times the product under the floor, or cut; the SP times the VUS, times the
+ * unrounded unit value, or cut.
+ */
+function opcionesDelSuelo(factores: readonly Decimal[], vus: Decimal, superficie: Decimal): OpcionesDelSuelo {
+  const exacto = product(factores);
+  const producto = round(exacto, DECIMALES_FACTOR);
+  const bajoElPiso = compare(producto, PISO_FACTOR_TERRENO) < 0;
+  const aplicable = bajoElPiso ? PISO_FACTOR_TERRENO : producto;
+  const unitario = round(mul(vus, aplicable), DECIMALES_PESOS);
+  return {
+    factorAplicable: opcionesDe(aplicable, [producto, truncate(exacto, DECIMALES_FACTOR)], DECIMALES_FACTOR, (v) => referenciaDelProducto(factores, v)),
+    valorUnitario: opcionesDe(
+      unitario,
+      [vus, round(mul(vus, producto), DECIMALES_PESOS), truncate(mul(vus, aplicable), DECIMALES_PESOS)],
+      DECIMALES_PESOS,
+      (v) => referenciaDelUnitario(vus, aplicable, bajoElPiso ? producto : null, v),
+    ),
+    valorTerreno: opcionesDe(
+      round(mul(unitario, superficie), DECIMALES_PESOS),
+      [
+        round(mul(vus, superficie), DECIMALES_PESOS),
+        round(mul(mul(vus, aplicable), superficie), DECIMALES_PESOS),
+        truncate(mul(unitario, superficie), DECIMALES_PESOS),
+      ],
+      DECIMALES_PESOS,
+      (v) => referenciaDelTerreno(superficie, vus, unitario, aplicable, v),
+    ),
   };
 }
 

@@ -991,3 +991,117 @@ describe('evaluarSuelo', () => {
     });
   });
 });
+
+/**
+ * The choices of the three results (session 14): the page offers each result as a choice among the
+ * figure of the rule and the figures of the named mistakes that apply to the parcel, never typed. A
+ * mistake that lands on the figure of the rule, or on another choice, is left out.
+ *
+ * Every figure below is derived by hand with Python Decimal from the factors of the parcel
+ * (exact product, VUS x factor, SP x unit value), not copied from the engine.
+ */
+describe('the choices of the three results', () => {
+  const figuras = (opciones: readonly { valor: string; como: string }[]) => opciones.map((o) => [o.valor, o.como]);
+
+  it('P033: the product 0.92913477294 rounds and truncates alike, so the applicable factor has one choice', () => {
+    // FI 0.90983 x FT 0.92838 x FP 1.10 = 0.92913477294 -> rounded 0.92913, truncated 0.92913.
+    // VUS x FA = 1775.36 x 0.92913 = 1649.5402368 -> 1649.54; truncated 1649.54 too; VUS alone 1775.36.
+    // SP x VUA = 169.51 x 1649.54 = 279613.5254 -> 279613.53, truncated 279613.52;
+    // SP x VUS = 300941.2736 -> 300941.27; SP x VUS x FA unrounded = 279613.565539968 -> 279613.57.
+    const o = e033.opciones;
+    expect(figuras(o.factorAplicable)).toEqual([['0.92913', 'regla']]);
+    expect(figuras(o.valorUnitario)).toEqual([
+      ['1649.54', 'regla'],
+      ['1775.36', 'unitario-sin-factor'],
+    ]);
+    expect(figuras(o.valorTerreno)).toEqual([
+      ['279613.52', 'terreno-sin-redondeo'],
+      ['279613.53', 'regla'],
+      ['279613.57', 'terreno-con-unitario-sin-redondear'],
+      ['300941.27', 'terreno-con-vus'],
+    ]);
+  });
+
+  it('P005: the product 0.676288033 truncates to 0.67628, a choice beside the rounded 0.67629', () => {
+    // FFo 0.83810 x FA 0.80693 = 0.676288033 -> 0.67629; truncated 0.67628.
+    // VUS x FA = 1902.00 x 0.67629 = 1286.30358 -> 1286.30, truncated 1286.30 (left out); VUS 1902.00.
+    // SP x VUA = 1346.69 x 1286.30 = 1732247.347 -> 1732247.35, truncated 1732247.34;
+    // SP x VUS = 2561404.38; SP x VUS x FA = 1732252.1681502 -> 1732252.17.
+    const o = sueloEsperado(P005, '1902.00').opciones;
+    expect(figuras(o.factorAplicable)).toEqual([
+      ['0.67628', 'producto-sin-redondeo'],
+      ['0.67629', 'regla'],
+    ]);
+    expect(figuras(o.valorUnitario)).toEqual([
+      ['1286.30', 'regla'],
+      ['1902.00', 'unitario-sin-factor'],
+    ]);
+    expect(figuras(o.valorTerreno)).toEqual([
+      ['1732247.34', 'terreno-sin-redondeo'],
+      ['1732247.35', 'regla'],
+      ['1732252.17', 'terreno-con-unitario-sin-redondear'],
+      ['2561404.38', 'terreno-con-vus'],
+    ]);
+  });
+
+  it('P015 (floor): the product 0.33165 is the choice that forgets the floor, at the unit value too', () => {
+    // Product 0.33164971610734... -> 0.33165 < 0.50000: the rule gives 0.50000 (CUARTO num. 3).
+    // VUS x 0.50000 = 4360.00 x 0.5 = 2180.00; VUS x 0.33165 = 1445.994 -> 1445.99; VUS 4360.00.
+    // SP x VUA = 271.60 x 2180.00 = 592088.00, exact: no truncated or unrounded choice; SP x VUS = 1184176.00.
+    const o = sueloEsperado(P015, '4360.00').opciones;
+    expect(figuras(o.factorAplicable)).toEqual([
+      ['0.33165', 'falta-el-piso'],
+      ['0.50000', 'regla'],
+    ]);
+    expect(figuras(o.valorUnitario)).toEqual([
+      ['1445.99', 'unitario-sin-piso'],
+      ['2180.00', 'regla'],
+      ['4360.00', 'unitario-sin-factor'],
+    ]);
+    expect(figuras(o.valorTerreno)).toEqual([
+      ['592088.00', 'regla'],
+      ['1184176.00', 'terreno-con-vus'],
+    ]);
+  });
+
+  it('P001: every factor is 1.00000, so each result has the one choice of the rule', () => {
+    // Product 1.00000; VUS x 1 = 629.00 = VUS (left out); SP x VUA = 200.00 x 629.00 = 125800.00, exact.
+    const P001: Predio = {
+      posicion: 'intermedio',
+      forma: 'regular',
+      frenteM: '10.00',
+      fondoM: '20.00',
+      superficieM2: '200.00',
+      loteBase: { fondoBaseM: '20.00', areaBaseM2: '200.00' },
+    };
+    const o = sueloEsperado(P001, '629.00').opciones;
+    expect(figuras(o.factorAplicable)).toEqual([['1.00000', 'regla']]);
+    expect(figuras(o.valorUnitario)).toEqual([['629.00', 'regla']]);
+    expect(figuras(o.valorTerreno)).toEqual([['125800.00', 'regla']]);
+  });
+
+  it('each choice is what the evaluator says of it: no error for the rule, its own mistake otherwise', () => {
+    const casos: [Predio, string][] = [
+      [P033, VUS_P033],
+      [P005, '1902.00'],
+      [P015, '4360.00'],
+      [P007, '1471.00'],
+      [P010, '245.00'],
+    ];
+    const campos = ['factorAplicable', 'valorUnitario', 'valorTerreno'] as const;
+    for (const [predio, vus] of casos) {
+      const esperado = sueloEsperado(predio, vus);
+      for (const campo of campos) {
+        const valores = esperado.opciones[campo].map((o) => o.valor);
+        expect(new Set(valores).size).toBe(valores.length);
+        expect(valores.filter((v, i) => esperado.opciones[campo][i]?.como === 'regla')).toEqual([
+          campo === 'factorAplicable' ? esperado.factorAplicable : campo === 'valorUnitario' ? esperado.valorUnitarioAplicable : esperado.valorTerreno,
+        ]);
+        for (const opcion of esperado.opciones[campo]) {
+          const r = evaluarSuelo(con(esperado, { [campo]: opcion.valor }), esperado);
+          expect(codigos(r)).toEqual(opcion.como === 'regla' ? [] : [[campo, opcion.como, 'valores-correctos']]);
+        }
+      }
+    }
+  });
+});
