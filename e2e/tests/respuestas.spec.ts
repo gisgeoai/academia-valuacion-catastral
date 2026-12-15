@@ -152,9 +152,9 @@ test('the next case follows the position filter of the URL, and the last case le
   await paso3.getByLabel('FI Irregularidad').fill('0.90983');
   await paso3.getByLabel('FT Topografía').fill('0.92838');
   await paso3.getByRole('radio', { name: /^Esquinero/ }).check();
-  await paso3.getByLabel('Factor aplicable', { exact: true }).fill('0.92913');
-  await paso3.getByLabel('Valor unitario aplicable, en pesos por m²').fill('1649.54');
-  await paso3.getByLabel('Valor del terreno, en pesos').fill('279613.53');
+  for (const [campo, valor] of [['factorAplicable', '0.92913'], ['valorUnitario', '1649.54'], ['valorTerreno', '279613.53']] as const) {
+    await paso3.locator(`[data-campo="${campo}"] input[type="radio"][value="${valor}"]`).check();
+  }
   await comprobar(page);
   const ultimo = paso3.getByRole('status').getByRole('link', { name: 'Elige otro caso de la lista' });
   await expect(ultimo).toHaveAttribute('href', '/simulador/');

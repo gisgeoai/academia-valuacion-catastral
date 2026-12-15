@@ -1247,6 +1247,29 @@ a.chip-fuente::after {
   container-type: inline-size;
 }
 
+.opciones-resultado {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* The choices of a result are short figures: as many columns as fit, two even on a 320 px phone. */
+.opciones-resultado-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: var(--espacio-xs);
+  align-items: start;
+}
+
+.opciones-resultado-lista .opcion + .opcion {
+  margin-top: 0;
+}
+
+.efecto-opcion {
+  margin: var(--espacio-xs) 0 0;
+}
+
 @container (min-width: 560px) {
   .opciones-posicion {
     display: grid;

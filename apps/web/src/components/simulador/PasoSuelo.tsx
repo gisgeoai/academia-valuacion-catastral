@@ -1,7 +1,8 @@
 /**
  * Step 3 «suelo»: from the measures of the parcel to the value of its land, in the order of Manual
  * IV.4.1, paso CUARTO. The student types the factors the rule does not fix, chooses the position for
- * FP and types the three results.
+ * FP and chooses each of the three results among the figures the engine offers (session 14): the one
+ * of the rule and those of the named mistakes that apply, each with what choosing it does.
  *
  * It computes and cites nothing. Every figure (the given factors, the data of each formula, the
  * preview of each position, the answer) and every citation of a result is written by the engine in
@@ -19,6 +20,7 @@ import {
   type CampoSuelo,
   type EvaluacionSuelo,
   type FactorEsperado,
+  type OpcionResultado,
   type SueloEsperado,
   type VistaPreviaPosicion,
 } from '../../../../../packages/motor-valuacion/src/ejercicio-suelo.ts';
@@ -32,7 +34,9 @@ import {
   CONTRA_TUS_VALORES,
   DATOS_ANTERIORES,
   ERRORES_SUELO,
+  explicacionDeOpcion,
   NOMBRE_FACTOR,
+  OPCIONES_RESULTADO,
   PASO_SUELO,
   POSICION,
   RAZON_DADO,
@@ -85,20 +89,10 @@ interface Props {
 /** The id of the step, for the link «Sigue con el paso 3» in the result of step 2. */
 export const ID_PASO_SUELO = 'paso-suelo';
 
-/** Decimals and length of each typed field: factors to five decimals, pesos to two (Manual IV.4.1). */
+/** Decimals and length of a typed factor: five decimals (Manual IV.4.1, paso CUARTO, núm. 1). */
 const FACTOR = { decimales: 5, moneda: false, maximo: 12 } as const;
-const PESOS = { decimales: 2, moneda: true, maximo: 20 } as const;
-const FORMATO_DE: Readonly<Record<CampoEscrito, typeof FACTOR | typeof PESOS>> = {
-  frente: FACTOR,
-  fondo: FACTOR,
-  irregularidad: FACTOR,
-  area: FACTOR,
-  topografia: FACTOR,
-  restriccion: FACTOR,
-  factorAplicable: FACTOR,
-  valorUnitario: PESOS,
-  valorTerreno: PESOS,
-};
+/** The factors the student types; the three results are chosen (session 14). */
+type FactorEscrito = Exclude<CampoEscrito, 'factorAplicable' | 'valorUnitario' | 'valorTerreno'>;
 
 /** The letters of a formula that come from the lot base of the table, with a published source. */
 const DEL_LOTE_BASE = new Set(['FoB', 'AB']);
@@ -291,9 +285,9 @@ export default function PasoSuelo(props: Props) {
 
   // Render helpers, called as functions and not as components: a component declared here would be a
   // new type on every render, and React would remount the input under the student's cursor.
-  /** A typed field: its label, its formula, what the last check said, the input and its mark. */
+  /** A typed factor: its label, its formula, what the last check said, the input and its mark. */
   function campoEscrito({ campo, etiqueta, formula, prefijo, sufijo, children }: {
-    campo: CampoEscrito;
+    campo: FactorEscrito;
     etiqueta: ReactNode;
     formula: ReactNode;
     prefijo?: string;
@@ -301,7 +295,7 @@ export default function PasoSuelo(props: Props) {
     children?: ReactNode;
   }) {
     const id = `${grupo}-${campo}`;
-    const formato = FORMATO_DE[campo];
+    const formato = FACTOR;
     const error = errorDe(campo);
     const aviso = avisoDe(campo);
     const m = marca(campo);
@@ -363,6 +357,86 @@ export default function PasoSuelo(props: Props) {
         <MarcaCampo id={`${id}-marca`} marca={m} />
         {/* The data of the formula, on request, below the field: the field stays close to its label. */}
         {children}
+      </li>
+    );
+  }
+
+  /**
+   * A result chosen among the engine's figures. The choice is stored as the figure's text, so the
+   * machine and `evaluarSuelo` read it as they read a typed one. What a choice does is said once it is
+   * chosen, in one line under the choices that describes it, which keeps the step within its scroll
+   * budget (DESIGN.md section 6). The mark of a checked choice is inside it, sign and word.
+   */
+  function eleccionResultado({ campo, etiqueta, formula, opciones, formatear }: {
+    campo: 'factorAplicable' | 'valorUnitario' | 'valorTerreno';
+    etiqueta: ReactNode;
+    formula: ReactNode;
+    opciones: readonly OpcionResultado[];
+    formatear: (valor: string) => string;
+  }) {
+    const id = `${grupo}-${campo}`;
+    const error = errorDe(campo);
+    const aviso = avisoDe(campo);
+    const m = marca(campo);
+    const contexto = { conPiso: suelo.pisoAplicado, sinAjuste: suelo.factorAplicable === '1.00000' };
+    const descritoPor = [`${id}-formula`, error || aviso ? `${id}-explica` : null, m === 'con-tus-valores' ? `${id}-tus` : null]
+      .filter((x) => x !== null)
+      .join(' ');
+    // What the chosen figure does, or the right one once revealed: one full-width line under the choices.
+    const conEfecto = opciones.find((o) => textos[campo] === o.valor) ?? (revelado ? opciones.find((o) => o.como === 'regla') : undefined);
+    return (
+      <li key={campo} className="campo-suelo" data-campo={campo}>
+        <fieldset className="opciones-resultado" aria-describedby={descritoPor} aria-invalid={error || aviso ? true : undefined}>
+          <legend className="etiqueta-campo">{etiqueta}</legend>
+          <p id={`${id}-formula`} className="formula-campo">
+            {formula}
+          </p>
+          {opciones.length === 1 ? <p className="nota">{OPCIONES_RESULTADO.unaSola}</p> : null}
+          {aviso === undefined ? null : (
+            <p id={`${id}-explica`} className="aviso-campo">
+              {aviso.codigo === 'vacio' ? OPCIONES_RESULTADO.vacio : avisoDeEntrada(aviso.codigo, 0, false)}
+            </p>
+          )}
+          {error === undefined ? null : (
+            <ErrorExplicado id={`${id}-explica`} texto={ERRORES_SUELO[error.codigo]} citas={error.citas}>
+              {error.contra === 'tus-valores' ? <p className="nota">{CONTRA_TUS_VALORES}</p> : null}
+            </ErrorExplicado>
+          )}
+          {m === 'con-tus-valores' ? (
+            <p id={`${id}-tus`} className="nota-tus-valores">
+              {CON_TUS_VALORES}
+            </p>
+          ) : null}
+          <div className="opciones-resultado-lista">
+          {opciones.map((o) => {
+            const elegida = textos[campo] === o.valor;
+            // The right choice is the engine's; it is marked only once revealed.
+            const esLaEsperada = revelado && o.como === 'regla';
+            const comprobada = elegida && (m === 'correcta' || m === 'incorrecta') ? m === 'correcta' : undefined;
+            return (
+              <label key={o.valor} className={claseOpcion(comprobada, esLaEsperada)}>
+                <input
+                  type="radio"
+                  name={id}
+                  value={o.valor}
+                  checked={elegida}
+                  aria-describedby={conEfecto === o ? `${id}-efecto` : undefined}
+                  onChange={() => props.alEscribir(campo, o.valor)}
+                />
+                <span className="opcion-texto">
+                  <span className="cifra opcion-cifra">{formatear(o.valor)}</span>
+                  <Marca correcta={comprobada} revelada={esLaEsperada && comprobada === undefined} />
+                </span>
+              </label>
+            );
+          })}
+          </div>
+          {conEfecto === undefined ? null : (
+            <p id={`${id}-efecto`} className="nota efecto-opcion">
+              {explicacionDeOpcion(campo, conEfecto.como, contexto)}
+            </p>
+          )}
+        </fieldset>
       </li>
     );
   }
@@ -543,31 +617,35 @@ export default function PasoSuelo(props: Props) {
                 </dd>
               </div>
             </dl>
+            <p className="nota">{OPCIONES_RESULTADO.instruccion}</p>
             <ol className="lista-suelo">
-              {campoEscrito({
+              {eleccionResultado({
                 campo: 'factorAplicable',
                 etiqueta: RESULTADOS.factorAplicable.etiqueta,
+                opciones: suelo.opciones.factorAplicable,
+                formatear: (v) => v,
                 formula: (
                   <>
                     <span className="formula">{RESULTADOS.factorAplicable.formula}</span> <Citas citas={suelo.citas.producto} />
                   </>
                 ),
               })}
-              {campoEscrito({
+              {eleccionResultado({
                 campo: 'valorUnitario',
                 etiqueta: RESULTADOS.valorUnitario.etiqueta,
-                prefijo: '$',
-                sufijo: '/m²',
+                opciones: suelo.opciones.valorUnitario,
+                formatear: (v) => valorUnitario(v),
                 formula: (
                   <>
                     <span className="formula">{RESULTADOS.valorUnitario.formula}</span> <Citas citas={suelo.citas.unitario} />
                   </>
                 ),
               })}
-              {campoEscrito({
+              {eleccionResultado({
                 campo: 'valorTerreno',
                 etiqueta: RESULTADOS.valorTerreno.etiqueta,
-                prefijo: '$',
+                opciones: suelo.opciones.valorTerreno,
+                formatear: dinero,
                 formula: (
                   <>
                     <span className="formula">{RESULTADOS.valorTerreno.formula}</span> <Citas citas={suelo.citas.terreno} />

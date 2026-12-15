@@ -3,8 +3,9 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from './csp.ts';
 
 /**
- * Step 3 «suelo»: the factors, the choice of FP with its preview, and the three results. The figures
- * typed here are the engine's (simulator_cases.json, `land.expected`), copied as a student would.
+ * Step 3 «suelo»: the typed factors, the choice of FP with its preview, and the three results, each
+ * chosen among the figures the engine offers (`land.expected.opciones`, session 14). The figures used
+ * here are the engine's (simulator_cases.json, `land.expected`), copied as a student would.
  */
 
 type Page = import('@playwright/test').Page;
@@ -18,6 +19,11 @@ const fila = (page: Page, nombre: string) => paso3(page).locator('li.campo-suelo
 const APLICABLE = 'Factor aplicable';
 const UNITARIO = 'Valor unitario aplicable, en pesos por m²';
 const TERRENO = 'Valor del terreno, en pesos';
+const CAMPO_DE: Readonly<Record<string, string>> = { [APLICABLE]: 'factorAplicable', [UNITARIO]: 'valorUnitario', [TERRENO]: 'valorTerreno' };
+/** The row of a chosen result, by the legend of its group. */
+const filaResultado = (page: Page, nombre: string) => paso3(page).locator(`li.campo-suelo[data-campo="${CAMPO_DE[nombre]}"]`);
+/** The choice of a result with the figure the engine wrote, as in simulator_cases.json. */
+const opcion = (page: Page, nombre: string, valor: string) => filaResultado(page, nombre).locator(`input[type="radio"][value="${valor}"]`);
 
 /** Solves steps 1 and 2 with the engine's answers, which travel in the page's data attribute. */
 async function abrirPaso3(page: Page, clave: string): Promise<void> {
@@ -38,6 +44,10 @@ async function abrirPaso3(page: Page, clave: string): Promise<void> {
 
 async function escribir(page: Page, textos: Readonly<Record<string, string>>): Promise<void> {
   for (const [nombre, texto] of Object.entries(textos)) await campo(page, nombre).fill(texto);
+}
+
+async function elegir(page: Page, valores: Readonly<Record<string, string>>): Promise<void> {
+  for (const [nombre, valor] of Object.entries(valores)) await opcion(page, nombre, valor).check();
 }
 
 async function sinViolacionesGraves(page: Page): Promise<void> {
@@ -68,13 +78,21 @@ test('happy path: given factors with their reason, FP chosen, results checked; t
   // The preview shows each factor and its change, never the figures of a position.
   await expect(posicion(page, /^Esquinero/)).toHaveAccessibleName(/1\.10000 \+10[\s ]%/);
   await expect(posicion(page, /^Interior/)).toHaveAccessibleName(/0\.50000 −50[\s ]%/);
-  await expect(paso3(page)).not.toContainText('$125,800.00');
+  await expect(paso3(page).locator('[data-campo="posicion"]')).not.toContainText('$125,800.00');
   await expect(paso3(page).locator('[data-campo="posicion"] .etiqueta-criterio')).toHaveText(
     'criterio: simplificación didáctica, solo cambia FP · Manual IV.4.1, paso CUARTO, núms. 2 a 5; tabla IV.4.1.1 núm. 6',
   );
 
   await posicion(page, /^Intermedio/).check();
-  await escribir(page, { [APLICABLE]: '1', [UNITARIO]: '$629', [TERRENO]: '125,800.00' });
+  // Every factor is 1.00000: each result has the one choice of the rule; its effect shows once chosen.
+  for (const nombre of [APLICABLE, UNITARIO, TERRENO]) {
+    await expect(filaResultado(page, nombre).getByRole('radio')).toHaveCount(1);
+    await expect(filaResultado(page, nombre)).toContainText('Con los datos de este predio solo hay un resultado posible.');
+  }
+  await expect(filaResultado(page, UNITARIO)).not.toContainText('el mismo de la tabla');
+  await elegir(page, { [APLICABLE]: '1.00000', [UNITARIO]: '629.00', [TERRENO]: '125800.00' });
+  await expect(opcion(page, UNITARIO, '629.00')).toHaveAccessibleName('$629.00 /m²');
+  await expect(opcion(page, UNITARIO, '629.00')).toHaveAccessibleDescription('El factor aplicable es 1.00000: el valor por m² es el mismo de la tabla.');
   await comprobar(page);
   const resultado = paso3(page).getByRole('status');
   await expect(resultado).toBeFocused();
@@ -112,28 +130,31 @@ test('a product under 0.50000 left as it is: «falta el piso», explained next t
   await expect(paso3(page)).toContainText('Varias posiciones dan lo mismo porque el factor aplicable ya está en su mínimo de 0.50000.');
   await escribir(page, { 'FFe Frente': '0.58571', 'FFo Fondo': '0.73423', 'FI Irregularidad': '0.79240', 'FA Área': '0.98719', 'FT Topografía': '0.98587' });
   await posicion(page, /^Intermedio/).check();
-  await escribir(page, { [APLICABLE]: '0.33165', [UNITARIO]: '2,180.00', [TERRENO]: '592,088.00' });
+  await elegir(page, { [APLICABLE]: '0.33165', [UNITARIO]: '2180.00', [TERRENO]: '592088.00' });
+  // Once chosen, the choice that forgets the floor says what it does, before checking.
+  await expect(opcion(page, APLICABLE, '0.33165')).toHaveAccessibleDescription(/^El producto tal cual/);
   await comprobar(page);
-  const error = fila(page, APLICABLE).locator('.error-explicado');
+  const error = filaResultado(page, APLICABLE).locator('.error-explicado');
   await expect(error).toContainText('El producto es menor que 0.50000 y el factor aplicable no puede quedar abajo de ese mínimo.');
   // The one live summary of the step says what is left.
   await expect(paso3(page).locator('.resumen-revision')).toHaveText('1 campo por revisar.');
   await expect(error.getByRole('link', { name: /Manual IV\.4\.1, paso CUARTO, núm\. 3/ })).toBeVisible();
-  await expect(campo(page, APLICABLE)).toBeFocused();
-  await expect(campo(page, APLICABLE)).toHaveAttribute('aria-invalid', 'true');
+  await expect(opcion(page, APLICABLE, '0.33165')).toBeFocused();
+  await expect(filaResultado(page, APLICABLE).locator('fieldset')).toHaveAttribute('aria-invalid', 'true');
+  await expect(opcion(page, APLICABLE, '0.33165')).toHaveAccessibleName(/Incorrecta$/);
   // Scroll budget (DESIGN.md 6.2): the field and its explanation come into view.
   await enVista(error);
-  await enVista(campo(page, APLICABLE));
+  await enVista(opcion(page, APLICABLE, '0.33165'));
   await expect(page.getByText('PASO 3 · REVISAR').first()).toBeVisible();
   // The right factors are marked right, and what the student typed stays.
   await expect(fila(page, 'FFo Fondo')).toContainText('Correcta');
-  await expect(campo(page, APLICABLE)).toHaveValue('0.33165');
+  await expect(opcion(page, APLICABLE, '0.33165')).toBeChecked();
   await sinViolacionesGraves(page);
   await page.emulateMedia({ colorScheme: 'dark' });
   await sinViolacionesGraves(page);
 
-  await campo(page, APLICABLE).fill('0.50000');
-  await expect(fila(page, APLICABLE).locator('.error-explicado')).toHaveCount(0);
+  await opcion(page, APLICABLE, '0.50000').check();
+  await expect(filaResultado(page, APLICABLE).locator('.error-explicado')).toHaveCount(0);
   await comprobar(page);
   await expect(paso3(page).getByRole('status')).toHaveAttribute('data-logro', 'con-intentos');
 });
@@ -144,16 +165,16 @@ test('an interior parcel: the six other factors are given, only FP is chosen', a
     await expect(f).toContainText('El predio es interior: este factor no se aplica y vale 1.00000.');
     await expect(f.getByRole('link', { name: /IV\.4\.1\.1 núm\. 6, párrafo final/ })).toBeVisible();
   }
-  await expect(paso3(page).getByRole('textbox')).toHaveCount(3); // the three results
+  await expect(paso3(page).getByRole('textbox')).toHaveCount(0); // the three results are chosen
   await expect(paso3(page)).toContainText('Un predio interior no tiene frente a la calle: elige la posición para ver su efecto.');
   await expect(paso3(page).locator('.cambio-posicion')).toHaveCount(0);
   await posicion(page, /^Interior/).check();
-  await escribir(page, { [APLICABLE]: '0.5', [UNITARIO]: '122.50', [TERRENO]: '74602.50' });
+  await elegir(page, { [APLICABLE]: '0.50000', [UNITARIO]: '122.50', [TERRENO]: '74602.50' });
   await comprobar(page);
   await expect(paso3(page).getByRole('status')).toContainText('$74,602.50');
 });
 
-test('the integrator: two typed factors, a corner, and pesos with thousands', async ({ page }) => {
+test('the integrator: two typed factors, a corner, and results chosen among the named mistakes', async ({ page }) => {
   await abrirPaso3(page, 'SYN-2027-P033');
   await expect(paso3(page)).toContainText('En un predio interior no se aplican los otros seis factores');
   await expect(posicion(page, /^Interior/)).toHaveAccessibleName(/−41[\s ]%/);
@@ -164,47 +185,54 @@ test('the integrator: two typed factors, a corner, and pesos with thousands', as
   await expect(fila(page, 'FI Irregularidad')).not.toContainText('0.90983');
   await escribir(page, { 'FI Irregularidad': '0.90983', 'FT Topografía': '0.92838' });
   await posicion(page, /^Esquinero/).check();
-  await escribir(page, { [APLICABLE]: '0.92913', [UNITARIO]: '1,649.54', [TERRENO]: '$279,613.53' });
+  // Four choices of the VCT in ascending order, with thousands; the effect shows once one is chosen.
+  await expect(filaResultado(page, TERRENO).getByRole('radio')).toHaveCount(4);
+  await expect(filaResultado(page, TERRENO).locator('.opcion-cifra')).toHaveText(['$279,613.52', '$279,613.53', '$279,613.57', '$300,941.27']);
+  await opcion(page, TERRENO, '300941.27').check();
+  await expect(opcion(page, TERRENO, '300941.27')).toHaveAccessibleDescription(/^Superficie por el valor de la tabla/);
+  await elegir(page, { [APLICABLE]: '0.92913', [UNITARIO]: '1649.54', [TERRENO]: '279613.53' });
+  // Choosing another one moves the effect with it.
+  await expect(filaResultado(page, TERRENO)).not.toContainText('Superficie por el valor de la tabla');
+  await expect(filaResultado(page, TERRENO)).toContainText('Es el valor del terreno de este predio.');
   await comprobar(page);
   const resultado = paso3(page).getByRole('status');
   await expect(resultado).toContainText('$1,649.54 /m²');
   await expect(resultado).toContainText('$279,613.53');
 });
 
-test('a wrong position, with results right for it: the results say they are right with the student’s own figures', async ({ page }) => {
-  await abrirPaso3(page, 'SYN-2027-P001');
+test('a wrong position with the results of the rule: only the position is wrong, and a mistaken result names its rule', async ({ page }) => {
+  await abrirPaso3(page, 'SYN-2027-P005');
+  await escribir(page, { 'FFo Fondo': '0.83810', 'FA Área': '0.80693' });
   await posicion(page, /^Esquinero/).check();
-  await escribir(page, { [APLICABLE]: '1.10000', [UNITARIO]: '691.90', [TERRENO]: '138380.00' });
+  await elegir(page, { [APLICABLE]: '0.67629', [UNITARIO]: '1902.00', [TERRENO]: '1732247.35' });
   await comprobar(page);
   await expect(paso3(page).locator('[data-campo="posicion"] .error-explicado')).toContainText('Esa no es la posición del predio.');
   await expect(posicion(page, /^Esquinero/)).toHaveAccessibleName(/Incorrecta$/);
   await expect(posicion(page, /^Esquinero/)).toBeFocused();
-  for (const nombre of [APLICABLE, UNITARIO, TERRENO]) {
-    await expect(fila(page, nombre)).toContainText('Tu cálculo es correcto con tus propias cifras; el error está en un campo de arriba.');
-    await expect(fila(page, nombre).locator('.error-explicado')).toHaveCount(0);
-  }
+  await expect(filaResultado(page, APLICABLE)).toContainText('Correcta');
+  await expect(filaResultado(page, UNITARIO).locator('.error-explicado')).toContainText('Elegiste el valor de la tabla, sin aplicarle el factor.');
+  await expect(filaResultado(page, TERRENO)).toContainText('Correcta');
 });
 
-test('input notices are not errors: thousands with a comma are read, letters and extra decimals are asked again', async ({ page }) => {
+test('input notices are not errors: letters and extra decimals are asked again, a result left unchosen too', async ({ page }) => {
   await abrirPaso3(page, 'SYN-2027-P033');
   await posicion(page, /^Esquinero/).check();
-  await escribir(page, { 'FI Irregularidad': 'abc', 'FT Topografía': '0.928381', [APLICABLE]: '0.92913', [UNITARIO]: '1,649.54', [TERRENO]: '' });
+  await escribir(page, { 'FI Irregularidad': 'abc', 'FT Topografía': '0.928381' });
+  await elegir(page, { [APLICABLE]: '0.92913', [UNITARIO]: '1649.54' });
   await comprobar(page);
   await expect(fila(page, 'FI Irregularidad')).toContainText('Escribe solo números, con punto decimal (por ejemplo 0.85714).');
   await expect(fila(page, 'FT Topografía')).toContainText('Usa como máximo 5 decimales: redondea el último.');
-  await expect(fila(page, TERRENO)).toContainText('Falta este dato.');
-  await expect(paso3(page).locator('.resumen-revision')).toHaveText('2 campos por revisar y 1 por llenar.Faltan datos en algunos campos; revisamos los que ya escribiste.');
-  // «1,649.54» is read as 1649.54, with the comma for thousands: the right figure, marked right.
-  await expect(fila(page, UNITARIO)).not.toContainText('Escribe solo números');
-  await expect(fila(page, UNITARIO)).toContainText('Correcta');
+  await expect(filaResultado(page, TERRENO)).toContainText('Elige una opción.');
+  await expect(paso3(page).locator('.resumen-revision')).toHaveText('2 campos por revisar y 1 por llenar.Faltan datos en algunos campos; revisamos los que ya llenaste.');
+  await expect(filaResultado(page, UNITARIO)).toContainText('Correcta');
   await expect(fila(page, 'FI Irregularidad').locator('.error-explicado')).toHaveCount(0);
   await expect(campo(page, 'FI Irregularidad')).toBeFocused();
   await expect(campo(page, 'FI Irregularidad')).toHaveAttribute('aria-invalid', 'true');
   // No attempt with only notices: no answer to reveal yet.
   await expect(paso3(page).getByRole('button', { name: 'Ver la respuesta correcta' })).toHaveCount(0);
   // The field never takes more than its length.
-  await campo(page, UNITARIO).fill('1'.repeat(40));
-  await expect(campo(page, UNITARIO)).toHaveValue('1'.repeat(20));
+  await campo(page, 'FT Topografía').fill('1'.repeat(40));
+  await expect(campo(page, 'FT Topografía')).toHaveValue('1'.repeat(12));
 });
 
 test('the answer is revealed on request after an attempt, and the record is honest', async ({ page }) => {
@@ -212,7 +240,7 @@ test('the answer is revealed on request after an attempt, and the record is hone
   await expect(paso3(page).getByRole('button', { name: 'Ver la respuesta correcta' })).toHaveCount(0);
   await posicion(page, /^Esquinero/).check();
   await escribir(page, { 'FFe Frente': '0.5', 'FFo Fondo': '0.5', 'FI Irregularidad': '0.5', 'FA Área': '0.5', 'FT Topografía': '0.5' });
-  await escribir(page, { [APLICABLE]: '0.5', [UNITARIO]: '1', [TERRENO]: '1' });
+  await elegir(page, { [APLICABLE]: '0.33165', [UNITARIO]: '4360.00', [TERRENO]: '1184176.00' });
   await comprobar(page);
   await paso3(page).getByRole('button', { name: 'Ver la respuesta correcta' }).click();
   const caja = paso3(page).locator('.respuesta-revelada');
@@ -222,12 +250,14 @@ test('the answer is revealed on request after an attempt, and the record is hone
   await expect(caja).toContainText('$592,088.00');
   await expect(posicion(page, /^Intermedio/)).toHaveAccessibleName(/Respuesta correcta$/);
   await expect(posicion(page, /^Esquinero/)).toBeChecked(); // revealing changes no answer
+  await expect(opcion(page, TERRENO, '592088.00')).toHaveAccessibleName(/Respuesta correcta$/);
+  await expect(opcion(page, TERRENO, '1184176.00')).toBeChecked();
   await expect(paso3(page).getByRole('button', { name: 'Ver la respuesta correcta' })).toHaveCount(0);
   await sinViolacionesGraves(page);
 
   await escribir(page, { 'FFe Frente': '0.58571', 'FFo Fondo': '0.73423', 'FI Irregularidad': '0.79240', 'FA Área': '0.98719', 'FT Topografía': '0.98587' });
   await posicion(page, /^Intermedio/).check();
-  await escribir(page, { [APLICABLE]: '0.50000', [UNITARIO]: '2180.00', [TERRENO]: '592088.00' });
+  await elegir(page, { [APLICABLE]: '0.50000', [UNITARIO]: '2180.00', [TERRENO]: '592088.00' });
   await comprobar(page);
   const resultado = paso3(page).getByRole('status');
   await expect(resultado).toHaveAttribute('data-logro', 'con-ayuda');
@@ -245,10 +275,11 @@ test('step 3 works with the keyboard alone', async ({ page }) => {
   await page.keyboard.press('ArrowDown'); // to «Intermedio»
   await expect(posicion(page, /^Intermedio/)).toBeChecked();
   await page.keyboard.press('Tab');
-  // The citation links of the results come before each field: tab until the field.
-  for (const [nombre, texto] of [[APLICABLE, '1.00000'], [UNITARIO, '629.00'], [TERRENO, '125800.00']] as const) {
-    while (!(await campo(page, nombre).evaluate((e) => e === document.activeElement))) await page.keyboard.press('Tab');
-    await page.keyboard.type(texto);
+  // The citation links of the results come before each group: tab to its choice, then Space.
+  for (const [nombre, valor] of [[APLICABLE, '1.00000'], [UNITARIO, '629.00'], [TERRENO, '125800.00']] as const) {
+    while (!(await opcion(page, nombre, valor).evaluate((e) => e === document.activeElement))) await page.keyboard.press('Tab');
+    await page.keyboard.press('Space');
+    await expect(opcion(page, nombre, valor)).toBeChecked();
   }
   await page.keyboard.press('Enter');
   await expect(paso3(page).getByRole('status')).toBeFocused();
@@ -261,7 +292,7 @@ test('step 3 works with the keyboard alone', async ({ page }) => {
  * the instruction and the first field; after «Comprobar» the first field to fix and its explanation
  * are in view with the focus; on solving, the celebration and its three figures are.
  */
-const TOPE: Readonly<Record<string, number>> = { '375x667': 2450, '1366x768': 2150 };
+const TOPE: Readonly<Record<string, number>> = { '375x667': 2700, '1366x768': 2350 };
 
 for (const [width, height] of [[320, 568], [375, 667], [800, 1100], [1366, 768]] as const) {
   test(`at ${width}x${height} step 3 keeps its scroll budget, has no serious violations nor sideways scroll`, async ({ page }) => {
@@ -281,13 +312,13 @@ for (const [width, height] of [[320, 568], [375, 667], [800, 1100], [1366, 768]]
 
     await escribir(page, { 'FI Irregularidad': '0.90983', 'FT Topografía': '0.92838' });
     await posicion(page, /^Esquinero/).check();
-    await escribir(page, { [APLICABLE]: '0.92913', [UNITARIO]: '1649.54', [TERRENO]: '279613.5' });
+    await elegir(page, { [APLICABLE]: '0.92913', [UNITARIO]: '1649.54', [TERRENO]: '279613.52' });
     await comprobar(page);
-    await expect(campo(page, TERRENO)).toBeFocused();
-    await enVista(fila(page, TERRENO).locator('.error-explicado'));
-    await enVista(campo(page, TERRENO));
+    await expect(opcion(page, TERRENO, '279613.52')).toBeFocused();
+    await enVista(filaResultado(page, TERRENO).locator('.error-explicado'));
+    await enVista(opcion(page, TERRENO, '279613.52'));
 
-    await campo(page, TERRENO).fill('279613.53');
+    await opcion(page, TERRENO, '279613.53').check();
     await comprobar(page);
     const resultado = paso3(page).getByRole('status');
     await expect(resultado).toBeFocused();

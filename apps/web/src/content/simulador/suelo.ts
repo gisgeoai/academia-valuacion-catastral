@@ -7,6 +7,7 @@
  */
 
 import type {
+  ComoSeObtiene,
   CodigoAvisoEntrada,
   CodigoErrorSuelo,
   RazonDado,
@@ -16,10 +17,10 @@ import type { TextoDeError } from './ubicar.ts';
 
 export const PASO_SUELO = {
   titulo: 'Calcular el valor del terreno',
-  instruccion: 'Escribe los factores que faltan, elige la posición del predio y calcula el valor de su terreno.',
+  instruccion: 'Escribe los factores que faltan, elige la posición del predio y después cada resultado.',
   /** The fictional parcel and the input format, in one note. */
-  nota: 'Predio ficticio, solo para practicar. Factores con 5 decimales; pesos con 2 y, si quieres, coma de miles: 1,775.50.',
-  falta: 'Faltan datos en algunos campos; revisamos los que ya escribiste.',
+  nota: 'Predio ficticio, solo para practicar. Escribe los factores con 5 decimales.',
+  falta: 'Faltan datos en algunos campos; revisamos los que ya llenaste.',
   leyendaFactores: 'Los siete factores del terreno, en el orden del Manual',
   leyendaResultados: 'Del factor aplicable al valor del terreno',
   /** The summary of the data of a formula, named by the symbol of its factor. */
@@ -82,6 +83,64 @@ export const RESULTADOS = {
     formula: 'SP × valor unitario aplicable, a 2 decimales',
   },
 } as const;
+
+/**
+ * The choices of the three results (session 14). Each one says how its figure is reached and what
+ * choosing it does to the value. The engine decides which choices a parcel has and which is right.
+ */
+export const OPCIONES_RESULTADO = {
+  /** Once, above the three results. */
+  instruccion: 'En cada resultado, elige la cifra que sigue la regla y mira qué efecto tiene. Si tu cálculo no aparece, revisa tus factores.',
+  /** After the formula of a result with a single choice. */
+  unaSola: 'Con los datos de este predio solo hay un resultado posible.',
+  vacio: 'Elige una opción.',
+} as const;
+
+type CampoResultado = 'factorAplicable' | 'valorUnitario' | 'valorTerreno';
+
+/** What the parcel says about the rule, for the text of the right choice. */
+export interface ContextoOpcion {
+  /** The product fell under 0.50000 and the floor replaced it. */
+  readonly conPiso: boolean;
+  /** Every factor is 1.00000: the unit value is the VUS. */
+  readonly sinAjuste: boolean;
+}
+
+const EXPLICACION: Readonly<Record<CampoResultado, Readonly<Partial<Record<ComoSeObtiene, string>>>>> = {
+  factorAplicable: {
+    'producto-sin-redondeo': 'El producto cortado en el quinto decimal, sin redondear. El valor queda un poco abajo.',
+    'falta-el-piso': 'El producto tal cual, aunque es menor que 0.50000. El terreno bajaría de la mitad del valor de la tabla.',
+  },
+  valorUnitario: {
+    'unitario-sin-factor': 'El valor de la tabla (VUS) tal cual. Ignora el frente, el fondo, la forma, la posición y las demás condiciones del predio.',
+    'unitario-sin-piso': 'El VUS por el producto menor que 0.50000. El valor por m² baja más de lo que permite el mínimo.',
+    'unitario-sin-redondeo': 'El VUS por el factor, cortado en los centavos. Un centavo menos por cada m².',
+  },
+  valorTerreno: {
+    regla: 'Superficie por el valor unitario aplicable, redondeado a centavos. Es el valor del terreno de este predio.',
+    'terreno-con-vus': 'Superficie por el valor de la tabla. El terreno vale como si el predio no tuviera ajustes.',
+    'terreno-con-unitario-sin-redondear':
+      'Superficie por el VUS y el factor, sin redondear antes el valor por m². La cifra cambia un poco; la regla redondea primero.',
+    'terreno-sin-redondeo': 'Superficie por el valor unitario, cortado en los centavos. Un centavo menos.',
+  },
+};
+
+/** How a choice of a result is reached and what choosing it does to the value. */
+export function explicacionDeOpcion(campo: CampoResultado, como: ComoSeObtiene, contexto: ContextoOpcion): string {
+  if (como === 'regla' && campo === 'factorAplicable') {
+    if (contexto.conPiso) return 'El producto es menor que 0.50000, así que se usa el mínimo. El terreno conserva la mitad del valor de la tabla.';
+    if (contexto.sinAjuste) return 'Los siete factores valen 1.00000 y su producto también. El valor de la tabla no cambia.';
+    return 'El producto de los siete factores, redondeado a 5 decimales. Ajusta el valor de la tabla a las condiciones del predio.';
+  }
+  if (como === 'regla' && campo === 'valorUnitario') {
+    return contexto.sinAjuste
+      ? 'El factor aplicable es 1.00000: el valor por m² es el mismo de la tabla.'
+      : 'El VUS por el factor aplicable, redondeado a centavos. Es el valor por m² ya ajustado a este predio.';
+  }
+  const texto = EXPLICACION[campo][como];
+  if (texto === undefined) throw new Error(`no text for ${campo} ${como}`);
+  return texto;
+}
 
 /** The choice of FP and its preview. */
 export const POSICION = {
@@ -162,7 +221,7 @@ export const ERRORES_SUELO: Readonly<Record<CodigoErrorSuelo, TextoDeError>> = {
     queHacer: 'El mínimo de 0.50000 solo se usa cuando el producto queda por debajo.',
   },
   'unitario-sin-factor': {
-    quePaso: 'Escribiste el valor de la tabla, sin aplicarle el factor.',
+    quePaso: 'Elegiste el valor de la tabla, sin aplicarle el factor.',
     queHacer: 'Multiplica el valor por m² de la tabla por el factor aplicable.',
   },
   'unitario-sin-piso': {
@@ -223,7 +282,7 @@ export const RESPUESTA_SUELO = {
   posicion: 'Posición',
   producto: 'Producto de los siete factores',
   piso: 'es menor que 0.50000: se usa 0.50000',
-  escribeYComprueba: 'Escribe las cifras, elige la posición marcada y comprueba para seguir.',
+  escribeYComprueba: 'Escribe los factores, elige la posición y los resultados marcados, y comprueba para seguir.',
 } as const;
 
 /** The data the results use, carried from steps 1 and 2 (WCAG 3.3.7: not asked twice). */

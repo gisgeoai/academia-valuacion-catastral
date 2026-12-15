@@ -304,6 +304,26 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "1.00000",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "629.00",
+                "como": "regla"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "125800.00",
+                "como": "regla"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -641,6 +661,26 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "1.00000",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "1603.00",
+                "como": "regla"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "148662.22",
+                "como": "regla"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -986,6 +1026,42 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "0.80291",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "289.85",
+                "como": "regla"
+              },
+              {
+                "valor": "361.00",
+                "como": "unitario-sin-factor"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "225106.20",
+                "como": "terreno-sin-redondeo"
+              },
+              {
+                "valor": "225106.21",
+                "como": "regla"
+              },
+              {
+                "valor": "225106.60",
+                "como": "terreno-con-unitario-sin-redondear"
+              },
+              {
+                "valor": "280363.43",
+                "como": "terreno-con-vus"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -1319,6 +1395,46 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "0.93143",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "2759.82",
+                "como": "unitario-sin-redondeo"
+              },
+              {
+                "valor": "2759.83",
+                "como": "regla"
+              },
+              {
+                "valor": "2963.00",
+                "como": "unitario-sin-factor"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "179940.73",
+                "como": "terreno-con-unitario-sin-redondear"
+              },
+              {
+                "valor": "179940.91",
+                "como": "terreno-sin-redondeo"
+              },
+              {
+                "valor": "179940.92",
+                "como": "regla"
+              },
+              {
+                "valor": "193187.60",
+                "como": "terreno-con-vus"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -1664,6 +1780,46 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "0.67628",
+                "como": "producto-sin-redondeo"
+              },
+              {
+                "valor": "0.67629",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "1286.30",
+                "como": "regla"
+              },
+              {
+                "valor": "1902.00",
+                "como": "unitario-sin-factor"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "1732247.34",
+                "como": "terreno-sin-redondeo"
+              },
+              {
+                "valor": "1732247.35",
+                "como": "regla"
+              },
+              {
+                "valor": "1732252.17",
+                "como": "terreno-con-unitario-sin-redondear"
+              },
+              {
+                "valor": "2561404.38",
+                "como": "terreno-con-vus"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -2001,6 +2157,38 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "1.10000",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "1617.00",
+                "como": "unitario-sin-factor"
+              },
+              {
+                "valor": "1778.70",
+                "como": "regla"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "169089.69",
+                "como": "terreno-con-vus"
+              },
+              {
+                "valor": "185998.65",
+                "como": "terreno-con-unitario-sin-redondear"
+              },
+              {
+                "valor": "185998.66",
+                "como": "regla"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -2342,6 +2530,34 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "1.02000",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "1471.00",
+                "como": "unitario-sin-factor"
+              },
+              {
+                "valor": "1500.42",
+                "como": "regla"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "588400.00",
+                "como": "terreno-con-vus"
+              },
+              {
+                "valor": "600168.00",
+                "como": "regla"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -2683,6 +2899,46 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "1.04273",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "2608.00",
+                "como": "unitario-sin-factor"
+              },
+              {
+                "valor": "2719.43",
+                "como": "unitario-sin-redondeo"
+              },
+              {
+                "valor": "2719.44",
+                "como": "regla"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "6130260.48",
+                "como": "terreno-con-vus"
+              },
+              {
+                "valor": "6392206.51",
+                "como": "terreno-con-unitario-sin-redondear"
+              },
+              {
+                "valor": "6392206.88",
+                "como": "terreno-sin-redondeo"
+              },
+              {
+                "valor": "6392206.89",
+                "como": "regla"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -3024,6 +3280,46 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "1.01300",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "1873.00",
+                "como": "unitario-sin-factor"
+              },
+              {
+                "valor": "1897.34",
+                "como": "unitario-sin-redondeo"
+              },
+              {
+                "valor": "1897.35",
+                "como": "regla"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "839366.22",
+                "como": "terreno-con-vus"
+              },
+              {
+                "valor": "850277.98",
+                "como": "terreno-con-unitario-sin-redondear"
+              },
+              {
+                "valor": "850278.42",
+                "como": "terreno-sin-redondeo"
+              },
+              {
+                "valor": "850278.43",
+                "como": "regla"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -3331,6 +3627,34 @@
               "cambioPorcentual": null
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "0.50000",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "122.50",
+                "como": "regla"
+              },
+              {
+                "valor": "245.00",
+                "como": "unitario-sin-factor"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "74602.50",
+                "como": "regla"
+              },
+              {
+                "valor": "149205.00",
+                "como": "terreno-con-vus"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -3670,6 +3994,42 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "0.85821",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "1479.55",
+                "como": "regla"
+              },
+              {
+                "valor": "1724.00",
+                "como": "unitario-sin-factor"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "332573.24",
+                "como": "terreno-sin-redondeo"
+              },
+              {
+                "valor": "332573.25",
+                "como": "regla"
+              },
+              {
+                "valor": "332574.16",
+                "como": "terreno-con-unitario-sin-redondear"
+              },
+              {
+                "valor": "387520.72",
+                "como": "terreno-con-vus"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -4004,6 +4364,42 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "0.87704",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "4022.10",
+                "como": "unitario-sin-redondeo"
+              },
+              {
+                "valor": "4022.11",
+                "como": "regla"
+              },
+              {
+                "valor": "4586.00",
+                "como": "unitario-sin-factor"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "460812.62",
+                "como": "terreno-con-unitario-sin-redondear"
+              },
+              {
+                "valor": "460813.14",
+                "como": "regla"
+              },
+              {
+                "valor": "525418.02",
+                "como": "terreno-con-vus"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -4338,6 +4734,46 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "0.79002",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "1646.71",
+                "como": "unitario-sin-redondeo"
+              },
+              {
+                "valor": "1646.72",
+                "como": "regla"
+              },
+              {
+                "valor": "2084.40",
+                "como": "unitario-sin-factor"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "173860.45",
+                "como": "terreno-con-unitario-sin-redondear"
+              },
+              {
+                "valor": "173860.69",
+                "como": "terreno-sin-redondeo"
+              },
+              {
+                "valor": "173860.70",
+                "como": "regla"
+              },
+              {
+                "valor": "220070.95",
+                "como": "terreno-con-vus"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -4672,6 +5108,34 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "0.50000",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "718.50",
+                "como": "regla"
+              },
+              {
+                "valor": "1437.00",
+                "como": "unitario-sin-factor"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "136170.12",
+                "como": "regla"
+              },
+              {
+                "valor": "272340.24",
+                "como": "terreno-con-vus"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -5007,6 +5471,42 @@
               "cambioPorcentual": "0"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "0.33165",
+                "como": "falta-el-piso"
+              },
+              {
+                "valor": "0.50000",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "1445.99",
+                "como": "unitario-sin-piso"
+              },
+              {
+                "valor": "2180.00",
+                "como": "regla"
+              },
+              {
+                "valor": "4360.00",
+                "como": "unitario-sin-factor"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "592088.00",
+                "como": "regla"
+              },
+              {
+                "valor": "1184176.00",
+                "como": "terreno-con-vus"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -5356,6 +5856,26 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "1.00000",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "891.00",
+                "como": "regla"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "245916.00",
+                "como": "regla"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -5724,6 +6244,26 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "1.00000",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "980.00",
+                "como": "regla"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "266471.80",
+                "como": "regla"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -6075,6 +6615,42 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "0.97778",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "1079.46",
+                "como": "unitario-sin-redondeo"
+              },
+              {
+                "valor": "1079.47",
+                "como": "regla"
+              },
+              {
+                "valor": "1104.00",
+                "como": "unitario-sin-factor"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "349747.99",
+                "como": "terreno-con-unitario-sin-redondear"
+              },
+              {
+                "valor": "349748.28",
+                "como": "regla"
+              },
+              {
+                "valor": "357696.00",
+                "como": "terreno-con-vus"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -6422,6 +6998,26 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "1.00000",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "456.83",
+                "como": "regla"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "119122.99",
+                "como": "regla"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -6863,6 +7459,26 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "1.00000",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "1790.00",
+                "como": "regla"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "737515.80",
+                "como": "regla"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -7200,6 +7816,26 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "1.00000",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "1467.00",
+                "como": "regla"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "457704.00",
+                "como": "regla"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -7566,6 +8202,26 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "1.00000",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "5322.00",
+                "como": "regla"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "3193200.00",
+                "como": "regla"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -7903,6 +8559,26 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "1.00000",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "583.00",
+                "como": "regla"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "167956.47",
+                "como": "regla"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -8244,6 +8920,38 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "0.97579",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "1658.84",
+                "como": "regla"
+              },
+              {
+                "valor": "1700.00",
+                "como": "unitario-sin-factor"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "360897.23",
+                "como": "regla"
+              },
+              {
+                "valor": "360897.88",
+                "como": "terreno-con-unitario-sin-redondear"
+              },
+              {
+                "valor": "369852.00",
+                "como": "terreno-con-vus"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -8581,6 +9289,26 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "1.00000",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "366.00",
+                "como": "regla"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "207082.80",
+                "como": "regla"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -8918,6 +9646,26 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "1.00000",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "2331.00",
+                "como": "regla"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "289883.16",
+                "como": "regla"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -9255,6 +10003,26 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "1.00000",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "1550.00",
+                "como": "regla"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "276458.00",
+                "como": "regla"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -9587,6 +10355,38 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "1.10000",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "4947.00",
+                "como": "unitario-sin-factor"
+              },
+              {
+                "valor": "5441.70",
+                "como": "regla"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "6198937.29",
+                "como": "terreno-con-vus"
+              },
+              {
+                "valor": "6818831.01",
+                "como": "terreno-con-unitario-sin-redondear"
+              },
+              {
+                "valor": "6818831.02",
+                "como": "regla"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -9924,6 +10724,26 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "1.00000",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "140.00",
+                "como": "regla"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "624260.00",
+                "como": "regla"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -10269,6 +11089,42 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "0.92095",
+                "como": "producto-sin-redondeo"
+              },
+              {
+                "valor": "0.92096",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "5.80",
+                "como": "regla"
+              },
+              {
+                "valor": "6.30",
+                "como": "unitario-sin-factor"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "64797.60",
+                "como": "regla"
+              },
+              {
+                "valor": "64820.48",
+                "como": "terreno-con-unitario-sin-redondear"
+              },
+              {
+                "valor": "70383.60",
+                "como": "terreno-con-vus"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
@@ -10612,6 +11468,42 @@
               "cambioPorcentual": "+30"
             }
           ],
+          "opciones": {
+            "factorAplicable": [
+              {
+                "valor": "0.92913",
+                "como": "regla"
+              }
+            ],
+            "valorUnitario": [
+              {
+                "valor": "1649.54",
+                "como": "regla"
+              },
+              {
+                "valor": "1775.36",
+                "como": "unitario-sin-factor"
+              }
+            ],
+            "valorTerreno": [
+              {
+                "valor": "279613.52",
+                "como": "terreno-sin-redondeo"
+              },
+              {
+                "valor": "279613.53",
+                "como": "regla"
+              },
+              {
+                "valor": "279613.57",
+                "como": "terreno-con-unitario-sin-redondear"
+              },
+              {
+                "valor": "300941.27",
+                "como": "terreno-con-vus"
+              }
+            ]
+          },
           "citas": {
             "producto": [
               {
