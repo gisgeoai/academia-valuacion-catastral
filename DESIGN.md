@@ -650,15 +650,19 @@ página, con las cifras por posición cerradas:
 
 | Pantalla | Alto medido | Tope |
 | --- | ---: | ---: |
-| 375 × 667 | 2,425 px | 2,450 px |
-| 1366 × 768 | 2,076 px | 2,150 px |
+| 375 × 667 | 2,669 px | 2,700 px |
+| 1366 × 768 | 2,301 px | 2,350 px |
+
+Los topes subieron en la sesión 14 (antes 2,450 y 2,150 px), porque los tres resultados dejaron de
+escribirse y ahora se eligen entre las cifras que da el motor. Propuesta pendiente de revisión de ulises.
 
 Al llegar con «Sigue con el paso 3» se ven el título, la instrucción y el primer campo (en 320 × 568 el
 primer campo queda justo abajo del pliegue). Después de «Comprobar», el primer campo por corregir y su
 explicación entran a la vista con el foco. Al resolver, el logro y sus tres cifras entran a la vista. Para
 recortar: los factores que valen 1.00000 van juntos en un `<details>` cerrado cuyo resumen conserva la
 cifra; las fórmulas no se pliegan; desde 560 px de ancho del paso, las posiciones van en dos columnas y
-las cifras por posición en una tabla de cinco columnas.
+las cifras por posición en una tabla de cinco columnas; las opciones de cada resultado van en tantas
+columnas como quepan (dos desde 320 px) y su efecto se muestra solo en la opción elegida.
 
 En la lista de casos, el filtro completo y el primer caso se ven al entrar desde 360 px de ancho: en el
 teléfono el filtro va en dos columnas y sin marco (`e2e/tests/filtro.spec.ts`). Al elegir una posición,
