@@ -311,7 +311,7 @@ legend {
 }
 
 .resultado:focus-visible {
-  outline-offset: 4px;
+  outline-offset: 2px;
 }
 
 /*
@@ -993,7 +993,7 @@ a.chip-fuente::after {
 }
 
 .grupo-suelo {
-  margin: var(--espacio-md) 0 0;
+  margin: var(--espacio-sm) 0 0;
   padding-top: var(--espacio-md);
   border-top: 1px solid var(--color-borde);
 }
@@ -1016,7 +1016,12 @@ a.chip-fuente::after {
 
 .lista-suelo > li {
   margin: 0 0 var(--espacio-md);
-  scroll-margin-top: 72px;
+  scroll-margin-top: var(--espacio-sm);
+}
+
+.lista-suelo > li:last-child,
+.posiciones {
+  margin-bottom: 0;
 }
 
 .etiqueta-campo {
@@ -1027,24 +1032,29 @@ a.chip-fuente::after {
   line-height: var(--tipo-etiqueta-campo-interlinea);
 }
 
-.factor-dado p {
+.factores-dados summary,
+.datos-formula summary,
+.cifras-posicion summary {
+  font-size: var(--tipo-cuerpo-chico-tamano);
+  min-height: 44px;
+  padding: var(--espacio-sm) 0;
+  color: var(--color-acento);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.factores-dados ul,
+.datos-formula ul {
   margin: 0;
+  padding-left: var(--espacio-md);
 }
 
-.factor-dado-cabeza {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--espacio-xs);
-  align-items: baseline;
-  justify-content: space-between;
-}
-
-.factor-dado-cabeza .etiqueta-campo {
-  display: inline;
+.factores-dados li + li {
+  margin-top: var(--espacio-xs);
 }
 
 .formula-campo {
-  margin: var(--espacio-xxs) 0 var(--espacio-xs);
+  margin: var(--espacio-xxs) 0;
   overflow-wrap: anywhere;
   color: var(--color-texto-suave);
   font-size: var(--tipo-cuerpo-chico-tamano);
@@ -1055,18 +1065,6 @@ a.chip-fuente::after {
   font-family: var(--tipo-formula-familia);
 }
 
-.datos-formula summary {
-  min-height: 44px;
-  padding: var(--espacio-sm) 0;
-  color: var(--color-acento);
-  font-size: var(--tipo-cuerpo-chico-tamano);
-  cursor: pointer;
-}
-
-.datos-formula ul {
-  margin: 0;
-  padding-left: var(--espacio-md);
-}
 
 .campo-cifra {
   display: flex;
@@ -1159,55 +1157,121 @@ a.chip-fuente::after {
   margin-top: var(--espacio-md);
 }
 
-.cifras-posicion summary {
-  min-height: 44px;
-  padding: var(--espacio-sm) 0;
-  color: var(--color-acento);
-  font-weight: 500;
-  cursor: pointer;
+/*
+ * Figures by position: a table of five columns where the step is 560 px or wider; below, each row
+ * is a block of label–value pairs on one line (DESIGN.md section 6: tables become pairs).
+ */
+.cifras-contenedor {
+  container-type: inline-size;
 }
 
-.cifras-posicion ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.cifras-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
 }
 
-.cifras-posicion li {
+.cifras-tabla thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cifras-tabla tr {
+  display: block;
   padding: var(--espacio-xs) 0;
   border-top: 1px solid var(--color-borde);
 }
 
-.cifras-posicion li[aria-current='true'] .cifras-posicion-nombre {
-  font-weight: var(--tipo-etiqueta-campo-peso);
+.cifras-tabla th,
+.cifras-tabla td {
+  display: flex;
+  gap: var(--espacio-sm);
+  justify-content: space-between;
+  padding: 0;
+  text-align: left;
+  font-weight: 400;
 }
 
-.cifras-posicion-nombre {
-  margin: 0;
-}
-
-.cifras-posicion-datos {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--espacio-xs);
-  margin: var(--espacio-xxs) 0 0;
-}
-
-.cifras-posicion-datos dt {
+.cifras-tabla td::before {
+  content: attr(data-etiqueta);
   color: var(--color-texto-suave);
   font-size: var(--tipo-pie-tamano);
 }
 
-.cifras-posicion-datos dd {
-  margin: 0;
+.cifras-tabla .fila-propia th {
+  font-weight: var(--tipo-etiqueta-campo-peso);
 }
 
-@media (max-width: 459px) {
-  .cifras-posicion-datos {
-    grid-template-columns: minmax(0, 1fr);
+@container (min-width: 560px) {
+  .cifras-tabla thead {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .cifras-tabla tr {
+    display: table-row;
+  }
+
+  .cifras-tabla th,
+  .cifras-tabla td {
+    display: table-cell;
+    padding: var(--espacio-xs);
+    border-top: 1px solid var(--color-borde);
+  }
+
+  .cifras-tabla thead th {
+    color: var(--color-texto-suave);
+    font-size: var(--tipo-pie-tamano);
+    vertical-align: bottom;
+  }
+
+  .cifras-tabla td {
+    text-align: right;
+  }
+
+  .cifras-tabla td::before {
+    content: none;
   }
 }
 
+/* The six positions of FP: two columns where the step is 560 px or wider. */
+.campo-suelo[data-campo='posicion'] {
+  container-type: inline-size;
+}
+
+@container (min-width: 560px) {
+  .opciones-posicion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espacio-xs);
+  }
+
+  .opciones-posicion .opcion + .opcion {
+    margin-top: 0;
+  }
+}
+
+.resumen-revision p {
+  margin: var(--espacio-sm) 0 0;
+}
+
 .respuesta-revelada:focus-visible {
-  outline-offset: 4px;
+  outline-offset: 2px;
+}
+
+/* No header stays fixed on the case page: a small margin is enough when a link lands on the step. */
+#paso-suelo {
+  scroll-margin-top: var(--espacio-sm);
+}
+
+.cifras-tabla .cifra {
+  white-space: nowrap;
 }

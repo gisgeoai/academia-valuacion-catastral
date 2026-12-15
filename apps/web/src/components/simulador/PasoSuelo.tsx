@@ -3,15 +3,17 @@
  * IV.4.1, paso CUARTO. The student types the factors the rule does not fix, chooses the position for
  * FP and types the three results.
  *
- * It computes nothing. Every figure (the given factors, the data of each formula, the preview of each
- * position, the answer) is written by the engine in simulator_cases.json (`land.expected`), and what
- * the student typed is read and checked by `evaluarSuelo` through the machine. Before the step is
- * solved or its answer revealed, the preview of FP shows only the factor and the percent change of
- * each position, never its figures (design of step 3, section 2.1).
+ * It computes and cites nothing. Every figure (the given factors, the data of each formula, the
+ * preview of each position, the answer) and every citation of a result is written by the engine in
+ * simulator_cases.json (`land.expected`), and what the student typed is read and checked by
+ * `evaluarSuelo` through the machine. Before the step is solved or its answer revealed, the preview of
+ * FP shows only the factor and the percent change of each position, never its figures (design of
+ * step 3, section 2.1).
  */
 
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 
+import type { Cita } from '../../../../../packages/motor-valuacion/src/ejercicio-ubicar.ts';
 import {
   CAMPOS_SUELO,
   type CampoSuelo,
@@ -26,7 +28,6 @@ import { INTENTOS } from '../../content/simulador/intentos.ts';
 import { LOGRO } from '../../content/simulador/logro.ts';
 import {
   avisoDeEntrada,
-  CITAS_SUELO,
   CON_TUS_VALORES,
   CONTRA_TUS_VALORES,
   DATOS_ANTERIORES,
@@ -37,6 +38,8 @@ import {
   RAZON_DADO,
   RESPUESTA_SUELO,
   RESULTADOS,
+  resumenDeDados,
+  resumenDeRevision,
 } from '../../content/simulador/suelo.ts';
 import type { Fuente } from '../../lib/casos.ts';
 import { dinero, medida, valorUnitario } from '../../lib/formato.ts';
@@ -45,7 +48,15 @@ import { BotonReiniciar, BotonRevelar, claseOpcion, Marca } from './intentos.tsx
 import { Logro as LogroPaso } from './Logro.tsx';
 import type { CampoEscrito, EstadoPaso, Logro } from './maquina.ts';
 import { ChipFuente, CitaNormativa, EPIGRAFE, ErrorExplicado, IconoSvg } from './piezas.tsx';
-import { datosDeLaFormula, formulaDelFactor, marcaDeCampo, notasVistaPrevia, textoCambio, type MarcaDeCampo } from './vista-suelo.ts';
+import {
+  conteoDeRevision,
+  datosDeLaFormula,
+  formulaDelFactor,
+  marcaDeCampo,
+  notasVistaPrevia,
+  textoCambio,
+  type MarcaDeCampo,
+} from './vista-suelo.ts';
 
 interface Props {
   readonly suelo: SueloEsperado;
@@ -89,6 +100,32 @@ const FORMATO_DE: Readonly<Record<CampoEscrito, typeof FACTOR | typeof PESOS>> =
   valorTerreno: PESOS,
 };
 
+/** The letters of a formula that come from the lot base of the table, with a published source. */
+const DEL_LOTE_BASE = new Set(['FoB', 'AB']);
+
+/** The citations of a result, as the engine gives them; a criterio says who confirms it. */
+function Citas({ citas }: { citas: readonly Cita[] }) {
+  return (
+    <>
+      {citas.map((c, i) => (
+        <span key={`${c.fuente}-${c.referencia}`}>
+          {i > 0 ? ' · ' : ''}
+          <CitaNormativa cita={c} />
+        </span>
+      ))}
+    </>
+  );
+}
+
+/** The one criterio label of the preview of FP and of the figures by position. */
+function CriterioVistaPrevia() {
+  return (
+    <span className="etiqueta-criterio">
+      {POSICION.criterio} · {POSICION.criterioReferencia}
+    </span>
+  );
+}
+
 /** The sign and word of a checked field, never color alone (WCAG 1.4.1). */
 function MarcaCampo({ id, marca }: { id: string; marca: MarcaDeCampo | undefined }) {
   if (marca !== 'correcta' && marca !== 'incorrecta') return null;
@@ -101,76 +138,91 @@ function MarcaCampo({ id, marca }: { id: string; marca: MarcaDeCampo | undefined
   );
 }
 
-/** The figures of each position, once the step is solved or its answer revealed; closed until asked (DESIGN.md 6.3). */
+/**
+ * The figures of each position, once the step is solved or its answer revealed; closed until asked
+ * (DESIGN.md 6.3). A table of five columns where it fits, label–value pairs where it does not.
+ */
 function CifrasPorPosicion({ filas, posicion }: { filas: readonly VistaPreviaPosicion[]; posicion: PosicionEnManzana }) {
   return (
     <details className="cifras-posicion">
       <summary>{POSICION.cifrasTitulo}</summary>
       <p className="nota">
-        {POSICION.cifrasNota} <CitaNormativa cita={CITAS_SUELO.producto} />
+        {POSICION.aislamiento} <CriterioVistaPrevia />
       </p>
-      <ul>
-        {filas.map((f) => {
-          const cambio = textoCambio(f.cambioPorcentual);
-          return (
-            <li key={f.posicion} data-posicion={f.posicion} aria-current={f.posicion === posicion ? 'true' : undefined}>
-              <p className="cifras-posicion-nombre">
-                {NOMBRE_POSICION[f.posicion]} · <span className="cifra">{f.factorPosicion}</span>
-                {cambio === null ? null : (
-                  <>
-                    {' · '}
-                    <span className="cifra">{cambio}</span>
-                  </>
-                )}
-              </p>
-              {f.cifras === null ? (
-                <p className="nota">{POSICION.sinCifrasInterior}</p>
-              ) : (
-                <dl className="cifras-posicion-datos">
-                  <div>
-                    <dt>{POSICION.producto}</dt>
-                    <dd className="cifra">
-                      {f.cifras.factorAplicable}
-                      {f.cifras.pisoAplicado ? <span className="nota"> {POSICION.conPiso}</span> : null}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>{POSICION.unitario}</dt>
-                    <dd className="cifra">{valorUnitario(f.cifras.valorUnitarioAplicable)}</dd>
-                  </div>
-                  <div>
-                    <dt>{POSICION.terreno}</dt>
-                    <dd className="cifra">{dinero(f.cifras.valorTerreno)}</dd>
-                  </div>
-                </dl>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+      <div className="cifras-contenedor">
+        <table className="cifras-tabla">
+          <caption className="solo-lector">{POSICION.cifrasTitulo}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{POSICION.columnaPosicion}</th>
+              <th scope="col">{POSICION.producto}</th>
+              <th scope="col">{POSICION.unitario}</th>
+              <th scope="col">{POSICION.terreno}</th>
+              <th scope="col">{POSICION.cambio}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {filas.map((f) => {
+              const cambio = textoCambio(f.cambioPorcentual);
+              const propia = f.posicion === posicion;
+              return (
+                <tr key={f.posicion} data-posicion={f.posicion} className={propia ? 'fila-propia' : undefined}>
+                  <th scope="row">
+                    {NOMBRE_POSICION[f.posicion]}
+                    {propia ? ` ${POSICION.estePredio}` : ''} · <span className="cifra">{f.factorPosicion}</span>
+                  </th>
+                  {f.cifras === null ? (
+                    // An interior parcel has no figures for a position with frontage: a dash, never a zero.
+                    [POSICION.producto, POSICION.unitario, POSICION.terreno, POSICION.cambio].map((etiqueta) => (
+                      <td key={etiqueta} data-etiqueta={etiqueta}>
+                        —
+                      </td>
+                    ))
+                  ) : (
+                    <>
+                      <td data-etiqueta={POSICION.producto}>
+                        <span className="cifra">{f.cifras.factorAplicable}</span>
+                        {f.cifras.pisoAplicado ? <span className="nota"> {POSICION.conPiso}</span> : null}
+                      </td>
+                      <td data-etiqueta={POSICION.unitario}>
+                        <span className="cifra">{valorUnitario(f.cifras.valorUnitarioAplicable)}</span>
+                      </td>
+                      <td data-etiqueta={POSICION.terreno}>
+                        <span className="cifra">{dinero(f.cifras.valorTerreno)}</span>
+                      </td>
+                      <td data-etiqueta={POSICION.cambio}>
+                        <span className="cifra">{cambio ?? '—'}</span>
+                      </td>
+                    </>
+                  )}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
     </details>
   );
 }
 
-/** The engine's answer to the whole step, in the order of the calculation. */
+/** The engine's answer to the whole step, in the order of the calculation, each with its rule. */
 function Resultados({ suelo }: { suelo: SueloEsperado }) {
   return (
     <ul className="resultados-suelo">
       {suelo.pisoAplicado ? (
         <li>
-          {RESPUESTA_SUELO.producto}: <span className="cifra">{suelo.producto}</span>, {RESPUESTA_SUELO.piso}.{' '}
-          <CitaNormativa cita={CITAS_SUELO.piso} />
+          {RESPUESTA_SUELO.producto}: <span className="cifra">{suelo.producto}</span>, {RESPUESTA_SUELO.piso}. <Citas citas={suelo.citas.piso} />
         </li>
       ) : null}
       <li>
-        {RESULTADOS.factorAplicable.etiqueta}: <span className="cifra">{suelo.factorAplicable}</span> <CitaNormativa cita={CITAS_SUELO.producto} />
+        {RESULTADOS.factorAplicable.etiqueta}: <span className="cifra">{suelo.factorAplicable}</span> <Citas citas={suelo.citas.producto} />
       </li>
       <li>
         {RESULTADOS.valorUnitario.etiqueta}: <span className="cifra">{valorUnitario(suelo.valorUnitarioAplicable)}</span>{' '}
-        <CitaNormativa cita={CITAS_SUELO.unitario} />
+        <Citas citas={suelo.citas.unitario} />
       </li>
       <li>
-        {RESULTADOS.valorTerreno.etiqueta}: <span className="cifra">{dinero(suelo.valorTerreno)}</span> <CitaNormativa cita={CITAS_SUELO.terreno} />
+        {RESULTADOS.valorTerreno.etiqueta}: <span className="cifra">{dinero(suelo.valorTerreno)}</span> <Citas citas={suelo.citas.terreno} />
       </li>
     </ul>
   );
@@ -186,13 +238,18 @@ export default function PasoSuelo(props: Props) {
   const caja = useRef<HTMLDivElement | null>(null);
   const terminado = estado === 'valido';
   const notas = notasVistaPrevia(suelo.vistaPrevia);
+  const dados = suelo.factores.filter((f) => f.dado !== null);
   const conRespuestas = posicion !== null || Object.values(textos).some((t) => t !== undefined && t !== '');
   const marca = (campo: CampoSuelo) => marcaDeCampo(evaluacion, comprobados, campo);
   const errorDe = (campo: CampoSuelo) => evaluacion?.errores.find((e) => e.campo === campo);
   const avisoDe = (campo: CampoSuelo) => evaluacion?.avisos.find((a) => a.campo === campo);
+  const { porRevisar, porLlenar } = conteoDeRevision(evaluacion);
 
+  // The celebration takes the focus and comes into view with its three figures (DESIGN.md 6.2).
   useEffect(() => {
-    if (terminado) resultado.current?.focus();
+    if (!terminado) return;
+    resultado.current?.focus({ preventScroll: true });
+    resultado.current?.scrollIntoView({ block: 'nearest' });
   }, [terminado]);
 
   // After checking, the focus goes to the first field to fix, and the field comes into view with its
@@ -211,7 +268,7 @@ export default function PasoSuelo(props: Props) {
     fila.scrollIntoView({ block: 'nearest' });
   });
 
-  // The revealed answer is announced by its live region and takes the focus, its button gone.
+  // The revealed answer takes the focus, its button gone, and is read from there.
   const pedidoRevelar = useRef(false);
   useEffect(() => {
     if (!pedidoRevelar.current || !revelado) return;
@@ -248,7 +305,12 @@ export default function PasoSuelo(props: Props) {
     const error = errorDe(campo);
     const aviso = avisoDe(campo);
     const m = marca(campo);
-    const descritoPor = [`${id}-formula`, error || aviso ? `${id}-explica` : null, m === 'correcta' || m === 'incorrecta' ? `${id}-marca` : null, m === 'con-tus-valores' ? `${id}-tus` : null]
+    const descritoPor = [
+      `${id}-formula`,
+      error || aviso ? `${id}-explica` : null,
+      m === 'correcta' || m === 'incorrecta' ? `${id}-marca` : null,
+      m === 'con-tus-valores' ? `${id}-tus` : null,
+    ]
       .filter((x) => x !== null)
       .join(' ');
     return (
@@ -259,24 +321,21 @@ export default function PasoSuelo(props: Props) {
         <p id={`${id}-formula`} className="formula-campo">
           {formula}
         </p>
-        {children}
-        <div aria-live="polite">
-          {aviso === undefined ? null : (
-            <p id={`${id}-explica`} className="aviso-campo">
-              {avisoDeEntrada(aviso.codigo, formato.decimales, formato.moneda)}
-            </p>
-          )}
-          {error === undefined ? null : (
-            <ErrorExplicado id={`${id}-explica`} texto={ERRORES_SUELO[error.codigo]} citas={error.citas}>
-              {error.contra === 'tus-valores' ? <p className="nota">{CONTRA_TUS_VALORES}</p> : null}
-            </ErrorExplicado>
-          )}
-          {m === 'con-tus-valores' ? (
-            <p id={`${id}-tus`} className="nota-tus-valores">
-              {CON_TUS_VALORES}
-            </p>
-          ) : null}
-        </div>
+        {aviso === undefined ? null : (
+          <p id={`${id}-explica`} className="aviso-campo">
+            {avisoDeEntrada(aviso.codigo, formato.decimales, formato.moneda)}
+          </p>
+        )}
+        {error === undefined ? null : (
+          <ErrorExplicado id={`${id}-explica`} texto={ERRORES_SUELO[error.codigo]} citas={error.citas}>
+            {error.contra === 'tus-valores' ? <p className="nota">{CONTRA_TUS_VALORES}</p> : null}
+          </ErrorExplicado>
+        )}
+        {m === 'con-tus-valores' ? (
+          <p id={`${id}-tus`} className="nota-tus-valores">
+            {CON_TUS_VALORES}
+          </p>
+        ) : null}
         <div className={`campo-cifra${m === 'correcta' ? ' campo-correcto' : m === 'incorrecta' || aviso ? ' campo-con-error' : ''}`}>
           {prefijo === undefined ? null : (
             <span className="campo-afijo" aria-hidden="true">
@@ -302,35 +361,48 @@ export default function PasoSuelo(props: Props) {
           )}
         </div>
         <MarcaCampo id={`${id}-marca`} marca={m} />
+        {/* The data of the formula, on request, below the field: the field stays close to its label. */}
+        {children}
       </li>
     );
   }
 
-  function filaFactor(f: FactorEsperado) {
-    const nombre = (
-      <>
-        <span className="clave">{f.simbolo}</span> {NOMBRE_FACTOR[f.factor]}
-      </>
+  /** The factors that are 1.00000 by rule, in one closed group whose summary keeps the figure in view. */
+  function factoresDados() {
+    if (dados.length === 0) return null;
+    return (
+      <li key="dados" className="factores-dados">
+        <details>
+          <summary>{resumenDeDados(dados.map((f) => f.simbolo))}</summary>
+          <ul>
+            {dados.map((f) =>
+              f.dado === null ? null : (
+                <li key={f.factor} data-factor={f.factor}>
+                  <span className="clave">{f.simbolo}</span> {NOMBRE_FACTOR[f.factor]} <span className="cifra">{f.valor}</span>.{' '}
+                  {RAZON_DADO[f.dado.razon]} <CitaNormativa cita={f.dado.cita} />
+                </li>
+              ),
+            )}
+          </ul>
+        </details>
+      </li>
     );
-    if (f.dado !== null) {
-      return (
-        <li key={f.factor} className="factor-dado" data-factor={f.factor}>
-          <p className="factor-dado-cabeza">
-            <span className="etiqueta-campo">{nombre}</span> <span className="cifra">{f.valor}</span>
-          </p>
-          <p className="nota">
-            {RAZON_DADO[f.dado.razon]} <CitaNormativa cita={f.dado.cita} />
-          </p>
-        </li>
-      );
-    }
+  }
+
+  function factorEscrito(f: FactorEsperado) {
+    if (f.dado !== null) return null;
     if (f.factor === 'posicion') return elegirPosicion(f);
-    const campo = f.factor;
     const formula = formulaDelFactor(f.factor);
     const datos = f.entradas === null ? [] : datosDeLaFormula(f.entradas);
+    const delLote = datos.filter((d) => DEL_LOTE_BASE.has(d.letra));
+    const delPredio = datos.filter((d) => !DEL_LOTE_BASE.has(d.letra));
     return campoEscrito({
-      campo,
-      etiqueta: nombre,
+      campo: f.factor,
+      etiqueta: (
+        <>
+          <span className="clave">{f.simbolo}</span> {NOMBRE_FACTOR[f.factor]}
+        </>
+      ),
       formula: (
         <>
           <span className="formula">{formula.expresion}</span> <CitaNormativa cita={f.cita} />
@@ -339,17 +411,22 @@ export default function PasoSuelo(props: Props) {
       children:
         datos.length === 0 ? null : (
           <details className="datos-formula">
-            <summary>{PASO_SUELO.verDatos}</summary>
+            <summary>{PASO_SUELO.verDatos(f.simbolo)}</summary>
             <ul>
-              {datos.map((d) => (
+              {delPredio.length === 0 ? null : (
+                <li>
+                  {delPredio.map((d, i) => (
+                    <span key={d.letra}>
+                      {i > 0 ? ' · ' : ''}
+                      <span className="clave">{d.letra}</span> = <span className="cifra">{d.texto}</span>
+                    </span>
+                  ))}{' '}
+                  <span className="nota">{PASO_SUELO.datosDeLaFicha}</span>
+                </li>
+              )}
+              {delLote.map((d) => (
                 <li key={d.letra}>
-                  <span className="clave">{d.letra}</span> = <span className="cifra">{d.texto}</span>
-                  {d.letra === 'FoB' || d.letra === 'AB' ? (
-                    <>
-                      {' '}
-                      <ChipFuente fuente={fuenteLoteBase} ejercicio={ejercicio} />
-                    </>
-                  ) : null}
+                  <span className="clave">{d.letra}</span> = <span className="cifra">{d.texto}</span> <ChipFuente fuente={fuenteLoteBase} ejercicio={ejercicio} />
                 </li>
               ))}
             </ul>
@@ -363,53 +440,54 @@ export default function PasoSuelo(props: Props) {
     const error = errorDe('posicion');
     const aviso = avisoDe('posicion');
     const id = `${grupo}-posicion`;
+    const nota = notas.sinCifras ? POSICION.sinCifrasInterior : notas.igualPorPiso ? POSICION.igualPorPiso : notas.interiorDistinto ? POSICION.interiorDistinto : null;
     return (
       <li key="posicion" className="campo-suelo" data-campo="posicion">
         <fieldset
           className="posiciones"
+          role="radiogroup"
           aria-describedby={[`${id}-nota`, error || aviso ? `${id}-explica` : null].filter((x) => x !== null).join(' ')}
           aria-invalid={error || aviso ? true : undefined}
         >
           <legend>
-            <span className="clave">{f.simbolo}</span> {NOMBRE_FACTOR[f.factor]}. {POSICION.pregunta}
+            <span className="clave">{f.simbolo}</span> {NOMBRE_FACTOR[f.factor]}. {POSICION.pregunta}{' '}
+            {notas.sinCifras ? POSICION.soloFactor : POSICION.vistaPrevia}
           </legend>
-          <div id={`${id}-nota`} className="notas-posicion">
-            <p className="nota">
-              {POSICION.aislamiento} <CitaNormativa cita={CITAS_SUELO.posiciones} />
+          <p id={`${id}-nota`} className="nota">
+            {nota === null ? null : <>{nota} </>}
+            <Citas citas={suelo.citas.posiciones} /> · <CriterioVistaPrevia />
+          </p>
+          {aviso === undefined ? null : (
+            <p id={`${id}-explica`} className="aviso-campo">
+              {avisoDeEntrada(aviso.codigo, 0, false)}
             </p>
-            {notas.sinCifras ? <p className="nota">{POSICION.sinCifrasInterior}</p> : <p className="nota">{POSICION.vistaPrevia}</p>}
-            {notas.interiorDistinto ? <p className="nota">{POSICION.interiorDistinto}</p> : null}
-            {notas.igualPorPiso ? <p className="nota">{POSICION.igualPorPiso}</p> : null}
-          </div>
-          <div aria-live="polite">
-            {aviso === undefined ? null : (
-              <p id={`${id}-explica`} className="aviso-campo">
-                {avisoDeEntrada(aviso.codigo, 0, false)}
-              </p>
-            )}
-            {error === undefined ? null : <ErrorExplicado id={`${id}-explica`} texto={ERRORES_SUELO[error.codigo]} citas={error.citas} />}
-          </div>
-          {suelo.vistaPrevia.map((fila) => {
-            // The right position is the engine's, written in simulator_cases.json.
-            const esLaEsperada = revelado && fila.posicion === suelo.posicion;
-            const cambio = textoCambio(fila.cambioPorcentual);
-            return (
-              <label key={fila.posicion} className={claseOpcion(marcasPosicion[fila.posicion], esLaEsperada)}>
-                <input type="radio" name={id} value={fila.posicion} checked={posicion === fila.posicion} onChange={() => props.alElegir(fila.posicion)} />
-                <span className="opcion-texto">
-                  <span className="opcion-posicion">
-                    <span>{NOMBRE_POSICION[fila.posicion]}</span> <span className="cifra">{fila.factorPosicion}</span>
-                    {cambio === null ? null : <span className="cifra cambio-posicion">{cambio}</span>}
+          )}
+          {error === undefined ? null : <ErrorExplicado id={`${id}-explica`} texto={ERRORES_SUELO[error.codigo]} citas={error.citas} />}
+          <div className="opciones-posicion">
+            {suelo.vistaPrevia.map((fila) => {
+              // The right position is the engine's, written in simulator_cases.json.
+              const esLaEsperada = revelado && fila.posicion === suelo.posicion;
+              const cambio = textoCambio(fila.cambioPorcentual);
+              return (
+                <label key={fila.posicion} className={claseOpcion(marcasPosicion[fila.posicion], esLaEsperada)}>
+                  <input type="radio" name={id} value={fila.posicion} checked={posicion === fila.posicion} onChange={() => props.alElegir(fila.posicion)} />
+                  <span className="opcion-texto">
+                    <span className="opcion-posicion">
+                      <span>{NOMBRE_POSICION[fila.posicion]}</span> <span className="cifra">{fila.factorPosicion}</span>
+                      {cambio === null ? null : <span className="cifra cambio-posicion">{cambio}</span>}
+                    </span>
+                    <Marca correcta={marcasPosicion[fila.posicion]} revelada={esLaEsperada} />
                   </span>
-                  <Marca correcta={marcasPosicion[fila.posicion]} revelada={esLaEsperada} />
-                </span>
-              </label>
-            );
-          })}
+                </label>
+              );
+            })}
+          </div>
         </fieldset>
       </li>
     );
   }
+
+  const resumen = resumenDeRevision(porRevisar, porLlenar);
 
   return (
     <section ref={seccion} id={ID_PASO_SUELO} className={`paso estado-${estado}`} aria-labelledby={`${grupo}-titulo`}>
@@ -441,12 +519,12 @@ export default function PasoSuelo(props: Props) {
           }}
         >
           <p className="instruccion">{PASO_SUELO.instruccion}</p>
-          <p className="nota">{PASO_SUELO.ficticio}</p>
+          <p className="nota">{PASO_SUELO.nota}</p>
           <fieldset className="grupo-suelo">
             <legend>{PASO_SUELO.leyendaFactores}</legend>
-            <p className="nota">{PASO_SUELO.formato}</p>
             <ol className="lista-suelo">
-              {suelo.factores.map((f) => filaFactor(f))}
+              {factoresDados()}
+              {suelo.factores.map((f) => factorEscrito(f))}
             </ol>
           </fieldset>
           <fieldset className="grupo-suelo">
@@ -461,7 +539,7 @@ export default function PasoSuelo(props: Props) {
               <div>
                 <dt>{DATOS_ANTERIORES.superficie}</dt>
                 <dd>
-                  <span className="cifra">{medida(suelo.superficieM2, 'm²')}</span> <CitaNormativa cita={CITAS_SUELO.superficie} />
+                  <span className="cifra">{medida(suelo.superficieM2, 'm²')}</span> <span className="nota">{DATOS_ANTERIORES.deLaFicha}</span>
                 </dd>
               </div>
             </dl>
@@ -471,7 +549,7 @@ export default function PasoSuelo(props: Props) {
                 etiqueta: RESULTADOS.factorAplicable.etiqueta,
                 formula: (
                   <>
-                    <span className="formula">{RESULTADOS.factorAplicable.formula}</span> <CitaNormativa cita={CITAS_SUELO.producto} />
+                    <span className="formula">{RESULTADOS.factorAplicable.formula}</span> <Citas citas={suelo.citas.producto} />
                   </>
                 ),
               })}
@@ -482,7 +560,7 @@ export default function PasoSuelo(props: Props) {
                 sufijo: '/m²',
                 formula: (
                   <>
-                    <span className="formula">{RESULTADOS.valorUnitario.formula}</span> <CitaNormativa cita={CITAS_SUELO.unitario} />
+                    <span className="formula">{RESULTADOS.valorUnitario.formula}</span> <Citas citas={suelo.citas.unitario} />
                   </>
                 ),
               })}
@@ -492,38 +570,41 @@ export default function PasoSuelo(props: Props) {
                 prefijo: '$',
                 formula: (
                   <>
-                    <span className="formula">{RESULTADOS.valorTerreno.formula}</span> <CitaNormativa cita={CITAS_SUELO.terreno} />
+                    <span className="formula">{RESULTADOS.valorTerreno.formula}</span> <Citas citas={suelo.citas.terreno} />
                   </>
                 ),
               })}
             </ol>
           </fieldset>
 
-          <div aria-live="polite">
-            {evaluacion?.avisos.some((a) => a.codigo === 'vacio') ? <p className="aviso-campo">{PASO_SUELO.falta}</p> : null}
-            {revelado ? (
-              <div className="respuesta-revelada" ref={caja} tabIndex={-1}>
-                <p className="etiqueta">
-                  <span aria-hidden="true">✓ </span>
-                  {INTENTOS.epigrafeRespuesta}
-                </p>
-                <p>{RESPUESTA_SUELO.porque}</p>
-                <ul className="resultados-suelo">
-                  {suelo.factores
-                    .filter((f) => f.dado === null)
-                    .map((f) => (
-                      <li key={f.factor}>
-                        <span className="clave">{f.simbolo}</span> {NOMBRE_FACTOR[f.factor]}
-                        {f.factor === 'posicion' ? ` (${NOMBRE_POSICION[suelo.posicion]})` : ''}: <span className="cifra">{f.valor}</span>{' '}
-                        <CitaNormativa cita={f.cita} />
-                      </li>
-                    ))}
-                </ul>
-                <Resultados suelo={suelo} />
-                <CifrasPorPosicion filas={suelo.vistaPrevia} posicion={suelo.posicion} />
-                <p>{RESPUESTA_SUELO.escribeYComprueba}</p>
-              </div>
-            ) : null}
+          {revelado ? (
+            <div className="respuesta-revelada" ref={caja} tabIndex={-1}>
+              <p className="etiqueta">
+                <span aria-hidden="true">✓ </span>
+                {INTENTOS.epigrafeRespuesta}
+              </p>
+              <p>{RESPUESTA_SUELO.porque}</p>
+              <ul className="resultados-suelo">
+                {suelo.factores
+                  .filter((f) => f.dado === null)
+                  .map((f) => (
+                    <li key={f.factor}>
+                      <span className="clave">{f.simbolo}</span> {NOMBRE_FACTOR[f.factor]}
+                      {f.factor === 'posicion' ? ` (${NOMBRE_POSICION[suelo.posicion]})` : ''}: <span className="cifra">{f.valor}</span>{' '}
+                      <CitaNormativa cita={f.cita} />
+                    </li>
+                  ))}
+              </ul>
+              <Resultados suelo={suelo} />
+              <CifrasPorPosicion filas={suelo.vistaPrevia} posicion={suelo.posicion} />
+              <p>{RESPUESTA_SUELO.escribeYComprueba}</p>
+            </div>
+          ) : null}
+
+          {/* The one live region of the step: what the last check left to do (DESIGN.md section 9). */}
+          <div aria-live="polite" className="resumen-revision">
+            {resumen === '' ? null : <p className="aviso-campo">{resumen}</p>}
+            {porLlenar === 0 ? null : <p className="nota">{PASO_SUELO.falta}</p>}
           </div>
 
           {intentos === 0 ? null : <p className="nota">{INTENTOS.sinLimite}</p>}

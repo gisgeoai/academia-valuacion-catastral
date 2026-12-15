@@ -74,3 +74,16 @@ export function formulaDelFactor(factor: FactorDelTerreno): Formula {
   if (formula === undefined) throw new Error(`no formula for ${factor}`);
   return formula;
 }
+
+/**
+ * What the last check left to do, for the one live summary of the step: the fields to fix (a broken
+ * rule or a figure that could not be read) and the fields left empty.
+ */
+export function conteoDeRevision(evaluacion: EvaluacionSuelo | null): { readonly porRevisar: number; readonly porLlenar: number } {
+  if (evaluacion === null) return { porRevisar: 0, porLlenar: 0 };
+  const revisar = new Set<CampoSuelo>([
+    ...evaluacion.errores.map((e) => e.campo),
+    ...evaluacion.avisos.filter((a) => a.codigo !== 'vacio').map((a) => a.campo),
+  ]);
+  return { porRevisar: revisar.size, porLlenar: evaluacion.avisos.filter((a) => a.codigo === 'vacio').length };
+}

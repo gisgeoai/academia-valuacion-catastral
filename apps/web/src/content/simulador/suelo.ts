@@ -11,23 +11,38 @@ import type {
   CodigoErrorSuelo,
   RazonDado,
 } from '../../../../../packages/motor-valuacion/src/ejercicio-suelo.ts';
-import type { Cita } from '../../../../../packages/motor-valuacion/src/ejercicio-ubicar.ts';
 import type { FactorDelTerreno } from '../../../../../packages/motor-valuacion/src/terreno.ts';
 import type { TextoDeError } from './ubicar.ts';
 
 export const PASO_SUELO = {
   titulo: 'Calcular el valor del terreno',
-  instruccion:
-    'Escribe los factores que faltan, elige la posición del predio y calcula el factor aplicable, el valor por m² y el valor del terreno. ' +
-    'Los factores que valen 1.00000 por regla ya están escritos, con su razón.',
-  formato: 'Usa punto para los decimales y, si quieres, coma para los miles: 1,775.50. Los factores van con 5 decimales; los pesos, con 2.',
-  ficticio: 'Las cifras son de un predio ficticio con tablas publicadas: sirven para practicar, no son el valor de ningún inmueble.',
-  falta: 'Completa todos los campos antes de comprobar.',
+  instruccion: 'Escribe los factores que faltan, elige la posición del predio y calcula el valor de su terreno.',
+  /** The fictional parcel and the input format, in one note. */
+  nota: 'Predio ficticio, solo para practicar. Factores con 5 decimales; pesos con 2 y, si quieres, coma de miles: 1,775.50.',
+  falta: 'Faltan datos en algunos campos; revisamos los que ya escribiste.',
   leyendaFactores: 'Los siete factores del terreno, en el orden del Manual',
-  leyendaResultados: 'Del factor al valor del terreno',
-  verDatos: 'Ver los datos del caso para esta fórmula',
+  leyendaResultados: 'Del factor aplicable al valor del terreno',
+  /** The summary of the data of a formula, named by the symbol of its factor. */
+  verDatos: (simbolo: string): string => `Datos del predio para ${simbolo}`,
+  /** The measures of the parcel: no published source, they come from the case. */
+  datosDeLaFicha: 'Datos de la ficha de este caso ficticio (paso 2).',
   sinResultado: 'Sustituye los datos y redondea a 5 decimales.',
 } as const;
+
+/** The live summary of a check: how many fields to fix and to fill. Empty when there is nothing. */
+export function resumenDeRevision(porRevisar: number, porLlenar: number): string {
+  const partes = [
+    porRevisar === 0 ? null : `${porRevisar} ${porRevisar === 1 ? 'campo' : 'campos'} por revisar`,
+    porLlenar === 0 ? null : porRevisar === 0 ? `${porLlenar} ${porLlenar === 1 ? 'campo' : 'campos'} por llenar` : `${porLlenar} por llenar`,
+  ].filter((p) => p !== null);
+  return partes.length === 0 ? '' : `${partes.join(' y ')}.`;
+}
+
+/** The summary of the group of factors that are 1.00000 by rule: «FFe, FFo, FA y FR valen 1.00000…». */
+export function resumenDeDados(simbolos: readonly string[]): string {
+  const lista = simbolos.length === 1 ? simbolos[0] : `${simbolos.slice(0, -1).join(', ')} y ${simbolos[simbolos.length - 1]}`;
+  return `${lista} ${simbolos.length === 1 ? 'vale' : 'valen'} 1.00000 por regla · ver por qué`;
+}
 
 /** The name of each factor, after its symbol (FFe · Frente). */
 export const NOMBRE_FACTOR: Readonly<Record<FactorDelTerreno, string>> = {
@@ -56,7 +71,7 @@ export const RAZON_DADO: Readonly<Record<RazonDado, string>> = {
 export const RESULTADOS = {
   factorAplicable: {
     etiqueta: 'Factor aplicable',
-    formula: 'FFe × FFo × FI × FA × FT × FP × FR, a 5 decimales; si queda abajo de 0.50000, se usa 0.50000',
+    formula: 'FFe × FFo × FI × FA × FT × FP × FR, a 5 decimales; si es menor que 0.50000, se usa 0.50000',
   },
   valorUnitario: {
     etiqueta: 'Valor unitario aplicable, en pesos por m²',
@@ -70,15 +85,25 @@ export const RESULTADOS = {
 
 /** The choice of FP and its preview. */
 export const POSICION = {
-  pregunta: '¿Qué posición tiene el predio en su manzana? Cada opción muestra su factor.',
-  vistaPrevia: 'Cambio del valor del terreno frente a un predio intermedio:',
-  aislamiento: 'Aquí solo cambia el factor de posición. En la realidad, la posición también puede cambiar el fondo que se compara.',
+  pregunta: '¿Qué posición tiene el predio en su manzana?',
+  /** Said in the legend when the options carry a percent. */
+  vistaPrevia: 'Cada opción muestra su factor y cuánto cambia el valor frente a un predio intermedio.',
+  /** Said in the legend when they carry none (an interior parcel). */
+  soloFactor: 'Cada opción muestra su factor.',
+  /** The one criterio label of the preview and of the figures by position. */
+  criterio: 'criterio: simplificación didáctica, solo cambia FP',
+  criterioReferencia: 'Manual IV.4.1, paso CUARTO, núms. 2 a 5; tabla IV.4.1.1 núm. 6',
+  aislamiento:
+    'Aquí solo cambia el factor de posición; los otros seis factores son los de este predio. ' +
+    'En la realidad, la posición también puede cambiar el fondo que se compara.',
   sinCifrasInterior: 'Un predio interior no tiene frente a la calle: elige la posición para ver su efecto.',
-  interiorDistinto: 'Un predio interior vale la mitad del valor de la tabla: no se le aplican los demás factores, ni los que hoy bajan su valor.',
+  interiorDistinto: 'En un predio interior no se aplican los otros seis factores, ni los que hoy bajan el valor de este: por eso no cambia exactamente −50\u202f%.',
   igualPorPiso: 'Varias posiciones dan lo mismo porque el factor aplicable ya está en su mínimo de 0.50000.',
-  /** Heading of the list of figures by position, once the step is solved or its answer revealed. */
+  /** Heading of the figures by position, once the step is solved or its answer revealed. */
   cifrasTitulo: 'Cómo cambia el valor con cada posición',
-  cifrasNota: 'Las otras filas conservan los demás factores de este predio.',
+  /** After the name of the parcel's own position. */
+  estePredio: '(este predio)',
+  columnaPosicion: 'Posición y factor',
   factor: 'Factor de posición',
   producto: 'Factor aplicable',
   unitario: 'Valor unitario aplicable',
@@ -122,18 +147,18 @@ export const ERRORES_SUELO: Readonly<Record<CodigoErrorSuelo, TextoDeError>> = {
   },
   'producto-incorrecto': {
     quePaso: 'El factor aplicable no es el producto de los siete factores.',
-    queHacer: 'Multiplica los siete factores, uno por uno.',
+    queHacer: 'Multiplica los siete factores, uno por uno, y redondea a 5 decimales.',
   },
   'producto-sin-redondeo': {
     quePaso: 'El producto está cortado, no redondeado.',
     queHacer: 'Redondea el producto a 5 decimales.',
   },
   'falta-el-piso': {
-    quePaso: 'El producto es menor que 0.50000 y lo dejaste así.',
-    queHacer: 'Si el producto baja de 0.50000, se usa 0.50000.',
+    quePaso: 'El producto es menor que 0.50000, y el factor aplicable no puede quedar abajo de ese mínimo.',
+    queHacer: 'Cuando el producto es menor que 0.50000, el factor aplicable es 0.50000.',
   },
   'piso-indebido': {
-    quePaso: 'Subiste a 0.50000 un producto que ya era mayor.',
+    quePaso: 'El producto ya es mayor que 0.50000: aquí no se usa el mínimo.',
     queHacer: 'El mínimo de 0.50000 solo se usa cuando el producto queda por debajo.',
   },
   'unitario-sin-factor': {
@@ -150,7 +175,7 @@ export const ERRORES_SUELO: Readonly<Record<CodigoErrorSuelo, TextoDeError>> = {
   },
   'unitario-sin-redondeo': {
     quePaso: 'El valor por m² está cortado, no redondeado.',
-    queHacer: 'Redondea a centavos.',
+    queHacer: 'Redondea a 2 decimales (centavos).',
   },
   'terreno-con-vus': {
     quePaso: 'Multiplicaste la superficie por el valor de la tabla, no por el valor ya ajustado.',
@@ -168,15 +193,15 @@ export const ERRORES_SUELO: Readonly<Record<CodigoErrorSuelo, TextoDeError>> = {
   },
   'terreno-sin-redondeo': {
     quePaso: 'El valor del terreno está cortado, no redondeado.',
-    queHacer: 'Redondea a centavos (criterio de la Academia).',
+    queHacer: 'Redondea a 2 decimales (centavos).',
   },
 };
 
 /** A result that is right with the student's own previous figures (`conTusValores`). */
-export const CON_TUS_VALORES = 'Tu cálculo es correcto con tus propias cifras; el error está en un paso anterior.';
+export const CON_TUS_VALORES = 'Tu cálculo es correcto con tus propias cifras; el error está en un campo de arriba.';
 
 /** Added to an error found against the student's own previous figures (`contra: 'tus-valores'`). */
-export const CONTRA_TUS_VALORES = 'Lo revisamos con tus propias cifras de los campos anteriores, porque una de ellas no es correcta.';
+export const CONTRA_TUS_VALORES = 'Lo revisamos con las cifras que escribiste arriba; una de ellas no es correcta.';
 
 /** Input notices: the figure could not be read. Not a broken rule. */
 export function avisoDeEntrada(codigo: CodigoAvisoEntrada, decimales: number, moneda: boolean): string {
@@ -188,36 +213,23 @@ export function avisoDeEntrada(codigo: CodigoAvisoEntrada, decimales: number, mo
         ? 'Escribe solo números, con punto decimal y, si quieres, coma para los miles (por ejemplo 1,775.50).'
         : 'Escribe solo números, con punto decimal (por ejemplo 0.85714).';
     case 'demasiados-decimales':
-      return `Este dato lleva como máximo ${decimales} decimales.`;
+      return `Usa como máximo ${decimales} decimales: redondea el último.`;
   }
 }
 
 /** The revealed answer of the whole step. */
 export const RESPUESTA_SUELO = {
-  porque: 'Estas son las cifras del motor para este predio, en el orden del cálculo.',
+  porque: 'Estas son las cifras correctas de este predio, en el orden del cálculo.',
   posicion: 'Posición',
   producto: 'Producto de los siete factores',
-  piso: 'quedó abajo de 0.50000: se usa 0.50000',
+  piso: 'es menor que 0.50000: se usa 0.50000',
   escribeYComprueba: 'Escribe las cifras, elige la posición marcada y comprueba para seguir.',
 } as const;
-
-/**
- * The seals of the results, as the engine cites them (ejercicio-suelo.ts, `cuarto`): Manual IV.4.1,
- * paso CUARTO, núm. 2 product, 3 floor, 4 unit value, 5 VCT. FP comes from the table of núm. 6.
- */
-const cuarto = (numeral: number): Cita => ({ fuente: 'Manual', referencia: `IV.4.1, paso CUARTO, núm. ${numeral}` });
-export const CITAS_SUELO = {
-  producto: cuarto(2),
-  piso: cuarto(3),
-  unitario: cuarto(4),
-  terreno: cuarto(5),
-  posiciones: { fuente: 'Manual', referencia: 'IV.4.1.1 núm. 6' },
-  /** How the Manual measures the surface of the parcel (step 2). */
-  superficie: { fuente: 'Manual', referencia: 'IV.4.1.1 núm. 4' },
-} as const satisfies Readonly<Record<string, Cita>>;
 
 /** The data the results use, carried from steps 1 and 2 (WCAG 3.3.7: not asked twice). */
 export const DATOS_ANTERIORES = {
   vus: 'Valor unitario de suelo (VUS, paso 1)',
-  superficie: 'Superficie del predio (SP, paso 2)',
+  superficie: 'Superficie del predio (SP)',
+  /** The seal of SP: a measure of the case, with no published source. */
+  deLaFicha: 'Dato de la ficha (paso 2)',
 } as const;

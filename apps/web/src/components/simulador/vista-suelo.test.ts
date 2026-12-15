@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { FACTORES_SUELO } from '../../../../../packages/motor-valuacion/src/ejercicio-suelo.ts';
+import { resumenDeDados, resumenDeRevision } from '../../content/simulador/suelo.ts';
 import { SIMULADOR } from '../../lib/casos.ts';
-import { datosDeLaFormula, formulaDelFactor, marcaDeCampo, notasVistaPrevia, textoCambio } from './vista-suelo.ts';
+import { conteoDeRevision, datosDeLaFormula, formulaDelFactor, marcaDeCampo, notasVistaPrevia, textoCambio } from './vista-suelo.ts';
 
 const vista = (clave: string) => {
   const land = SIMULADOR.cases.find((c) => c.synthetic_key === clave)?.land;
@@ -64,4 +65,32 @@ test('every factor has its formula in letters in the guide of step 3, with its o
   for (const [i, factor] of FACTORES_SUELO.entries()) {
     assert.equal(formulaDelFactor(factor).cita.referencia, `IV.4.1.1 núm. ${i + 1}`);
   }
+});
+
+test('the live summary counts the fields to fix and the empty ones, each field once', () => {
+  assert.deepEqual(conteoDeRevision(null), { porRevisar: 0, porLlenar: 0 });
+  assert.deepEqual(
+    conteoDeRevision({
+      avisos: [
+        { campo: 'fondo', codigo: 'no-es-numero' },
+        { campo: 'valorTerreno', codigo: 'vacio' },
+        { campo: 'posicion', codigo: 'vacio' },
+      ],
+      errores: [
+        { campo: 'area', codigo: 'factor-sin-redondeo', citas: [], contra: 'valores-correctos' },
+        { campo: 'factorAplicable', codigo: 'producto-incorrecto', citas: [], contra: 'ambos' },
+      ],
+      conTusValores: ['valorUnitario'],
+    }),
+    { porRevisar: 3, porLlenar: 2 },
+  );
+});
+
+test('the wording of the summary and of the given factors agrees in number', () => {
+  assert.equal(resumenDeRevision(0, 0), '');
+  assert.equal(resumenDeRevision(1, 0), '1 campo por revisar.');
+  assert.equal(resumenDeRevision(2, 1), '2 campos por revisar y 1 por llenar.');
+  assert.equal(resumenDeRevision(0, 3), '3 campos por llenar.');
+  assert.equal(resumenDeDados(['FR']), 'FR vale 1.00000 por regla · ver por qué');
+  assert.equal(resumenDeDados(['FFe', 'FFo', 'FA', 'FR']), 'FFe, FFo, FA y FR valen 1.00000 por regla · ver por qué');
 });
