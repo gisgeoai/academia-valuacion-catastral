@@ -27,11 +27,13 @@ export const LOGRO = {
     ubicar: 'Paso 1 de 5 listo. Ya sabes de dónde sale el VUS de un predio.',
     detenido: 'Paso 1 de 5 listo. Ya sabes reconocer cuándo la tabla no basta para tomar un VUS; este caso termina aquí.',
     medir: 'Paso 2 de 5 listo. Ya sabes cuándo el frente, el fondo y la superficie bajan el valor.',
+    suelo: 'Paso 3 de 5 listo. Ya sabes convertir las medidas de un predio en el valor de su terreno.',
   },
   /** Only after a revealed answer: the practice that turns help into mastery. */
   invitacion: 'En el siguiente caso, inténtalo sin ver la respuesta.',
   /** The next action. */
   siguientePaso: 'Sigue con el paso 2: medir el predio',
+  siguientePasoSuelo: 'Sigue con el paso 3: calcular el valor del terreno',
   /** Followed by the title and the key of the next case. */
   siguienteCaso: 'Siguiente caso:',
   otroCaso: 'Elige otro caso de la lista',
