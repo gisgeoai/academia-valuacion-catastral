@@ -88,7 +88,7 @@ export const RESPUESTA_UBICAR: Readonly<Record<UbicacionEsperada['tipo'], Respue
   },
   'banda-ambigua': {
     porque: 'La calle del acceso principal tiene dos bandas de valor distinto y la tabla no dice cuál aplica: hace falta el código de banda.',
-    citas: [ART_191, { fuente: 'criterio', referencia: 'docs/reglas-valuacion.md §10 núm. 4' }],
+    citas: [ART_191, { fuente: 'criterio', referencia: 'pendiente-4' }],
   },
   'manzana-fuera-de-tabla': {
     porque: 'La manzana no aparece en la tabla publicada, así que no hay VUS que tomar.',

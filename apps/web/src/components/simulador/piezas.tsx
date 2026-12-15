@@ -1,7 +1,7 @@
 /** Pieces shared by the steps of the simulator: the source chip, the citations and the epigraphs. */
 
 import type { Cita } from '../../../../../packages/motor-valuacion/src/ejercicio-ubicar.ts';
-import { quienConfirma } from '../../content/criterio.ts';
+import { etiquetaCriterio } from '../../content/criterio.ts';
 import type { TextoDeError } from '../../content/simulador/ubicar.ts';
 import { textoFuente, type Fuente } from '../../lib/casos.ts';
 import { ICONOS, type Icono, type NombreIcono } from '../../lib/iconos.ts';
@@ -17,7 +17,7 @@ export const EPIGRAFE: Readonly<Record<EstadoPaso, string>> = {
 };
 
 function textoCita(c: Cita): string {
-  return c.fuente === 'criterio' ? `criterio: ${quienConfirma(c.referencia)}` : `${c.fuente} ${c.referencia}`;
+  return c.fuente === 'criterio' ? etiquetaCriterio(c.referencia) : `${c.fuente} ${c.referencia}`;
 }
 
 /** An icon of lib/iconos.ts, as components/Icono.astro draws it: decorative, beside its word. */

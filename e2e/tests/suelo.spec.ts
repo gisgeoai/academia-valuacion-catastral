@@ -103,7 +103,7 @@ test('happy path: given factors with their reason, FP chosen, results checked; t
   await expect(resultado.getByRole('link', { name: /Manual IV\.4\.1, paso CUARTO, núm\. 5/ })).toBeVisible();
   // Two decimals of the VCT are a criterio of the Academy, labeled next to its rule.
   await expect(resultado.locator('.etiqueta-criterio')).toHaveCount(1);
-  await expect(resultado.locator('.etiqueta-criterio')).toHaveText('criterio: lo confirma un valuador certificado o el catastro de tu municipio');
+  await expect(resultado.locator('.etiqueta-criterio')).toHaveText('criterio (2 decimales): lo confirma un valuador certificado o el catastro de tu municipio');
   expect(await page.locator('body').innerText()).not.toMatch(/reglas-valuacion|\.md\b/);
   // After checking, the preview shows the full figures of each position, the parcel's own named.
   await verCifras(page);

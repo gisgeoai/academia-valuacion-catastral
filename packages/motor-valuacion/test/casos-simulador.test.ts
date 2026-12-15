@@ -79,6 +79,14 @@ describe('the cases of the parcel simulator', () => {
     expect(readFileSync(rutaCasosDelSimulador(EDICION_2027.ejercicio), 'utf8')).toBe(renderizar(simulador));
   });
 
+  it('names no file of the repository: a criterio travels with its public key (seccion-N-tema, pendiente-N)', () => {
+    const texto = renderizar(simulador);
+    expect(texto).not.toMatch(/reglas-valuacion|\.md\b|docs\//);
+    const claves = new Set([...texto.matchAll(/"fuente": "criterio",\s*"referencia": "([^"]+)"/g)].map((m) => m[1]));
+    expect([...claves].every((c) => /^(seccion-\d+-[a-z]+|pendiente-\d+)$/.test(c ?? ''))).toBe(true);
+    expect(claves.size).toBeGreaterThan(0);
+  });
+
   it('has one case per synthetic parcel, in the same order', () => {
     expect(simulador.cases.map((c) => c.synthetic_key)).toEqual(casos.parcels.map((p) => p.synthetic_key));
   });
