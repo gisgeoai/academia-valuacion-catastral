@@ -9,6 +9,7 @@
  */
 
 import type { Cita } from '../../../../packages/motor-valuacion/src/ejercicio-ubicar.ts';
+import indice from '../../../../data/sources/citation_pages.json' with { type: 'json' };
 
 const LEGISLACION = 'https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf';
 
@@ -54,10 +55,32 @@ export const NORMAS: Readonly<Record<ClaveNorma, Norma>> = {
   },
 };
 
+/**
+ * The page where each citation starts, in the PDF the official URL serves (data/sources/
+ * citation_pages.json, verified against the text layer of each file; a backup that is an extract has
+ * other page numbers, so they are never used here). Keyed «norma | referencia».
+ */
+const PAGINAS: ReadonlyMap<string, number> = new Map(
+  (indice.citations as readonly { norma: string; referencia: string; page: number | null }[])
+    .filter((c) => typeof c.page === 'number')
+    .map((c) => [`${c.norma} | ${c.referencia}`, c.page as number]),
+);
+
+/** The page of the official PDF where a citation starts; undefined when the index has none. */
+export function paginaDeCita(norma: ClaveNorma, referencia: string): number | undefined {
+  return PAGINAS.get(`${norma} | ${referencia}`);
+}
+
+/** The official PDF opened at the page of a citation, or at its start if the index has no page. */
+export function enlaceANorma(norma: ClaveNorma, referencia: string): string {
+  const pagina = paginaDeCita(norma, referencia);
+  return pagina === undefined ? NORMAS[norma].url : `${NORMAS[norma].url}#page=${pagina}`;
+}
+
 /** The official link of a citation of the engine; a "criterio" has none: the page says who confirms it. */
 export function enlaceDeCita(c: Cita): string | null {
   if (c.fuente === 'criterio') return null;
-  return NORMAS[c.fuente].url;
+  return enlaceANorma(c.fuente, c.referencia);
 }
 
 /** The decree opened at the page of a published record (its page numbers are the PDF's). */

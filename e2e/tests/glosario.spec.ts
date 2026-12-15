@@ -17,7 +17,7 @@ test('a term shows its plain definition and, on request, the official text with 
   await expect(cita.locator('blockquote')).toBeHidden();
   await cita.locator('summary').click();
   await expect(cita.locator('blockquote')).toContainText('Las bandas de valor son tramos de vialidad');
-  await expect(cita.getByRole('link')).toHaveAttribute('href', /\/pdf\/cod\/vig\/codvig007\.pdf$/);
+  await expect(cita.getByRole('link')).toHaveAttribute('href', /\/pdf\/cod\/vig\/codvig007\.pdf#page=213$/);
 });
 
 test('the official text opens with the keyboard', async ({ page }) => {
@@ -56,5 +56,5 @@ test('the term «Criterio» says who to ask', async ({ page }) => {
   const termino = page.locator('.glosario-termino').filter({ has: page.locator('#criterio') });
   await expect(termino).toContainText('valuador certificado');
   await expect(termino).toContainText('IGECEM');
-  await expect(termino.getByRole('link', { name: /CFEM, art\. 169/ })).toHaveAttribute('href', /codvig007\.pdf$/);
+  await expect(termino.getByRole('link', { name: /CFEM, art\. 169/ })).toHaveAttribute('href', /codvig007\.pdf#page=205$/);
 });

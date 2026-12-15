@@ -5,7 +5,7 @@ import Volver from '../../components/navegacion/Volver.astro';
 import '../../styles/glosario.css';
 import { GLOSARIO } from '../../lib/glosario.ts';
 import { ICONOS_TEMAS } from '../../lib/iconos.ts';
-import { NORMAS } from '../../lib/normas.ts';
+import { enlaceANorma, NORMAS } from '../../lib/normas.ts';
 import { QUIEN_CONFIRMA_EN_GENERAL } from '../../content/criterio.ts';
 
 ---
@@ -39,7 +39,7 @@ import { QUIEN_CONFIRMA_EN_GENERAL } from '../../content/criterio.ts';
           {g.terminos.map((t) => {
             const norma = t.cita.norma === 'criterio' ? null : NORMAS[t.cita.norma];
             const ref = norma === null ? '' : `${norma.corto}, ${t.cita.referencia}`;
-            const href = norma === null ? '' : norma.url;
+            const href = t.cita.norma === 'criterio' ? '' : enlaceANorma(t.cita.norma, t.cita.referencia);
             return (
               <div class="glosario-termino">
                 <dt id={t.id}>{t.termino}</dt>

@@ -11,7 +11,7 @@
  */
 import { CROQUIS, DESCRIPCION_POSICION, NOMBRE_FORMA, NOMBRE_POSICION, avisoDeAlrededor, bandaDeclarada, textoDeCapas, type Capa } from '../../content/simulador/croquis.ts';
 import type { CasoSimulador } from '../../lib/casos.ts';
-import { NORMAS } from '../../lib/normas.ts';
+import { enlaceANorma } from '../../lib/normas.ts';
 import ClavePorPartes from './ClavePorPartes.astro';
 import DibujoManzana from './DibujoManzana.astro';
 import LeyendaCroquis from './LeyendaCroquis.astro';
@@ -86,7 +86,7 @@ const capas: Capa[] = [
       <LeyendaCroquis conArea={locate.area !== null} conBandas={conBanda.length > 0} conOtrasManzanas={otras.length > 0} conFrente={plantilla.frentes.length > 0} />
       <dl class="croquis-datos">
         <dt>{CROQUIS.etiquetaPosicion}</dt>
-        <dd>{NOMBRE_POSICION[posicion]} <a class="croquis-cita" href={NORMAS.Manual.url} target="_blank" rel="noopener noreferrer">{CROQUIS.cita}<span class="solo-lector"> (PDF oficial, abre en otra pestaña)</span></a></dd>
+        <dd>{NOMBRE_POSICION[posicion]} <a class="croquis-cita" href={enlaceANorma('Manual', 'IV.4.1.1 núm. 6')} target="_blank" rel="noopener noreferrer">{CROQUIS.cita}<span class="solo-lector"> (PDF oficial, abre en otra pestaña)</span></a></dd>
         <dt>{CROQUIS.etiquetaForma}</dt>
         <dd>{NOMBRE_FORMA[forma]}</dd>
       </dl>

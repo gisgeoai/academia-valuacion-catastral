@@ -5,7 +5,7 @@ import NotaPractica from '../../components/NotaPractica.astro';
 import Volver from '../../components/navegacion/Volver.astro';
 import '../../styles/simulador.css';
 import { CONTEO_POR_POSICION, SIMULADOR, partesDeLaNota } from '../../lib/casos.ts';
-import { NORMAS } from '../../lib/normas.ts';
+import { enlaceANorma } from '../../lib/normas.ts';
 import { CROQUIS, DESCRIPCION_POSICION, NOMBRE_POSICION } from '../../content/simulador/croquis.ts';
 import { LISTA, conteoDeCasos, dificultad, verTodos } from '../../content/simulador/lista.ts';
 
@@ -41,7 +41,7 @@ const total = SIMULADOR.cases.length;
         <h2 class="resultado-titulo con-icono"><Icono nombre={`posicion-${p}`} /><span>{NOMBRE_POSICION[p]} · {conteoDeCasos(casos)}</span></h2>
         <p class="resultado-descripcion">
           {DESCRIPCION_POSICION[p]}{' '}
-          <a class="resultado-cita" href={NORMAS.Manual.url} target="_blank" rel="noopener noreferrer">{CROQUIS.cita}<span class="solo-lector">{LISTA.pdfOficial}</span></a>
+          <a class="resultado-cita" href={enlaceANorma('Manual', 'IV.4.1.1 núm. 6')} target="_blank" rel="noopener noreferrer">{CROQUIS.cita}<span class="solo-lector">{LISTA.pdfOficial}</span></a>
         </p>
       </div>
     ))}
