@@ -9,6 +9,13 @@ import {
   factorRestriccion,
   factorTopografia,
   factoresTerreno,
+  formulaArea,
+  formulaFondo,
+  formulaFrente,
+  formulaIrregularidad,
+  formulaRestriccion,
+  formulaTopografia,
+  MINIMO_DEL_FACTOR,
   valorTerreno,
   type PosicionEnManzana,
   type Predio,
@@ -354,5 +361,49 @@ describe('valorTerreno', () => {
     // A row published as 0.0 stays in quarantine and is never appraised
     // (docs/reglas-valuacion.md section 6: Tultitlán zona 01 COD 060).
     expect(() => valorTerreno(intermedio, '0')).toThrow(RangeError);
+  });
+});
+
+describe('the formulas before rounding, floor and cap', () => {
+  // The step-3 evaluator of the simulator compares a student's figure with these to recognize a
+  // truncated factor or a forgotten floor. Each value is the formula of docs/reglas-valuacion.md
+  // section 3.4 with exact arithmetic, and the factor is that value rounded, floored and capped.
+  it('FFe = Fe / 3.50, below its floor too: 1.00 / 3.50 = 0.285714...', () => {
+    expect(toFixed(formulaFrente('1.00'), 10)).toBe('0.2857142857');
+    expect(toFixed(factorFrente('2.00'), 5)).toBe(toFixed(formulaFrente('2.00'), 5));
+  });
+
+  it('FFo = 0.60 + (FoB / Fo) x 0.40 with the depth of the position', () => {
+    // 0.60 + 20 / 50 x 0.40 = 0.76; a cabecero compares 25 m: 0.60 + 20 / 25 x 0.40 = 0.92.
+    expect(toText(formulaFondo({ fondoM: '50.00', fondoBaseM: '20.00', posicion: 'intermedio' }))).toBe('0.76');
+    expect(toText(formulaFondo({ fondoM: '50.00', fondoBaseM: '20.00', posicion: 'cabecero' }))).toBe('0.92');
+  });
+
+  it('FI = 0.50 + (AI / 2) / SP: 0.50 + 69.47 / 169.51 = 0.909828...', () => {
+    expect(toFixed(formulaIrregularidad({ superficieM2: '169.51', areaInscritaM2: '138.94' }), 7)).toBe('0.9098283');
+  });
+
+  it('FA = 0.70 + (AB / SP) x 0.30, above its cap when SP < AB: 0.70 + 2 x 0.30 = 1.30', () => {
+    expect(toText(formulaArea({ superficieM2: '100.00', areaBaseM2: '200.00' }))).toBe('1.3');
+  });
+
+  it('FT = 1.00 - (H / 2) / Fo: 1 - 1.07 / 14.94 = 0.928380...', () => {
+    expect(toFixed(formulaTopografia({ fondoM: '14.94', alturaM: '2.14' }), 7)).toBe('0.9283802');
+  });
+
+  it('FR = 0.50 + (AA / 2) / SP: 0.50 + 30.62 / 105.58 = 0.790017...', () => {
+    expect(toFixed(formulaRestriccion({ superficieM2: '105.58', areaAprovechableM2: '61.24' }), 7)).toBe('0.7900170');
+  });
+
+  it('the minimum of each factor, and none for the table of positions', () => {
+    expect(Object.fromEntries(Object.entries(MINIMO_DEL_FACTOR).map(([k, v]) => [k, v === null ? null : toFixed(v, 2)]))).toEqual({
+      frente: '0.50',
+      fondo: '0.60',
+      irregularidad: '0.50',
+      area: '0.70',
+      topografia: '0.50',
+      posicion: null,
+      restriccion: '0.50',
+    });
   });
 });

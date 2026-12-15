@@ -113,6 +113,21 @@ export function round(value: Decimal, places: number): Decimal {
   return { units: negative ? -rounded : rounded };
 }
 
+/**
+ * `value` cut to `places` decimals, toward zero. The engine never truncates a figure: this exists
+ * only so the evaluators of the simulator can recognize a student who cut instead of rounding.
+ *
+ * @throws {RangeError} When `places` is not an integer between 0 and SCALE.
+ */
+export function truncate(value: Decimal, places: number): Decimal {
+  if (!Number.isInteger(places) || places < 0 || places > SCALE) {
+    throw new RangeError(`places must be an integer between 0 and ${SCALE} (received ${places})`);
+  }
+  const step = 10n ** BigInt(SCALE - places);
+  // bigint division truncates toward zero.
+  return { units: (value.units / step) * step };
+}
+
 /** -1, 0 or 1, as `a` is smaller than, equal to or greater than `b`. */
 export function compare(a: Decimal, b: Decimal): -1 | 0 | 1 {
   if (a.units < b.units) return -1;
