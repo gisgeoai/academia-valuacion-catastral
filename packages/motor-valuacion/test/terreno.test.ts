@@ -395,6 +395,19 @@ describe('the formulas before rounding, floor and cap', () => {
     expect(toFixed(formulaRestriccion({ superficieM2: '105.58', areaAprovechableM2: '61.24' }), 7)).toBe('0.7900170');
   });
 
+  it('names the measurement it refuses', () => {
+    expect(() => formulaFrente('0')).toThrow(/frenteM/);
+    expect(() => formulaFondo({ fondoM: '10', fondoBaseM: '0', posicion: 'intermedio' })).toThrow(/fondoBaseM/);
+    expect(() => formulaIrregularidad({ superficieM2: '0', areaInscritaM2: '1' })).toThrow(/superficieM2/);
+    expect(() => formulaIrregularidad({ superficieM2: '10', areaInscritaM2: '0' })).toThrow(/areaInscritaM2/);
+    expect(() => formulaArea({ superficieM2: '0', areaBaseM2: '1' })).toThrow(/superficieM2/);
+    expect(() => formulaArea({ superficieM2: '10', areaBaseM2: '0' })).toThrow(/areaBaseM2/);
+    expect(() => formulaTopografia({ fondoM: '10', alturaM: '-1' })).toThrow(/alturaM/);
+    expect(() => formulaTopografia({ fondoM: '0', alturaM: '1' })).toThrow(/fondoM/);
+    expect(() => formulaRestriccion({ superficieM2: '0', areaAprovechableM2: '1' })).toThrow(/superficieM2/);
+    expect(() => formulaRestriccion({ superficieM2: '10', areaAprovechableM2: '-1' })).toThrow(/areaAprovechableM2/);
+  });
+
   it('the minimum of each factor, and none for the table of positions', () => {
     expect(Object.fromEntries(Object.entries(MINIMO_DEL_FACTOR).map(([k, v]) => [k, v === null ? null : toFixed(v, 2)]))).toEqual({
       frente: '0.50',

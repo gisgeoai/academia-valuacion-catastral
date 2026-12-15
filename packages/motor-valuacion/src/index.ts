@@ -57,6 +57,26 @@ export {
   type RespuestaMedidas,
 } from './ejercicio-medir.ts';
 export {
+  CAMPOS_SUELO,
+  evaluarSuelo,
+  FACTORES_SUELO,
+  leerCifra,
+  sueloEsperado,
+  type AvisoEntrada,
+  type CampoSuelo,
+  type CodigoAvisoEntrada,
+  type CodigoErrorSuelo,
+  type ErrorSuelo,
+  type EvaluacionSuelo,
+  type FactorEsperado,
+  type LecturaCifra,
+  type RazonDado,
+  type Referencia,
+  type RespuestaSuelo,
+  type SimboloFactor,
+  type SueloEsperado,
+} from './ejercicio-suelo.ts';
+export {
   evaluarUbicacion,
   opcionesDeUbicacion,
   type Cita,

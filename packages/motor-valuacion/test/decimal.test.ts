@@ -93,6 +93,7 @@ describe('decimal', () => {
     expect(toText(truncate(decimal('-2.59'), 1))).toBe('-2.5');
     expect(toText(truncate(decimal('1649.5402368'), 2))).toBe('1649.54');
     expect(toText(truncate(decimal('7'), 20))).toBe('7');
+    expect(toText(truncate(decimal('2.9'), 0))).toBe('2');
     expect(() => truncate(decimal('1'), 21)).toThrow(RangeError);
     expect(() => truncate(decimal('1'), 1.5)).toThrow(RangeError);
     expect(() => truncate(decimal('1'), -1)).toThrow(RangeError);

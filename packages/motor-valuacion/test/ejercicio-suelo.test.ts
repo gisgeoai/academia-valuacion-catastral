@@ -1,0 +1,612 @@
+/**
+ * Step 3 of the parcel simulator, «suelo»: from the measures to the value of the land.
+ *
+ * The student writes each factor that is not 1.00000 by rule, the applicable factor, the applicable
+ * unit value and the VCT. The engine gives the answer and names the rule each wrong figure broke.
+ *
+ * Every expected figure below is derived by hand from docs/reglas-valuacion.md sections 3.1, 3.4 and
+ * 5 (Manual IV.4.1 and IV.4.1.1) with exact decimal arithmetic, and the derivation is in the comment.
+ * The parcels P007, P010, P015 and P033 are the synthetic cases of data/synthetic/2027 with the lot
+ * base and VUS the engine located for them in step 1.
+ */
+
+import { describe, expect, it } from 'vitest';
+
+import {
+  CAMPOS_SUELO,
+  evaluarSuelo,
+  leerCifra,
+  sueloEsperado,
+  type CampoSuelo,
+  type EvaluacionSuelo,
+  type RespuestaSuelo,
+  type SueloEsperado,
+} from '../src/ejercicio-suelo.ts';
+import { toText } from '../src/decimal.ts';
+import type { Predio } from '../src/terreno.ts';
+
+/** P033: esquinero, irregular, with a slope. The integrating case. */
+const P033: Predio = {
+  posicion: 'esquinero',
+  forma: 'irregular',
+  frenteM: '9.30',
+  fondoM: '14.94',
+  superficieM2: '169.51',
+  areaInscritaM2: '138.94',
+  alturaM: '2.14',
+  loteBase: { fondoBaseM: '18.00', areaBaseM2: '180.00' },
+};
+const VUS_P033 = '1775.36';
+
+/** P007: cabecero of 40 m on a base depth of 20 m. */
+const P007: Predio = {
+  posicion: 'cabecero',
+  forma: 'regular',
+  frenteM: '10.00',
+  fondoM: '40.00',
+  superficieM2: '400.00',
+  loteBase: { fondoBaseM: '20.00', areaBaseM2: '200.00' },
+};
+
+/** P010: interior. */
+const P010: Predio = {
+  posicion: 'interior',
+  forma: 'regular',
+  frenteM: '2.06',
+  fondoM: '31.85',
+  superficieM2: '609.00',
+  loteBase: { fondoBaseM: '35.00', areaBaseM2: '700.00' },
+};
+
+/** P015: five demerits whose product falls below the floor. */
+const P015: Predio = {
+  posicion: 'intermedio',
+  forma: 'irregular',
+  frenteM: '2.05',
+  fondoM: '77.48',
+  superficieM2: '271.60',
+  areaInscritaM2: '158.83',
+  alturaM: '2.19',
+  loteBase: { fondoBaseM: '26.00', areaBaseM2: '260.00' },
+};
+
+/** P005: deep and large; its product 0.6762880330 truncates to 0.67628 and rounds to 0.67629. */
+const P005: Predio = {
+  posicion: 'intermedio',
+  forma: 'regular',
+  frenteM: '33.40',
+  fondoM: '40.32',
+  superficieM2: '1346.69',
+  loteBase: { fondoBaseM: '24.00', areaBaseM2: '480.00' },
+};
+
+const e033 = sueloEsperado(P033, VUS_P033);
+
+/** The answer a student gets right: every editable factor and the three results, as the engine has them. */
+function correcta(esperado: SueloEsperado): RespuestaSuelo {
+  return {
+    factores: Object.fromEntries(esperado.factores.filter((f) => f.dado === null).map((f) => [f.factor, f.valor])),
+    factorAplicable: esperado.factorAplicable,
+    valorUnitario: esperado.valorUnitarioAplicable,
+    valorTerreno: esperado.valorTerreno,
+  };
+}
+
+function con(esperado: SueloEsperado, cambios: Partial<Omit<RespuestaSuelo, 'factores'>> & { factores?: RespuestaSuelo['factores'] }): RespuestaSuelo {
+  const base = correcta(esperado);
+  return { ...base, ...cambios, factores: { ...base.factores, ...cambios.factores } };
+}
+
+const codigos = (r: EvaluacionSuelo) => r.errores.map((e) => [e.campo, e.codigo, e.contra]);
+const SIN_NADA: EvaluacionSuelo = { avisos: [], errores: [], conTusValores: [] };
+
+describe('sueloEsperado', () => {
+  it('P033 (integrator): FI, FT and FP to write, the other four given by rule', () => {
+    // FFe: 9.30 >= 3.50 -> 1.00000. FFo: 14.94 <= 18.00 -> 1.00000. FA: 169.51 <= 180.00 -> 1.00000.
+    // FI = 0.50 + (138.94 / 2) / 169.51 = 0.9098283... -> 0.90983 (truncated 0.90982).
+    // FT = 1.00 - (2.14 / 2) / 14.94 = 0.9283801... -> 0.92838 (truncating gives the same).
+    // FP esquinero = 1.10. FR: no ruling -> 1.00000.
+    expect(e033.factores.map((f) => [f.simbolo, f.valor, f.dado?.razon ?? null])).toEqual([
+      ['FFe', '1.00000', 'frente-alcanza-el-minimo'],
+      ['FFo', '1.00000', 'fondo-no-excede'],
+      ['FI', '0.90983', null],
+      ['FA', '1.00000', 'superficie-no-excede'],
+      ['FT', '0.92838', null],
+      ['FP', '1.10000', null],
+      ['FR', '1.00000', 'sin-dictamen-de-restriccion'],
+    ]);
+    // 0.90983 x 0.92838 x 1.10 = 0.9291347729... -> 0.92913, above the floor.
+    // 1775.36 x 0.92913 = 1649.5402368 -> 1649.54. VCT = 1649.54 x 169.51 = 279613.5254 -> 279613.53.
+    expect(e033).toMatchObject({
+      producto: '0.92913',
+      pisoAplicado: false,
+      factorAplicable: '0.92913',
+      valorUnitarioSuelo: '1775.36',
+      superficieM2: '169.51',
+      valorUnitarioAplicable: '1649.54',
+      valorTerreno: '279613.53',
+    });
+  });
+
+  it('gives the inputs of each formula to write, never its result, and none for a given factor', () => {
+    const porFactor = Object.fromEntries(e033.factores.map((f) => [f.factor, f]));
+    expect(porFactor.irregularidad?.entradas).toEqual({ AI: '138.94', SP: '169.51' });
+    expect(porFactor.topografia?.entradas).toEqual({ H: '2.14', Fo: '14.94' });
+    expect(porFactor.posicion?.entradas).toEqual({ posicion: 'esquinero' });
+    expect(porFactor.frente?.entradas).toBeNull();
+    expect(porFactor.irregularidad).toMatchObject({ minimo: '0.50000', truncado: '0.90982', otroFondo: null });
+    // A truncation equal to the rounded value names no mistake.
+    expect(porFactor.topografia?.truncado).toBeNull();
+    expect(porFactor.posicion).toMatchObject({ minimo: null, truncado: null });
+  });
+
+  it('cites the rule of each factor and of each reason to give it', () => {
+    const porFactor = Object.fromEntries(e033.factores.map((f) => [f.factor, f]));
+    expect(porFactor.frente?.cita).toEqual({ fuente: 'Manual', referencia: 'IV.4.1.1 núm. 1' });
+    expect(porFactor.restriccion?.cita).toEqual({ fuente: 'Manual', referencia: 'IV.4.1.1 núm. 7' });
+    expect(porFactor.area?.dado?.cita).toEqual({ fuente: 'Manual', referencia: 'IV.4.1.1 núm. 4' });
+    expect(porFactor.fondo?.dado?.cita).toEqual({ fuente: 'Manual', referencia: 'IV.4.1.1 núm. 2' });
+  });
+
+  it('P007 (cabecero): FFo is 1.00000 with half of the depth, 20.00 m on a base of 20.00 m', () => {
+    // FA = 0.70 + (200 / 400) x 0.30 = 0.85000. FP cabecero = 1.20. Product 1.02000.
+    // 1471.00 x 1.02 = 1500.42. VCT = 1500.42 x 400.00 = 600168.00.
+    const e = sueloEsperado(P007, '1471.00');
+    expect(e.factores.map((f) => [f.simbolo, f.valor, f.dado?.razon ?? null])).toEqual([
+      ['FFe', '1.00000', 'frente-alcanza-el-minimo'],
+      ['FFo', '1.00000', 'mitad-del-fondo-no-excede'],
+      ['FI', '1.00000', 'forma-regular'],
+      ['FA', '0.85000', null],
+      ['FT', '1.00000', 'a-nivel'],
+      ['FP', '1.20000', null],
+      ['FR', '1.00000', 'sin-dictamen-de-restriccion'],
+    ]);
+    expect(e).toMatchObject({ factorAplicable: '1.02000', valorUnitarioAplicable: '1500.42', valorTerreno: '600168.00' });
+  });
+
+  it('P010 (interior): only FP is written; the other six are 1.00000 by the final paragraph of num. 6', () => {
+    // FP interior = 0.50 = product, not floored. 245.00 x 0.50 = 122.50. VCT = 122.50 x 609.00 = 74602.50.
+    const e = sueloEsperado(P010, '245.00');
+    const escritos = e.factores.filter((f) => f.dado === null).map((f) => f.simbolo);
+    expect(escritos).toEqual(['FP']);
+    for (const f of e.factores.filter((x) => x.dado !== null)) {
+      expect(f.dado).toEqual({ razon: 'interior', cita: { fuente: 'Manual', referencia: 'IV.4.1.1 núm. 6, párrafo final' } });
+      expect(f.valor).toBe('1.00000');
+    }
+    expect(e).toMatchObject({ producto: '0.50000', pisoAplicado: false, valorUnitarioAplicable: '122.50', valorTerreno: '74602.50' });
+  });
+
+  it('P015 (floor): the product 0.33165 is replaced by 0.50000', () => {
+    // FFe = 2.05 / 3.50 = 0.58571. FFo = 0.60 + (26 / 77.48) x 0.40 = 0.73423. FI = 0.50 + 79.415 / 271.60
+    // = 0.79240. FA = 0.70 + (260 / 271.60) x 0.30 = 0.98719. FT = 1 - 1.095 / 77.48 = 0.98587.
+    // Product = 0.3316497... -> 0.33165 < 0.50000 -> 0.50000. 4360.00 x 0.50 = 2180.00; x 271.60 = 592088.00.
+    const e = sueloEsperado(P015, '4360.00');
+    expect(e.factores.map((f) => f.valor)).toEqual(['0.58571', '0.73423', '0.79240', '0.98719', '0.98587', '1.00000', '1.00000']);
+    expect(e).toMatchObject({ producto: '0.33165', pisoAplicado: true, factorAplicable: '0.50000', valorUnitarioAplicable: '2180.00', valorTerreno: '592088.00' });
+    // FP intermedio is 1.00 by the table: given.
+    expect(e.factores[5]?.dado?.razon).toBe('posicion-intermedia');
+  });
+
+  it('a parcel with no declared shape is regular (Manual IV.4.1.2 num. 1)', () => {
+    const { forma: _, ...sinForma } = P007;
+    expect(sueloEsperado(sinForma, '1471.00').factores[2]?.dado).toEqual({ razon: 'forma-regular', cita: { fuente: 'Manual', referencia: 'IV.4.1.1 núm. 3' } });
+  });
+
+  it('keeps the factor of depth the other reading of the position would give', () => {
+    // Cabecero, 50 m on a base of 20 m: half is 25 m -> 0.60 + (20 / 25) x 0.40 = 0.92000;
+    // the whole depth would give 0.60 + (20 / 50) x 0.40 = 0.76000.
+    const cabecero = sueloEsperado({ ...P007, fondoM: '50.00', superficieM2: '500.00' }, '1000.00');
+    expect(cabecero.factores[1]).toMatchObject({
+      valor: '0.92000',
+      entradas: { FoB: '20.00', Fo: '25.00' },
+      otroFondo: { codigo: 'fondo-completo-en-posicion', valor: '0.76000' },
+    });
+    // Intermedio with the same depth: 0.76000, and half of it would give 0.92000.
+    const intermedio = sueloEsperado({ ...P007, posicion: 'intermedio', fondoM: '50.00', superficieM2: '500.00' }, '1000.00');
+    expect(intermedio.factores[1]).toMatchObject({ valor: '0.76000', otroFondo: { codigo: 'mitad-del-fondo-sin-posicion', valor: '0.92000' } });
+  });
+
+  it('gives FR only with a ruling, and FFe and FT their own inputs', () => {
+    // FR = 0.50 + (61.24 / 2) / 105.58 = 0.7900170... -> 0.79002. FFe = 3.00 / 3.50 = 0.85714.
+    const e = sueloEsperado(
+      { ...P033, posicion: 'intermedio', forma: 'regular', frenteM: '3.00', alturaM: '0', superficieM2: '105.58', areaAprovechableM2: '61.24' },
+      '100.00',
+    );
+    expect(e.factores.map((f) => [f.simbolo, f.valor, f.dado?.razon ?? null])).toEqual([
+      ['FFe', '0.85714', null],
+      ['FFo', '1.00000', 'fondo-no-excede'],
+      ['FI', '1.00000', 'forma-regular'],
+      ['FA', '1.00000', 'superficie-no-excede'],
+      ['FT', '1.00000', 'a-nivel'],
+      ['FP', '1.00000', 'posicion-intermedia'],
+      ['FR', '0.79002', null],
+    ]);
+    expect(e.factores[0]?.entradas).toEqual({ Fe: '3.00' });
+    expect(e.factores[6]?.entradas).toEqual({ AA: '61.24', SP: '105.58' });
+  });
+
+  it('a surface just above the base area is written even if its factor rounds to 1.00000', () => {
+    // FA = 0.70 + (600.00 / 600.01) x 0.30 = 0.9999950... -> 1.00000, but the formula applies.
+    const e = sueloEsperado({ ...P007, posicion: 'intermedio', fondoM: '20.00', superficieM2: '600.01', loteBase: { fondoBaseM: '20.00', areaBaseM2: '600.00' } }, '10.00');
+    expect(e.factores[3]).toMatchObject({ valor: '1.00000', dado: null, entradas: { AB: '600.00', SP: '600.01' } });
+  });
+});
+
+describe('leerCifra', () => {
+  it('reads a point or a comma, and fewer decimals when exact', () => {
+    expect(leerCifra('0.90983', 5)).toEqual({ ok: true, valor: expect.anything() });
+    // A factor has no thousands: «1,000» is one with three decimals.
+    const leidos = ['0,90983', '1.1', '1', ' 0.5 ', '1,000'].map((t) => leerCifra(t, 5));
+    expect(leidos.map((l) => (l.ok ? toText(l.valor) : l.codigo))).toEqual(['0.90983', '1.1', '1', '0.5', '1']);
+  });
+
+  it('reads pesos with a sign and thousands separators', () => {
+    const textos = ['$1,649.54', '$ 279,613.53', '279613.53', '1649,54', '1.649,54', '1,000,000', '1.000.000', '1,775', '$5', '12.345.678'];
+    expect(textos.map((t) => leerCifra(t, 2, { moneda: true })).map((l) => (l.ok ? toText(l.valor) : l.codigo))).toEqual([
+      '1649.54',
+      '279613.53',
+      '279613.53',
+      '1649.54',
+      '1649.54',
+      '1000000',
+      '1000000',
+      '1775',
+      '5',
+      '12345678',
+    ]);
+    // A single «1.775» is a decimal point, as in es-MX: three decimals are too many for pesos.
+    expect(leerCifra('1.775', 2, { moneda: true })).toEqual({ ok: false, codigo: 'demasiados-decimales' });
+  });
+
+  it('gives a notice, not a rule error, for empty text, text that is not a number, or too many decimals', () => {
+    const casos: [string, number, boolean][] = [
+      ['', 5, false],
+      ['   ', 5, false],
+      ['abc', 5, false],
+      ['0.9a', 5, false],
+      ['-0.5', 5, false],
+      ['1.2.3', 5, false],
+      ['$1.00', 5, false],
+      ['0.909828', 5, false],
+      ['1649.540', 2, true],
+      ['1,64', 2, true],
+      ['12,34,567', 2, true],
+      ['$', 2, true],
+      ['1$', 2, true],
+      ['1,000.5x', 2, true],
+      ['x1.000.000', 2, true],
+      ['1.000.000x', 2, true],
+    ];
+    expect(casos.map(([t, d, moneda]) => leerCifra(t, d, { moneda }))).toEqual([
+      { ok: false, codigo: 'vacio' },
+      { ok: false, codigo: 'vacio' },
+      { ok: false, codigo: 'no-es-numero' },
+      { ok: false, codigo: 'no-es-numero' },
+      { ok: false, codigo: 'no-es-numero' },
+      { ok: false, codigo: 'no-es-numero' },
+      { ok: false, codigo: 'no-es-numero' },
+      { ok: false, codigo: 'demasiados-decimales' },
+      { ok: false, codigo: 'demasiados-decimales' },
+      { ok: true, valor: expect.anything() },
+      { ok: false, codigo: 'no-es-numero' },
+      { ok: false, codigo: 'no-es-numero' },
+      { ok: false, codigo: 'no-es-numero' },
+      { ok: false, codigo: 'no-es-numero' },
+      { ok: false, codigo: 'no-es-numero' },
+      { ok: false, codigo: 'no-es-numero' },
+    ]);
+  });
+});
+
+describe('evaluarSuelo', () => {
+  it('the engine\'s own answer has no error, notice or mismatch', () => {
+    for (const [predio, vus] of [[P033, VUS_P033], [P007, '1471.00'], [P010, '245.00'], [P015, '4360.00']] as const) {
+      const e = sueloEsperado(predio, vus);
+      expect(evaluarSuelo(correcta(e), e)).toEqual(SIN_NADA);
+    }
+  });
+
+  it('accepts the same figures written with a comma, fewer decimals, a peso sign and thousands', () => {
+    const r = con(e033, { factores: { posicion: '1.1', irregularidad: '0,90983' }, valorUnitario: '$1,649.54', valorTerreno: '$ 279,613.53' });
+    expect(evaluarSuelo(r, e033)).toEqual(SIN_NADA);
+  });
+
+  it('ignores what arrives for a given factor: the student cannot write it', () => {
+    expect(evaluarSuelo(con(e033, { factores: { frente: '0.12345' } }), e033)).toEqual(SIN_NADA);
+  });
+
+  it('gives notices in the order of the fields, and evaluates nothing it cannot read', () => {
+    const r = con(e033, { factores: { irregularidad: '' , posicion: 'uno' }, factorAplicable: '0.929134', valorTerreno: '1' });
+    const ev = evaluarSuelo(r, e033);
+    expect(ev.avisos).toEqual([
+      { campo: 'irregularidad', codigo: 'vacio' },
+      { campo: 'posicion', codigo: 'no-es-numero' },
+      { campo: 'factorAplicable', codigo: 'demasiados-decimales' },
+    ]);
+    expect(codigos(ev)).toEqual([['valorTerreno', 'terreno-incorrecto', 'valores-correctos']]);
+  });
+
+  it('a missing answer to a factor, the unit value or the VCT is a notice, and nothing after it cascades', () => {
+    const r: RespuestaSuelo = { factores: {}, factorAplicable: e033.factorAplicable, valorUnitario: 'abc', valorTerreno: '' };
+    const ev = evaluarSuelo(r, e033);
+    expect(ev.avisos).toEqual([
+      { campo: 'irregularidad', codigo: 'vacio' },
+      { campo: 'topografia', codigo: 'vacio' },
+      { campo: 'posicion', codigo: 'vacio' },
+      { campo: 'valorUnitario', codigo: 'no-es-numero' },
+      { campo: 'valorTerreno', codigo: 'vacio' },
+    ]);
+    expect(ev.errores).toEqual([]);
+    // A VCT is still checked when the unit value cannot be read, against the correct one only.
+    expect(codigos(evaluarSuelo({ ...r, valorTerreno: '1.00' }, e033))).toEqual([['valorTerreno', 'terreno-incorrecto', 'valores-correctos']]);
+  });
+
+  it('a factor or the applicable factor never carries a peso sign', () => {
+    const ev = evaluarSuelo(con(e033, { factores: { posicion: '$1.10' }, factorAplicable: '$0.92913' }), e033);
+    expect(ev.avisos).toEqual([
+      { campo: 'posicion', codigo: 'no-es-numero' },
+      { campo: 'factorAplicable', codigo: 'no-es-numero' },
+    ]);
+  });
+
+  it('lists the fields in the order of the screen', () => {
+    expect(CAMPOS_SUELO).toEqual(['frente', 'fondo', 'irregularidad', 'area', 'topografia', 'posicion', 'restriccion', 'factorAplicable', 'valorUnitario', 'valorTerreno']);
+  });
+
+  describe('a factor', () => {
+    const errorDe = (esperado: SueloEsperado, campo: CampoSuelo, texto: string) =>
+      evaluarSuelo(con(esperado, { factores: { [campo]: texto } }), esperado).errores.find((x) => x.campo === campo);
+
+    it('factor-fuera-de-formula: a value no specific mistake explains', () => {
+      expect(errorDe(e033, 'irregularidad', '0.95000')).toEqual({
+        campo: 'irregularidad',
+        codigo: 'factor-fuera-de-formula',
+        citas: [{ fuente: 'Manual', referencia: 'IV.4.1.1 núm. 3' }],
+        contra: 'valores-correctos',
+      });
+    });
+
+    it('factor-sin-redondeo: FI 0.9098283... cut to 0.90982 instead of rounded to 0.90983', () => {
+      expect(errorDe(e033, 'irregularidad', '0.90982')).toEqual({
+        campo: 'irregularidad',
+        codigo: 'factor-sin-redondeo',
+        citas: [
+          { fuente: 'Manual', referencia: 'IV.4.1.1, encabezado' },
+          { fuente: 'criterio', referencia: 'docs/reglas-valuacion.md §5' },
+        ],
+        contra: 'valores-correctos',
+      });
+    });
+
+    it('fondo-completo-en-posicion: a cabecero of 50 m that compares the whole depth (0.76000, not 0.92000)', () => {
+      const e = sueloEsperado({ ...P007, fondoM: '50.00', superficieM2: '500.00' }, '1000.00');
+      expect(errorDe(e, 'fondo', '0.76')?.codigo).toBe('fondo-completo-en-posicion');
+      expect(errorDe(e, 'fondo', '0.76')?.citas).toEqual([{ fuente: 'Manual', referencia: 'IV.4.1.1 núm. 2' }]);
+    });
+
+    it('mitad-del-fondo-sin-posicion: an intermedio of 50 m that compares half (0.92000, not 0.76000)', () => {
+      const e = sueloEsperado({ ...P007, posicion: 'intermedio', fondoM: '50.00', superficieM2: '500.00' }, '1000.00');
+      expect(errorDe(e, 'fondo', '0.92000')?.codigo).toBe('mitad-del-fondo-sin-posicion');
+      // An esquinero has no reduction either (Manual IV.4.1.1 num. 2): half of 30 m is 15 m <= 20 m -> 1.00000.
+      const esquinero = sueloEsperado({ ...P007, posicion: 'esquinero', fondoM: '30.00', superficieM2: '300.00' }, '1000.00');
+      expect(errorDe(esquinero, 'fondo', '1.00000')?.codigo).toBe('mitad-del-fondo-sin-posicion');
+    });
+
+    it('factor-bajo-su-minimo: 1.00 m of frontage gives 1.00 / 3.50 = 0.28571, below the floor of 0.50000', () => {
+      const e = sueloEsperado({ ...P007, posicion: 'intermedio', frenteM: '1.00', fondoM: '20.00', superficieM2: '20.00' }, '1000.00');
+      expect(e.factores[0]?.valor).toBe('0.50000');
+      expect(errorDe(e, 'frente', '0.28571')).toMatchObject({ codigo: 'factor-bajo-su-minimo', citas: [{ fuente: 'Manual', referencia: 'IV.4.1.1 núm. 1' }] });
+      // FFo of P015 below 0.60000 is the same mistake; exactly at the floor it is not below it.
+      expect(errorDe(sueloEsperado(P015, '4360.00'), 'fondo', '0.59999')?.codigo).toBe('factor-bajo-su-minimo');
+      expect(errorDe(sueloEsperado(P015, '4360.00'), 'fondo', '0.60000')?.codigo).toBe('factor-fuera-de-formula');
+    });
+
+    it('area-sin-tope: FA above 1.00000', () => {
+      const e = sueloEsperado(P007, '1471.00');
+      expect(errorDe(e, 'area', '1.30000')).toMatchObject({ codigo: 'area-sin-tope', citas: [{ fuente: 'Manual', referencia: 'IV.4.1.1 núm. 4' }] });
+      expect(errorDe(e, 'area', '1.00000')?.codigo).toBe('factor-fuera-de-formula');
+    });
+
+    it('posicion-de-tabla: FP that is not the one of the table', () => {
+      expect(errorDe(e033, 'posicion', '1.20000')).toMatchObject({ codigo: 'posicion-de-tabla', citas: [{ fuente: 'Manual', referencia: 'IV.4.1.1 núm. 6' }] });
+      // P010: an interior parcel is 0.50, not 1.00.
+      const e = sueloEsperado(P010, '245.00');
+      expect(errorDe(e, 'posicion', '1')?.codigo).toBe('posicion-de-tabla');
+    });
+  });
+
+  describe('the applicable factor', () => {
+    it('producto-incorrecto: neither the product of the correct factors nor of the student\'s', () => {
+      const ev = evaluarSuelo(con(e033, { factorAplicable: '0.80000' }), e033);
+      expect(ev.errores).toEqual([
+        { campo: 'factorAplicable', codigo: 'producto-incorrecto', citas: [{ fuente: 'Manual', referencia: 'IV.4.1, paso CUARTO' }], contra: 'valores-correctos' },
+      ]);
+    });
+
+    it('producto-sin-redondeo: P005, 0.6762880... cut to 0.67628', () => {
+      // FFo = 0.60 + (24 / 40.32) x 0.40 = 0.83810; FA = 0.70 + (480 / 1346.69) x 0.30 = 0.80693.
+      const e = sueloEsperado(P005, '1902.00');
+      expect(e.factorAplicable).toBe('0.67629');
+      expect(evaluarSuelo(con(e, { factorAplicable: '0.67628' }), e).errores).toEqual([
+        {
+          campo: 'factorAplicable',
+          codigo: 'producto-sin-redondeo',
+          citas: [{ fuente: 'Manual', referencia: 'IV.4.1, paso CUARTO' }, { fuente: 'criterio', referencia: 'docs/reglas-valuacion.md §5' }],
+          contra: 'valores-correctos',
+        },
+      ]);
+    });
+
+    it('falta-el-piso: P015 left at its product 0.33165, or at its truncation 0.33164', () => {
+      const e = sueloEsperado(P015, '4360.00');
+      for (const texto of ['0.33165', '0.33164']) {
+        const ev = evaluarSuelo(con(e, { factorAplicable: texto }), e);
+        expect(ev.errores).toEqual([
+          { campo: 'factorAplicable', codigo: 'falta-el-piso', citas: [{ fuente: 'Manual', referencia: 'IV.4.1, paso CUARTO' }], contra: 'valores-correctos' },
+        ]);
+      }
+      expect(codigos(evaluarSuelo(con(e, { factorAplicable: '0.40000' }), e))).toEqual([['factorAplicable', 'producto-incorrecto', 'valores-correctos']]);
+    });
+
+    it('piso-indebido: P033 raised to 0.50000 although its product is 0.92913', () => {
+      expect(evaluarSuelo(con(e033, { factorAplicable: '0.5' }), e033).errores).toEqual([
+        { campo: 'factorAplicable', codigo: 'piso-indebido', citas: [{ fuente: 'Manual', referencia: 'IV.4.1, paso CUARTO' }], contra: 'valores-correctos' },
+      ]);
+    });
+
+    it('a product that rounds up to exactly 0.50000 is not below the floor: cutting it is producto-sin-redondeo', () => {
+      // Correct: FFe = 1.00 / 3.50 -> 0.50000 (floor); FA = 0.70 + (200 / 400) x 0.30 = 0.85000; 0.42500 -> 0.50000.
+      // The student's own: 0.50000 x 0.99999 = 0.499995 -> 0.50000 (rounded half up), cut 0.49999.
+      const e = sueloEsperado({ ...P007, posicion: 'intermedio', frenteM: '1.00', fondoM: '20.00' }, '100.00');
+      expect(e).toMatchObject({ producto: '0.42500', factorAplicable: '0.50000' });
+      const ev = evaluarSuelo(con(e, { factores: { area: '0.99999' }, factorAplicable: '0.49999' }), e);
+      expect(codigos(ev)).toEqual([
+        ['area', 'factor-fuera-de-formula', 'valores-correctos'],
+        ['factorAplicable', 'producto-sin-redondeo', 'tus-valores'],
+      ]);
+    });
+
+    it('a product exactly at 0.50000 (P010) is not raised: 0.50000 is right', () => {
+      const e = sueloEsperado(P010, '245.00');
+      expect(evaluarSuelo(con(e, { factorAplicable: '0.50000' }), e)).toEqual(SIN_NADA);
+    });
+
+    it('does not cascade: a wrong factor and the right product of the student\'s own factors', () => {
+      // With FI = 0.95000: 0.95 x 0.92838 x 1.10 = 0.9701571 -> 0.97016.
+      // 1775.36 x 0.97016 = 1722.383... -> 1722.38; x 169.51 = 291,960.6338 -> 291960.63.
+      const r = con(e033, { factores: { irregularidad: '0.95000' }, factorAplicable: '0.97016', valorUnitario: '1722.38', valorTerreno: '291960.63' });
+      const ev = evaluarSuelo(r, e033);
+      expect(codigos(ev)).toEqual([['irregularidad', 'factor-fuera-de-formula', 'valores-correctos']]);
+      expect(ev.conTusValores).toEqual(['factorAplicable', 'valorUnitario', 'valorTerreno']);
+    });
+
+    it('names a mistake made on the student\'s own factors, and says so', () => {
+      // Own factors of P033 with FI = 0.95000 give 0.97016; the floor cannot be wrong there, but
+      // raising it is: 0.50000 is piso-indebido against both, the correct reference first.
+      const r = con(e033, { factores: { irregularidad: '0.95000' }, factorAplicable: '0.50000' });
+      expect(codigos(evaluarSuelo(r, e033))[1]).toEqual(['factorAplicable', 'piso-indebido', 'valores-correctos']);
+      // P015 with FT = 0.99000 by mistake: 0.58571 x 0.73423 x 0.79240 x 0.98719 x 0.99000
+      // = 0.3330390... -> 0.33304, below the floor. Leaving it there is falta-el-piso on the student's factors.
+      const e = sueloEsperado(P015, '4360.00');
+      const propio = evaluarSuelo(con(e, { factores: { topografia: '0.99000' }, factorAplicable: '0.33304' }), e);
+      expect(codigos(propio)).toEqual([
+        ['topografia', 'factor-fuera-de-formula', 'valores-correctos'],
+        ['factorAplicable', 'falta-el-piso', 'tus-valores'],
+      ]);
+      const ambos = evaluarSuelo(con(e, { factores: { topografia: '0.99000' }, factorAplicable: '0.12345' }), e);
+      expect(codigos(ambos)[1]).toEqual(['factorAplicable', 'producto-incorrecto', 'ambos']);
+    });
+
+    it('compares only with the correct factors while one of the student\'s cannot be read', () => {
+      const ev = evaluarSuelo(con(e033, { factores: { irregularidad: 'x' }, factorAplicable: '0.12345' }), e033);
+      expect(codigos(ev)).toEqual([['factorAplicable', 'producto-incorrecto', 'valores-correctos']]);
+      const otro = evaluarSuelo(con(e033, { factores: { irregularidad: 'x', posicion: '1.20' }, factorAplicable: '0.12345' }), e033);
+      expect(codigos(otro)).toEqual([
+        ['posicion', 'posicion-de-tabla', 'valores-correctos'],
+        ['factorAplicable', 'producto-incorrecto', 'valores-correctos'],
+      ]);
+    });
+  });
+
+  describe('the applicable unit value', () => {
+    it('unitario-sin-factor: the VUS written as the applicable unit value', () => {
+      const ev = evaluarSuelo(con(e033, { valorUnitario: '$1,775.36' }), e033);
+      expect(ev.errores).toEqual([
+        { campo: 'valorUnitario', codigo: 'unitario-sin-factor', citas: [{ fuente: 'Manual', referencia: 'IV.4.1, paso CUARTO' }], contra: 'valores-correctos' },
+      ]);
+    });
+
+    it('unitario-sin-redondeo: 1001.00 x 0.85714 = 857.99714 cut to 857.99', () => {
+      // Frontage 3.00 m: FFe = 3.00 / 3.50 = 0.85714, the only demerit.
+      const e = sueloEsperado({ ...P007, posicion: 'intermedio', frenteM: '3.00', fondoM: '20.00', superficieM2: '60.00' }, '1001.00');
+      expect(e.valorUnitarioAplicable).toBe('858.00');
+      expect(codigos(evaluarSuelo(con(e, { valorUnitario: '857.99' }), e))).toEqual([['valorUnitario', 'unitario-sin-redondeo', 'valores-correctos']]);
+      expect(evaluarSuelo(con(e, { valorUnitario: '857.99' }), e).errores[0]?.citas).toEqual([
+        { fuente: 'Manual', referencia: 'IV.4.1, paso CUARTO' },
+        { fuente: 'criterio', referencia: 'docs/reglas-valuacion.md §5' },
+      ]);
+    });
+
+    it('unitario-incorrecto, and the student\'s own applicable factor is a reference too', () => {
+      expect(evaluarSuelo(con(e033, { valorUnitario: '1000.00' }), e033).errores).toEqual([
+        { campo: 'valorUnitario', codigo: 'unitario-incorrecto', citas: [{ fuente: 'Manual', referencia: 'IV.4.1, paso CUARTO' }], contra: 'valores-correctos' },
+      ]);
+      // With an applicable factor of 0.90000: 1775.36 x 0.90 = 1597.824 -> 1597.82 is right with it.
+      const propio = evaluarSuelo(con(e033, { factorAplicable: '0.90000', valorUnitario: '1597.82', valorTerreno: '270846.46' }), e033);
+      // 1597.82 x 169.51 = 270846.4682 -> 270846.47; 270846.46 is its truncation.
+      expect(codigos(propio)).toEqual([
+        ['factorAplicable', 'producto-incorrecto', 'valores-correctos'],
+        ['valorTerreno', 'terreno-sin-redondeo', 'tus-valores'],
+      ]);
+      expect(propio.conTusValores).toEqual(['valorUnitario']);
+      // 1597.83 is right with neither: a mistake against both.
+      expect(codigos(evaluarSuelo(con(e033, { factorAplicable: '0.90000', valorUnitario: '1597.83' }), e033))[1]).toEqual([
+        'valorUnitario',
+        'unitario-incorrecto',
+        'ambos',
+      ]);
+      // Truncating against the student's own factor: 1597.824 has nothing to cut at 2 decimals that
+      // rounding does not; with 0.90001, 1775.36 x 0.90001 = 1597.8417... cut to 1597.84 is rounded too.
+      // With 0.90003: 1597.877... -> rounds to 1597.88, cut 1597.87.
+      expect(codigos(evaluarSuelo(con(e033, { factorAplicable: '0.90003', valorUnitario: '1597.87' }), e033))[1]).toEqual([
+        'valorUnitario',
+        'unitario-sin-redondeo',
+        'tus-valores',
+      ]);
+    });
+  });
+
+  describe('the value of the land', () => {
+    it('terreno-con-vus: 169.51 x 1775.36 = 300941.2736, rounded or cut', () => {
+      for (const texto of ['300941.27', '$300,941.27']) {
+        const ev = evaluarSuelo(con(e033, { valorTerreno: texto }), e033);
+        expect(ev.errores).toEqual([
+          { campo: 'valorTerreno', codigo: 'terreno-con-vus', citas: [{ fuente: 'Manual', referencia: 'IV.4.1, paso CUARTO' }], contra: 'valores-correctos' },
+        ]);
+      }
+    });
+
+    it('terreno-con-vus also when only the cut product matches: 169.51 x 1775.37 = 300942.9687', () => {
+      const e = sueloEsperado(P033, '1775.37');
+      for (const texto of ['300942.97', '300942.96']) {
+        expect(codigos(evaluarSuelo(con(e, { valorTerreno: texto }), e))).toEqual([['valorTerreno', 'terreno-con-vus', 'valores-correctos']]);
+      }
+    });
+
+    it('terreno-sin-redondeo: 279613.5254 cut to 279613.52', () => {
+      expect(evaluarSuelo(con(e033, { valorTerreno: '279613.52' }), e033).errores).toEqual([
+        {
+          campo: 'valorTerreno',
+          codigo: 'terreno-sin-redondeo',
+          citas: [{ fuente: 'Manual', referencia: 'IV.4.1, paso CUARTO' }, { fuente: 'criterio', referencia: 'docs/reglas-valuacion.md §5' }],
+          contra: 'valores-correctos',
+        },
+      ]);
+    });
+
+    it('terreno-incorrecto', () => {
+      const ev = evaluarSuelo(con(e033, { valorTerreno: '279000.00' }), e033);
+      expect(ev.errores).toEqual([
+        { campo: 'valorTerreno', codigo: 'terreno-incorrecto', citas: [{ fuente: 'Manual', referencia: 'IV.4.1, paso CUARTO' }], contra: 'valores-correctos' },
+      ]);
+    });
+
+    it('a VCT right with the student\'s own unit value does not cascade, and the VUS there is not terreno-con-vus', () => {
+      // The student wrote the VUS as the unit value: the VCT 169.51 x 1775.36 = 300941.27 is right with it.
+      const ev = evaluarSuelo(con(e033, { valorUnitario: '1775.36', valorTerreno: '300941.27' }), e033);
+      expect(codigos(ev)).toEqual([['valorUnitario', 'unitario-sin-factor', 'valores-correctos']]);
+      expect(ev.conTusValores).toEqual(['valorTerreno']);
+    });
+
+    it('a VUS that is the applicable unit value (factor 1.00000) is not a mistake', () => {
+      // P001-like parcel with no demerit: 629.00 x 1.00000 = 629.00; VCT = 629.00 x 200.00 = 125800.00.
+      const e = sueloEsperado({ ...P007, posicion: 'intermedio', fondoM: '20.00', superficieM2: '200.00' }, '629.00');
+      expect(e.factores.every((f) => f.dado !== null)).toBe(true);
+      expect(evaluarSuelo(con(e, {}), e)).toEqual(SIN_NADA);
+      expect(codigos(evaluarSuelo(con(e, { valorUnitario: '629.01', valorTerreno: '125800.01' }), e))).toEqual([
+        ['valorUnitario', 'unitario-incorrecto', 'valores-correctos'],
+        ['valorTerreno', 'terreno-incorrecto', 'ambos'],
+      ]);
+    });
+  });
+});
