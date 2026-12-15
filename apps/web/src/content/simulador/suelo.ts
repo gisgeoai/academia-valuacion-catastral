@@ -17,7 +17,7 @@ import type { TextoDeError } from './ubicar.ts';
 
 export const PASO_SUELO = {
   titulo: 'Calcular el valor del terreno',
-  instruccion: 'Escribe los factores que faltan, elige la posición del predio y luego elige cada resultado.',
+  instruccion: 'Escribe los factores que faltan, elige la posición del predio y después cada resultado.',
   /** The fictional parcel and the input format, in one note. */
   nota: 'Predio ficticio, solo para practicar. Escribe los factores con 5 decimales.',
   falta: 'Faltan datos en algunos campos; revisamos los que ya llenaste.',
@@ -90,7 +90,7 @@ export const RESULTADOS = {
  */
 export const OPCIONES_RESULTADO = {
   /** Once, above the three results. */
-  instruccion: 'Elige en cada resultado la cifra que sigue la regla; al elegirla verás qué efecto tiene. Si tu cálculo no aparece, revisa los factores de arriba.',
+  instruccion: 'En cada resultado, elige la cifra que sigue la regla y mira qué efecto tiene. Si tu cálculo no aparece, revisa tus factores.',
   /** After the formula of a result with a single choice. */
   unaSola: 'Con los datos de este predio solo hay un resultado posible.',
   vacio: 'Elige una opción.',
@@ -112,15 +112,15 @@ const EXPLICACION: Readonly<Record<CampoResultado, Readonly<Partial<Record<ComoS
     'falta-el-piso': 'El producto tal cual, aunque es menor que 0.50000. El terreno bajaría de la mitad del valor de la tabla.',
   },
   valorUnitario: {
-    'unitario-sin-factor': 'El valor de la tabla (VUS) tal cual. Ignora el frente, el fondo, la forma y la posición del predio.',
+    'unitario-sin-factor': 'El valor de la tabla (VUS) tal cual. Ignora el frente, el fondo, la forma, la posición y las demás condiciones del predio.',
     'unitario-sin-piso': 'El VUS por el producto menor que 0.50000. El valor por m² baja más de lo que permite el mínimo.',
-    'unitario-sin-redondeo': 'El VUS por el factor, cortado en los centavos. Unos centavos menos por cada m².',
+    'unitario-sin-redondeo': 'El VUS por el factor, cortado en los centavos. Un centavo menos por cada m².',
   },
   valorTerreno: {
     regla: 'Superficie por el valor unitario aplicable, redondeado a centavos. Es el valor del terreno de este predio.',
     'terreno-con-vus': 'Superficie por el valor de la tabla. El terreno vale como si el predio no tuviera ajustes.',
     'terreno-con-unitario-sin-redondear':
-      'Superficie por el VUS y el factor, sin redondear antes el valor por m². Cambian unos pesos; la regla redondea primero.',
+      'Superficie por el VUS y el factor, sin redondear antes el valor por m². La cifra cambia un poco; la regla redondea primero.',
     'terreno-sin-redondeo': 'Superficie por el valor unitario, cortado en los centavos. Un centavo menos.',
   },
 };
@@ -221,7 +221,7 @@ export const ERRORES_SUELO: Readonly<Record<CodigoErrorSuelo, TextoDeError>> = {
     queHacer: 'El mínimo de 0.50000 solo se usa cuando el producto queda por debajo.',
   },
   'unitario-sin-factor': {
-    quePaso: 'Escribiste el valor de la tabla, sin aplicarle el factor.',
+    quePaso: 'Elegiste el valor de la tabla, sin aplicarle el factor.',
     queHacer: 'Multiplica el valor por m² de la tabla por el factor aplicable.',
   },
   'unitario-sin-piso': {

@@ -364,7 +364,8 @@ export default function PasoSuelo(props: Props) {
   /**
    * A result chosen among the engine's figures. The choice is stored as the figure's text, so the
    * machine and `evaluarSuelo` read it as they read a typed one. What a choice does is said once it is
-   * chosen, which keeps the step within its scroll budget (DESIGN.md section 6).
+   * chosen, in one line under the choices that describes it, which keeps the step within its scroll
+   * budget (DESIGN.md section 6). The mark of a checked choice is inside it, sign and word.
    */
   function eleccionResultado({ campo, etiqueta, formula, opciones, formatear }: {
     campo: 'factorAplicable' | 'valorUnitario' | 'valorTerreno';
@@ -378,27 +379,19 @@ export default function PasoSuelo(props: Props) {
     const aviso = avisoDe(campo);
     const m = marca(campo);
     const contexto = { conPiso: suelo.pisoAplicado, sinAjuste: suelo.factorAplicable === '1.00000' };
-    const descritoPor = [
-      `${id}-formula`,
-      error || aviso ? `${id}-explica` : null,
-      m === 'correcta' || m === 'incorrecta' ? `${id}-marca` : null,
-      m === 'con-tus-valores' ? `${id}-tus` : null,
-    ]
+    const descritoPor = [`${id}-formula`, error || aviso ? `${id}-explica` : null, m === 'con-tus-valores' ? `${id}-tus` : null]
       .filter((x) => x !== null)
       .join(' ');
+    // What the chosen figure does, or the right one once revealed: one full-width line under the choices.
+    const conEfecto = opciones.find((o) => textos[campo] === o.valor) ?? (revelado ? opciones.find((o) => o.como === 'regla') : undefined);
     return (
       <li key={campo} className="campo-suelo" data-campo={campo}>
         <fieldset className="opciones-resultado" aria-describedby={descritoPor} aria-invalid={error || aviso ? true : undefined}>
           <legend className="etiqueta-campo">{etiqueta}</legend>
           <p id={`${id}-formula`} className="formula-campo">
             {formula}
-            {opciones.length === 1 ? (
-              <>
-                {' '}
-                <span className="nota">{OPCIONES_RESULTADO.unaSola}</span>
-              </>
-            ) : null}
           </p>
+          {opciones.length === 1 ? <p className="nota">{OPCIONES_RESULTADO.unaSola}</p> : null}
           {aviso === undefined ? null : (
             <p id={`${id}-explica`} className="aviso-campo">
               {aviso.codigo === 'vacio' ? OPCIONES_RESULTADO.vacio : avisoDeEntrada(aviso.codigo, 0, false)}
@@ -422,19 +415,28 @@ export default function PasoSuelo(props: Props) {
             const comprobada = elegida && (m === 'correcta' || m === 'incorrecta') ? m === 'correcta' : undefined;
             return (
               <label key={o.valor} className={claseOpcion(comprobada, esLaEsperada)}>
-                <input type="radio" name={id} value={o.valor} checked={elegida} onChange={() => props.alEscribir(campo, o.valor)} />
+                <input
+                  type="radio"
+                  name={id}
+                  value={o.valor}
+                  checked={elegida}
+                  aria-describedby={conEfecto === o ? `${id}-efecto` : undefined}
+                  onChange={() => props.alEscribir(campo, o.valor)}
+                />
                 <span className="opcion-texto">
                   <span className="cifra opcion-cifra">{formatear(o.valor)}</span>
-                  {/* What choosing it does, said once chosen, or for the right one once revealed. */}
-                  {elegida || esLaEsperada ? <span className="nota">{explicacionDeOpcion(campo, o.como, contexto)}</span> : null}
                   <Marca correcta={comprobada} revelada={esLaEsperada && comprobada === undefined} />
                 </span>
               </label>
             );
           })}
           </div>
+          {conEfecto === undefined ? null : (
+            <p id={`${id}-efecto`} className="nota efecto-opcion">
+              {explicacionDeOpcion(campo, conEfecto.como, contexto)}
+            </p>
+          )}
         </fieldset>
-        <MarcaCampo id={`${id}-marca`} marca={m} />
       </li>
     );
   }

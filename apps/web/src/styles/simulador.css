@@ -1266,6 +1266,10 @@ a.chip-fuente::after {
   margin-top: 0;
 }
 
+.efecto-opcion {
+  margin: var(--espacio-xs) 0 0;
+}
+
 @container (min-width: 560px) {
   .opciones-posicion {
     display: grid;

@@ -91,7 +91,8 @@ test('happy path: given factors with their reason, FP chosen, results checked; t
   }
   await expect(filaResultado(page, UNITARIO)).not.toContainText('el mismo de la tabla');
   await elegir(page, { [APLICABLE]: '1.00000', [UNITARIO]: '629.00', [TERRENO]: '125800.00' });
-  await expect(opcion(page, UNITARIO, '629.00')).toHaveAccessibleName('$629.00 /m² El factor aplicable es 1.00000: el valor por m² es el mismo de la tabla.');
+  await expect(opcion(page, UNITARIO, '629.00')).toHaveAccessibleName('$629.00 /m²');
+  await expect(opcion(page, UNITARIO, '629.00')).toHaveAccessibleDescription('El factor aplicable es 1.00000: el valor por m² es el mismo de la tabla.');
   await comprobar(page);
   const resultado = paso3(page).getByRole('status');
   await expect(resultado).toBeFocused();
@@ -131,7 +132,7 @@ test('a product under 0.50000 left as it is: «falta el piso», explained next t
   await posicion(page, /^Intermedio/).check();
   await elegir(page, { [APLICABLE]: '0.33165', [UNITARIO]: '2180.00', [TERRENO]: '592088.00' });
   // Once chosen, the choice that forgets the floor says what it does, before checking.
-  await expect(opcion(page, APLICABLE, '0.33165')).toHaveAccessibleName(/^0\.33165 El producto tal cual/);
+  await expect(opcion(page, APLICABLE, '0.33165')).toHaveAccessibleDescription(/^El producto tal cual/);
   await comprobar(page);
   const error = filaResultado(page, APLICABLE).locator('.error-explicado');
   await expect(error).toContainText('El producto es menor que 0.50000 y el factor aplicable no puede quedar abajo de ese mínimo.');
@@ -188,7 +189,7 @@ test('the integrator: two typed factors, a corner, and results chosen among the 
   await expect(filaResultado(page, TERRENO).getByRole('radio')).toHaveCount(4);
   await expect(filaResultado(page, TERRENO).locator('.opcion-cifra')).toHaveText(['$279,613.52', '$279,613.53', '$279,613.57', '$300,941.27']);
   await opcion(page, TERRENO, '300941.27').check();
-  await expect(opcion(page, TERRENO, '300941.27')).toHaveAccessibleName(/^\$300,941\.27 Superficie por el valor de la tabla/);
+  await expect(opcion(page, TERRENO, '300941.27')).toHaveAccessibleDescription(/^Superficie por el valor de la tabla/);
   await elegir(page, { [APLICABLE]: '0.92913', [UNITARIO]: '1649.54', [TERRENO]: '279613.53' });
   // Choosing another one moves the effect with it.
   await expect(filaResultado(page, TERRENO)).not.toContainText('Superficie por el valor de la tabla');
@@ -209,7 +210,7 @@ test('a wrong position with the results of the rule: only the position is wrong,
   await expect(posicion(page, /^Esquinero/)).toHaveAccessibleName(/Incorrecta$/);
   await expect(posicion(page, /^Esquinero/)).toBeFocused();
   await expect(filaResultado(page, APLICABLE)).toContainText('Correcta');
-  await expect(filaResultado(page, UNITARIO).locator('.error-explicado')).toContainText('Escribiste el valor de la tabla, sin aplicarle el factor.');
+  await expect(filaResultado(page, UNITARIO).locator('.error-explicado')).toContainText('Elegiste el valor de la tabla, sin aplicarle el factor.');
   await expect(filaResultado(page, TERRENO)).toContainText('Correcta');
 });
 
