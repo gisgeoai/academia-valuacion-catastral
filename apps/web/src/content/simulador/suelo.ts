@@ -97,7 +97,7 @@ export const POSICION = {
     'Aquí solo cambia el factor de posición; los otros seis factores son los de este predio. ' +
     'En la realidad, la posición también puede cambiar el fondo que se compara.',
   sinCifrasInterior: 'Un predio interior no tiene frente a la calle: elige la posición para ver su efecto.',
-  interiorDistinto: 'En un predio interior no se aplican los otros seis factores, ni los que hoy bajan el valor de este: por eso no cambia exactamente −50\u202f%.',
+  interiorDistinto: 'En un predio interior no se aplican los otros seis factores, aunque hoy bajen el valor de este predio; por eso el cambio no es exactamente −50\u202f%.',
   igualPorPiso: 'Varias posiciones dan lo mismo porque el factor aplicable ya está en su mínimo de 0.50000.',
   /** Heading of the figures by position, once the step is solved or its answer revealed. */
   cifrasTitulo: 'Cómo cambia el valor con cada posición',
@@ -154,7 +154,7 @@ export const ERRORES_SUELO: Readonly<Record<CodigoErrorSuelo, TextoDeError>> = {
     queHacer: 'Redondea el producto a 5 decimales.',
   },
   'falta-el-piso': {
-    quePaso: 'El producto es menor que 0.50000, y el factor aplicable no puede quedar abajo de ese mínimo.',
+    quePaso: 'El producto es menor que 0.50000 y el factor aplicable no puede quedar abajo de ese mínimo.',
     queHacer: 'Cuando el producto es menor que 0.50000, el factor aplicable es 0.50000.',
   },
   'piso-indebido': {

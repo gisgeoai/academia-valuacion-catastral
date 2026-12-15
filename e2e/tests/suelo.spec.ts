@@ -115,7 +115,7 @@ test('a product under 0.50000 left as it is: «falta el piso», explained next t
   await escribir(page, { [APLICABLE]: '0.33165', [UNITARIO]: '2,180.00', [TERRENO]: '592,088.00' });
   await comprobar(page);
   const error = fila(page, APLICABLE).locator('.error-explicado');
-  await expect(error).toContainText('El producto es menor que 0.50000, y el factor aplicable no puede quedar abajo de ese mínimo.');
+  await expect(error).toContainText('El producto es menor que 0.50000 y el factor aplicable no puede quedar abajo de ese mínimo.');
   // The one live summary of the step says what is left.
   await expect(paso3(page).locator('.resumen-revision')).toHaveText('1 campo por revisar.');
   await expect(error.getByRole('link', { name: /Manual IV\.4\.1, paso CUARTO, núm\. 3/ })).toBeVisible();
