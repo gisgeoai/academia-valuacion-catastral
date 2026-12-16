@@ -1,19 +1,25 @@
 """Build the State of Mexico map of the home page: municipal outlines and what each one publishes.
 
-Writes data/map/2027/state_map.json, which the site draws at build time. Two sources, kept apart:
+Writes data/map/2027/state_map.json, which the site draws at build time. Three sources, kept apart:
 
 - Outlines: INEGI, Marco Geoestadistico 2024, layer 15mun (state 15, 125 municipalities),
   in Lambert Conformal Conic over ITRF2008 (EPSG:6372). The shapefile is not versioned; its zip and
   sha256 live next to the other sources in ~/dev/datos/fuentes-inegi/mg2024/. The outlines are
   transformed for the web, and the file says so, as INEGI's terms of free use require: each ring is
   simplified (Douglas-Peucker), scaled to the SVG viewBox and rounded to 0.1 px.
+- Neighbouring states: INEGI, Marco Geoestadistico 2024, version integrada, layer 00ent (same CRS,
+  EPSG:6372). Only the eight states that touch the State of Mexico, clipped to the frame of the map
+  (the state plus a margin) and simplified the same way, with their name and INEGI's abbreviation.
+  They are context, never clickable, and nothing is published about them.
 - Summary per municipality: counts and the lowest and highest unit value of land published in
   Decree 386 (2027), read from data/land_values/2027/, each figure with its page and line. Selecting
   the minimum and maximum of published values is not a valuation: no figure is computed.
 
 Standard library only. Usage (from the repository root):
 
-    python3 -I data-pipeline/build_state_map.py --source ~/dev/datos/fuentes-inegi/mg2024/extraido/conjunto_de_datos/15mun
+    python3 -I data-pipeline/build_state_map.py \
+        --source ~/dev/datos/fuentes-inegi/mg2024/extraido/conjunto_de_datos/15mun \
+        --states ~/dev/datos/fuentes-inegi/mg2024/extraido_nacional/conjunto_de_datos/00ent
 """
 
 from __future__ import annotations
@@ -36,8 +42,28 @@ SOURCE_URL = (
     "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/"
     "geografia/marcogeo/794551132173/15_mexico.zip"
 )
+STATES_ZIP_SHA256 = "6f0101fade017742934e008da93d6464621ddf2547c5d9e59d60da7607a58419"
+STATES_URL = (
+    "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/"
+    "geografia/marcogeo/794551132173/mg_2024_integrado.zip"
+)
 STATE_CODE = "15"
 VIEW_WIDTH = 640
+MARGIN_M = 6000  # frame around the state: room for the neighbours' names without shrinking the state much
+# The eight states that touch the State of Mexico: the name a reader knows (INEGI's NOMGEO may be
+# longer, e.g. «Michoacán de Ocampo») and INEGI's abbreviation for narrow screens.
+NEIGHBOURS = {
+    "09": ("Ciudad de México", "CDMX"),
+    "12": ("Guerrero", "Gro."),
+    "13": ("Hidalgo", "Hgo."),
+    "16": ("Michoacán", "Mich."),
+    "17": ("Morelos", "Mor."),
+    "21": ("Puebla", "Pue."),
+    "22": ("Querétaro", "Qro."),
+    "29": ("Tlaxcala", "Tlax."),
+}
+LABEL_GRID_M = 1000
+LABEL_PAD = 8  # SVG units between a name and the edge of the map
 TOLERANCE_M = 200  # about 0.6 px at this width: below what the eye can see
 MIN_RING_POINTS = 4
 
@@ -116,6 +142,67 @@ def simplify(points: list[tuple[float, float]], tolerance: float) -> list[tuple[
     return [p for p, k in zip(points, keep) if k]
 
 
+def clip_ring(ring, box) -> list[tuple[float, float]]:
+    """Sutherland-Hodgman: the part of a ring inside an axis-aligned box (xmin, ymin, xmax, ymax).
+    Pieces that leave and come back stay one ring joined along the box edge, which is drawn at the
+    edge of the map and so cannot be seen."""
+    xmin, ymin, xmax, ymax = box
+    edges = [
+        (lambda p: p[0] >= xmin, lambda a, b: (xmin, a[1] + (b[1] - a[1]) * (xmin - a[0]) / (b[0] - a[0]))),
+        (lambda p: p[0] <= xmax, lambda a, b: (xmax, a[1] + (b[1] - a[1]) * (xmax - a[0]) / (b[0] - a[0]))),
+        (lambda p: p[1] >= ymin, lambda a, b: (a[0] + (b[0] - a[0]) * (ymin - a[1]) / (b[1] - a[1]), ymin)),
+        (lambda p: p[1] <= ymax, lambda a, b: (a[0] + (b[0] - a[0]) * (ymax - a[1]) / (b[1] - a[1]), ymax)),
+    ]
+    pts = list(ring[:-1]) if ring and ring[0] == ring[-1] else list(ring)
+    for inside, cut in edges:
+        if not pts:
+            break
+        out = []
+        for i, cur in enumerate(pts):
+            prev = pts[i - 1]
+            if inside(cur):
+                if not inside(prev):
+                    out.append(cut(prev, cur))
+                out.append(cur)
+            elif inside(prev):
+                out.append(cut(prev, cur))
+        pts = out
+    return pts + pts[:1] if pts else []
+
+
+def _inside(point, rings) -> bool:
+    """Even-odd rule over every ring, so holes count."""
+    x, y = point
+    hit = False
+    for ring in rings:
+        for (ax, ay), (bx, by) in zip(ring, ring[1:]):
+            if (ay > y) != (by > y) and x < ax + (bx - ax) * (y - ay) / (by - ay):
+                hit = not hit
+    return hit
+
+
+def label_point(rings, box, step: float = LABEL_GRID_M) -> tuple[float, float]:
+    """The point of the clipped area farthest from its edges and from the frame, on a regular grid:
+    where a name has the most room. Deterministic, so the map does not move between builds."""
+    xmin, ymin, xmax, ymax = box
+    segments = [(a, b) for ring in rings for a, b in zip(ring, ring[1:])]
+    best, best_d = None, -1.0
+    y = ymin + step / 2
+    while y < ymax:
+        x = xmin + step / 2
+        while x < xmax:
+            if _inside((x, y), rings):
+                d = min(_segment_distance((x, y), a, b) for a, b in segments)
+                d = min(d, x - xmin, xmax - x, y - ymin, ymax - y)
+                if d > best_d:
+                    best, best_d = (x, y), d
+            x += step
+        y += step
+    if best is None:
+        raise ValueError("no room for a label")
+    return best
+
+
 def svg_path(rings, origin: tuple[float, float], top: float, scale: float) -> str:
     parts = []
     for ring in rings:
@@ -159,7 +246,52 @@ def published_summary(cadastral_code: str) -> dict[str, object]:
 # --- the file -------------------------------------------------------------------------------------
 
 
-def build(source: Path) -> dict[str, object]:
+def state_label(states: Path, box, origin, top, scale) -> list[float]:
+    """Where «Estado de México» goes: the point of the state with the most room (outline from 00ent)."""
+    rows = read_dbf(states.with_suffix(".dbf"))
+    shapes = read_polygons(states.with_suffix(".shp"))
+    rings = next(r for row, r in zip(rows, shapes) if row["CVE_ENT"] == STATE_CODE)
+    rings = [simplify(r, TOLERANCE_M) for r in rings]
+    lx, ly = label_point(rings, box)
+    return [round((lx - origin[0]) * scale, 1), round((top - ly) * scale, 1)]
+
+
+def neighbours(states: Path, box, origin, top, scale) -> list[dict[str, object]]:
+    rows = read_dbf(states.with_suffix(".dbf"))
+    shapes = read_polygons(states.with_suffix(".shp"))
+    found = []
+    for row, rings in zip(rows, shapes):
+        code = row["CVE_ENT"]
+        if code not in NEIGHBOURS:
+            continue
+        clipped = [c for c in (clip_ring(simplify(r, TOLERANCE_M), box) for r in rings) if len(c) > MIN_RING_POINTS]
+        if not clipped:
+            raise ValueError(f"state {code} does not reach the frame")
+        name, short = NEIGHBOURS[code]
+        lx, ly = label_point(clipped, box)
+        x = round((lx - origin[0]) * scale, 1)
+        # Near a side the name grows inward, so it is never cut by the edge of the map.
+        anchor = "end" if x > 0.85 * VIEW_WIDTH else "start" if x < 0.15 * VIEW_WIDTH else "middle"
+        x = {"end": VIEW_WIDTH - LABEL_PAD, "start": LABEL_PAD}.get(anchor, x)
+        found.append(
+            {
+                "inegi_code": code,
+                "name": name,
+                "official_name": row["NOMGEO"],
+                "short_name": short,
+                "path": svg_path(clipped, origin, top, scale),
+                "label": [x, round((top - ly) * scale, 1)],
+                "anchor": anchor,
+            }
+        )
+        if code == STATE_CODE:
+            continue
+    if sorted(x["inegi_code"] for x in found) != sorted(NEIGHBOURS):
+        raise ValueError(f"neighbours found: {[x['inegi_code'] for x in found]}")
+    return sorted(found, key=lambda x: x["inegi_code"])
+
+
+def build(source: Path, states: Path) -> dict[str, object]:
     with CATALOG.open(encoding="utf-8", newline="") as f:
         by_inegi = {r["inegi_code"]: r for r in csv.DictReader(f) if r["inegi_state_code"] == STATE_CODE}
     rows = read_dbf(source.with_suffix(".dbf"))
@@ -169,8 +301,10 @@ def build(source: Path) -> dict[str, object]:
 
     xs = [x for rings in shapes for ring in rings for x, _ in ring]
     ys = [y for rings in shapes for ring in rings for _, y in ring]
-    scale = VIEW_WIDTH / (max(xs) - min(xs))
-    height = round((max(ys) - min(ys)) * scale, 1)
+    box = (min(xs) - MARGIN_M, min(ys) - MARGIN_M, max(xs) + MARGIN_M, max(ys) + MARGIN_M)
+    origin, top = (box[0], 0), box[3]
+    scale = VIEW_WIDTH / (box[2] - box[0])
+    height = round((box[3] - box[1]) * scale, 1)
 
     municipalities = []
     for row, rings in zip(rows, shapes):
@@ -182,7 +316,7 @@ def build(source: Path) -> dict[str, object]:
                 "cadastral_code": cat["cadastral_code"],
                 "inegi_code": row["CVE_MUN"],
                 "name": row["NOMGEO"],
-                "path": svg_path(rings, (min(xs), 0), max(ys), scale),
+                "path": svg_path(rings, origin, top, scale),
                 "published": published_summary(cat["cadastral_code"]),
             }
         )
@@ -208,6 +342,17 @@ def build(source: Path) -> dict[str, object]:
                 "caso deben asumirse como fuente oficial de la división político-administrativa."
             ),
         },
+        "neighbours_source": {
+            "product": "Marco Geoestadístico 2024, versión integrada, capa 00ent",
+            "url": STATES_URL,
+            "zip_sha256": STATES_ZIP_SHA256,
+            "transformation": (
+                f"Contornos de los ocho estados colindantes recortados al marco del mapa (el estado más "
+                f"{MARGIN_M // 1000} km), simplificados igual que los municipios; no es un producto de INEGI."
+            ),
+        },
+        "neighbours": neighbours(states, box, origin, top, scale),
+        "state_label": state_label(states, box, origin, top, scale),
         "values_source": {
             "credit": "Decreto 386, Tablas de valores unitarios de suelo y construcciones 2027",
             "published": "Gaceta del Gobierno del Estado de México, 2-dic-2026",
@@ -225,6 +370,7 @@ def render(doc: dict[str, object]) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--source", required=True, type=Path, help="path of 15mun, without extension")
+    parser.add_argument("--states", required=True, type=Path, help="path of 00ent, without extension")
     parser.add_argument("--zip", type=Path, help="the downloaded 15_mexico.zip, to check its sha256")
     args = parser.parse_args()
     if args.zip is not None:
@@ -232,7 +378,7 @@ def main() -> None:
         if digest != SOURCE_ZIP_SHA256:
             raise SystemExit(f"{args.zip}: sha256 {digest} is not the recorded one")
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(render(build(args.source.expanduser())), encoding="utf-8")
+    OUTPUT.write_text(render(build(args.source.expanduser(), args.states.expanduser())), encoding="utf-8")
     print(f"wrote {OUTPUT.relative_to(ROOT)}")
 
 

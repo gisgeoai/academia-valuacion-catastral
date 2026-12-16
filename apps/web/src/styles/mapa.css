@@ -72,20 +72,63 @@ main.portada {
 }
 
 /* Clicks go through the name, to the municipality under it if any. */
-.mapa-estado {
-  position: absolute;
-  right: 0;
-  bottom: 6%;
-  max-width: 11ch;
-  color: var(--color-texto-tenue);
+
+/* The neighbouring states: context in the background, never clickable (DESIGN.md section 8). */
+.mapa-vecino {
+  fill: var(--color-superficie-hundida);
+  stroke: var(--color-borde);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+
+/*
+ * Their names, in the epigraph style and texto-tenue, with a halo of their own fill. Sizes are in
+ * SVG units (the drawing is 640 wide), set per breakpoint so a name reads at 12 px or more; the full
+ * name from 768 px, INEGI's abbreviation below.
+ */
+.mapa-vecinos-nombres text,
+.mapa-estado-nombre text {
+  fill: var(--color-texto-tenue);
   font-family: var(--tipo-epigrafe-familia);
-  font-size: var(--tipo-epigrafe-tamano);
+  font-size: 30px;
   font-weight: var(--tipo-epigrafe-peso);
-  line-height: var(--tipo-epigrafe-interlinea);
-  letter-spacing: var(--tipo-epigrafe-tracking);
-  text-align: end;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  dominant-baseline: middle;
   pointer-events: none;
+  paint-order: stroke;
+  stroke: var(--color-superficie-hundida);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.mapa-vecinos-nombres text[text-anchor='middle'] {
+  text-anchor: middle;
+}
+
+/*
+ * «Estado de México» inside the state, where it has the most room: larger, in capitals and in
+ * texto-suave, so the state reads above its neighbours. Two lines below 1,024 px, one on a computer.
+ */
+.mapa-estado-nombre text {
+  fill: var(--color-texto-suave);
+  font-size: 34px;
+  letter-spacing: var(--tipo-epigrafe-tracking);
+  text-anchor: middle;
+  text-transform: uppercase;
+  stroke: var(--color-superficie);
+}
+
+.mapa-estado-nombre .una-linea {
+  display: none;
+}
+
+/* It steps aside when it would cover the chosen municipality (mapa.ts). */
+.mapa-estado-nombre.apartado {
+  visibility: hidden;
+}
+
+.mapa-vecinos-nombres .nombre-largo {
+  display: none;
 }
 
 .mapa-municipio {
@@ -228,10 +271,11 @@ main.portada {
   }
 
   .portada-consulta {
-    --mapa-lado: clamp(200px, calc(100svh - 23rem), 640px);
+    --mapa-lado: clamp(200px, calc(100svh - 19.5rem), 640px);
     margin-top: var(--espacio-xl);
   }
 
+  /* The list sits beside the map, at the top of the answer's column: the map starts right under the entry. */
   .mapa-tarjeta {
     display: grid;
     grid-template-columns: minmax(15rem, var(--mapa-lado)) minmax(18rem, 1fr);
@@ -239,7 +283,7 @@ main.portada {
     grid-template-areas:
       'titulo titulo'
       'entrada entrada'
-      'control resultado'
+      'mapa control'
       'mapa resultado'
       'creditos creditos';
     column-gap: var(--espacio-lg);
@@ -267,6 +311,19 @@ main.portada {
     grid-area: mapa;
   }
 
+  .mapa-control {
+    margin-top: var(--espacio-sm);
+  }
+
+  .mapa-vecinos-nombres text {
+    font-size: 20px;
+  }
+
+  .mapa-estado-nombre text {
+    font-size: 24px;
+  }
+
+
   .mapa-resultado {
     grid-area: resultado;
     margin-top: var(--espacio-md);
@@ -287,7 +344,7 @@ main.portada {
 /* Computer: the card and, beside it, the simulator, both seen on arrival. */
 @media (min-width: 1024px) {
   .portada-consulta {
-    grid-template-columns: minmax(0, 1fr) minmax(20rem, 34%);
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 30%);
     align-items: start;
   }
 }
@@ -295,6 +352,55 @@ main.portada {
 /* Desktop: the panel gets the width of its figures at full size. */
 @media (min-width: 1200px) {
   .mapa-tarjeta {
-    grid-template-columns: minmax(15rem, var(--mapa-lado)) minmax(20rem, 1fr);
+    grid-template-columns: minmax(15rem, var(--mapa-lado)) minmax(18rem, 1fr);
+  }
+}
+
+/*
+ * Computer from 1,200 px, where the map is about 450 px wide: the full names of the neighbours and
+ * «Estado de México» in one line. Below, INEGI's abbreviations and the state's name in two lines.
+ */
+@media (min-width: 1200px) {
+  .mapa-vecinos-nombres .nombre-largo {
+    display: inline;
+  }
+
+  .mapa-vecinos-nombres .nombre-corto {
+    display: none;
+  }
+
+  /* Mexico City is too small for its full name at any size: «CDMX» everywhere. */
+  .mapa-vecinos-nombres [data-vecino='09'] .nombre-largo {
+    display: none;
+  }
+
+  .mapa-vecinos-nombres [data-vecino='09'] .nombre-corto {
+    display: inline;
+  }
+
+  .mapa-estado-nombre .una-linea {
+    display: inline;
+  }
+
+  .mapa-estado-nombre .dos-lineas {
+    display: none;
+  }
+}
+
+/* With JS, the names keep the same size on every screen: 12 px for a neighbour, 14 px for the state. */
+.mapa-svg[data-escala] .mapa-vecinos-nombres text {
+  font-size: calc(12px / var(--mapa-escala));
+  stroke-width: calc(3px / var(--mapa-escala));
+}
+
+.mapa-svg[data-escala] .mapa-estado-nombre text {
+  font-size: calc(14px / var(--mapa-escala));
+  stroke-width: calc(3px / var(--mapa-escala));
+}
+
+/* The narrowest phones: the map is about 170 px wide, so the state's name drops to 12 px. */
+@media (max-width: 374px) {
+  .mapa-svg[data-escala] .mapa-estado-nombre text {
+    font-size: calc(12px / var(--mapa-escala));
   }
 }

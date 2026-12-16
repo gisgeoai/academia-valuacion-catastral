@@ -615,9 +615,10 @@ cifra ni su sello**.
 
 **Portada.** Columna de 1,200 px. La consulta del mapa va primero, en una sola tarjeta (nivel 1, §7) que
 lleva la mirada en orden: título y entrada → lista de municipios → mapa → ficha del municipio → fuente.
-Desde 768 px la entrada ocupa el ancho de la tarjeta (dos renglones en la PC), la lista va encima del mapa
-y la ficha a su lado, alineada con la lista; desde 1,024 px el simulador queda a la derecha de la tarjeta
-y se ve al llegar; en tableta va debajo. En el teléfono la tarjeta es de una columna y llega a los bordes
+Desde 768 px la entrada ocupa el ancho de la tarjeta (dos renglones en la PC); el mapa empieza justo debajo,
+a la izquierda, y a su lado van la lista y, debajo de ella, la ficha (sesión 16: así el mapa gana el alto de
+la lista). Desde 1,024 px el simulador queda a la derecha de la tarjeta, en 30 % del ancho, y se ve al
+llegar; en tableta va debajo. En el teléfono la tarjeta es de una columna y llega a los bordes
 de la pantalla (sin filetes laterales), para no quitarle ancho al mapa. El lado del mapa se calcula con la
 altura de la pantalla (`svh`), no solo con el ancho. El `h1` usa `titulo-1` en todos los anchos; el aire
 entre encabezado, tarjeta y simulador es de 24–32 px en la PC.
@@ -832,11 +833,16 @@ Ayudan a reconocer un tema antes de leerlo. Reglas:
   `campo-cifra` (WCAG 2.5.7). La superficie la calcula el motor, nunca el mapa.
 - **Mapa del estado** (portada) — dentro de la tarjeta de la consulta. Contornos neutros; el municipio
   elegido, relleno y contorno `acento`, dibujado encima de sus vecinos para que se ubique aunque sea
-  pequeño. El nombre del estado, «Estado de México», es el `figcaption` del mapa: en `epigrafe` y
-  `texto-tenue`, en la esquina inferior derecha, donde no hay municipios (al lado del dibujo cuando el mapa
-  es más angosto que su columna); no recibe clics. Debajo, la fuente con el estado: «Fuente: INEGI, Marco
-  Geoestadístico 2024, municipios del Estado de México», en un renglón desde 768 px y en dos como máximo en
-  el teléfono. La ficha, dentro de la tarjeta, no es otra tarjeta: lleva solo el filete izquierdo de 3 px
+  pequeño. Alrededor, los ocho **estados colindantes** recortados al marco (el estado más 6 km), en
+  `superficie-hundida` con filete `borde`: contexto, sin clics y ocultos al lector de pantalla (la
+  descripción del mapa los nombra). Sus nombres van en `epigrafe` y `texto-tenue`, a 12 px en cualquier
+  pantalla, con halo de su relleno; desde 1,200 px el nombre completo, abajo la abreviatura de INEGI
+  (Qro., Hgo., Tlax., Pue., Mor., Gro., Mich.); la capital es «CDMX» siempre, porque no cabe más. Junto a
+  un borde, el nombre crece hacia dentro. «Estado de México» va dentro del estado, en el punto con más
+  espacio, en mayúsculas `texto-suave` a 14 px (12 px abajo de 375 px): en un renglón desde 1,200 px y en
+  dos abajo; se oculta si taparía al municipio elegido y el `figcaption` lo lleva para el lector. Debajo,
+  la fuente: «Fuente: INEGI, Marco Geoestadístico 2024; contornos simplificados, no oficiales», en un
+  renglón desde 768 px y en dos como máximo en el teléfono. La ficha, dentro de la tarjeta, no es otra tarjeta: lleva solo el filete izquierdo de 3 px
   `acento` (nivel 3).
 - **`croquis`** — el esquema de la manzana de cada caso del simulador. No es un mapa, y lo dice arriba
   del dibujo: la tabla publica códigos y calles, no su ubicación. Cada capa se distingue **sin color**:

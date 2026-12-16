@@ -24,8 +24,23 @@ export interface MunicipioDelMapa {
   };
 }
 
+/** A state that touches the State of Mexico: context only, never clickable. */
+export interface EstadoVecino {
+  readonly inegi_code: string;
+  readonly name: string;
+  readonly short_name: string;
+  readonly path: string;
+  /** Where its name goes: the point of its visible part with the most room. */
+  readonly label: readonly [number, number];
+  /** Near a side the name grows inward. */
+  readonly anchor: 'start' | 'middle' | 'end';
+}
+
 export interface ArchivoDelMapa {
   readonly view_box: readonly [number, number, number, number];
+  readonly neighbours: readonly EstadoVecino[];
+  /** Where «Estado de México» is written: the point of the state with the most room. */
+  readonly state_label: readonly [number, number];
   readonly outline_source: { readonly credit: string; readonly transformation: string; readonly not_official_boundaries: string };
   readonly municipalities: readonly MunicipioDelMapa[];
 }

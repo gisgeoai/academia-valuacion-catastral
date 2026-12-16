@@ -4,6 +4,18 @@
  * nothing is computed or formatted here. Loaded as an external module (ADR-10).
  */
 
+interface Caja {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}
+
+/** Whether two boxes overlap (touching edges do not count). */
+export function seCruzan(a: Caja, b: Caja): boolean {
+  return a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+}
+
 export function elegir(raiz: HTMLElement, codigo: string): void {
   for (const ficha of raiz.querySelectorAll<HTMLElement>('[data-ficha]')) ficha.hidden = ficha.dataset.ficha !== codigo;
   for (const path of raiz.querySelectorAll<SVGPathElement>('[data-municipio]')) {
@@ -11,6 +23,13 @@ export function elegir(raiz: HTMLElement, codigo: string): void {
     path.classList.toggle('mapa-elegido', elegido);
     // Drawn last, so the neighbors do not cover its outline: the smallest municipalities need it.
     if (elegido) path.parentNode?.append(path);
+  }
+  // «Estado de México» steps aside when it would cover the chosen municipality; the panel names it.
+  const nombre = raiz.querySelector<SVGGElement>('.mapa-estado-nombre');
+  const elegido = raiz.querySelector<SVGPathElement>('.mapa-elegido');
+  if (nombre) {
+    const texto = [...nombre.querySelectorAll<SVGTextElement>('text')].find((t) => t.getBBox().width > 0);
+    nombre.classList.toggle('apartado', !!elegido && !!texto && seCruzan(texto.getBBox(), elegido.getBBox()));
   }
   const vacio = raiz.querySelector<HTMLElement>('[data-mapa-vacio]');
   if (vacio) vacio.hidden = codigo !== '';
@@ -52,7 +71,24 @@ export function mostrarEleccion(raiz: HTMLElement, codigo: string): void {
   window.scrollBy({ top, behavior: sinMovimiento ? 'auto' : 'smooth' });
 }
 
+/**
+ * The names on the map are SVG text, so they shrink with the drawing. Its scale (drawn width over
+ * the width of the viewBox) goes into --mapa-escala and the stylesheet divides the size by it, so a
+ * name reads at the same size on any screen. Without JS the stylesheet keeps a size per breakpoint.
+ */
+export function escala(anchoDibujado: number, anchoDelDibujo: number): number {
+  return anchoDibujado > 0 && anchoDelDibujo > 0 ? anchoDibujado / anchoDelDibujo : 1;
+}
+
 if (typeof document !== 'undefined') {
+  for (const svg of document.querySelectorAll<SVGSVGElement>('.mapa-svg')) {
+    const ajustar = (): void => {
+      svg.style.setProperty('--mapa-escala', escala(svg.getBoundingClientRect().width, svg.viewBox.baseVal.width).toFixed(4));
+      svg.dataset.escala = '';
+    };
+    ajustar();
+    new ResizeObserver(ajustar).observe(svg);
+  }
   for (const raiz of document.querySelectorAll<HTMLElement>('[data-mapa]')) {
     const lista = raiz.querySelector<HTMLSelectElement>('[data-mapa-lista]');
     // Choosing in the list keeps the focus in the list: a keyboard user may go on to the next one.
