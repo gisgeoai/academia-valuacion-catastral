@@ -5,7 +5,7 @@
  * in the outline; the list opens in a native <details>, closed on arrival (DESIGN.md section 6).
  */
 import Icono from '../Icono.astro';
-import { NORMAS } from '../../lib/normas.ts';
+import { enlaceANorma, NORMAS } from '../../lib/normas.ts';
 import type { NormaDelPaso } from '../../content/simulador/normas.ts';
 
 interface Props {
@@ -25,7 +25,7 @@ const { paso, normas } = Astro.props;
       return (
         <li>
           <p class="normas-paso-ref">
-            <a href={norma.url} target="_blank" rel="noopener noreferrer">
+            <a href={enlaceANorma(n.norma, n.referencias)} target="_blank" rel="noopener noreferrer">
               {norma.corto}, {n.referencias}<span class="solo-lector"> (PDF oficial, abre en otra pestaña)</span>
             </a>
           </p>
