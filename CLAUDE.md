@@ -39,7 +39,9 @@ Three **superagents** in `.claude/agents/` carry fifteen **role profiles** (fict
 - **`revisor`** reviews and never edits (`disallowedTools: Edit, Write`).
 - **`dani-datos`** owns `data-pipeline/` and `data/`, GIS data and the future RAG corpus.
 
-A subagent cannot call another subagent: the main session routes reviews. Anything touching a cadastral value is built by `constructor` with **mateo** and reviewed by `revisor` with **vale**; UI is reviewed by `revisor` with **ulises**.
+**Working mode (since 16 Dec 2026): one session, one role at a time.** The main session plays each role itself: it loads the role's profile skill and follows its card in `docs/roles/<slug>.md` (level of intervention, working skills, guard mode, gate). A superagent runs only when the maintainer asks for it by name, never two at once. A review is a separate pass with no edits, from the diff (`docs/roles/README.md`).
+
+A subagent cannot call another subagent: the main session routes reviews. Anything touching a cadastral value is built with **mateo** and reviewed with **vale**; UI is reviewed with **ulises** (in the main session, or by `constructor` and `revisor` when the maintainer asks for them).
 
 | Codename | Slug | Role (seniority it reasons with) | Owns | Skills | Superagent |
 | --- | --- | --- | --- | --- | --- |

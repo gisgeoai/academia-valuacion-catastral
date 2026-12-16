@@ -7,7 +7,17 @@ reviews and merges, and every formula still needs review by a **certified apprai
 published (`docs/PLAN.md` section 8).
 
 The table of owners in [`CLAUDE.md`](../CLAUDE.md) is the source of truth. Status as of
-**14 Dec 2026**.
+**16 Dec 2026**.
+
+## Working mode: one session, one role at a time
+
+Since 16 Dec 2026 the main session plays every role itself, one after the other, by loading the
+role's profile skill. The superagents below stay defined but run only when the maintainer asks for
+one by name, and never two at once: each one starts cold at about 16,000 tokens and does not see the
+conversation. Each role has a **reference card** in [`docs/roles/`](roles/README.md) with its level
+of intervention (owner, gate, decides, dormant), when it intervenes, the skills, tools and guard
+mode it needs, what must be true before the work moves on, and whom it hands off to. Reviews keep
+the builder and reviewer apart by rule: a review pass is announced, edits nothing and reads the diff.
 
 ## Why superagents
 
@@ -22,7 +32,8 @@ agent was called often: one agent per role split the work into parts that were r
   profiles and loads the one for the path or topic it touches.
 - The builder and the reviewer are **separate agents** on purpose: `revisor` has no Edit or Write
   tool, so whoever reviews a figure or a screen cannot change it. A subagent cannot call another
-  subagent, so the main session routes each review.
+  subagent, so the main session routes each review. In the single-session mode the same
+  separation is a rule of the review pass ([`docs/roles/README.md`](roles/README.md)).
 
 ## Superagents
 
@@ -39,23 +50,25 @@ legal meaning.
 
 ## Profiles
 
+Each codename links to its reference card.
+
 | Codename | Profile skill | Role | Owns | Superagent |
 | --- | --- | --- | --- | --- |
-| Pablo | `perfil-pablo-producto` | Education product director | Scope, priorities, success criteria | constructor |
-| Vale | `perfil-vale-valuadora` | Senior cadastral appraiser, State of Mexico | Formulas, factors, citations, "criterio" labels; reviews the engine tests. Never produces a value | revisor |
-| Regina | `perfil-regina-registral` | Property-registry and condominium lawyer | Modules 1, 7, 8; validity dates of the regulations | revisor |
-| Inés | `perfil-ines-instruccional` | Instructional designer | Lessons, quizzes, step feedback | constructor |
-| Arturo | `perfil-arturo-arquitecto` | Web software architect | Repo structure, ADRs, package boundaries, database design | constructor |
-| Mateo | `perfil-mateo-motor` | Domain and calculation-engine engineer | `packages/motor-valuacion` (coverage ≥ 90 %, mutation ≥ 80 %) | constructor |
-| Fede | `perfil-fede-frontend` | Frontend developer, React/Astro/XState | `apps/web` components and simulators | constructor |
-| Ulises | `perfil-ulises-ux` | UX/UI and accessibility designer | `DESIGN.md`, tokens, UI review on every PR. Reviews; does not edit | revisor |
-| Gisela | `perfil-gisela-gis` | GIS analyst and cartographer | Maps and synthetic cartography | dani-datos |
-| Dani | `perfil-dani-datos` | Data engineer, Python | `data-pipeline/`, `data/`, validation layers V1–V5 | dani-datos |
-| Quique | `perfil-quique-qa` | QA engineer, Playwright | `e2e/`, accessibility checks, Lighthouse ≥ 90 | constructor |
-| Sebas | `perfil-sebas-seguridad` | DevOps and security engineer | `.github/`, security headers, Cloudflare, `docs/seguridad.md`, dependencies | constructor (build) · revisor (audit) |
-| Priscila | `perfil-priscila-privacidad` | Personal-data lawyer (LFPDPPP) | Privacy and educational-use notices, licenses | revisor |
-| Tere | `perfil-tere-textos` | Content designer and UX writer, es-MX | Every visible text, lesson wording | constructor (write) · revisor (review) |
-| Rafa | `perfil-rafa-rag` | AI/RAG engineer (from 2028) | Link to the regulatory assistant. Never computes values | dani-datos |
+| [Pablo](roles/pablo-producto.md) | `perfil-pablo-producto` | Education product director | Scope, priorities, success criteria | constructor |
+| [Vale](roles/vale-valuadora.md) | `perfil-vale-valuadora` | Senior cadastral appraiser, State of Mexico | Formulas, factors, citations, "criterio" labels; reviews the engine tests. Never produces a value | revisor |
+| [Regina](roles/regina-registral.md) | `perfil-regina-registral` | Property-registry and condominium lawyer | Modules 1, 7, 8; validity dates of the regulations | revisor |
+| [Inés](roles/ines-instruccional.md) | `perfil-ines-instruccional` | Instructional designer | Lessons, quizzes, step feedback | constructor |
+| [Arturo](roles/arturo-arquitecto.md) | `perfil-arturo-arquitecto` | Web software architect | Repo structure, ADRs, package boundaries, database design | constructor |
+| [Mateo](roles/mateo-motor.md) | `perfil-mateo-motor` | Domain and calculation-engine engineer | `packages/motor-valuacion` (coverage ≥ 90 %, mutation ≥ 80 %) | constructor |
+| [Fede](roles/fede-frontend.md) | `perfil-fede-frontend` | Frontend developer, React/Astro/XState | `apps/web` components and simulators | constructor |
+| [Ulises](roles/ulises-ux.md) | `perfil-ulises-ux` | UX/UI and accessibility designer | `DESIGN.md`, tokens, UI review on every PR. Reviews; does not edit | revisor |
+| [Gisela](roles/gisela-gis.md) | `perfil-gisela-gis` | GIS analyst and cartographer | Maps and synthetic cartography | dani-datos |
+| [Dani](roles/dani-datos.md) | `perfil-dani-datos` | Data engineer, Python | `data-pipeline/`, `data/`, validation layers V1–V5 | dani-datos |
+| [Quique](roles/quique-qa.md) | `perfil-quique-qa` | QA engineer, Playwright | `e2e/`, accessibility checks, Lighthouse ≥ 90 | constructor |
+| [Sebas](roles/sebas-seguridad.md) | `perfil-sebas-seguridad` | DevOps and security engineer | `.github/`, security headers, Cloudflare, `docs/seguridad.md`, dependencies | constructor (build) · revisor (audit) |
+| [Priscila](roles/priscila-privacidad.md) | `perfil-priscila-privacidad` | Personal-data lawyer (LFPDPPP) | Privacy and educational-use notices, licenses | revisor |
+| [Tere](roles/tere-textos.md) | `perfil-tere-textos` | Content designer and UX writer, es-MX | Every visible text, lesson wording | constructor (write) · revisor (review) |
+| [Rafa](roles/rafa-rag.md) | `perfil-rafa-rag` | AI/RAG engineer (from 2028) | Link to the regulatory assistant. Never computes values | dani-datos |
 
 Rules every agent shares (from `CLAUDE.md`): no institutional or personal data, only public
 regulations and synthetic parcels; **cadastral values are computed only by deterministic, tested
