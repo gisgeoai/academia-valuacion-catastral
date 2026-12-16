@@ -65,30 +65,6 @@ h1 {
   color: var(--color-texto-suave);
 }
 
-/* aviso-uso-educativo (DESIGN.md section 8). */
-.aviso {
-  margin: var(--espacio-xl) 0;
-  padding: var(--espacio-sm) var(--espacio-md);
-  background: var(--color-superficie-hundida);
-  color: var(--color-texto-suave);
-  border-radius: var(--radio-none);
-  font-size: var(--tipo-cuerpo-chico-tamano);
-  line-height: var(--tipo-cuerpo-chico-interlinea);
-}
-
-.aviso h2 {
-  margin: 0 0 var(--espacio-xs);
-  color: var(--color-texto);
-  font-size: var(--tipo-titulo-3-tamano);
-  font-weight: var(--tipo-titulo-3-peso);
-  line-height: var(--tipo-titulo-3-interlinea);
-}
-
-.aviso ul {
-  margin: 0;
-  padding-left: var(--espacio-lg);
-}
-
 a {
   color: var(--color-acento);
   text-underline-offset: 0.15em;

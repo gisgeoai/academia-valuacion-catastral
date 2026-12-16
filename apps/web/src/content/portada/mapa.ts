@@ -1,9 +1,9 @@
 /**
  * Wording of the State of Mexico map of the home page, in es-MX. Owner: tere-textos
  * (session 12). The entry says, in two lines on a computer, what the student sees and why it matters.
- * The credit under the map names the source and the state; what INEGI's terms of free use also ask
- * for (the transformation made, and that the outlines are not official boundaries) is in the
- * educational notice.
+ * The credit under the map names the source and says what INEGI's terms of free use ask for: the
+ * outlines were simplified here and are not official boundaries (session 16: the long home notice is
+ * gone, so this moved into the credit).
  */
 
 export const MAPA_TEXTOS = {
@@ -21,7 +21,7 @@ export const MAPA_TEXTOS = {
   /** The name of the state, written on the map itself. */
   estado: 'Estado de México',
   /** What follows «Fuente: INEGI,» in the credit line. */
-  creditoResto: 'Marco Geoestadístico 2024, municipios del Estado de México',
+  creditoResto: 'Marco Geoestadístico 2024; contornos simplificados, no oficiales.',
   /** Product page of the Marco Geoestadístico; checked on 10-dic-2026. */
   enlaceInegi: 'https://www.inegi.org.mx/temas/mg/',
   tituloMapa: 'Mapa de los 125 municipios del Estado de México',

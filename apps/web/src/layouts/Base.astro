@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import PrecargaFuentes from '../components/PrecargaFuentes.astro';
-import { NOMBRE_SITIO } from '../content/portada/textos.ts';
+import { AVISO_PIE, NOMBRE_SITIO } from '../content/portada/textos.ts';
 import { PRIVACIDAD } from '../content/privacidad.ts';
 
 interface Props {
@@ -27,8 +27,7 @@ const { titulo, descripcion } = Astro.props;
     <slot />
     <footer class="aviso-uso-educativo">
       <p>
-        Uso educativo: predios ficticios; no son avalúos ni valores catastrales oficiales. Tablas públicas: Decreto 386,
-        Gaceta del Gobierno, 2-dic-2026. <a class="enlace-pie" href="/privacidad/">{PRIVACIDAD.enlacePie}</a>
+        {AVISO_PIE} <a class="enlace-pie" href="/privacidad/">{PRIVACIDAD.enlacePie}</a>
       </p>
     </footer>
   </body>
