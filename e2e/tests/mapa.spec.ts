@@ -119,16 +119,15 @@ test('the map names the state on the drawing, readable and without taking the cl
     const figura = page.getByRole('figure', { name: 'Estado de México' });
     await expect(figura).toBeVisible();
     await expect(figura.getByRole('img', { name: /Mapa de los 125 municipios del Estado de México/ })).toBeVisible();
-    const estado = figura.locator('figcaption');
-    await expect(estado).toBeInViewport();
+    // Written inside the state, where it has the most room (DESIGN.md section 8).
+    const estado = figura.locator('.mapa-estado-nombre text:visible');
+    await expect(estado).toBeInViewport({ ratio: 1 });
     const caja = (await estado.boundingBox())!;
-    const dibujo = (await figura.boundingBox())!;
-    // Inside the figure, at its bottom right corner.
-    expect(caja.x + caja.width).toBeLessThanOrEqual(dibujo.x + dibujo.width + 1);
-    expect(caja.y + caja.height).toBeLessThanOrEqual(dibujo.y + dibujo.height + 1);
-    expect(caja.y).toBeGreaterThan(dibujo.y + dibujo.height / 2);
-    const estilo = await estado.evaluate((e) => ({ size: parseFloat(getComputedStyle(e).fontSize), eventos: getComputedStyle(e).pointerEvents }));
-    expect(estilo.size).toBeGreaterThanOrEqual(13);
+    const dibujo = (await figura.locator('svg').boundingBox())!;
+    expect(caja.x).toBeGreaterThanOrEqual(dibujo.x);
+    expect(caja.x + caja.width).toBeLessThanOrEqual(dibujo.x + dibujo.width);
+    const estilo = await estado.evaluate((e) => ({ alto: e.getBoundingClientRect().height, eventos: getComputedStyle(e).pointerEvents }));
+    expect(estilo.alto).toBeGreaterThanOrEqual(12);
     expect(estilo.eventos).toBe('none');
   }
 });
@@ -143,10 +142,11 @@ test('the list, the map and the panel of the chosen municipality are in one card
   const lista = (await tarjeta.getByLabel('Municipio', { exact: true }).boundingBox())!;
   const mapa = (await tarjeta.getByRole('img', { name: /Mapa de los 125 municipios/ }).boundingBox())!;
   const ficha = (await tarjeta.getByRole('region', { name: cuautitlan.name }).boundingBox())!;
-  // Computer: the list above the map, the panel beside them, from the height of the list.
-  expect(mapa.y).toBeGreaterThanOrEqual(lista.y + lista.height);
+  // Computer (session 16): the map on the left from under the entry; beside it, the list and under it the panel.
+  expect(lista.x).toBeGreaterThanOrEqual(mapa.x + mapa.width);
+  expect(Math.abs(mapa.y - lista.y)).toBeLessThan(2);
   expect(ficha.x).toBeGreaterThanOrEqual(mapa.x + mapa.width);
-  expect(Math.abs(ficha.y - lista.y)).toBeLessThan(24);
+  expect(ficha.y).toBeGreaterThanOrEqual(lista.y + lista.height);
   // Phone: the same card, one column: list, map, panel.
   await page.setViewportSize({ width: 375, height: 667 });
   const movil = { mapa: (await tarjeta.getByRole('img', { name: /Mapa/ }).boundingBox())!, ficha: (await tarjeta.getByRole('region', { name: cuautitlan.name }).boundingBox())! };
@@ -180,4 +180,61 @@ test('each source chip of the panel opens the official decree at its page, in a 
     await expect(chip).toHaveAttribute('target', '_blank');
     await expect(chip).toHaveAttribute('rel', 'noopener noreferrer');
   }
+});
+
+/** The neighbouring states and the state's name (session 16). */
+for (const [width, height, largo] of [[320, 568, false], [375, 667, false], [800, 1100, false], [1366, 768, true]] as const) {
+  test(`at ${width}x${height} the eight neighbours are named ${largo ? 'in full' : 'by abbreviation'}, at 12 px, inside the map`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const svg = page.locator('.mapa-svg');
+    await expect(svg).toHaveAttribute('data-escala', '');
+    const caja = (await svg.boundingBox())!;
+    const nombres = await page.locator('.mapa-vecinos-nombres text').evaluateAll((textos) =>
+      textos.map((t) => {
+        const r = t.getBoundingClientRect();
+        const visible = [...t.querySelectorAll('tspan')].find((s) => getComputedStyle(s).display !== 'none')!;
+        return { texto: visible.textContent, x: r.left, derecha: r.right, y: r.top, abajo: r.bottom, alto: r.height };
+      }),
+    );
+    expect(nombres.map((n) => n.texto)).toEqual(
+      largo
+        ? ['CDMX', 'Guerrero', 'Hidalgo', 'Michoacán', 'Morelos', 'Puebla', 'Querétaro', 'Tlaxcala']
+        : ['CDMX', 'Gro.', 'Hgo.', 'Mich.', 'Mor.', 'Pue.', 'Qro.', 'Tlax.'],
+    );
+    for (const n of nombres) {
+      expect(n.alto, n.texto!).toBeGreaterThanOrEqual(11);
+      expect(n.x, n.texto!).toBeGreaterThanOrEqual(caja.x - 0.5);
+      expect(n.derecha, n.texto!).toBeLessThanOrEqual(caja.x + caja.width + 0.5);
+      expect(n.y, n.texto!).toBeGreaterThanOrEqual(caja.y - 0.5);
+      expect(n.abajo, n.texto!).toBeLessThanOrEqual(caja.y + caja.height + 0.5);
+    }
+    // «Estado de México»: one line on a computer, two below; never hidden from the accessible name.
+    const estado = page.locator('.mapa-estado-nombre text:visible');
+    await expect(estado).toHaveCount(1);
+    await expect(estado.locator('tspan')).toHaveCount(largo ? 0 : 2);
+    await expect(page.locator('.mapa-figura figcaption')).toHaveText('Estado de México');
+  });
+}
+
+test('the neighbours are context only: hidden from assistive technology and never clickable', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.mapa-vecinos')).toHaveAttribute('aria-hidden', 'true');
+  await expect(page.locator('.mapa-vecinos-nombres')).toHaveAttribute('aria-hidden', 'true');
+  await expect(page.locator('.mapa-vecinos [data-municipio]')).toHaveCount(0);
+  await expect(page.getByRole('img', { name: /Mapa de los 125 municipios/ })).toHaveAccessibleName(/Querétaro, Hidalgo, Tlaxcala/);
+});
+
+test('the state name steps aside when it would cover the chosen municipality, and comes back for another', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto('/');
+  const lista = page.getByLabel('Municipio', { exact: true });
+  const nombre = page.locator('.mapa-estado-nombre');
+  await lista.selectOption('107'); // Valle de Bravo, under the name
+  await expect(nombre).toHaveClass(/apartado/);
+  await expect(nombre.locator('text:visible')).toHaveCount(0);
+  await lista.selectOption('001'); // Cuautitlán, far from it
+  await expect(nombre).not.toHaveClass(/apartado/);
+  await expect(nombre.locator('text:visible')).toHaveCount(1);
 });
