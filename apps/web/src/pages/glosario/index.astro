@@ -3,11 +3,18 @@ import Base from '../../layouts/Base.astro';
 import Icono from '../../components/Icono.astro';
 import Volver from '../../components/navegacion/Volver.astro';
 import '../../styles/glosario.css';
-import { GLOSARIO } from '../../lib/glosario.ts';
-import { ICONOS_TEMAS } from '../../lib/iconos.ts';
+import { GLOSARIO, INDICE_AZ } from '../../lib/glosario.ts';
 import { enlaceANorma, NORMAS } from '../../lib/normas.ts';
 import { QUIEN_CONFIRMA_EN_GENERAL } from '../../content/criterio.ts';
 
+/*
+ * Layout of the approved mockup (Figma, «Glosario · maquetación (sesión 13)», updated in session 16):
+ * search box, A–Z index, «Temas», and the five topics folded under their own heading, one open at
+ * a time, its heading held at the top while its terms scroll (maintainer, session 16). The draft notice goes above the search box from 768 px and below the topics on a phone,
+ * so the topics are in view on arrival (DESIGN.md section 6); the copy that is not shown is
+ * display:none, so it is not read twice.
+ */
+const aviso = 'Las definiciones sencillas están pendientes de revisión por un valuador certificado; las citas ya se cotejaron con el texto oficial.';
 ---
 
 <Base titulo="Glosario" descripcion="Los términos de la valuación catastral del Estado de México, en palabras sencillas y con el texto oficial que los define.">
@@ -16,9 +23,11 @@ import { QUIEN_CONFIRMA_EN_GENERAL } from '../../content/criterio.ts';
     <Volver href="/" texto="Volver al inicio" />
     <p class="etiqueta">Glosario</p>
     <h1>Palabras de la valuación catastral</h1>
+    <p class="aviso-borrador aviso-arriba"><strong>Borrador.</strong> {aviso}</p>
+
     <div class="glosario-buscador" data-buscador hidden>
+      <label for="buscar-termino"><Icono nombre="buscar" />Busca un término</label>
       <div class="glosario-buscador-campo">
-        <label for="buscar-termino"><Icono nombre="buscar" />Buscar un término</label>
         <input
           id="buscar-termino"
           type="search"
@@ -26,91 +35,100 @@ import { QUIEN_CONFIRMA_EN_GENERAL } from '../../content/criterio.ts';
           aria-autocomplete="list"
           aria-expanded="false"
           aria-controls="buscar-sugerencias"
-          aria-describedby="buscar-termino-ayuda"
+          placeholder="Por ejemplo, indiviso"
+          maxlength="40"
           autocomplete="off"
           spellcheck="false"
           enterkeyhint="go"
         />
-        <ul id="buscar-sugerencias" role="listbox" aria-label="Términos sugeridos" hidden></ul>
       </div>
-      <p id="buscar-termino-ayuda" class="glosario-buscador-ayuda">Escribe una letra y elige en la lista.</p>
       <p class="glosario-buscador-estado" role="status"></p>
+      <ul id="buscar-sugerencias" role="listbox" aria-label="Términos sugeridos" hidden></ul>
     </div>
 
-    <p class="resumen">
-      Cada término se explica primero en palabras sencillas. Debajo está el texto de la ley o del reglamento que lo define, tal
-      como se publicó, con el enlace al documento oficial.
-    </p>
-    <p class="aviso-borrador">
-      <strong>Borrador.</strong> Las definiciones sencillas están pendientes de revisión por un valuador certificado. Las citas
-      textuales sí se cotejaron palabra por palabra con el texto oficial.
-    </p>
-
-    <nav aria-label="Temas del glosario">
-      <ul class="glosario-temas">
-        {GLOSARIO.grupos.map((g, i) => (
-          <li><a href={`#tema-${i + 1}`} class="con-icono"><Icono nombre={ICONOS_TEMAS[i]!} />{g.titulo}</a></li>
+    <nav class="indice-az" aria-label="Índice alfabético">
+      <ul>
+        {INDICE_AZ.map((l) => (
+          <li>
+            <a href={`#${l.terminos[0]!.id}`} class="letra-az" data-letra={l.letra}>
+              {l.letra}<span class="solo-lector"> · términos con {l.letra}</span>
+            </a>
+          </li>
         ))}
       </ul>
+      <div id="indice-az-panel" class="indice-az-panel" hidden>
+        <p class="indice-az-conteo" role="status"></p>
+        <ul class="indice-az-lista"></ul>
+      </div>
     </nav>
 
-    {GLOSARIO.grupos.map((g, i) => (
-      <section class="glosario-tema" aria-labelledby={`tema-${i + 1}`}>
-        <h2 id={`tema-${i + 1}`}>
-          <button
-            type="button"
-            class="glosario-tema-boton con-icono"
-            aria-expanded="false"
-            aria-controls={`tema-${i + 1}-terminos`}
-          >
-            <Icono nombre={ICONOS_TEMAS[i]!} />{g.titulo}
-          </button>
-        </h2>
-        <p class="glosario-tema-nombres">{g.terminos.map((t) => t.termino).join(' · ')}</p>
-        <div id={`tema-${i + 1}-terminos`} class="glosario-tema-contenido" hidden="until-found">
-        <dl class="glosario-lista">
-          {g.terminos.map((t) => {
-            const norma = t.cita.norma === 'criterio' ? null : NORMAS[t.cita.norma];
-            const ref = norma === null ? '' : `${norma.corto}, ${t.cita.referencia}`;
-            const href = t.cita.norma === 'criterio' ? '' : enlaceANorma(t.cita.norma, t.cita.referencia);
-            return (
-              <div class="glosario-termino">
-                <dt id={t.id}>{t.termino}</dt>
-                <dd>
-                  <p>{t.sencillo}</p>
-                  {norma === null ? (
-                    <p class="glosario-fuente">{QUIEN_CONFIRMA_EN_GENERAL}</p>
-                  ) : t.cita.texto === null ? (
-                    <p class="glosario-fuente">
-                      <a href={href} target="_blank" rel="noopener noreferrer">
-                        {ref}
-                        <span class="solo-lector"> (PDF oficial, abre en otra pestaña)</span>
-                      </a>
-                      {t.cita.nota === undefined ? null : <span> · {t.cita.nota}</span>}
-                    </p>
-                  ) : (
-                    <details class="cita-normativa">
-                      <summary>Texto oficial · {ref}</summary>
-                      <blockquote>
-                        <p>«{t.cita.texto}»</p>
-                        <footer>
-                          <a href={href} target="_blank" rel="noopener noreferrer">
-                            {norma?.nombre}<span class="solo-lector"> (PDF oficial, abre en otra pestaña)</span>
-                          </a>
-                          , {t.cita.referencia}. {norma?.publicacion}.
-                        </footer>
-                      </blockquote>
-                    </details>
-                  )}
-                </dd>
-              </div>
-            );
-          })}
-        </dl>
-        </div>
-      </section>
-    ))}
+    <section class="glosario-temas" aria-labelledby="temas-titulo">
+      <h2 id="temas-titulo" class="temas-encabezado">Temas</h2>
 
+      {GLOSARIO.grupos.map((g, i) => (
+        <section class="glosario-tema" aria-labelledby={`tema-${i + 1}`} data-tema={g.titulo}>
+          <h3 id={`tema-${i + 1}`}>
+            <button
+              type="button"
+              class="glosario-tema-boton"
+              aria-expanded="false"
+              aria-controls={`tema-${i + 1}-terminos`}
+            >
+              <Icono nombre={g.icono} />
+              <span class="glosario-tema-textos">
+                <span class="glosario-tema-titulo">
+                  {g.titulo} · {g.terminos.length}<span class="glosario-tema-palabra"> {g.terminos.length === 1 ? 'término' : 'términos'}</span>
+                </span>
+                <span class="glosario-tema-resumen">{g.resumen}</span>
+              </span>
+            </button>
+          </h3>
+          <div id={`tema-${i + 1}-terminos`} class="glosario-tema-contenido" hidden="until-found">
+          <dl class="glosario-lista">
+            {g.terminos.map((t) => {
+              const norma = t.cita.norma === 'criterio' ? null : NORMAS[t.cita.norma];
+              const ref = norma === null ? '' : `${norma.corto}, ${t.cita.referencia}`;
+              const href = t.cita.norma === 'criterio' ? '' : enlaceANorma(t.cita.norma, t.cita.referencia);
+              return (
+                <div class="glosario-termino">
+                  <dt id={t.id}>{t.termino}</dt>
+                  <dd>
+                    <p>{t.sencillo}</p>
+                    {norma === null ? (
+                      <p class="glosario-fuente">{QUIEN_CONFIRMA_EN_GENERAL}</p>
+                    ) : t.cita.texto === null ? (
+                      <p class="glosario-fuente">
+                        <a href={href} target="_blank" rel="noopener noreferrer">
+                          {ref}
+                          <span class="solo-lector"> (PDF oficial, abre en otra pestaña)</span>
+                        </a>
+                        {t.cita.nota === undefined ? null : <span> · {t.cita.nota}</span>}
+                      </p>
+                    ) : (
+                      <details class="cita-normativa">
+                        <summary>Texto oficial · {ref}</summary>
+                        <blockquote>
+                          <p>«{t.cita.texto}»</p>
+                          <footer>
+                            <a href={href} target="_blank" rel="noopener noreferrer">
+                              {norma?.nombre}<span class="solo-lector"> (PDF oficial, abre en otra pestaña)</span>
+                            </a>
+                            , {t.cita.referencia}. {norma?.publicacion}.
+                          </footer>
+                        </blockquote>
+                      </details>
+                    )}
+                  </dd>
+                </div>
+              );
+            })}
+          </dl>
+          </div>
+        </section>
+      ))}
+    </section>
+
+    <p class="aviso-borrador aviso-abajo"><strong>Borrador.</strong> {aviso}</p>
     <p class="pie">
       Citas cotejadas el 9 de diciembre de 2026 contra los textos publicados por el Poder Legislativo del Estado de México. Este
       glosario no sustituye a la norma: ante cualquier diferencia, manda el texto oficial.
@@ -118,6 +136,7 @@ import { QUIEN_CONFIRMA_EN_GENERAL } from '../../content/criterio.ts';
   </main>
   <script>
     import '../../components/glosario/abrir-tema.ts';
+    import '../../components/glosario/indice-az.ts';
     import '../../components/glosario/buscador.ts';
   </script>
 </Base>
