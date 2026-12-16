@@ -97,28 +97,61 @@
 }
 
 /*
- * Each topic opens on demand (scroll budget, DESIGN.md section 6), like normas-paso: the h2 stays in
- * the page outline and the summary is a 44 px target that also lists the terms, so a reader can see
- * what a topic holds without opening it.
+ * Each topic folds under its own heading (scroll budget, DESIGN.md section 6). The h2 holds a button
+ * (WAI-ARIA disclosure): the title keeps the heading's type and the text color, with its icon; a
+ * chevron at the right edge turns when open. Under it, while closed, the names of its terms.
  */
-.glosario-tema > summary {
+.glosario-tema h2 {
+  margin: 0;
+}
+
+.glosario-tema-boton {
+  width: 100%;
   min-height: 44px;
-  padding: var(--espacio-sm) 0;
-  color: var(--color-acento);
-  font-weight: 500;
+  margin: 0;
+  padding: var(--espacio-xs) 0;
+  background: none;
+  border: 0;
+  color: var(--color-texto);
+  font: inherit;
+  text-align: left;
   cursor: pointer;
 }
 
-.glosario-tema-nombres {
-  display: block;
-  margin-top: var(--espacio-xxs);
-  color: var(--color-texto-suave);
-  font-size: var(--tipo-cuerpo-chico-tamano);
-  font-weight: 400;
+.glosario-tema-boton::after {
+  content: '';
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  align-self: center;
+  margin: 0 var(--espacio-xs) 0 auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
 }
 
-.glosario-tema[open] .glosario-tema-nombres {
+.glosario-tema-boton[aria-expanded='true']::after {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glosario-tema-boton::after {
+    transition: transform 150ms ease-out;
+  }
+}
+
+.glosario-tema-nombres {
+  margin: 0;
+  color: var(--color-texto-suave);
+  font-size: var(--tipo-cuerpo-chico-tamano);
+}
+
+.glosario-tema:has(.glosario-tema-boton[aria-expanded='true']) .glosario-tema-nombres {
   display: none;
+}
+
+.glosario-tema-contenido {
+  margin-top: var(--espacio-sm);
 }
 
 /*
