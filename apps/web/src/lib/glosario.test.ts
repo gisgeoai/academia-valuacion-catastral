@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GLOSARIO, TERMINOS, enlaceAlTermino } from './glosario.ts';
+import { GLOSARIO, INDICE_AZ, TERMINOS, enlaceAlTermino, letraDe } from './glosario.ts';
+import { ICONOS } from './iconos.ts';
 import { NORMAS } from './normas.ts';
 
 test('every term has a unique id, a plain definition and a known source', () => {
@@ -34,14 +35,30 @@ test('inside each topic the terms are in Spanish alphabetical order, accents ign
     const nombres = g.terminos.map((x) => x.termino);
     assert.deepEqual(nombres, [...nombres].sort((a, b) => orden.compare(a, b)), g.titulo);
   }
-  const tablas = GLOSARIO.grupos.find((g) => g.titulo === 'Las tablas de valores')!;
+  const tablas = GLOSARIO.grupos.find((g) => g.titulo === 'Tablas de valores')!;
   assert.equal(tablas.terminos[0].termino, 'Área homogénea');
-  assert.equal(GLOSARIO.grupos[0].terminos[0].termino, 'Acceso principal');
+  assert.equal(GLOSARIO.grupos.find((g) => g.titulo === 'Terreno e inmueble')!.terminos[0].termino, 'Acceso principal');
 });
 
-test('the topics keep their order', () => {
+test('the topics are in Spanish alphabetical order, without articles', () => {
   assert.deepEqual(
     GLOSARIO.grupos.map((g) => g.titulo),
-    ['El territorio y el inmueble', 'Las tablas de valores', 'El valor', 'Condominios', 'Cómo se usan estas palabras en este sitio'],
+    ['Condominios', 'Palabras de este sitio', 'Tablas de valores', 'Terreno e inmueble', 'Valor catastral'],
   );
+  for (const g of GLOSARIO.grupos) assert.doesNotMatch(g.titulo, /^(El|La|Los|Las) /);
+});
+
+test('every topic has a one-line summary and its own icon', () => {
+  for (const g of GLOSARIO.grupos) {
+    assert.ok(g.resumen.length > 0 && g.resumen.length <= 36, g.titulo);
+    assert.ok(g.icono in ICONOS, g.titulo);
+  }
+  assert.equal(new Set(GLOSARIO.grupos.map((g) => g.icono)).size, GLOSARIO.grupos.length);
+});
+
+test('the A-Z index lists only the letters that start a term, accents folded', () => {
+  assert.equal(letraDe('Área común'), 'A');
+  assert.deepEqual(INDICE_AZ.map((l) => l.letra), ['A', 'B', 'C', 'F', 'I', 'L', 'M', 'P', 'T', 'V', 'Z']);
+  assert.equal(INDICE_AZ.reduce((n, l) => n + l.terminos.length, 0), TERMINOS.length);
+  assert.deepEqual(INDICE_AZ.find((l) => l.letra === 'C')!.terminos.map((t) => t.termino), ['Catastro', 'Clave catastral', 'Criterio']);
 });

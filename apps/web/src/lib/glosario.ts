@@ -5,6 +5,8 @@
  */
 
 import datos from '../content/glosario/terminos.json' with { type: 'json' };
+import { letraDe } from './buscar-terminos.ts';
+import type { NombreIcono } from './iconos.ts';
 import type { ClaveNorma } from './normas.ts';
 
 export interface CitaGlosario {
@@ -24,6 +26,9 @@ export interface Termino {
 
 export interface GrupoGlosario {
   readonly titulo: string;
+  /** One line in plain words: what the topic holds (up to 36 characters, one line at 375 px). */
+  readonly resumen: string;
+  readonly icono: NombreIcono;
   readonly terminos: readonly Termino[];
 }
 
@@ -32,13 +37,17 @@ const fuente = datos as { readonly status: string; readonly grupos: readonly Gru
 /** Spanish alphabetical order: accents and case do not change the order («Área» goes with «A»). */
 const ALFABETICO = new Intl.Collator('es-MX', { sensitivity: 'base' });
 
-/** The topics keep their order; the terms inside each topic are sorted alphabetically, to find them fast. */
+/** Topics and the terms inside each topic are both in Spanish alphabetical order, to find them fast. */
 export const GLOSARIO: { readonly status: string; readonly grupos: readonly GrupoGlosario[] } = {
   status: fuente.status,
-  grupos: fuente.grupos.map((g) => ({
-    titulo: g.titulo,
-    terminos: [...g.terminos].sort((a, b) => ALFABETICO.compare(a.termino, b.termino)),
-  })),
+  grupos: [...fuente.grupos]
+    .sort((a, b) => ALFABETICO.compare(a.titulo, b.titulo))
+    .map((g) => ({
+      titulo: g.titulo,
+      resumen: g.resumen,
+      icono: g.icono,
+      terminos: [...g.terminos].sort((a, b) => ALFABETICO.compare(a.termino, b.termino)),
+    })),
 };
 
 export const TERMINOS: readonly Termino[] = GLOSARIO.grupos.flatMap((g) => g.terminos);
@@ -48,3 +57,15 @@ export function enlaceAlTermino(id: string): string {
   if (!TERMINOS.some((t) => t.id === id)) throw new Error(`unknown glossary term ${id}`);
   return `/glosario/#${id}`;
 }
+
+/** The A–Z index: only the letters that start a term, each with its terms in alphabetical order. */
+export const INDICE_AZ: readonly { readonly letra: string; readonly terminos: readonly Termino[] }[] = (() => {
+  const porLetra = new Map<string, Termino[]>();
+  for (const t of [...TERMINOS].sort((a, b) => ALFABETICO.compare(a.termino, b.termino))) {
+    const letra = letraDe(t.termino);
+    porLetra.set(letra, [...(porLetra.get(letra) ?? []), t]);
+  }
+  return [...porLetra].map(([letra, terminos]) => ({ letra, terminos }));
+})();
+
+export { letraDe };

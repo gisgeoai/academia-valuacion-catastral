@@ -3,13 +3,13 @@ import { test } from 'node:test';
 
 import { TITULOS_PASOS } from '../components/simulador/maquina.ts';
 import { GLOSARIO } from './glosario.ts';
-import { ICONOS, ICONOS_PASOS, ICONOS_TEMAS } from './iconos.ts';
+import { ICONOS, ICONOS_PASOS } from './iconos.ts';
 
 test('every step and every glossary topic has its own icon', () => {
   assert.equal(ICONOS_PASOS.length, TITULOS_PASOS.length);
   assert.equal(new Set(ICONOS_PASOS).size, ICONOS_PASOS.length);
-  assert.equal(ICONOS_TEMAS.length, GLOSARIO.grupos.length);
-  assert.equal(new Set(ICONOS_TEMAS).size, ICONOS_TEMAS.length);
+  const temas = GLOSARIO.grupos.map((g) => g.icono);
+  assert.equal(new Set(temas).size, temas.length);
 });
 
 test('no two icons share a drawing: one icon, one meaning', () => {

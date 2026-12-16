@@ -49,5 +49,3 @@ export type NombreIcono = keyof typeof ICONOS;
 /** The icon of each step of the simulator, in order. */
 export const ICONOS_PASOS: readonly NombreIcono[] = ['ubicar', 'medir', 'suelo', 'construccion', 'total'];
 
-/** The icon of each topic of the glossary, in order. */
-export const ICONOS_TEMAS: readonly NombreIcono[] = ['mapa', 'tabla', 'total', 'construccion', 'glosario'];
