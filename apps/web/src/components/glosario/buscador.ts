@@ -2,24 +2,37 @@
  * The glossary search box: suggestions from the first letter, as an ARIA 1.2 combobox with a listbox
  * (WCAG 2.2: 4.1.2 name and role, 2.1.1 keyboard, 4.1.3 status messages). Arrow keys move through the
  * suggestions, Enter opens the chosen term, Escape closes the list and a second Escape clears the box.
- * The terms are read from the page itself, so nothing is duplicated. Without JavaScript the box stays
- * hidden and the topics still open by hand. Loaded as an external module (ADR-10).
+ * Approved mockup: up to 5 suggestions below 768 px and 8 from there; the count line («22 términos
+ * coinciden; se muestran 5.») sits above the list, outside it; each option shows the term, with the
+ * matching letters marked, and its topic below. The typed text only ever enters the page as text
+ * (textContent and <mark> nodes, never innerHTML) and the page moves only to the id of a listed term.
+ * The terms are read from the page itself. Without JavaScript the box stays hidden. External module (ADR-10).
  */
 
-import { sugerir, type TerminoBuscable } from '../../lib/buscar-terminos.ts';
+import { buscar, textoConteo, tramoCoincidente, type TerminoBuscable } from '../../lib/buscar-terminos.ts';
 
 const raiz = document.querySelector<HTMLElement>('[data-buscador]');
 const campo = raiz?.querySelector<HTMLInputElement>('input[role="combobox"]') ?? null;
 const lista = raiz?.querySelector<HTMLUListElement>('[role="listbox"]') ?? null;
 const estado = raiz?.querySelector<HTMLElement>('[role="status"]') ?? null;
+const ANCHO = window.matchMedia('(min-width: 768px)');
 
 function terminosDeLaPagina(): readonly TerminoBuscable[] {
   return [...document.querySelectorAll<HTMLElement>('.glosario-termino dt[id]')].map((dt) => ({
     id: dt.id,
     termino: dt.textContent?.trim() ?? '',
-    tema: dt.closest('section')?.querySelector('h2')?.textContent?.trim() ?? '',
+    tema: dt.closest<HTMLElement>('section.glosario-tema')?.dataset.tema ?? '',
     sencillo: dt.nextElementSibling?.querySelector('p')?.textContent ?? '',
   }));
+}
+
+/** The term's name with the matching part inside a <mark>, built as nodes. */
+function nombreMarcado(termino: string, consulta: string): Node[] {
+  const tramo = tramoCoincidente(termino, consulta);
+  if (tramo === null) return [document.createTextNode(termino)];
+  const marca = document.createElement('mark');
+  marca.textContent = termino.slice(tramo[0], tramo[1]);
+  return [document.createTextNode(termino.slice(0, tramo[0])), marca, document.createTextNode(termino.slice(tramo[1]))];
 }
 
 if (raiz && campo && lista && estado) {
@@ -60,7 +73,8 @@ if (raiz && campo && lista && estado) {
   };
 
   const dibujar = (): void => {
-    sugeridos = sugerir(terminos, campo.value);
+    const todos = buscar(terminos, campo.value);
+    sugeridos = todos.slice(0, ANCHO.matches ? 8 : 5);
     lista.replaceChildren(
       ...sugeridos.map((t, i) => {
         const li = document.createElement('li');
@@ -68,7 +82,8 @@ if (raiz && campo && lista && estado) {
         li.setAttribute('role', 'option');
         li.setAttribute('aria-selected', 'false');
         const nombre = document.createElement('span');
-        nombre.textContent = t.termino;
+        nombre.className = 'glosario-sugerencia-nombre';
+        nombre.append(...nombreMarcado(t.termino, campo.value));
         const tema = document.createElement('span');
         tema.className = 'glosario-sugerencia-tema';
         tema.textContent = t.tema;
@@ -86,11 +101,9 @@ if (raiz && campo && lista && estado) {
       estado.textContent = '';
       return;
     }
-    const n = sugeridos.length;
-    estado.textContent =
-      n === 0 ? `Ningún término contiene «${campo.value.trim()}».` : n === 1 ? '1 término sugerido.' : `${n} términos sugeridos.`;
-    lista.hidden = n === 0;
-    campo.setAttribute('aria-expanded', String(n > 0));
+    estado.textContent = textoConteo(todos.length, sugeridos.length);
+    lista.hidden = sugeridos.length === 0;
+    campo.setAttribute('aria-expanded', String(sugeridos.length > 0));
     marcar(-1);
   };
 
