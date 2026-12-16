@@ -5,6 +5,9 @@
 
 export const NOMBRE_SITIO = 'Aprende Valuación Catastral';
 
+/** The one educational notice of the site, in the footer of every page (session 16: no long notice). */
+export const AVISO_PIE = 'Uso educativo: predios ficticios; no son avalúos ni valores catastrales oficiales.';
+
 export const PORTADA = {
   resumen: '¿De dónde sale el valor de un predio? Practica y compruébalo.',
   descripcion:
@@ -15,9 +18,4 @@ export const PORTADA = {
     entrada: (casos: number) => `Elige entre ${casos} predios ficticios; si fallas, ves la regla y su cita.`,
     boton: 'Elegir un caso',
   },
-  aviso: [
-    'Este sitio es solo para aprender: no emite avalúos ni valores catastrales oficiales.',
-    'Todos los predios y condominios son ficticios; no usamos datos de personas ni de padrones institucionales.',
-    'Las normas y tablas de valores citadas son públicas, con su fuente y fecha.',
-  ],
 } as const;

@@ -48,15 +48,15 @@ test('the map credits INEGI and names the state, in one line on a computer; the 
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto('/');
   const creditos = page.locator('.mapa-creditos');
-  await expect(creditos).toHaveText('Fuente: INEGI (abre en otra pestaña), Marco Geoestadístico 2024, municipios del Estado de México');
+  await expect(creditos).toHaveText('Fuente: INEGI (abre en otra pestaña), Marco Geoestadístico 2024; contornos simplificados, no oficiales.');
   await expect(creditos.getByRole('link', { name: /^INEGI/ })).toHaveAttribute('href', 'https://www.inegi.org.mx/temas/mg/');
   expect((await creditos.boundingBox())!.height).toBeLessThan(24);
   // On the narrowest phone the state does not fit in one line: two at most.
   await page.setViewportSize({ width: 320, height: 568 });
   expect((await creditos.boundingBox())!.height).toBeLessThan(44);
-  const aviso = page.getByRole('region', { name: 'Aviso de uso educativo' });
-  await expect(aviso).toContainText('no es un producto de INEGI');
-  await expect(aviso).toContainText('fuente oficial de la división político-administrativa');
+  // The long home notice is gone (session 16): one short line in the footer, nothing else.
+  await expect(page.getByRole('region', { name: 'Aviso de uso educativo' })).toHaveCount(0);
+  await expect(page.locator('footer.aviso-uso-educativo')).toHaveText(/^Uso educativo: predios ficticios; no son avalúos ni valores catastrales oficiales\. Privacidad$/);
 });
 
 /** Scroll budget (DESIGN.md section 6). */

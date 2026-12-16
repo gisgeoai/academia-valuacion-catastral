@@ -289,11 +289,12 @@ components:
     padding: 12px 16px
     borderLeft: 3px solid {colors.borde-control}
   aviso-uso-educativo:
-    backgroundColor: "{colors.superficie-hundida}"
-    textColor: "{colors.texto-suave}"
-    typography: "{typography.cuerpo-chico}"
+    backgroundColor: transparent
+    textColor: "{colors.texto-tenue}"
+    typography: "{typography.pie}"
     rounded: "{rounded.none}"
-    padding: 12px 16px
+    padding: 8px 24px
+    borderTop: 1px solid {colors.borde}
   nota-practica:
     backgroundColor: transparent
     textColor: "{colors.texto-suave}"
@@ -768,8 +769,9 @@ Cada uno existe en el `components:` del encabezado; aquí va lo que el token no 
   esa página, en otra pestaña, con el texto oculto «(PDF oficial, abre en otra pestaña)»; igual en el
   simulador y en la ficha del municipio de la portada. Su objetivo táctil mide 44 px: una caja invisible
   (`::after`) lo extiende 13 px arriba y abajo, sin hacer más alto el chip ni la página.
-- **`aviso-uso-educativo`** — en el pie de toda vista que muestre un cálculo y en cada página
-  impresa.
+- **`aviso-uso-educativo`** — una sola oración en el pie de cada página, con «Privacidad» al final
+  (un renglón en la PC): predios ficticios, no son avalúos ni valores catastrales oficiales. No hay otro
+  aviso largo; lo que piden los términos de INEGI va en el crédito del mapa (sesión 16).
 - **`nota-practica`** — aparece **solo** cuando la edición en uso está en `validated` y no en
   `in_force`: un renglón de texto sin recuadro que dice que los resultados son de práctica y desde cuándo
   rigen las tablas, con el enlace oficial en «tablas 2027». Lo dispara el aviso que ya devuelve el motor

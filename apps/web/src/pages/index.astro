@@ -8,10 +8,9 @@ import Icono from '../components/Icono.astro';
 import MapaEstado from '../components/mapa/MapaEstado.astro';
 import NotaPractica from '../components/NotaPractica.astro';
 import PrecargaFuentes from '../components/PrecargaFuentes.astro';
-import { NOMBRE_SITIO, PORTADA as T } from '../content/portada/textos.ts';
+import { AVISO_PIE, NOMBRE_SITIO, PORTADA as T } from '../content/portada/textos.ts';
 import { PRIVACIDAD } from '../content/privacidad.ts';
 import { ICONOS_PASOS } from '../lib/iconos.ts';
-import { MAPA } from '../lib/mapa.ts';
 import { SIMULADOR } from '../lib/casos.ts';
 import { PASOS_DISPONIBLES, TITULOS_PASOS } from '../components/simulador/maquina.ts';
 
@@ -56,18 +55,12 @@ const casos = SIMULADOR.cases.length;
         </section>
       </MapaEstado>
 
-      <section aria-labelledby="aviso-titulo" class="aviso">
-        <h2 id="aviso-titulo" class="con-icono"><Icono nombre="aviso" />Aviso de uso educativo</h2>
-        <ul>
-          {T.aviso.map((punto) => <li>{punto}</li>)}
-          <li>Mapa: {MAPA.outline_source.transformation} {MAPA.outline_source.not_official_boundaries}</li>
-        </ul>
-      </section>
-
       <p class="contacto con-icono">
         <Icono nombre="correo" /><span>Contacto: <Fragment set:html={'<!--email_off--><a href="mailto:contacto@catastroabierto.org">contacto@catastroabierto.org</a><!--/email_off-->'} /></span>
       </p>
-      <p class="contacto"><a class="enlace-pie" href="/privacidad/">{PRIVACIDAD.enlacePie}</a></p>
     </main>
+    <footer class="aviso-uso-educativo">
+      <p>{AVISO_PIE} <a class="enlace-pie" href="/privacidad/">{PRIVACIDAD.enlacePie}</a></p>
+    </footer>
   </body>
 </html>
