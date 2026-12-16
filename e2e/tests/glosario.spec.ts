@@ -22,6 +22,8 @@ test('a term shows its plain definition and, on request, the official text with 
 
 test('the official text opens with the keyboard', async ({ page }) => {
   await page.goto('/glosario/');
+  await page.locator('#tema-4 + details > summary').focus();
+  await page.keyboard.press('Enter');
   await page.locator('#indiviso ~ dd summary').focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('#indiviso ~ dd blockquote')).toContainText('Al porcentaje determinado para cada unidad condominal');
@@ -36,7 +38,7 @@ test('the terms of each topic are listed in alphabetical order', async ({ page }
   await page.goto('/glosario/');
   const orden = new Intl.Collator('es-MX', { sensitivity: 'base' });
   for (const seccion of await page.locator('main section').all()) {
-    const terminos = await seccion.locator('dt').allInnerTexts();
+    const terminos = (await seccion.locator('dt').allTextContents()).map((t) => t.trim());
     expect(terminos.length).toBeGreaterThan(0);
     expect(terminos).toEqual([...terminos].sort((a, b) => orden.compare(a, b)));
   }
@@ -57,4 +59,72 @@ test('the term «Criterio» says who to ask', async ({ page }) => {
   await expect(termino).toContainText('valuador certificado');
   await expect(termino).toContainText('IGECEM');
   await expect(termino.getByRole('link', { name: /CFEM, art\. 169/ })).toHaveAttribute('href', /codvig007\.pdf#page=205$/);
+});
+
+test('every topic is closed on arrival and its summary names its terms', async ({ page }) => {
+  await page.goto('/glosario/');
+  const temas = page.locator('details.glosario-tema');
+  await expect(temas).toHaveCount(5);
+  for (const tema of await temas.all()) {
+    await expect(tema).not.toHaveAttribute('open', '');
+    await expect(tema.locator('dl')).toBeHidden();
+  }
+  await expect(temas.nth(1).locator(':scope > summary')).toContainText('Ver los 5 términos');
+  await expect(temas.nth(1).locator(':scope > summary')).toContainText('Banda de valor');
+});
+
+test('a link to a term or to a topic opens only that topic', async ({ page }) => {
+  await page.goto('/glosario/#indiviso');
+  await expect(page.locator('#indiviso')).toBeInViewport();
+  await expect(page.locator('details.glosario-tema[open]')).toHaveCount(1);
+  await page.getByRole('navigation', { name: 'Temas del glosario' }).getByRole('link', { name: 'Las tablas de valores' }).click();
+  await expect(page.locator('#area-homogenea')).toBeVisible();
+  await expect(page.locator('details.glosario-tema[open]')).toHaveCount(2);
+});
+
+test('the closed glossary fits in a short page (scroll budget)', async ({ page }) => {
+  // With every topic open the page measured 8,475 px at 320 x 568 and 5,889 px at 1366 x 768.
+  for (const [ancho, alto, tope] of [[320, 568, 2800], [375, 667, 2550], [1366, 768, 2050]] as const) {
+    await page.setViewportSize({ width: ancho, height: alto });
+    await page.goto('/glosario/');
+    const altura = await page.evaluate(() => document.documentElement.scrollHeight);
+    expect(altura, `${ancho} x ${alto}`).toBeLessThanOrEqual(tope);
+    await expect(page.getByRole('combobox', { name: 'Buscar un término' }), 'search box on arrival').toBeInViewport({ ratio: 1 });
+  }
+});
+
+test('the search box suggests terms from the first letter and opens the chosen one', async ({ page }) => {
+  await page.goto('/glosario/');
+  const campo = page.getByRole('combobox', { name: 'Buscar un término' });
+  await expect(campo).toBeVisible();
+  await campo.fill('i');
+  const lista = page.getByRole('listbox', { name: 'Términos sugeridos' });
+  await expect(lista).toBeVisible();
+  await expect(campo).toHaveAttribute('aria-expanded', 'true');
+  await expect(lista.getByRole('option').first()).toContainText('Indiviso');
+  await expect(page.getByRole('status')).toContainText('sugerido');
+  await lista.getByRole('option', { name: /Indiviso/ }).click();
+  await expect(page).toHaveURL(/#indiviso$/);
+  await expect(page.locator('#indiviso')).toBeInViewport();
+  await expect(page.locator('#indiviso ~ dd > p').first()).toBeVisible();
+});
+
+test('the search works with the keyboard, without accents, and Escape closes then clears', async ({ page }) => {
+  await page.goto('/glosario/');
+  const campo = page.getByRole('combobox', { name: 'Buscar un término' });
+  await campo.focus();
+  await page.keyboard.type('area h');
+  await page.keyboard.press('ArrowDown');
+  await expect(campo).toHaveAttribute('aria-activedescendant', 'sugerencia-area-homogenea');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#area-homogenea')).toBeInViewport();
+  await campo.focus();
+  await campo.fill('zzz');
+  await expect(page.getByRole('status')).toContainText('Ningún término');
+  await expect(page.getByRole('listbox')).toBeHidden();
+  await campo.fill('cat');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('listbox')).toBeHidden();
+  await page.keyboard.press('Escape');
+  await expect(campo).toHaveValue('');
 });
