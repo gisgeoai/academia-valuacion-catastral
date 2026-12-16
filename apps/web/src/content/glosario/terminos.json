@@ -3,7 +3,9 @@
  "status": "Borrador de la sesión 10, pendiente de revisión técnica (vale-valuadora) y de redacción (ines-instruccional, tere-textos), y de un valuador certificado.",
  "grupos": [
   {
-   "titulo": "El territorio y el inmueble",
+   "titulo": "Terreno e inmueble",
+   "resumen": "Cómo se ubica y se nombra un predio",
+   "icono": "mapa",
    "terminos": [
     {
      "id": "catastro",
@@ -56,7 +58,9 @@
    ]
   },
   {
-   "titulo": "Las tablas de valores",
+   "titulo": "Tablas de valores",
+   "resumen": "El valor del m² que se publica",
+   "icono": "tabla",
    "terminos": [
     {
      "id": "tablas-de-valores",
@@ -91,7 +95,9 @@
    ]
   },
   {
-   "titulo": "El valor",
+   "titulo": "Valor catastral",
+   "resumen": "Qué es y qué lo sube o lo baja",
+   "icono": "total",
    "terminos": [
     {
      "id": "valor-catastral",
@@ -121,6 +127,8 @@
   },
   {
    "titulo": "Condominios",
+   "resumen": "Lo propio y lo común de cada dueño",
+   "icono": "construccion",
    "terminos": [
     {
      "id": "area-privativa",
@@ -143,7 +151,9 @@
    ]
   },
   {
-   "titulo": "Cómo se usan estas palabras en este sitio",
+   "titulo": "Palabras de este sitio",
+   "resumen": "Criterio y modo de práctica",
+   "icono": "glosario",
    "terminos": [
     {
      "id": "criterio",
