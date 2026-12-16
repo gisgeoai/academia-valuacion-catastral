@@ -43,6 +43,7 @@ REQUIRED: list[tuple[str, str, float, str]] = [
     ("texto-suave", "superficie-hundida", TEXT, "secundario en renglon alterno"),
     ("texto-tenue", "fondo", TEXT, "ayuda, pie, estado bloqueado"),
     ("texto-tenue", "superficie", TEXT, "ayuda en tarjeta"),
+    ("texto-tenue", "superficie-hundida", TEXT, "nombres de los estados colindantes en el mapa"),
     ("acento", "fondo", TEXT, "enlace y etiqueta de accion"),
     ("acento", "superficie", TEXT, "enlace en tarjeta"),
     ("acento", "superficie-hundida", TEXT, "enlace en renglon alterno"),

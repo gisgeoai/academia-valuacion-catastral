@@ -20,12 +20,15 @@ export const MAPA_TEXTOS = {
   masAlto: 'Suelo: valor más alto',
   /** The name of the state, written on the map itself. */
   estado: 'Estado de México',
+  /** The same name in two lines, for screens narrower than a computer. */
+  estadoEnDosLineas: ['Estado de', 'México'],
   /** What follows «Fuente: INEGI,» in the credit line. */
   creditoResto: 'Marco Geoestadístico 2024; contornos simplificados, no oficiales.',
   /** Product page of the Marco Geoestadístico; checked on 10-dic-2026. */
   enlaceInegi: 'https://www.inegi.org.mx/temas/mg/',
   tituloMapa: 'Mapa de los 125 municipios del Estado de México',
   descMapa:
-    'Contornos de los municipios. Al elegir uno se muestran sus datos publicados; la misma consulta ' +
-    'está en la lista de municipios.',
+    'Contornos de los municipios y, alrededor, los estados colindantes: Querétaro, Hidalgo, Tlaxcala, ' +
+    'Puebla, Ciudad de México, Morelos, Guerrero y Michoacán. Al elegir un municipio se muestran sus datos ' +
+    'publicados; la misma consulta está en la lista de municipios.',
 } as const;

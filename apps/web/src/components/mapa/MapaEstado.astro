@@ -37,13 +37,31 @@ const [, , ancho, alto] = MAPA.view_box;
       <svg class="mapa-svg" width={ancho} height={alto} viewBox={MAPA.view_box.join(' ')} role="img" aria-labelledby="mapa-svg-titulo mapa-svg-desc">
         <title id="mapa-svg-titulo">{T.tituloMapa}</title>
         <desc id="mapa-svg-desc">{T.descMapa}</desc>
-        {municipios.map((m) => (
-          <path class="mapa-municipio" d={m.path} data-municipio={m.cadastral_code}>
-            <title>{m.name}</title>
-          </path>
-        ))}
+        <g class="mapa-vecinos" aria-hidden="true">
+          {MAPA.neighbours.map((v) => <path class="mapa-vecino" d={v.path} />)}
+        </g>
+        <g class="mapa-municipios">
+          {municipios.map((m) => (
+            <path class="mapa-municipio" d={m.path} data-municipio={m.cadastral_code}>
+              <title>{m.name}</title>
+            </path>
+          ))}
+        </g>
+        <g class="mapa-vecinos-nombres" aria-hidden="true">
+          {MAPA.neighbours.map((v) => (
+            <text x={v.label[0]} y={v.label[1]} text-anchor={v.anchor} data-vecino={v.inegi_code}>
+              <tspan class="nombre-largo">{v.name}</tspan><tspan class="nombre-corto">{v.short_name}</tspan>
+            </text>
+          ))}
+        </g>
+        <g class="mapa-estado-nombre" aria-hidden="true">
+          <text class="una-linea" x={MAPA.state_label[0]} y={MAPA.state_label[1]}>{T.estado}</text>
+          <text class="dos-lineas" x={MAPA.state_label[0]} y={MAPA.state_label[1]}>
+            {T.estadoEnDosLineas.map((linea, i) => <tspan x={MAPA.state_label[0]} dy={i === 0 ? '-0.55em' : '1.1em'}>{linea}</tspan>)}
+          </text>
+        </g>
       </svg>
-      <figcaption class="mapa-estado">{T.estado}</figcaption>
+      <figcaption class="solo-lector">{T.estado}</figcaption>
     </figure>
 
     <div class="mapa-resultado" aria-live="polite">
