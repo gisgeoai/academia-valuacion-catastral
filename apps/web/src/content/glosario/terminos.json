@@ -143,12 +143,12 @@
    ]
   },
   {
-   "titulo": "Cómo usa estas palabras la Academia",
+   "titulo": "Cómo se usan estas palabras en este sitio",
    "terminos": [
     {
      "id": "criterio",
      "termino": "Criterio",
-     "sencillo": "Una decisión que la norma no resuelve y que toma quien valúa. La Academia la marca como criterio y explica las opciones. Para confirmarla, acude a un valuador certificado o a la autoridad catastral de tu municipio. La interpretación oficial la da el IGECEM (Instituto de Información e Investigación Geográfica, Estadística y Catastral del Estado de México), por conducto del catastro municipal y del Delegado Regional del IGECEM.",
+     "sencillo": "Una decisión que la norma no resuelve y que toma quien valúa. Este sitio la marca como criterio y explica las opciones. Para confirmarla, acude a un valuador certificado o a la autoridad catastral de tu municipio. La interpretación oficial la da el IGECEM (Instituto de Información e Investigación Geográfica, Estadística y Catastral del Estado de México), por conducto del catastro municipal y del Delegado Regional del IGECEM.",
      "cita": { "norma": "CFEM", "referencia": "art. 169", "texto": null, "nota": "Dice quiénes son las autoridades en materia de catastro: entre ellas, el IGECEM y la unidad de catastro de cada municipio." }
     },
     {

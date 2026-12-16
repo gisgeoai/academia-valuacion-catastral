@@ -42,6 +42,6 @@ test('inside each topic the terms are in Spanish alphabetical order, accents ign
 test('the topics keep their order', () => {
   assert.deepEqual(
     GLOSARIO.grupos.map((g) => g.titulo),
-    ['El territorio y el inmueble', 'Las tablas de valores', 'El valor', 'Condominios', 'Cómo usa estas palabras la Academia'],
+    ['El territorio y el inmueble', 'Las tablas de valores', 'El valor', 'Condominios', 'Cómo se usan estas palabras en este sitio'],
   );
 });

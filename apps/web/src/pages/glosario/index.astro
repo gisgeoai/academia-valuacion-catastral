@@ -15,6 +15,27 @@ import { QUIEN_CONFIRMA_EN_GENERAL } from '../../content/criterio.ts';
     <Volver href="/" texto="Volver al inicio" />
     <p class="etiqueta">Glosario</p>
     <h1>Palabras de la valuación catastral</h1>
+    <div class="glosario-buscador" data-buscador hidden>
+      <div class="glosario-buscador-campo">
+        <label for="buscar-termino"><Icono nombre="buscar" />Buscar un término</label>
+        <input
+          id="buscar-termino"
+          type="search"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="buscar-sugerencias"
+          aria-describedby="buscar-termino-ayuda"
+          autocomplete="off"
+          spellcheck="false"
+          enterkeyhint="go"
+        />
+        <ul id="buscar-sugerencias" role="listbox" aria-label="Términos sugeridos" hidden></ul>
+      </div>
+      <p id="buscar-termino-ayuda" class="glosario-buscador-ayuda">Escribe una letra y elige en la lista.</p>
+      <p class="glosario-buscador-estado" role="status"></p>
+    </div>
+
     <p class="resumen">
       Cada término se explica primero en palabras sencillas. Debajo está el texto de la ley o del reglamento que lo define, tal
       como se publicó, con el enlace al documento oficial.
@@ -35,6 +56,11 @@ import { QUIEN_CONFIRMA_EN_GENERAL } from '../../content/criterio.ts';
     {GLOSARIO.grupos.map((g, i) => (
       <section aria-labelledby={`tema-${i + 1}`}>
         <h2 id={`tema-${i + 1}`} class="con-icono"><Icono nombre={ICONOS_TEMAS[i]!} />{g.titulo}</h2>
+        <details class="glosario-tema">
+          <summary>
+            Ver {g.terminos.length === 1 ? 'el término' : `los ${g.terminos.length} términos`}
+            <span class="glosario-tema-nombres">{g.terminos.map((t) => t.termino).join(' · ')}</span>
+          </summary>
         <dl class="glosario-lista">
           {g.terminos.map((t) => {
             const norma = t.cita.norma === 'criterio' ? null : NORMAS[t.cita.norma];
@@ -74,6 +100,7 @@ import { QUIEN_CONFIRMA_EN_GENERAL } from '../../content/criterio.ts';
             );
           })}
         </dl>
+        </details>
       </section>
     ))}
 
@@ -82,4 +109,8 @@ import { QUIEN_CONFIRMA_EN_GENERAL } from '../../content/criterio.ts';
       glosario no sustituye a la norma: ante cualquier diferencia, manda el texto oficial.
     </p>
   </main>
+  <script>
+    import '../../components/glosario/abrir-tema.ts';
+    import '../../components/glosario/buscador.ts';
+  </script>
 </Base>
