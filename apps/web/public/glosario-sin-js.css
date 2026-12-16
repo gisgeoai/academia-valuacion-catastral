@@ -1,0 +1,8 @@
+/* Without JavaScript the topic buttons cannot work, so every topic is shown open. */
+.glosario-tema-contenido[hidden] {
+  display: block !important;
+  content-visibility: visible !important;
+}
+.glosario-tema-nombres {
+  display: none;
+}

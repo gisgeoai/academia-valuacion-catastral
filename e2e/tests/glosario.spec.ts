@@ -22,7 +22,7 @@ test('a term shows its plain definition and, on request, the official text with 
 
 test('the official text opens with the keyboard', async ({ page }) => {
   await page.goto('/glosario/');
-  await page.locator('#tema-4 + details > summary').focus();
+  await page.getByRole('button', { name: 'Condominios' }).focus();
   await page.keyboard.press('Enter');
   await page.locator('#indiviso ~ dd summary').focus();
   await page.keyboard.press('Enter');
@@ -61,25 +61,37 @@ test('the term «Criterio» says who to ask', async ({ page }) => {
   await expect(termino.getByRole('link', { name: /CFEM, art\. 169/ })).toHaveAttribute('href', /codvig007\.pdf#page=205$/);
 });
 
-test('every topic is closed on arrival and its summary names its terms', async ({ page }) => {
+test('every topic is closed on arrival under its own heading, which opens and closes it', async ({ page }) => {
   await page.goto('/glosario/');
-  const temas = page.locator('details.glosario-tema');
-  await expect(temas).toHaveCount(5);
-  for (const tema of await temas.all()) {
-    await expect(tema).not.toHaveAttribute('open', '');
-    await expect(tema.locator('dl')).toBeHidden();
-  }
-  await expect(temas.nth(1).locator(':scope > summary')).toContainText('Ver los 5 términos');
-  await expect(temas.nth(1).locator(':scope > summary')).toContainText('Banda de valor');
+  const botones = page.getByRole('heading', { level: 2 }).getByRole('button');
+  await expect(botones).toHaveCount(5);
+  for (const boton of await botones.all()) await expect(boton).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('#banda-de-valor')).toBeHidden();
+  const tablas = page.getByRole('heading', { level: 2, name: 'Las tablas de valores' }).getByRole('button');
+  await expect(page.locator('section.glosario-tema').nth(1).locator('.glosario-tema-nombres')).toContainText('Banda de valor');
+  await tablas.click();
+  await expect(tablas).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#banda-de-valor')).toBeVisible();
+  await tablas.press('Enter');
+  await expect(tablas).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('#banda-de-valor')).toBeHidden();
 });
 
 test('a link to a term or to a topic opens only that topic', async ({ page }) => {
   await page.goto('/glosario/#indiviso');
   await expect(page.locator('#indiviso')).toBeInViewport();
-  await expect(page.locator('details.glosario-tema[open]')).toHaveCount(1);
+  await expect(page.locator('.glosario-tema-boton[aria-expanded="true"]')).toHaveCount(1);
   await page.getByRole('navigation', { name: 'Temas del glosario' }).getByRole('link', { name: 'Las tablas de valores' }).click();
   await expect(page.locator('#area-homogenea')).toBeVisible();
-  await expect(page.locator('details.glosario-tema[open]')).toHaveCount(2);
+  await expect(page.locator('.glosario-tema-boton[aria-expanded="true"]')).toHaveCount(2);
+});
+
+test('without JavaScript every topic is shown open', async ({ browser }) => {
+  const contexto = await browser.newContext({ javaScriptEnabled: false });
+  const page = await contexto.newPage();
+  await page.goto('/glosario/');
+  await expect(page.locator('#indiviso')).toBeVisible();
+  await contexto.close();
 });
 
 test('the closed glossary fits in a short page (scroll budget)', async ({ page }) => {

@@ -11,6 +11,7 @@ import { QUIEN_CONFIRMA_EN_GENERAL } from '../../content/criterio.ts';
 ---
 
 <Base titulo="Glosario" descripcion="Los términos de la valuación catastral del Estado de México, en palabras sencillas y con el texto oficial que los define.">
+  <noscript slot="head"><link rel="stylesheet" href="/glosario-sin-js.css" /></noscript>
   <main class="lectura glosario">
     <Volver href="/" texto="Volver al inicio" />
     <p class="etiqueta">Glosario</p>
@@ -54,13 +55,19 @@ import { QUIEN_CONFIRMA_EN_GENERAL } from '../../content/criterio.ts';
     </nav>
 
     {GLOSARIO.grupos.map((g, i) => (
-      <section aria-labelledby={`tema-${i + 1}`}>
-        <h2 id={`tema-${i + 1}`} class="con-icono"><Icono nombre={ICONOS_TEMAS[i]!} />{g.titulo}</h2>
-        <details class="glosario-tema">
-          <summary>
-            Ver {g.terminos.length === 1 ? 'el término' : `los ${g.terminos.length} términos`}
-            <span class="glosario-tema-nombres">{g.terminos.map((t) => t.termino).join(' · ')}</span>
-          </summary>
+      <section class="glosario-tema" aria-labelledby={`tema-${i + 1}`}>
+        <h2 id={`tema-${i + 1}`}>
+          <button
+            type="button"
+            class="glosario-tema-boton con-icono"
+            aria-expanded="false"
+            aria-controls={`tema-${i + 1}-terminos`}
+          >
+            <Icono nombre={ICONOS_TEMAS[i]!} />{g.titulo}
+          </button>
+        </h2>
+        <p class="glosario-tema-nombres">{g.terminos.map((t) => t.termino).join(' · ')}</p>
+        <div id={`tema-${i + 1}-terminos`} class="glosario-tema-contenido" hidden="until-found">
         <dl class="glosario-lista">
           {g.terminos.map((t) => {
             const norma = t.cita.norma === 'criterio' ? null : NORMAS[t.cita.norma];
@@ -100,7 +107,7 @@ import { QUIEN_CONFIRMA_EN_GENERAL } from '../../content/criterio.ts';
             );
           })}
         </dl>
-        </details>
+        </div>
       </section>
     ))}
 
