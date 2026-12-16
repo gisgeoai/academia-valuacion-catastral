@@ -26,7 +26,7 @@
 }
 
 .glosario section {
-  margin-top: var(--espacio-seccion);
+  margin-top: var(--espacio-xl);
 }
 
 .glosario-lista {
@@ -94,4 +94,131 @@
   margin-top: var(--espacio-seccion);
   color: var(--color-texto-tenue);
   font-size: var(--tipo-pie-tamano);
+}
+
+/*
+ * Each topic opens on demand (scroll budget, DESIGN.md section 6), like normas-paso: the h2 stays in
+ * the page outline and the summary is a 44 px target that also lists the terms, so a reader can see
+ * what a topic holds without opening it.
+ */
+.glosario-tema > summary {
+  min-height: 44px;
+  padding: var(--espacio-sm) 0;
+  color: var(--color-acento);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.glosario-tema-nombres {
+  display: block;
+  margin-top: var(--espacio-xxs);
+  color: var(--color-texto-suave);
+  font-size: var(--tipo-cuerpo-chico-tamano);
+  font-weight: 400;
+}
+
+.glosario-tema[open] .glosario-tema-nombres {
+  display: none;
+}
+
+/*
+ * Search box (campo-texto, DESIGN.md section 8): visible label above, help below it, the magnifier
+ * inside the field on the left. The suggestions are a menu over the page (radius 8 px, a border, no
+ * shadow), so opening them does not push the topics down. Its status line is reserved: no jump.
+ */
+.glosario-buscador {
+  margin: var(--espacio-lg) 0 0;
+}
+
+.glosario-buscador[hidden] {
+  display: none;
+}
+
+.glosario-buscador label {
+  display: block;
+  color: var(--color-texto);
+  font-family: var(--tipo-etiqueta-campo-familia);
+  font-size: var(--tipo-etiqueta-campo-tamano);
+  font-weight: var(--tipo-etiqueta-campo-peso);
+  line-height: var(--tipo-etiqueta-campo-interlinea);
+}
+
+.glosario-buscador-ayuda,
+.glosario-buscador-estado {
+  margin: var(--espacio-xxs) 0;
+  color: var(--color-texto-tenue);
+  font-size: var(--tipo-cuerpo-chico-tamano);
+}
+
+.glosario-buscador-estado {
+  min-height: calc(1em * var(--tipo-cuerpo-chico-interlinea));
+}
+
+.glosario-buscador-campo {
+  position: relative;
+  max-width: 28rem;
+}
+
+/* The magnifier belongs to the label (an icon always sits beside its word) and is drawn inside the field. */
+.glosario-buscador-campo label .icono {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  color: var(--color-texto-suave);
+  pointer-events: none;
+}
+
+.glosario-buscador input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px 10px 44px;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde-control);
+  border-radius: var(--radio-sm);
+  color: var(--color-texto);
+  font: inherit;
+}
+
+.glosario-buscador [role='listbox'] {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + var(--espacio-xxs));
+  right: 0;
+  left: 0;
+  max-height: 20rem;
+  margin: 0;
+  padding: var(--espacio-xxs) 0;
+  overflow-y: auto;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde-control);
+  border-radius: var(--radio-md);
+  list-style: none;
+}
+
+.glosario-buscador [role='listbox'][hidden] {
+  display: none;
+}
+
+.glosario-buscador [role='option'] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espacio-sm);
+  align-items: baseline;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: var(--espacio-sm) var(--espacio-md);
+  color: var(--color-texto);
+  cursor: pointer;
+}
+
+.glosario-buscador [role='option'][aria-selected='true'],
+.glosario-buscador [role='option']:hover {
+  background: var(--color-acento-lavado);
+  outline: 2px solid var(--color-acento);
+  outline-offset: -2px;
+}
+
+.glosario-sugerencia-tema {
+  color: var(--color-texto-tenue);
+  font-size: var(--tipo-cuerpo-chico-tamano);
 }
