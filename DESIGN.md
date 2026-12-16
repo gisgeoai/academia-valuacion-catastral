@@ -672,6 +672,11 @@ teléfono el filtro va en dos columnas y sin marco (`e2e/tests/filtro.spec.ts`).
 el encabezado de su pantalla y su primer caso entran solos a la vista; si no caben juntos, gana el caso
 (`e2e/tests/lista-casos.spec.ts`, de 320 × 568 a 1366 × 650).
 
+**Glosario** (`e2e/tests/glosario.spec.ts`, maqueta de Figma «Glosario · maquetación», sesiones 13 y 16). Al
+entrar se ven completos el buscador, el índice A–Z y los 5 temas plegados a 375 × 667, 800 × 1100 y 1366 × 768;
+el buscador también a 320 × 568. Abajo de 768 px no hay epígrafe y el aviso de borrador va debajo de los temas.
+Solo un tema abierto a la vez; su título queda fijo arriba mientras se recorren sus términos.
+
 La portada se prueba en `e2e/tests/mapa.spec.ts` a 320 × 568, 375 × 667, 390 × 844, 800 × 1100, 844 × 390,
 1366 × 650 y 1440 × 900. Excepción: en un teléfono horizontal el mapa completo entra al elegir, no al
 llegar.
@@ -748,6 +753,17 @@ Cada uno existe en el `components:` del encabezado; aquí va lo que el token no 
   confirmarlo (valuador certificado, autoridad catastral municipal, IGECEM), tomado de la columna
   «Ante quién» del pendiente de §10 de `docs/reglas-valuacion.md`. La pantalla **nunca** muestra ni
   enlaza archivos internos del repositorio: el texto sale de `apps/web/src/content/criterio.ts`.
+- **`campo-busqueda`** — glosario: etiqueta visible con la lupa (el icono va junto a su palabra y se dibuja
+  dentro del campo), ejemplo en el campo, hasta 40 caracteres. Combobox ARIA 1.2: con 1–2 letras compara el
+  término; desde 3, también la explicación. 5 sugerencias abajo de 768 px y 8 desde ahí; el conteo va arriba de
+  la lista, fuera de ella. **`sugerencia`**: 56 px, el término con las letras que coinciden marcadas y su tema
+  debajo; la activa lleva un filete interior de 4 px `acento` y relleno `superficie-hundida`.
+- **`indice-az`** — solo las letras con término, cada una de al menos 24 × 44 px. Con JS, una letra abre debajo
+  la lista de sus términos con su conteo; sin JS es un enlace al primer término.
+- **`tema-plegable`** — toda la fila es un botón dentro del encabezado (`aria-expanded`): icono, «Título · N»
+  (abajo de 768 px, «términos» solo para el lector), resumen de una línea y la marca a la derecha. Uno abierto a
+  la vez; su encabezado es `sticky`. El término destino de un enlace lleva relleno `acento-lavado` y filete
+  izquierdo de 3 px `acento`.
 - **`chip-fuente`** — edición, página y renglón del dato publicado. Es un enlace al PDF oficial abierto en
   esa página, en otra pestaña, con el texto oculto «(PDF oficial, abre en otra pestaña)»; igual en el
   simulador y en la ficha del municipio de la portada. Su objetivo táctil mide 44 px: una caja invisible
