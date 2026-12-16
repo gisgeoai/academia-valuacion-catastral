@@ -163,6 +163,17 @@ jobs:
         run: PGDATABASE=academia python3 data-pipeline/load_catalogs.py
       - name: Load catalogs again (idempotent)
         run: PGDATABASE=academia python3 data-pipeline/load_catalogs.py
+      - name: Register the cited source documents
+        run: PGDATABASE=academia python3 data-pipeline/load_source_documents.py
+      - name: Register the cited source documents again (idempotent, never rewrites a row)
+        run: |
+          before=$(PGDATABASE=academia psql -X -tA -c "SELECT md5(string_agg(id::text || title || published_on, ',' ORDER BY sha256)) FROM catalog.source_document")
+          PGDATABASE=academia python3 data-pipeline/load_source_documents.py
+          after=$(PGDATABASE=academia psql -X -tA -c "SELECT md5(string_agg(id::text || title || published_on, ',' ORDER BY sha256)) FROM catalog.source_document")
+          test "$before" = "$after" || { echo "the second run changed catalog.source_document"; exit 1; }
+          registered=$(PGDATABASE=academia psql -X -tA -c "SELECT count(*) FROM catalog.source_document")
+          expected=$(python3 -c "import json; print(len(json.load(open('data/sources/citation_pages.json'))['documents']))")
+          test "$registered" = "$expected" || { echo "database holds $registered documents, index says $expected"; exit 1; }
       - name: Load land values of the 125 municipalities
         run: PGDATABASE=academia python3 data-pipeline/load_land_values.py --all
       - name: Load land values again (idempotent)

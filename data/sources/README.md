@@ -6,7 +6,7 @@ y las palabras que la identifican.
 
 | Campo | Qué es |
 | --- | --- |
-| `documents.<norma>` | El PDF que sirve la URL oficial: título, publicación, `url`, `sha256`, número de páginas, si está registrado en `catalog.source_document`, y su copia de respaldo (`backup_file`, `backup_sha256`, `backup_page_offset`). |
+| `documents.<norma>` | El PDF que sirve la URL oficial: título, publicación, tipo (`kind`: `code`, `regulation`, `manual`, `gazette`), fecha de publicación (`published_on`), `url`, `sha256`, número de páginas, si está registrado en `catalog.source_document`, y su copia de respaldo (`backup_file`, `backup_sha256`, `backup_page_offset`). |
 | `citations[].norma`, `referencia` | La cita tal como la escribe el código (`Cita`, glosario, lista de normas del paso). |
 | `citations[].page` | Página del PDF que sirve la URL (base 1, la que espera `#page=`) donde empieza la parte citada. En una cita compuesta, la de la primera parte. |
 | `citations[].anchor` | Las palabras exactas de la capa de texto que la identifican (el encabezado o el inicio del artículo, fracción o numeral). Cualquiera puede buscarlas en esa página. |
@@ -30,3 +30,17 @@ en la pág. 4. La copia de respaldo es otro archivo (sha256 distinto, 174 págs.
 página *n* tiene la misma capa de texto que la página *n* + 3 del archivo servido (174 de 174 páginas
 comparadas). Por eso `backup_page_offset` vale 3. Las páginas del índice son las del archivo servido,
 que coinciden con el folio impreso en cada página.
+
+## Registro en la base (`catalog.source_document`)
+
+`data-pipeline/load_source_documents.py` valida el índice (tipo, fecha, `https://`, sha256 único) y
+registra cada documento con su sha256, su URL y la fecha de descarga (`verified_on`). Si el sha256 ya
+está registrado, no toca la fila: el Decreto 386 y el Reglamento los registra `load_catalogs.py`, de
+los que dependen la edición 2027 y los municipios. Desde el 16-dic-2026 los cuatro documentos están
+registrados: el CFEM y el Manual entraron con este cargador. La CI lo corre dos veces y comprueba que
+la segunda no cambia nada.
+
+```bash
+python3 data-pipeline/load_source_documents.py --check-only   # solo valida
+python3 data-pipeline/load_source_documents.py                # valida y registra (laboratorio encendido)
+```
