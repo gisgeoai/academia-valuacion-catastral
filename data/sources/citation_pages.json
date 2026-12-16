@@ -7,10 +7,12 @@
   "CFEM": {
    "title": "Código Financiero del Estado de México y Municipios (Título Quinto «Del Catastro», arts. 168 a 200)",
    "publication": "Gaceta del Gobierno, 9-mar-1999; última reforma POGG 1-oct-2026",
+   "kind": "code",
+   "published_on": "1999-03-09",
    "url": "https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/cod/vig/codvig007.pdf",
    "sha256": "c64741f00243049569bd4a5c4dec3a81244214e09afc0e3512d75e5840f149f5",
    "pages": 388,
-   "in_source_document": false,
+   "in_source_document": true,
    "backup_file": "codigo-financiero-edomex/CFEM_codvig007_ref20261001.pdf",
    "backup_sha256": "c64741f00243049569bd4a5c4dec3a81244214e09afc0e3512d75e5840f149f5",
    "backup_page_offset": 0
@@ -18,6 +20,8 @@
   "RCAT": {
    "title": "Reglamento del Título Quinto del Código Financiero del Estado de México y Municipios",
    "publication": "Gaceta del Gobierno, 1-ene-2009; última reforma 17-mar-2023",
+   "kind": "regulation",
+   "published_on": "2009-01-01",
    "url": "https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/rgl/vig/rglvig117.pdf",
    "sha256": "9148c922329ff4f7309462bdd4ed6a17e6fde18a607b690f241b66c47eeb346d",
    "pages": 221,
@@ -29,10 +33,12 @@
   "Manual": {
    "title": "Manual Catastral del Estado de México",
    "publication": "Gaceta del Gobierno, 29-may-2024, Sección Segunda, Tomo CCXVII No. 95",
+   "kind": "manual",
+   "published_on": "2024-05-29",
    "url": "https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/gct/2024/may292.pdf",
    "sha256": "a8a90c9adef871197cf066225d99da0a217bf912c12e6da01895879a6550833a",
    "pages": 262,
-   "in_source_document": false,
+   "in_source_document": true,
    "backup_file": "manual-catastral-2024/manual_catastral_2024.pdf",
    "backup_sha256": "a6532e5fa8d2d4fab7a374a3b7827fdd44816849e0ebd6bcbe5fd06b348173dd",
    "backup_page_offset": 3,
@@ -41,6 +47,8 @@
   "Decreto386": {
    "title": "Decreto 386: Tablas de valores unitarios de suelo y construcciones 2027",
    "publication": "Gaceta del Gobierno, 2-dic-2026, Sección Segunda, Tomo CCXXII No. 101",
+   "kind": "gazette",
+   "published_on": "2026-12-02",
    "url": "https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/gct/2026/dic022.pdf",
    "sha256": "98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292",
    "pages": 747,
