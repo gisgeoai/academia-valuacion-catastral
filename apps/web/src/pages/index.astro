@@ -9,6 +9,7 @@ import MapaEstado from '../components/mapa/MapaEstado.astro';
 import NotaPractica from '../components/NotaPractica.astro';
 import PrecargaFuentes from '../components/PrecargaFuentes.astro';
 import { NOMBRE_SITIO, PORTADA as T } from '../content/portada/textos.ts';
+import { PRIVACIDAD } from '../content/privacidad.ts';
 import { ICONOS_PASOS } from '../lib/iconos.ts';
 import { MAPA } from '../lib/mapa.ts';
 import { SIMULADOR } from '../lib/casos.ts';
@@ -66,6 +67,7 @@ const casos = SIMULADOR.cases.length;
       <p class="contacto con-icono">
         <Icono nombre="correo" /><span>Contacto: <Fragment set:html={'<!--email_off--><a href="mailto:contacto@catastroabierto.org">contacto@catastroabierto.org</a><!--/email_off-->'} /></span>
       </p>
+      <p class="contacto"><a class="enlace-pie" href="/privacidad/">{PRIVACIDAD.enlacePie}</a></p>
     </main>
   </body>
 </html>

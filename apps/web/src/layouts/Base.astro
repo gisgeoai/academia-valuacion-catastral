@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import PrecargaFuentes from '../components/PrecargaFuentes.astro';
 import { NOMBRE_SITIO } from '../content/portada/textos.ts';
+import { PRIVACIDAD } from '../content/privacidad.ts';
 
 interface Props {
   titulo: string;
@@ -28,6 +29,7 @@ const { titulo, descripcion } = Astro.props;
         Uso educativo. Los predios son ficticios y los valores no son avalúos ni valores catastrales
         oficiales. Las tablas citadas son públicas (Decreto 386, Gaceta del Gobierno, 2-dic-2026).
       </p>
+      <p><a class="enlace-pie" href="/privacidad/">{PRIVACIDAD.enlacePie}</a></p>
     </footer>
   </body>
 </html>
