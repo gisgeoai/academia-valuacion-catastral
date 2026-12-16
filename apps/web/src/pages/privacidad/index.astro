@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import Volver from '../../components/navegacion/Volver.astro';
+import { PRIVACIDAD } from '../../content/privacidad.ts';
+
+const s = PRIVACIDAD.secciones;
+// The address is wrapped in email_off so Cloudflare does not obfuscate it with a script the CSP blocks
+// (same pattern as the home page).
+const correo = `<!--email_off--><a href="mailto:${s.dudas.correo}">${s.dudas.correo}</a><!--/email_off-->`;
+---
+
+<Base titulo={PRIVACIDAD.titulo} descripcion={PRIVACIDAD.descripcion}>
+  <main class="lectura">
+    <Volver href="/" texto="Volver al inicio" />
+    <p class="etiqueta">{PRIVACIDAD.titulo}</p>
+    <h1>{PRIVACIDAD.h1}</h1>
+    <p class="resumen">{PRIVACIDAD.resumen}</p>
+
+    <section aria-labelledby="datos">
+      <h2 id="datos">{s.datos.titulo}</h2>
+      <p>{s.datos.texto}</p>
+    </section>
+
+    <section aria-labelledby="visitas">
+      <h2 id="visitas">{s.visitas.titulo}</h2>
+      <p>
+        {s.visitas.antesDelEnlace}<a href={s.visitas.href} rel="noopener noreferrer">{s.visitas.enlace}</a>{s.visitas.despuesDelEnlace}
+      </p>
+      <p>{s.visitas.cuenta}</p>
+      <p>{s.visitas.servidor}</p>
+    </section>
+
+    <section aria-labelledby="navegador">
+      <h2 id="navegador">{s.navegador.titulo}</h2>
+      <p>{s.navegador.texto}</p>
+    </section>
+
+    <section aria-labelledby="cambios">
+      <h2 id="cambios">{s.cambios.titulo}</h2>
+      <p>
+        {s.cambios.antesDelEnlace}<a href={s.cambios.href} rel="noopener noreferrer">{s.cambios.enlace}</a>{s.cambios.despuesDelEnlace}
+      </p>
+    </section>
+
+    <section aria-labelledby="dudas">
+      <h2 id="dudas">{s.dudas.titulo}</h2>
+      <p>{s.dudas.antesDelCorreo}<Fragment set:html={correo} />.</p>
+    </section>
+
+    <p class="resumen">{PRIVACIDAD.actualizado}</p>
+  </main>
+</Base>
