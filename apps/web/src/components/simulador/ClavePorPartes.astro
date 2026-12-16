@@ -6,7 +6,7 @@
  */
 import { CLAVE, partesDeLaClave } from '../../content/simulador/clave.ts';
 import type { CasoSimulador } from '../../lib/casos.ts';
-import { NORMAS } from '../../lib/normas.ts';
+import { enlaceANorma } from '../../lib/normas.ts';
 
 interface Props {
   caso: CasoSimulador;
@@ -18,7 +18,7 @@ const otras = sketch.surrounding_blocks;
 <h4>{CLAVE.titulo}</h4>
 <p class="clave-intro">
   {CLAVE.intro}{' '}
-  <a class="croquis-cita" href={NORMAS.CFEM.url} target="_blank" rel="noopener noreferrer">{CLAVE.cita}<span class="solo-lector"> (PDF oficial, abre en otra pestaña)</span></a>
+  <a class="croquis-cita" href={enlaceANorma('CFEM', 'art. 179, fr. I')} target="_blank" rel="noopener noreferrer">{CLAVE.cita}<span class="solo-lector"> (PDF oficial, abre en otra pestaña)</span></a>
 </p>
 <div class="clave-partes">
   {partesDeLaClave(u).map((parte) => (
