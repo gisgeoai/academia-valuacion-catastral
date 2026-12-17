@@ -2,7 +2,7 @@
 **Repo:** `gisgeoai/academia-valuacion-catastral` (público) · **Dominio:** `catastroabierto.org` (Cloudflare Registrar) · sitio en `catastroabierto.org` · **Fecha:** 3 dic 2026
 
 > **Qué es:** sitio web didáctico, interactivo y sencillo que muestra a cualquier persona, sin conocimientos técnicos, cómo se calcula el valor catastral de un inmueble en el Estado de México, y que la orienta hacia las instituciones y los profesionales que atienden sus trámites. Nació como plataforma para capacitar a valuadores catastrales nuevos (predios y condominios); esa ruta sigue siendo su núcleo («Aprende»). Concepto ampliado el 16 y 17 de diciembre de 2026 (decisión del mantenedor).
-> **Qué no es:** no emite avalúos oficiales ni dice «lo que vale tu propiedad», ni usa datos institucionales. Todos los predios son **sintéticos**; las normas y las Tablas de valores 2027 son **públicas** (Gaceta del Gobierno). Cada cálculo lleva un aviso de uso educativo. No habla en nombre de ninguna dependencia.
+> **Qué no es:** no emite avalúos oficiales ni usa datos institucionales; la estimación del piloto del mapa (§1.5) es educativa, con valores oficiales publicados, y no sustituye un avalúo. Todos los predios son **sintéticos**; las normas y las Tablas de valores 2027 son **públicas** (Gaceta del Gobierno). Cada cálculo lleva un aviso de uso educativo. No habla en nombre de ninguna dependencia.
 
 ---
 
@@ -43,6 +43,34 @@ El sitio tiene tres espacios que **no se mezclan**. Lo que informa y enseña nun
 ### 1.4 Valuación comercial
 
 Queda como **prototipo sin publicar** hasta que el mantenedor comparta las fuentes de información. La metodología se elegirá entre las aplicables al mercado mexicano y se citará; la construye `mateo-motor` con comparables sintéticos y la revisa `vale-valuadora`. Nunca da el valor de un inmueble real (regla 2).
+
+### 1.5 Piloto: valuar un predio dibujándolo en el mapa (ene – jun 2027)
+
+Decisión del mantenedor (17-dic-2026). La persona busca una zona en un mapa, la recorre, dibuja el polígono de su
+terreno y ve la estimación de su valor catastral (y, cuando haya fuentes, la comercial), con cada valor oficial
+citado. Historias HU-30 a HU-35 de `docs/historias-de-usuario.md`.
+
+- **Sin almacenamiento:** todo ocurre en el navegador; el sitio no guarda polígonos, búsquedas ni datos de la
+  persona. Al terminar el semestre se revisan las métricas agregadas y la capacidad para escalar.
+- **Los valores los calcula el motor** (regla 2): superficie, valor unitario, factores y total salen de
+  `packages/motor-valuacion`, nunca del mapa ni de una IA. El polígono es solo una entrada.
+- **Bloqueo por resolver antes de construir:** el Decreto publica los valores y los códigos de áreas
+  homogéneas y bandas, no su geometría. Ubicar el área a partir de un polígono exige una geometría **pública y
+  oficial**; los archivos de la institución que existen fuera del repo **no** se pueden usar (regla 1). Opciones:
+  (a) una capa oficial de acceso público, por verificar (Dani, Gisela); (b) mientras tanto, la persona elige el
+  municipio y el área homogénea de la lista publicada y el polígono solo da la superficie.
+- **Mapa base:** un proveedor externo de teselas cambia la CSP y envía a un tercero la IP de quien visita;
+  lo deciden Sebas y Priscila antes de elegirlo.
+- **Aviso:** estimación educativa con valores publicados, no avalúo; la revisa Regina.
+
+### 1.6 Academia simplificada (solo valuación catastral)
+
+Decisión del mantenedor (17-dic-2026): la academia se completa solo para la valuación catastral. El flujo actual
+pregunta como a alguien del oficio; se rediseña para empezar por el caso más básico (terreno rectangular sin
+construcción, un solo valor de tabla) y subir un nivel a la vez (banda, factores, construcción, condominio), con
+preguntas en lenguaje cotidiano y la palabra técnica al lado. No cambian la metodología, la norma ni los
+criterios: cada regla conserva su cita. Diseña `ines-instruccional`; cifras de `mateo-motor`, revisión de
+`vale-valuadora`. Historias HU-19 a HU-24.
 
 ## 2. Ruta de aprendizaje (punta a punta)
 
