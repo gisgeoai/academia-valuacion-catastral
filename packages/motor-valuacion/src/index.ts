@@ -1,6 +1,16 @@
 export { leerAreasPublicadas, leerBandasPublicadas } from './adaptadores/csv-tablas.ts';
 export { tablasEnMemoria, type DatosTablas } from './adaptadores/tablas-en-memoria.ts';
 export { areaRectangular } from './area.ts';
+export {
+  areaEnPlano,
+  estimacionSinFactores,
+  proyectarUtm14,
+  superficieDibujada,
+  SUPERFICIE_DIBUJADA_MAXIMA_M2,
+  type EstimacionSinFactores,
+  type PuntoGeografico,
+  type PuntoUtm,
+} from './superficie-dibujada.ts';
 export { valorCatastral, type ValorCatastral } from './catastral.ts';
 export {
   coeficienteDemeritoAnual,
