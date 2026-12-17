@@ -157,8 +157,12 @@ jobs:
         run: |
           PGDATABASE=academia bash db/migrate.sh | tee second-run.txt
           ! grep -q '^apply' second-run.txt
-      - name: Catalog validation tests (V1, no database)
-        run: python3 -m unittest discover -s data-pipeline/tests -v
+      - name: Pipeline dependencies (data-pipeline/requirements.txt)
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -r data-pipeline/requirements.txt
+      - name: Pipeline tests (V1-V6, no database)
+        run: .venv/bin/python -m unittest discover -s data-pipeline/tests -v
       - name: Load catalogs
         run: PGDATABASE=academia python3 data-pipeline/load_catalogs.py
       - name: Load catalogs again (idempotent)

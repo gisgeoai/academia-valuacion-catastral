@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "edition_year": 2027,
+  "source": {
+    "title": "Decreto 386: Tablas de valores unitarios de suelo y construcciones 2027. Gaceta del Gobierno del Estado de México, 2-dic-2026, Sección Segunda, Tomo CCXXII No. 101",
+    "url": "https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/gct/2026/dic022.pdf",
+    "pdf_sha256": "98dffb1573047381dc3d97af5fe51c31753f12ab29d96d4d52accffe90189292"
+  },
+  "built_from": "data/land_values/2027/*/homogeneous_areas.csv and value_bands.csv (checks V1-V5)",
+  "pipeline_version": "sha256:b338f84dbb9b938a",
+  "duckdb_version": "1.1.3",
+  "counts": {
+    "homogeneous_areas": 9092,
+    "blocks": 183281,
+    "value_bands": 2987
+  },
+  "files": {
+    "homogeneous_areas.parquet": {
+      "sha256": "1bf69dd704aca2c50e21a6cc53b245c0f0c117aeaca853f703216818c741b008",
+      "bytes": 97081,
+      "rows": 9092
+    },
+    "blocks.parquet": {
+      "sha256": "c8071ea448ed1f08c8774b73e0324b9e8d81903dc4bd0edb793ee2bd394b519e",
+      "bytes": 494432,
+      "rows": 183281
+    },
+    "value_bands.parquet": {
+      "sha256": "72bdf287dae6dd57519ff39ae9e4ebcc3431c17ab6f24f73832ce4524546bd22",
+      "bytes": 66205,
+      "rows": 2987
+    }
+  },
+  "v6": {
+    "checks": [
+      "keys have the printed widths (municipality 3, zone 2, COD 3, block 3 digits)",
+      "every row comes from the decree file in source.pdf_sha256",
+      "a block belongs to one area per zone",
+      "every block of a value band is in some area",
+      "an area is printed once per zone"
+    ],
+    "errors": []
+  }
+}
