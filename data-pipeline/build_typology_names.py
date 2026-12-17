@@ -7,20 +7,26 @@ Writes data/catalogs/2027/typology_names.csv with one row for each of the 119 ty
 - name: the heading of its sheet in RCAT art. 48, as printed (e.g. «HABITACIONAL PRECARIA BAJA»);
 - use_name, class_name: the name split into its use (first word, by the code's letter) and its class
   (what is left once the use and the category are taken out), for the pilot's selectors;
-- rcat_page: page of the sheet in the PDF.
+- rcat_page: page of the sheet in the PDF;
+- structure, roof: the «Estructura» and «Techumbre» of the sheet, verbatim, as the glossary's brief
+  description. Where a sheet has no «Estructura» (fences, pavements, a treatment plant), structure is
+  «Estructura básica», or else the first field of the sheet with text (usually «Obra»). Read with pdftotext (poppler), whose
+  text keeps words whole; the headings and pages come from the given text layer as before.
 
 The text layer of the PDF prints five codes with a capital I for the digit 1 (IAI for IA1): they are
 read through ERRATA, and every row is checked against the decree's category (BAJA, MEDIA, ALTA, MUY
 ALTA) before it is written.
 
-    python3 -I data-pipeline/build_typology_names.py --rcat <path to rglvig117_reglamento_titulo_quinto.txt>
+    python3 -I data-pipeline/build_typology_names.py --rcat <rglvig117 text layer .txt> --pdf <rglvig117.pdf>
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import re
+import subprocess
 import unicodedata
 from pathlib import Path
 
@@ -121,8 +127,65 @@ def class_name(name: str, use_letter: str, category: str) -> str:
     return label
 
 
-def build(rcat_text: str) -> list[dict[str, str]]:
+FIELD = re.compile(r"^([A-ZÁÉÍÓÚ][a-záéíóúñ]+(?: [a-záéíóúñ]+)*):\s*(.*)$")
+
+
+def clean_sheet(body: str) -> list[str]:
+    """The lines of a sheet without the running header, footer and page numbers."""
+    out = []
+    for line in body.replace("\f", "\n").split("\n"):
+        s = line.strip()
+        if is_page_furniture(s) or s.startswith("DENOMINADO") or s.startswith("ESTADO DE MÉXICO Y MUNICIPIOS"):
+            continue
+        out.append(s)
+    return out
+
+
+def fields(body: str) -> list[tuple[str, str]]:
+    """«Name: text» fields of a sheet in order; a field runs until a blank line or the next field."""
+    result: list[tuple[str, str]] = []
+    current: list[str] | None = None
+    for s in clean_sheet(body):
+        m = FIELD.match(s)
+        if m:
+            current = [m.group(2)]
+            result.append((m.group(1), ""))
+        elif s == "":
+            current = None
+        elif current is not None:
+            current.append(s)
+        if current is not None and result:
+            result[-1] = (result[-1][0], re.sub(r"\s+", " ", " ".join(current)).strip())
+    return result
+
+
+def descriptions(pdf_text: str) -> dict[str, tuple[str, str]]:
+    """Code → (structure, roof), verbatim, from the pdftotext text of the sheets."""
+    marks = [(m.start(), ERRATA.get(m.group(1), m.group(1))) for m in re.finditer(r"^\s*([HCIQE][A-Z][0-9I])\s*$", pdf_text, re.M)]
+    out: dict[str, tuple[str, str]] = {}
+    for k, (start, code) in enumerate(marks):
+        if code in out:
+            continue
+        end = marks[k + 1][0] if k + 1 < len(marks) else len(pdf_text)
+        fs = [(n, v) for n, v in fields(pdf_text[start:end]) if v]
+        named = dict(fs)
+        structure = named.get("Estructura") or named.get("Estructura básica") or next(
+            (v for n, v in fs if n != "Obra e instalaciones básicas"), ""
+        )
+        out[code] = (structure, named.get("Techumbre", ""))
+    return out
+
+
+def pdf_sheets_text(pdf: Path) -> str:
+    digest = hashlib.sha256(pdf.read_bytes()).hexdigest()
+    if digest != RCAT_SHA256:
+        raise ValueError(f"{pdf.name}: sha256 {digest} is not the recorded one")
+    return subprocess.run(["pdftotext", "-f", "37", "-l", "200", str(pdf), "-"], check=True, capture_output=True, text=True).stdout
+
+
+def build(rcat_text: str, pdf_text: str = "") -> list[dict[str, str]]:
     found = sheets(rcat_text)
+    described = descriptions(pdf_text) if pdf_text else {}
     with PRICED.open(encoding="utf-8", newline="") as fh:
         priced = list(csv.DictReader(fh))
     rows = []
@@ -142,6 +205,8 @@ def build(rcat_text: str) -> list[dict[str, str]]:
                 "class_name": class_name(name, code[0], category),
                 "category": category.capitalize() if category != "MUY ALTA" else "Muy alta",
                 "rcat_page": str(page),
+                "structure": described.get(code, ("", ""))[0],
+                "roof": described.get(code, ("", ""))[1],
             }
         )
     return rows
@@ -150,8 +215,12 @@ def build(rcat_text: str) -> list[dict[str, str]]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--rcat", required=True, type=Path, help="text layer of the Reglamento PDF")
+    parser.add_argument("--pdf", required=True, type=Path, help="the Reglamento PDF, for pdftotext")
     args = parser.parse_args()
-    rows = build(args.rcat.read_text(encoding="utf-8"))
+    rows = build(args.rcat.read_text(encoding="utf-8"), pdf_sheets_text(args.pdf))
+    missing = [r["code"] for r in rows if not r["structure"]]
+    if missing:
+        raise ValueError(f"no structure read for {missing}")
     with OUTPUT.open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n")
         w.writeheader()

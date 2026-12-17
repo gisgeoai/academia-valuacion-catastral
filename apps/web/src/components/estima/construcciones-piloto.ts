@@ -13,6 +13,7 @@ import type { TablasConstruccion } from '../../../../../packages/motor-valuacion
 import { superficieConstruidaDibujada } from '../../../../../packages/motor-valuacion/src/superficie-dibujada.ts';
 import { vidaUtilDeTipologia } from '../../../../../packages/motor-valuacion/src/vida-util.ts';
 import { ubicarVuc } from '../../../../../packages/motor-valuacion/src/vuc.ts';
+import { leerCsv } from '../../lib/csv.ts';
 import { EJERCICIO } from './vus-piloto.ts';
 
 /** A typology the reader can choose: only those measured in m², which a drawn footprint can measure. */
@@ -31,15 +32,6 @@ export interface CatalogoConstruccion {
   readonly practica: boolean;
 }
 
-function filas(texto: string): Record<string, string>[] {
-  const [encabezado, ...resto] = texto.trim().split(/\r?\n/);
-  const columnas = encabezado!.split(',');
-  return resto.map((linea) => {
-    const c = linea.split(',');
-    return Object.fromEntries(columnas.map((k, i) => [k, c[i] ?? '']));
-  });
-}
-
 /**
  * The catalogue from the decree's table of construction values and the typology names of RCAT art. 48
  * (data/catalogs/2027). Typologies measured in ML, M3, KG or TON (fences, tanks, lifts…) are left
@@ -54,7 +46,7 @@ export function catalogoConstruccion(valoresCsv: string, nombresCsv: string, pra
     valoresConstruccion: valores,
   });
   const enM2 = new Set(valores.filter((v) => v.unidad === 'M2').map((v) => v.tipologia));
-  const tipologias = filas(nombresCsv)
+  const tipologias = leerCsv(nombresCsv)
     .filter((n) => enM2.has(n['code']!))
     .map((n) => ({
       codigo: n['code']!,

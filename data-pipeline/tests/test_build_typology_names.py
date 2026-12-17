@@ -54,5 +54,22 @@ class Parsing(unittest.TestCase):
         self.assertEqual(m.class_name("CANCHA CÉSPED (BAJA)", "E", "BAJA"), "Cancha césped")
 
 
+class Descriptions(unittest.TestCase):
+    def test_every_typology_has_a_verbatim_structure(self) -> None:
+        for r in ROWS:
+            self.assertTrue(r["structure"], r["code"])
+            self.assertNotIn("REGLAMENTO DEL TÍTULO QUINTO", r["structure"], r["code"])
+
+    def test_known_fields_read_whole(self) -> None:
+        by_code = {r["code"]: r for r in ROWS}
+        self.assertTrue(by_code["HD2"]["structure"].startswith("Muro de carga confinados con cadenas y castillos de concreto armado."))
+        self.assertTrue(by_code["HD2"]["roof"].startswith("Losa maciza de 10 centímetros"))
+        self.assertTrue(by_code["IK4"]["structure"].startswith("Instalaciones contenedoras"))
+
+    def test_a_field_runs_across_lines_and_skips_the_running_header(self) -> None:
+        body = "HD2\nObra:\nEstructura: Muro de carga\nREGLAMENTO DEL TÍTULO QUINTO DEL CÓDIGO FINANCIERO DEL\n52\nconfinados.\nTechumbre: Losa.\n"
+        self.assertEqual(m.descriptions(body), {"HD2": ("Muro de carga confinados.", "Losa.")})
+
+
 if __name__ == "__main__":
     unittest.main()
