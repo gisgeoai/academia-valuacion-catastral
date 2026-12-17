@@ -101,14 +101,15 @@ test('a rectangle drawn with two clicks gives the engine surface and estimate, w
   await expect(page.getByRole('alert')).toHaveText('Confirma que tu terreno está dentro de una sola manzana.');
   await page.getByLabel('Mi terreno está dentro de una sola manzana').check();
   await page.getByRole('button', { name: 'Calcular estimación' }).click();
-  await expect(page.getByRole('alert')).toHaveText('Elige el área homogénea de tu manzana.');
+  await expect(page.getByRole('alert')).toHaveText('Dinos si conoces la zona y la manzana de tu terreno.');
 
-  // Zone 01, block 001 of Metepec is in area 001 (Decree 386, p. 583).
-  await page.getByLabel('Zona', { exact: true }).fill('1');
-  await page.getByLabel('Manzana', { exact: true }).fill('1');
-  const area = page.getByRole('combobox', { name: /^Área homogénea/ });
-  await expect(area.locator('option')).toHaveCount(2);
-  await area.selectOption({ index: 1 });
+  // Zone 01, block 001 of Metepec is in area 001 (Decree 386, p. 583): choosing them assigns the area.
+  await page.getByLabel('Sí, las elijo').check();
+  await page.getByRole('button', { name: 'Calcular estimación' }).click();
+  await expect(page.getByRole('alert')).toHaveText('Elige la zona y la manzana de tu terreno.');
+  await page.getByRole('combobox', { name: /^Zona/ }).selectOption('01');
+  await page.getByRole('combobox', { name: /^Manzana/ }).selectOption('001');
+  await expect(page.locator('.area-asignada')).toHaveText('Tu manzana está en el área homogénea 001 (H2), con valor unitario de $2,837.00 /m².');
   await page.getByRole('button', { name: 'Calcular estimación' }).click();
 
   const resultado = page.locator('.resultado-estimacion');
@@ -123,6 +124,8 @@ test('a rectangle drawn with two clicks gives the engine surface and estimate, w
   const [ent2, dec2] = toFixed(e.estimacion, 2).split('.');
   await expect(resultado).toContainText(`$${conMiles(ent2!)}.${dec2}`);
   await expect(resultado).toContainText('$2,837.00 /m²');
+  await expect(resultado).toContainText('001 · zona 01, manzana 001');
+  await expect(resultado.getByRole('link', { name: 'Conoce el valor comercial' })).toHaveAttribute('href', '/valor-comercial/');
   await expect(resultado).toContainText('no tu valor catastral');
   await expect(resultado.getByRole('link', { name: /Decreto 386, tablas 2027, pág\. 583/ })).toHaveAttribute('href', /#page=583$/);
   await sinViolacionesGraves(page);
@@ -166,6 +169,40 @@ test('a polygon warns at 40 vertices and stops at 50; undo and close work', asyn
   await expect(page.getByText('Polígono cerrado.')).toBeVisible();
   await page.getByRole('button', { name: 'Borrar dibujo' }).click();
   await expect(page.getByText('0 de 50 vértices')).toBeVisible();
+});
+
+test('without zone and block, the reader must accept the notice before choosing the area from the list', async ({ page }) => {
+  await servirTeselas(page);
+  await abrirMapa(page);
+  const lienzo = page.locator('.lienzo-mapa-gl canvas');
+  const caja = (await lienzo.boundingBox())!;
+  await lienzo.click({ position: { x: caja.width / 2 - 40, y: caja.height / 2 - 30 } });
+  await lienzo.click({ position: { x: caja.width / 2 + 40, y: caja.height / 2 + 30 } });
+  await page.getByLabel('Mi terreno está dentro de una sola manzana').check();
+  await page.getByLabel('No las conozco').check();
+  await expect(page.getByRole('heading', { name: 'No podemos ubicar tu manzana con el dibujo' })).toBeVisible();
+  await expect(page.getByRole('combobox', { name: /^Área homogénea/ })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Calcular estimación' }).click();
+  await expect(page.getByRole('alert')).toHaveText('Para elegir el área sin tu zona ni tu manzana, primero acepta el aviso.');
+  await page.getByLabel(/Entiendo y quiero elegir el área/).check();
+  await page.getByRole('combobox', { name: /^Área homogénea/ }).selectOption({ index: 1 });
+  await page.getByRole('button', { name: 'Calcular estimación' }).click();
+  const resultado = page.locator('.resultado-estimacion');
+  await expect(resultado).toContainText('Elegida de la lista, sin zona ni manzana.');
+  await sinViolacionesGraves(page);
+});
+
+test('the commercial value preview page and the tools tabs', async ({ page }) => {
+  await page.goto('/');
+  const pestanas = page.getByRole('navigation', { name: 'Herramientas' });
+  await expect(pestanas.getByRole('link', { name: /Valor comercial.*Próximamente/ })).toHaveAttribute('href', '/valor-comercial/');
+  await pestanas.getByRole('link', { name: /Valor comercial/ }).click();
+  await expect(page.locator('h1')).toHaveText('Valor comercial');
+  await expect(page.getByRole('navigation', { name: 'Herramientas' }).getByRole('link', { name: /Valor comercial/ })).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByText('Ley del ISR, art. 125')).toBeVisible();
+  await sinViolacionesGraves(page);
+  await page.getByRole('link', { name: 'Estima tu terreno', exact: true }).last().click();
+  await expect(page.locator('h1')).toHaveText('Estima tu terreno');
 });
 
 for (const [width, height] of [[320, 568], [375, 667]] as const) {
