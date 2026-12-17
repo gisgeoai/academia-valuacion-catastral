@@ -29,6 +29,14 @@
 - [ ] Revisar con securityheaders.com (T4/T5)
 - [ ] Renovar `security.txt` antes del 4 dic 2027 (campo `Expires`)
 
+### Mapa base del piloto «Estima tu terreno» (17 dic 2026)
+La CSP se amplía lo mínimo para MapLibre, en todo el sitio (Cloudflare une con coma dos valores del mismo encabezado y el navegador aplicaría las dos políticas, así que no se separa por ruta):
+- `connect-src` agrega solo `https://mapa.catastroabierto.org` (bucket R2 propio, PMTiles por rangos HTTP; CORS solo para `https://catastroabierto.org`, regla WAF por `Referer` y límite de 300 peticiones por 10 s por IP).
+- `worker-src 'self' blob:`: MapLibre arranca su *worker* (archivo propio en `/_astro`) desde un módulo `blob:` que lo importa.
+- `img-src` agrega `blob:` para las imágenes que el *worker* entrega al mapa.
+- Las fuentes de las etiquetas (Noto Sans, SIL OFL 1.1) se sirven desde `/mapa/fuentes/`: ningún tercero. Sin `'unsafe-inline'` ni `'unsafe-eval'`.
+- Las pruebas e2e (`e2e/tests/estima.spec.ts`) corren con esta CSP y sirven un extracto de teselas en lugar del bucket.
+
 ### Lo que Cloudflare inyecta en el dominio propio (verificado el 9 dic 2026 con Chrome)
 Solo en `catastroabierto.org` y solo para navegadores; no en `*.pages.dev`. La CSP no se afloja: no hay `'unsafe-inline'` ni *hashes*.
 
