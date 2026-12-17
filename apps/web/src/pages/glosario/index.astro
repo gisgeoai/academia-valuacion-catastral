@@ -6,6 +6,13 @@ import '../../styles/glosario.css';
 import { GLOSARIO, INDICE_AZ } from '../../lib/glosario.ts';
 import { enlaceANorma, NORMAS } from '../../lib/normas.ts';
 import { QUIEN_CONFIRMA_EN_GENERAL } from '../../content/criterio.ts';
+import { enlaceAFicha, primeraOracion, tipologiasDelCsv } from '../../lib/tipologias.ts';
+import nombresCsv from '../../../../../data/catalogs/2027/typology_names.csv?raw';
+
+// The special topic: the 119 typologies of the 2027 table, by use, with their sheet in RCAT art. 48.
+const TIPOLOGIAS = tipologiasDelCsv(nombresCsv);
+const USOS = [...new Set(TIPOLOGIAS.map((t) => t.uso))];
+const TEMA_TIPOLOGIAS = GLOSARIO.grupos.length + 1;
 
 /*
  * Layout of the approved mockup (Figma, «Glosario · maquetación (sesión 13)», updated in session 16):
@@ -126,6 +133,59 @@ const aviso = 'Las definiciones sencillas están pendientes de revisión por un 
           </div>
         </section>
       ))}
+
+    </section>
+
+    <section class="glosario-especial" aria-labelledby="especial-titulo">
+      <h2 id="especial-titulo" class="temas-encabezado">Sección especial</h2>
+      <section class="glosario-tema glosario-tipologias" aria-labelledby={`tema-${TEMA_TIPOLOGIAS}`} data-tema="Tipologías de construcción">
+        <h3 id={`tema-${TEMA_TIPOLOGIAS}`}>
+          <button type="button" class="glosario-tema-boton" aria-expanded="false" aria-controls={`tema-${TEMA_TIPOLOGIAS}-terminos`}>
+            <Icono nombre="construccion" />
+            <span class="glosario-tema-textos">
+              <span class="glosario-tema-titulo">
+                Tipologías de construcción · {TIPOLOGIAS.length}<span class="glosario-tema-palabra"> tipologías</span>
+              </span>
+              <span class="glosario-tema-resumen">Uso, clase y categoría de cada una</span>
+            </span>
+          </button>
+        </h3>
+        <div id={`tema-${TEMA_TIPOLOGIAS}-terminos`} class="glosario-tema-contenido" hidden="until-found">
+          <p class="glosario-tipologias-intro">
+            El código de cada construcción dice su uso (primera letra), su clase (segunda) y su categoría (el número). Las
+            tablas 2027 le dan a cada tipología su valor por unidad, y el Reglamento describe en una ficha cómo se construye.
+            Aquí va lo primero de su estructura; la ficha completa está en el texto oficial.
+          </p>
+          {USOS.map((uso) => (
+            <>
+              <h4 class="glosario-tipologias-uso">{uso}</h4>
+              <dl class="glosario-lista">
+                {TIPOLOGIAS.filter((t) => t.uso === uso).map((t) => (
+                  <div class="glosario-termino glosario-tipologia">
+                    <dt id={t.id}><Icono nombre={t.icono} />{t.termino}</dt>
+                    <dd>
+                      <p>{t.sencillo} {primeraOracion(t.estructura)}</p>
+                      <details class="cita-normativa">
+                        <summary>Texto oficial · Reglamento, art. 48, pág. {t.pagina}</summary>
+                        <blockquote>
+                          <p><strong>Estructura:</strong> «{t.estructura}»</p>
+                          {t.techumbre === '' ? null : <p><strong>Techumbre:</strong> «{t.techumbre}»</p>}
+                          <footer>
+                            <a href={enlaceAFicha(t.pagina)} target="_blank" rel="noopener noreferrer">
+                              {NORMAS.RCAT.nombre}<span class="solo-lector"> (PDF oficial, abre en otra pestaña)</span>
+                            </a>
+                            , art. 48, ficha {t.codigo}. {NORMAS.RCAT.publicacion}.
+                          </footer>
+                        </blockquote>
+                      </details>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          ))}
+        </div>
+      </section>
     </section>
 
     <p class="aviso-borrador aviso-abajo"><strong>Borrador.</strong> {aviso}</p>

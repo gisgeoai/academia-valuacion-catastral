@@ -36,7 +36,11 @@ function nombreMarcado(termino: string, consulta: string): Node[] {
 }
 
 if (raiz && campo && lista && estado) {
-  const terminos = terminosDeLaPagina();
+  // The glossary's terms come first; the construction typologies of the special section follow.
+  const todosLosTerminos = terminosDeLaPagina();
+  const esTipologia = (t: TerminoBuscable) => t.id.startsWith('tipologia-');
+  const terminos = todosLosTerminos.filter((t) => !esTipologia(t));
+  const tipologias = todosLosTerminos.filter(esTipologia);
   let sugeridos: readonly TerminoBuscable[] = [];
   let activa = -1;
 
@@ -73,7 +77,7 @@ if (raiz && campo && lista && estado) {
   };
 
   const dibujar = (): void => {
-    const todos = buscar(terminos, campo.value);
+    const todos = [...buscar(terminos, campo.value), ...buscar(tipologias, campo.value)];
     sugeridos = todos.slice(0, ANCHO.matches ? 8 : 5);
     lista.replaceChildren(
       ...sugeridos.map((t, i) => {
@@ -87,6 +91,13 @@ if (raiz && campo && lista && estado) {
         const tema = document.createElement('span');
         tema.className = 'glosario-sugerencia-tema';
         tema.textContent = t.tema;
+        // A term with an icon (the construction typologies) shows it in its suggestion too: a drawing
+        // of what it is, cloned from the page, never built from the typed text.
+        const icono = document.getElementById(t.id)?.querySelector('svg.icono');
+        if (icono) {
+          li.classList.add('con-icono');
+          li.append(icono.cloneNode(true));
+        }
         li.append(nombre, tema);
         // mousedown, not click: the box keeps the focus, so the list is not closed by blur first.
         li.addEventListener('mousedown', (e) => {

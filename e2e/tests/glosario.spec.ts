@@ -1,3 +1,5 @@
+import AxeBuilder from '@axe-core/playwright';
+
 import { expect, test } from './csp.ts';
 
 test('the home page and every case page lead to the glossary', async ({ page }) => {
@@ -38,7 +40,7 @@ test('the glossary says it is a draft pending review', async ({ page }) => {
 test('the terms of each topic are listed in alphabetical order', async ({ page }) => {
   await page.goto('/glosario/');
   const orden = new Intl.Collator('es-MX', { sensitivity: 'base' });
-  for (const seccion of await page.locator('section.glosario-tema').all()) {
+  for (const seccion of await page.locator('.glosario-temas section.glosario-tema').all()) {
     const terminos = (await seccion.locator('dt').allTextContents()).map((t) => t.trim());
     expect(terminos.length).toBeGreaterThan(0);
     expect(terminos).toEqual([...terminos].sort((a, b) => orden.compare(a, b)));
@@ -65,9 +67,9 @@ test('the term «Criterio» says who to ask', async ({ page }) => {
 test('the topics are listed A to Z under «Temas», closed, each with its count and summary', async ({ page }) => {
   await page.goto('/glosario/');
   await expect(page.getByRole('heading', { level: 2, name: 'Temas' })).toBeVisible();
-  const botones = page.getByRole('heading', { level: 3 }).getByRole('button');
+  const botones = page.locator('.glosario-temas').getByRole('heading', { level: 3 }).getByRole('button');
   await expect(botones).toHaveCount(5);
-  await expect(page.locator('.glosario-tema-titulo')).toHaveText([
+  await expect(page.locator('.glosario-temas .glosario-tema-titulo')).toHaveText([
     /^Condominios · 3/, /^Palabras de este sitio · 2/, /^Tablas de valores · 5/, /^Terreno e inmueble · 8/, /^Valor catastral · 4/,
   ]);
   for (const boton of await botones.all()) await expect(boton).toHaveAttribute('aria-expanded', 'false');
@@ -147,7 +149,7 @@ test('on arrival the search box, the A-Z index and the five closed topics are in
     expect(altura, `${ancho} x ${alto}`).toBeLessThanOrEqual(tope);
     await expect(page.getByRole('combobox', { name: 'Busca un término' }), 'search box').toBeInViewport({ ratio: 1 });
     await expect(page.locator('.letra-az').last(), 'A-Z index').toBeInViewport({ ratio: 1 });
-    if (alto >= 667) await expect(page.locator('.glosario-tema-boton').last(), 'last topic').toBeInViewport({ ratio: 1 });
+    if (alto >= 667) await expect(page.locator('.glosario-temas .glosario-tema-boton').last(), 'last topic').toBeInViewport({ ratio: 1 });
   }
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto('/glosario/');
@@ -205,4 +207,25 @@ test('the suggestions show the topic under each term and mark the letters that m
   await campo.fill('<img src=x onerror=alert(1)>');
   await expect(page.locator('.glosario-buscador img')).toHaveCount(0);
   await expect(page.locator('.glosario-buscador-estado')).toHaveText('Ningún término coincide.');
+});
+
+test('the special section lists the 119 typologies, closed; a search shows a typology with its icon and opens it', async ({ page }) => {
+  await page.goto('/glosario/');
+  await expect(page.getByRole('heading', { level: 2, name: 'Sección especial' })).toBeVisible();
+  const boton = page.getByRole('button', { name: /Tipologías de construcción · 119/ });
+  await expect(boton).toHaveAttribute('aria-expanded', 'false');
+  const campo = page.getByRole('combobox', { name: 'Busca un término' });
+  await campo.fill('hd2');
+  const opcion = page.getByRole('listbox', { name: 'Términos sugeridos' }).getByRole('option').first();
+  await expect(opcion).toContainText('HD2 · Habitacional regular media');
+  await expect(opcion.locator('svg[data-icono="tipo-habitacional"]')).toHaveCount(1);
+  await opcion.click();
+  await expect(page).toHaveURL(/#tipologia-hd2$/);
+  await expect(boton).toHaveAttribute('aria-expanded', 'true');
+  const entrada = page.locator('#tipologia-hd2 ~ dd');
+  await expect(entrada).toContainText('Muro de carga confinados con cadenas y castillos de concreto armado.');
+  await entrada.getByText(/Texto oficial · Reglamento, art. 48, pág. 51/).click();
+  await expect(entrada.getByRole('link', { name: /Reglamento del Título Quinto/ })).toHaveAttribute('href', /rglvig117\.pdf#page=51$/);
+  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id)).toEqual([]);
 });

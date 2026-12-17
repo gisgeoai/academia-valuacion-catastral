@@ -422,3 +422,39 @@ html:has(main.glosario) {
   font-size: var(--tipo-pie-tamano);
 }
 
+
+/* Suggestion with an icon (a construction typology): the icon on the left, spanning both lines. */
+.glosario-buscador [role='option'].con-icono {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  column-gap: var(--espacio-sm);
+  align-content: center;
+}
+
+.glosario-buscador [role='option'].con-icono .icono {
+  grid-row: span 2;
+  align-self: center;
+  color: var(--color-acento);
+}
+
+/* glosario-tipologias: the special topic, grouped by use; each typology with its icon. */
+.glosario-tipologias-intro {
+  margin: var(--espacio-sm) 0;
+  color: var(--color-texto-suave);
+}
+
+.glosario-tipologias-uso {
+  margin: var(--espacio-lg) 0 0;
+  font-size: var(--tipo-titulo-3-tamano);
+}
+
+.glosario-tipologia dt {
+  display: flex;
+  gap: var(--espacio-xs);
+  align-items: center;
+}
+
+.glosario-tipologia dt .icono {
+  flex: none;
+  color: var(--color-acento);
+}
