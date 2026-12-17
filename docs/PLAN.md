@@ -1,18 +1,48 @@
 # Academia de Valuación Catastral · Plan maestro v0.1
 **Repo:** `gisgeoai/academia-valuacion-catastral` (público) · **Dominio:** `catastroabierto.org` (Cloudflare Registrar) · sitio en `catastroabierto.org` · **Fecha:** 3 dic 2026
 
-> **Qué es:** plataforma web interactiva y educativa para capacitar a valuadores catastrales nuevos en el proceso completo, de punta a punta, para **predios** y **condominios** del Estado de México.
-> **Qué no es:** no emite avalúos oficiales ni usa datos institucionales. Todos los predios son **sintéticos**; las normas y las Tablas de valores 2027 son **públicas** (Gaceta del Gobierno). Cada cálculo lleva un aviso de uso educativo.
+> **Qué es:** sitio web didáctico, interactivo y sencillo que muestra a cualquier persona, sin conocimientos técnicos, cómo se calcula el valor catastral de un inmueble en el Estado de México, y que la orienta hacia las instituciones y los profesionales que atienden sus trámites. Nació como plataforma para capacitar a valuadores catastrales nuevos (predios y condominios); esa ruta sigue siendo su núcleo («Aprende»). Concepto ampliado el 16 y 17 de diciembre de 2026 (decisión del mantenedor).
+> **Qué no es:** no emite avalúos oficiales ni dice «lo que vale tu propiedad», ni usa datos institucionales. Todos los predios son **sintéticos**; las normas y las Tablas de valores 2027 son **públicas** (Gaceta del Gobierno). Cada cálculo lleva un aviso de uso educativo. No habla en nombre de ninguna dependencia.
 
 ---
 
-## 1. Usuarios y objetivos de aprendizaje
+## 1. Usuarios, espacios y objetivos
 
-| Perfil | Necesita | Éxito = |
-| --- | --- | --- |
-| Valuador novato | Entender el proceso completo y practicarlo sin riesgo | Resuelve un caso integrador de predio y uno de condominio con < 2 % de error frente a la solución determinista |
-| Instructor / coordinador | Asignar rutas, ver avance y errores frecuentes | Detecta en qué paso se equivoca el grupo |
-| Valuador con experiencia | Repaso rápido y consulta de normas | Encuentra la regla y su artículo en < 30 s |
+### 1.1 Tres espacios separados
+
+El sitio tiene tres espacios que **no se mezclan**. Lo que informa y enseña nunca lleva publicidad dentro de su contenido; la publicidad vive en su propio espacio y en lugares marcados.
+
+| Espacio | Para qué | A quién sirve | Publicidad |
+| --- | --- | --- | --- |
+| **Aprende** | Ver, practicar y comprobar cómo se calcula un valor catastral, con casos sintéticos y la norma citada (§2) | Público general, alumnos y valuadores nuevos | No, dentro de las lecciones y el simulador |
+| **Orienta** | Saber qué institución u organismo atiende cada tema y cada trámite (catastro municipal, IGECEM, registro público, notarías como figura, tesorerías), con enlace a su fuente oficial | Público general que busca orientación e información | **Nunca.** Solo enlaces informativos a fuentes oficiales, sin dar a entender respaldo |
+| **Directorio y publicidad** | Dar a conocer a quienes ofrecen servicios relacionados | Anunciantes y quien busca un profesional | Sí, marcada como «Publicidad» |
+
+### 1.2 Usuarios
+
+| Perfil | Espacio | Necesita | Éxito = |
+| --- | --- | --- | --- |
+| Persona sin conocimientos técnicos | Aprende, Orienta | Entender de dónde sale el valor catastral y a quién acudir | Resuelve el paso 1 del simulador sin ayuda y encuentra la institución de su trámite en < 1 min |
+| Valuador novato | Aprende | Entender el proceso completo y practicarlo sin riesgo | Resuelve un caso integrador de predio y uno de condominio con < 2 % de error frente a la solución determinista |
+| Instructor / coordinador | Aprende | Asignar rutas, ver avance y errores frecuentes | Detecta en qué paso se equivoca el grupo |
+| Valuador con experiencia | Aprende, Orienta | Repaso rápido y consulta de normas | Encuentra la regla y su artículo en < 30 s |
+| Profesional del sector inmobiliario: brokers, gestores, desarrolladores, áreas de crédito inmobiliario, instituciones financieras y de crédito, asesores inmobiliarios, de interés social y de inmuebles | Aprende, Directorio | Explicar a sus clientes de dónde sale el valor catastral y anunciarse | Usa el simulador para explicar un caso; pide información para anunciarse |
+| Anunciante: notarías, peritos valuadores independientes, despachos, bufetes y firmas de abogados, y el sector inmobiliario de la fila anterior | Directorio | Llegar a quien busca su servicio | Escribe al correo de contacto desde un espacio disponible |
+
+### 1.3 Espacios de publicidad
+
+- Cada espacio muestra **un anuncio** o, si está libre, **«Espacio disponible para publicidad»**. Al hacer clic en un espacio libre se llega al apartado «Anúnciate aquí», con el correo de contacto del sitio (decisión del mantenedor, 17-dic-2026). No hay formulario: no se piden datos personales en el sitio.
+- Formatos previstos: banner, volante, enlace y carrusel de historias. Primero el esquema (dónde van y qué medidas tienen); las piezas de alta fidelidad, después de las reglas.
+- Los anuncios se alojan en el propio sitio (imagen y texto); sin redes publicitarias, sin rastreo y sin cambiar la CSP (`docs/seguridad.md`).
+- **Reglas pendientes antes de publicar un anuncio** (no verificadas aún):
+  1. Cómo se marca y se distingue un anuncio; ningún anuncio en Orienta ni dentro de una lección (Priscila, Tere).
+  2. Sin escudos, logotipos ni nombres de dependencias en anuncios; las dependencias solo aparecen en Orienta como enlace informativo (Regina, Priscila).
+  3. Si la ley del notariado del Estado de México limita la publicidad de las notarías: revisar el texto vigente (Regina).
+  4. Quién es el responsable frente a los anunciantes y cómo se factura, sin nombres en el repositorio (regla 7); aviso de privacidad formal antes de pedir cualquier dato (Priscila).
+
+### 1.4 Valuación comercial
+
+Queda como **prototipo sin publicar** hasta que el mantenedor comparta las fuentes de información. La metodología se elegirá entre las aplicables al mercado mexicano y se citará; la construye `mateo-motor` con comparables sintéticos y la revisa `vale-valuadora`. Nunca da el valor de un inmueble real (regla 2).
 
 ## 2. Ruta de aprendizaje (punta a punta)
 
@@ -147,6 +177,7 @@ Script: `scripts/setup_claude_code.sh`. Uso de cada una en este proyecto. **Desd
 | 1. Datos | dic 2026 – ene 2027 | P0: Tablas 2027 extraídas y validadas (V1–V5); generador de predios sintéticos |
 | 2. Motor | ene – feb 2027 | `motor-valuacion` con suelo, construcción y total; cobertura ≥ 90 %, mutación ≥ 80 % |
 | 3. MVP predios | feb – abr 2027 | Módulos 0–6 y simulador de predio; prueba con 3–5 valuadores |
+| 3b. Concepto ampliado | dic 2026 – feb 2027 | Esquema de los tres espacios (§1.1) en Figma; «Anúnciate aquí» con espacios disponibles; Orienta con las instituciones y sus fuentes; reglas de publicidad (§1.3) antes del primer anuncio |
 | 4. Condominios | abr – jun 2027 | Módulo 7 y editor de condominio |
 | 5. Evaluación | jun – ago 2027 | Módulos 8–9, casos integradores, panel de instructor (con backend) |
 | 6. Integración | 2028 | Consulta normativa conectada al RAG y a la app móvil |
