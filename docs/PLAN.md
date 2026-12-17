@@ -54,11 +54,15 @@ citado. Historias HU-30 a HU-35 de `docs/historias-de-usuario.md`.
   persona. Al terminar el semestre se revisan las métricas agregadas y la capacidad para escalar.
 - **Los valores los calcula el motor** (regla 2): superficie, valor unitario, factores y total salen de
   `packages/motor-valuacion`, nunca del mapa ni de una IA. El polígono es solo una entrada.
-- **Bloqueo por resolver antes de construir:** el Decreto publica los valores y los códigos de áreas
-  homogéneas y bandas, no su geometría. Ubicar el área a partir de un polígono exige una geometría **pública y
-  oficial**; los archivos de la institución que existen fuera del repo **no** se pueden usar (regla 1). Opciones:
-  (a) una capa oficial de acceso público, por verificar (Dani, Gisela); (b) mientras tanto, la persona elige el
-  municipio y el área homogénea de la lista publicada y el polígono solo da la superficie.
+- **Ubicación del polígono (decisión del mantenedor, 17-dic-2026, sujeta a la puerta 0):** el Decreto publica
+  valores y códigos de áreas y manzanas, no su geometría. Se usará una geometría de referencia de áreas y
+  manzanas **solo del lado del servidor**: nunca en este repositorio ni en el navegador, y la consulta devuelve
+  únicamente los códigos publicados en el Decreto (municipio, zona, manzana y área). **Puerta 0 (sesión 18):**
+  confirmar la base legal para reutilizarla y escribir la excepción en la regla 1 de `CLAUDE.md`; sin ella, la
+  persona elige el área de la lista publicada y el polígono solo da la superficie. Los valores siempre salen del
+  Decreto; si la referencia y el Decreto difieren, manda el Decreto.
+- **Cuota:** tres digitalizaciones sin fricción; desde la cuarta, un anuncio del Directorio y un captcha por cada
+  una. El contador del servidor no guarda la IP en claro y caduca en 24 h (Priscila).
 - **Mapa base:** un proveedor externo de teselas cambia la CSP y envía a un tercero la IP de quien visita;
   lo deciden Sebas y Priscila antes de elegirlo.
 - **Aviso:** estimación educativa con valores publicados, no avalúo; la revisa Regina.
