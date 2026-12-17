@@ -3,10 +3,14 @@ export { tablasEnMemoria, type DatosTablas } from './adaptadores/tablas-en-memor
 export { areaRectangular } from './area.ts';
 export {
   areaEnPlano,
+  DIGITALIZACIONES_MAXIMAS,
+  estimacionPorManzanas,
   estimacionSinFactores,
   proyectarUtm14,
   superficieDibujada,
   SUPERFICIE_DIBUJADA_MAXIMA_M2,
+  type Digitalizacion,
+  type EstimacionPorManzanas,
   type EstimacionSinFactores,
   type PuntoGeografico,
   type PuntoUtm,
