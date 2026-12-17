@@ -848,6 +848,27 @@ Ayudan a reconocer un tema antes de leerlo. Reglas:
   la fuente: «Fuente: INEGI, Marco Geoestadístico 2024; contornos simplificados, no oficiales», en un
   renglón desde 768 px y en dos como máximo en el teléfono. La ficha, dentro de la tarjeta, no es otra tarjeta: lleva solo el filete izquierdo de 3 px
   `acento` (nivel 3).
+- **Estima tu terreno** (`/estima-tu-terreno/`, piloto; maquetas en Figma, página «Estima tu terreno ·
+  maquetación (sesión 18)»). La columna se ensancha a 880 px para el mapa. Componentes:
+  - **`lienzo-mapa`** — MapLibre sobre OpenStreetMap (Protomaps, estilo claro, etiquetas en español,
+    sin iconos), marco `borde` de 1 px y radio `md`; alto `clamp(320px, 60svh, 560px)`. La cámara no sale
+    del municipio elegido (zoom 11 a 19, sin girar ni inclinar). Una **cruz** fija al centro, en `texto`,
+    marca dónde cae el vértice que se agrega con teclado. El dibujo va en `acento`: relleno al 18 %,
+    contorno de 3 px y vértices de 5 px con centro `superficie`. Atribución compacta abajo a la derecha.
+  - **`selector-forma`** — dos radios nativos como botones segmentados de 44 px: «Rectángulo · 2 esquinas,
+    4 vértices» y «Polígono · hasta 50 vértices». La opción elegida, fondo `acento-lavado` y borde `acento`.
+  - **`barra-dibujo`** — `boton-secundario`: «Agregar vértice en la cruz», «Deshacer vértice», «Cerrar
+    polígono» (solo en polígono) y «Borrar dibujo»; se parte en renglones en pantallas angostas y, en el
+    teléfono, va de dos en dos. Dibujar no exige arrastrar (WCAG 2.5.7).
+  - **`contador-vertices`** — «n de 50 vértices» en `cifra`, en una región `status`.
+  - **`aviso-cerrar-poligono`** — filete izquierdo de 4 px: `criterio` desde 40 vértices (recuerda que es
+    una estimación aproximada y pide cerrar) y `error` en 50 (el máximo; ya no se agregan vértices).
+  - **`dialogo-instrucciones`** — `<dialog>` modal con los cinco pasos; se abre solo la primera vez que
+    aparece el mapa y otra vez con «Cómo dibujar». En el teléfono es una hoja desde abajo, alto máximo 90 %
+    de la pantalla, con desplazamiento propio.
+  - **`aviso-estimacion`** — filete `criterio`; va arriba de la página y dentro de cada resultado.
+  - **`resultado-estimacion`** — tarjeta nivel 1: superficie dibujada, valor unitario y la estimación en
+    `cifra-destacada`; debajo, la cita al Decreto 386 con su página, el aviso y el renglón «criterio».
 - **`croquis`** — el esquema de la manzana de cada caso del simulador. No es un mapa, y lo dice arriba
   del dibujo: la tabla publica códigos y calles, no su ubicación. Cada capa se distingue **sin color**:
   el área, relleno `mapa-area` y contorno de raya larga que sale por los bordes del dibujo (cerrado
