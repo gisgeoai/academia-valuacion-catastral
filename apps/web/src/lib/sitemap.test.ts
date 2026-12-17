@@ -8,6 +8,7 @@ test('the site routes are the fixed pages plus one per simulator case, sorted, w
   const rutas = rutasDelSitio(['SYN-2027-P002', 'SYN-2027-P001']);
   assert.deepEqual(rutas, [
     '/',
+    '/estima-tu-terreno/',
     '/glosario/',
     '/privacidad/',
     '/simulador/',
