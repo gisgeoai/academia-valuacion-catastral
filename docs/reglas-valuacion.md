@@ -207,8 +207,9 @@ acceso principal (licencia de alineamiento y número oficial).
 
 ### 3.6 Superficie dibujada sobre el mapa y estimación sin factores (piloto «Estima tu terreno»)
 
-La página del piloto deja que la persona **dibuje** su terreno sobre un mapa base de OpenStreetMap y
-elija su área homogénea de la lista publicada. Lo que se calcula ahí **no es el valor catastral**: es
+La página del piloto deja que la persona **dibuje** su terreno sobre un mapa base de OpenStreetMap,
+ubique su zona y manzana y, si su manzana tiene bandas, la calle de su acceso principal; el VUS sale
+del motor por §3.1–3.2 (`ubicarVus`). Lo que se calcula ahí **no es el valor catastral**: es
 una estimación educativa, y el motor la nombra así.
 
 **Qué es la superficie del terreno.** La superficie de terreno es «el área expresada en metros
@@ -258,11 +259,33 @@ construcciones y se presenta siempre con esa advertencia (pendiente núm. 26 de 
 **Un dibujo, una manzana.** (Decisión del mantenedor, 17-dic-2026.) El dibujo no puede abarcar dos
 manzanas, igual que una clave catastral pertenece a una sola manzana (CFEM art. 188; §8). Una
 propiedad que ocupa dos manzanas son dos predios, con dos claves: se estima cada uno por separado,
-con el VUS del área de su manzana. **criterio** de producto: el piloto no suma partes, porque el
-motor no puede comprobar en qué manzana cae un trazo (el sitio no publica la geometría de las
-manzanas; los archivos de referencia del IGECEM se quedan en local, decisión C1 de la sesión 18). La
-página lo pide a la persona y lo dice en la advertencia; la comprobación automática queda pendiente
-(núm. 27 de §10).
+con el VUS del área de su manzana. **criterio** de producto: el piloto no suma partes. La persona lo
+confirma con una casilla; si algún vértice cae en otra manzana del mapa, la página se lo advierte.
+
+**Ubicación del dibujo y banda de valor.** El VUS se localiza siempre por zona y manzana (§3.1, paso
+PRIMERO) y, si la calle del acceso principal tiene banda en esa manzana, por la banda (§3.2). La
+página ofrece tres caminos:
+
+| Camino | Zona y manzana | Calle del acceso principal |
+| --- | --- | --- |
+| La persona las conoce | Las elige de las listas del decreto (dígitos 4.º–5.º y 6.º–8.º de la clave, CFEM art. 179) | La elige de las calles con banda de la manzana, o «otra calle» |
+| No las conoce y el dibujo cae en una manzana | La página las **propone** con la manzana que contiene el centro del dibujo (o la mayoría de sus vértices) y la persona **debe aceptarlas** para seguir | La página propone la calle con banda más cercana al dibujo (≤ 30 m); la persona la confirma o cambia |
+| No las conoce y el dibujo no cae en ninguna manzana | Elige el área de la lista tras aceptar un aviso de que puede ser otra | No se pregunta: sin manzana no hay banda; se usa el VUS del área |
+
+- **Geometría de ubicación, no de valuación.** Las manzanas vienen de la capa pública «Manzanas 2025»
+  y las calles de «Red Vial 2024» del Atlas Cibernético del IGECEM (servicio WFS público, sin
+  restricciones de acceso declaradas; consulta del 17-dic-2026). Solo **proponen** zona, manzana y
+  calle: la persona confirma, y el valor lo da el motor con las tablas del Decreto 386. Una calle se
+  propone solo si su nombre coincide con el de una banda de la manzana (sin el tipo de vialidad, sin
+  acentos; el nombre del decreto puede venir truncado), así que nunca se inventa una banda.
+- **criterio** (producto): la distancia de 30 m entre el dibujo y la calle cubre el ancho de una calle
+  urbana (7 a 20 m); es una sugerencia, no una medición.
+- Donde una calle tiene dos valores en la manzana (8 manzanas en 2027, núm. 4), el motor no elige: la
+  página muestra los dos y la persona escoge con la etiqueta **criterio** (confirmar con el catastro
+  municipal).
+- **Precisión verificada.** `packages/motor-valuacion/test/precision-tablas.test.ts` recorre la edición
+  2027 completa: las 183,281 manzanas dan el VUS de su área, con su página y renglón, y cada calle con
+  banda de cada manzana da el VUS de su banda, al centavo; las 8 manzanas ambiguas se rechazan.
 
 ## 4. Valor de la construcción
 
@@ -715,7 +738,7 @@ oficial se consulta además ante el IGECEM.
 | 24 | Cómo se redondea el **VCT final**: el Manual no le fija decimales (IV.4.1, paso CUARTO, núm. 5); la Academia lo redondea a 2 decimales (§5) | **IGECEM** |
 | 25 | Redondear a 2 decimales la **mitad del fondo** en manzanero, cabecero y frentes no contiguos antes de compararla y de usarla en FFo (§3.4, §5) | Valuador certificado |
 | 26 | Si una **estimación sin factores** sobre una superficie dibujada en el mapa (§3.6) puede mostrarse al público como referencia educativa, y con qué advertencias | Valuador certificado |
-| 27 | Cómo comprobar sin publicar cartografía institucional que un dibujo no rebase su manzana (geometría pública de manzanas, por ejemplo del INEGI, o un trazo de calles de OSM) (§3.6) | Gisela · Dani |
+| 27 | ~~Cómo comprobar que un dibujo no rebase su manzana~~ Resuelto el 17-dic-2026 con las capas públicas «Manzanas 2025» y «Red Vial 2024» del Atlas Cibernético (§3.6); queda confirmar con Regina y Priscila que publicar su geometría derivada cumple los términos del servicio | Regina · Priscila |
 
 ## 11. Trazabilidad
 
