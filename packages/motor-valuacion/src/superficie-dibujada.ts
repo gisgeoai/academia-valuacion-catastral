@@ -1,4 +1,4 @@
-import { compare, decimal, isPositive, mul, numeric, round, type Decimal, type Numeric } from './decimal.ts';
+import { add, compare, decimal, isPositive, mul, numeric, round, type Decimal, type Numeric } from './decimal.ts';
 
 /**
  * Surface of a lot drawn over the base map, and the land estimate without factors of the pilot
@@ -250,4 +250,46 @@ function positivo(value: Numeric, name: string): Decimal {
     throw new RangeError(`${name} must be a figure greater than 0 (received ${String(value)})`);
   }
   return cifra;
+}
+
+/**
+ * Most drawings one property may have: one per block, up to 3 (docs/reglas-valuacion.md section 3.6;
+ * maintainer's decision of 17-dec-2026).
+ */
+export const DIGITALIZACIONES_MAXIMAS = 3;
+
+/** One drawing: its surface and the VUS of the area of the block it lies in. */
+export interface Digitalizacion {
+  readonly superficieDibujadaM2: Numeric;
+  readonly valorUnitarioSuelo: Numeric;
+}
+
+/** Estimate of a property drawn as one piece per block. Not a cadastral value. */
+export interface EstimacionPorManzanas {
+  readonly partes: readonly EstimacionSinFactores[];
+  readonly superficieTotalM2: Decimal;
+  /** Sum of the rounded estimates of the parts. */
+  readonly estimacion: Decimal;
+}
+
+/**
+ * Estimate of a property that spans several blocks: one drawing per block, each estimated with the VUS
+ * of its block's area and rounded to two decimals, then added without rounding again (criterio,
+ * section 3.6). The 50000 m² cap tops the sum of the surfaces. That each drawing lies inside a single
+ * block is the caller's job: the engine has no block geometry.
+ *
+ * @throws {RangeError} With no drawings or more than {@link DIGITALIZACIONES_MAXIMAS}, a part whose
+ *   surface or unit value is not positive, or a total surface over {@link SUPERFICIE_DIBUJADA_MAXIMA_M2}.
+ */
+export function estimacionPorManzanas(digitalizaciones: readonly Digitalizacion[]): EstimacionPorManzanas {
+  const n = digitalizaciones.length;
+  if (n < 1 || n > DIGITALIZACIONES_MAXIMAS) {
+    throw new RangeError(`a property takes 1 to ${DIGITALIZACIONES_MAXIMAS} drawings, one per block (received ${n})`);
+  }
+  const partes = digitalizaciones.map((d) => estimacionSinFactores(d.superficieDibujadaM2, d.valorUnitarioSuelo));
+  const superficieTotalM2 = partes.map((p) => p.superficieDibujadaM2).reduce(add);
+  if (compare(superficieTotalM2, SUPERFICIE_DIBUJADA_MAXIMA_M2) > 0) {
+    throw new RangeError(`the drawn surfaces add up to more than the pilot's cap of 50000 m² (5 ha)`);
+  }
+  return { partes, superficieTotalM2, estimacion: partes.map((p) => p.estimacion).reduce(add) };
 }
