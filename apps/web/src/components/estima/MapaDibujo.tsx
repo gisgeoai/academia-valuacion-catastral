@@ -73,18 +73,40 @@ function estilo(): StyleSpecification {
   };
 }
 
-function coleccion(vertices: readonly PuntoGeografico[], cerrado: boolean, pendiente: PuntoGeografico | null) {
+/** Which layer a drawing belongs to: the lot, or a construction on it. */
+export type CapaDibujo = 'terreno' | 'construccion';
+
+/** A drawing that is not being edited: closed, shown under the one in progress. */
+export interface DibujoFijo {
+  readonly vertices: readonly PuntoGeografico[];
+  readonly capa: CapaDibujo;
+}
+
+function coleccion(vertices: readonly PuntoGeografico[], cerrado: boolean, pendiente: PuntoGeografico | null, capa: CapaDibujo) {
   const anillo = vertices.map((v) => [v.lon, v.lat]);
   const features: Feature[] = [];
+  const properties = { capa };
   if (cerrado && anillo.length >= 3) {
-    features.push({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [[...anillo, anillo[0]!]] } });
+    features.push({ type: 'Feature', properties, geometry: { type: 'Polygon', coordinates: [[...anillo, anillo[0]!]] } });
   } else if (anillo.length >= 2) {
-    features.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: anillo } });
+    features.push({ type: 'Feature', properties, geometry: { type: 'LineString', coordinates: anillo } });
   }
   for (const v of pendiente === null ? vertices : [...vertices, pendiente]) {
-    features.push({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [v.lon, v.lat] } });
+    features.push({ type: 'Feature', properties, geometry: { type: 'Point', coordinates: [v.lon, v.lat] } });
   }
   return { type: 'FeatureCollection' as const, features };
+}
+
+function fijos(dibujos: readonly DibujoFijo[]) {
+  return {
+    type: 'FeatureCollection' as const,
+    features: dibujos
+      .filter((d) => d.vertices.length >= 3)
+      .map((d): Feature => {
+        const anillo = d.vertices.map((v) => [v.lon, v.lat]);
+        return { type: 'Feature', properties: { capa: d.capa }, geometry: { type: 'Polygon', coordinates: [[...anillo, anillo[0]!]] } };
+      }),
+  };
 }
 
 export interface MapaDibujoProps {
@@ -93,6 +115,10 @@ export interface MapaDibujoProps {
   readonly vertices: readonly PuntoGeografico[];
   readonly cerrado: boolean;
   readonly esquinaPendiente: PuntoGeografico | null;
+  /** The layer of the drawing in progress. */
+  readonly capa: CapaDibujo;
+  /** The closed drawings of the other layers, shown under it. */
+  readonly fijos: readonly DibujoFijo[];
   readonly etiqueta: string;
   readonly textoSinMapa: string;
   readonly onPunto: (punto: PuntoGeografico) => void;
@@ -154,11 +180,19 @@ const MapaDibujo = forwardRef<MapaDibujoControl, MapaDibujoProps>(function MapaD
     instancia.getCanvas().setAttribute('aria-label', props.etiqueta);
     instancia.on('load', () => {
       const acento = token('--color-acento');
+      const texto = token('--color-texto');
       const fondo = token('--color-superficie');
-      instancia.addSource('dibujo', { type: 'geojson', data: coleccion([], false, null) });
-      instancia.addLayer({ id: 'dibujo-relleno', type: 'fill', source: 'dibujo', filter: ['==', '$type', 'Polygon'], paint: { 'fill-color': acento, 'fill-opacity': 0.18 } });
-      instancia.addLayer({ id: 'dibujo-borde', type: 'line', source: 'dibujo', filter: ['!=', '$type', 'Point'], paint: { 'line-color': acento, 'line-width': 3 } });
-      instancia.addLayer({ id: 'dibujo-vertices', type: 'circle', source: 'dibujo', filter: ['==', '$type', 'Point'], paint: { 'circle-radius': 5, 'circle-color': fondo, 'circle-stroke-color': acento, 'circle-stroke-width': 2 } });
+      // The lot in acento; a construction in texto, darker and filled more, so the two read apart
+      // without relying on hue alone.
+      const color = ['match', ['get', 'capa'], 'construccion', texto, acento] as unknown as string;
+      const relleno = ['match', ['get', 'capa'], 'construccion', 0.3, 0.18] as unknown as number;
+      instancia.addSource('fijos', { type: 'geojson', data: fijos([]) });
+      instancia.addLayer({ id: 'fijos-relleno', type: 'fill', source: 'fijos', paint: { 'fill-color': color, 'fill-opacity': relleno } });
+      instancia.addLayer({ id: 'fijos-borde', type: 'line', source: 'fijos', paint: { 'line-color': color, 'line-width': 2 } });
+      instancia.addSource('dibujo', { type: 'geojson', data: coleccion([], false, null, 'terreno') });
+      instancia.addLayer({ id: 'dibujo-relleno', type: 'fill', source: 'dibujo', filter: ['==', '$type', 'Polygon'], paint: { 'fill-color': color, 'fill-opacity': relleno } });
+      instancia.addLayer({ id: 'dibujo-borde', type: 'line', source: 'dibujo', filter: ['!=', '$type', 'Point'], paint: { 'line-color': color, 'line-width': 3 } });
+      instancia.addLayer({ id: 'dibujo-vertices', type: 'circle', source: 'dibujo', filter: ['==', '$type', 'Point'], paint: { 'circle-radius': 5, 'circle-color': fondo, 'circle-stroke-color': color, 'circle-stroke-width': 2 } });
       setListo(true);
     });
     instancia.on('click', (e) => alPunto.current({ lon: e.lngLat.lng, lat: e.lngLat.lat }));
@@ -180,8 +214,13 @@ const MapaDibujo = forwardRef<MapaDibujoControl, MapaDibujoProps>(function MapaD
   useEffect(() => {
     if (!listo) return;
     const fuente = mapa.current?.getSource<GeoJSONSource>('dibujo');
-    fuente?.setData(coleccion(props.vertices, props.cerrado, props.esquinaPendiente));
-  }, [listo, props.vertices, props.cerrado, props.esquinaPendiente]);
+    fuente?.setData(coleccion(props.vertices, props.cerrado, props.esquinaPendiente, props.capa));
+  }, [listo, props.vertices, props.cerrado, props.esquinaPendiente, props.capa]);
+
+  useEffect(() => {
+    if (!listo) return;
+    mapa.current?.getSource<GeoJSONSource>('fijos')?.setData(fijos(props.fijos));
+  }, [listo, props.fijos]);
 
   if (sinMapa) return <p className="aviso-sin-mapa" role="alert">{props.textoSinMapa}</p>;
   return (

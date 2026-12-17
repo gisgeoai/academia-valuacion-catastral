@@ -133,7 +133,10 @@ test('a rectangle drawn with two clicks gives the engine surface and estimate, w
   await expect(page.getByText('4 de 50 vértices')).toBeVisible();
   await expect(page.getByText('Polígono cerrado.')).toBeVisible();
 
-  // Each missing step is said before computing.
+  // Each missing step is said before computing, in the order of the page.
+  await page.getByRole('button', { name: 'Calcular estimación' }).click();
+  await expect(page.getByRole('alert')).toHaveText('Dinos si tu terreno tiene construcción.');
+  await page.getByLabel('No, solo el terreno').check();
   await page.getByRole('button', { name: 'Calcular estimación' }).click();
   await expect(page.getByRole('alert')).toHaveText('Confirma que tu terreno está dentro de una sola manzana.');
   await page.getByLabel('Mi terreno está dentro de una sola manzana').check();
@@ -218,6 +221,7 @@ test('without zone and block, the reader must accept the notice before choosing 
   await lienzo.click({ position: { x: caja.width / 2 - 40, y: caja.height / 2 - 30 } });
   await lienzo.click({ position: { x: caja.width / 2 + 40, y: caja.height / 2 + 30 } });
   await page.getByLabel('Mi terreno está dentro de una sola manzana').check();
+  await page.getByLabel('No, solo el terreno').check();
   await page.getByLabel('No las conozco').check();
   await expect(page.getByRole('heading', { name: 'No pudimos ubicar tu manzana con el dibujo' })).toBeVisible();
   await expect(page.getByRole('combobox', { name: /^Área homogénea/ })).toHaveCount(0);
@@ -240,6 +244,7 @@ test('the drawing proposes its block and the street beside it; the reader accept
   await lienzo.click({ position: { x: caja.width / 2 - 40, y: caja.height / 2 - 30 } });
   await lienzo.click({ position: { x: caja.width / 2 + 40, y: caja.height / 2 + 30 } });
   await page.getByLabel('Mi terreno está dentro de una sola manzana').check();
+  await page.getByLabel('No, solo el terreno').check();
   await page.getByLabel('No las conozco').check();
 
   const propuesta = page.getByRole('region', { name: 'Ubicamos tu dibujo en el mapa catastral' });
@@ -264,6 +269,53 @@ test('the drawing proposes its block and the street beside it; the reader accept
   await expect(resultado).toHaveCount(0);
   await page.getByRole('button', { name: 'Calcular estimación' }).click();
   await expect(page.locator('.resultado-estimacion')).toContainText('Área homogénea');
+  await sinViolacionesGraves(page);
+});
+
+test('a construction drawn on its own layer and chosen from lists is valued by the engine and fills the sheet', async ({ page }) => {
+  await servirTeselas(page);
+  await servirManzanas(page, false);
+  await abrirMapa(page);
+  const lienzo = page.locator('.lienzo-mapa-gl canvas');
+  const caja = (await lienzo.boundingBox())!;
+  // The lot, then a smaller construction inside it.
+  await lienzo.click({ position: { x: caja.width / 2 - 80, y: caja.height / 2 - 60 } });
+  await lienzo.click({ position: { x: caja.width / 2 + 80, y: caja.height / 2 + 60 } });
+  await page.getByLabel('Mi terreno está dentro de una sola manzana').check();
+  await page.getByLabel('Sí, quiero agregarla').check();
+  await page.getByRole('button', { name: 'Agregar construcción' }).click();
+  await expect(page.getByRole('group', { name: 'Capa que dibujas' }).getByLabel(/Construcción 1/)).toBeChecked();
+  await lienzo.click({ position: { x: caja.width / 2 - 30, y: caja.height / 2 - 20 } });
+  await lienzo.click({ position: { x: caja.width / 2 + 30, y: caja.height / 2 + 20 } });
+
+  const ficha = page.getByRole('group', { name: 'Construcción 1' });
+  await expect(ficha).toContainText('Planta baja dibujada:');
+  await expect(ficha).not.toContainText('fuera de tu terreno');
+  // Nothing is typed: every field is a list.
+  await expect(ficha.getByRole('textbox')).toHaveCount(0);
+  await ficha.getByRole('combobox', { name: 'Uso' }).selectOption('Habitacional');
+  await ficha.getByRole('combobox', { name: 'Clase' }).selectOption('Regular');
+  await ficha.getByRole('combobox', { name: 'Categoría' }).selectOption('HD2');
+  await ficha.getByRole('combobox', { name: 'Niveles' }).selectOption('2');
+  await page.getByRole('button', { name: 'Calcular estimación' }).click();
+  await expect(page.getByRole('alert')).toHaveText('Elige uso, clase, categoría, antigüedad y estado de la construcción 1.');
+  await ficha.getByRole('combobox', { name: 'Antigüedad' }).selectOption('10');
+  await ficha.getByRole('combobox', { name: 'Estado de conservación' }).selectOption('normal');
+  await expect(ficha.locator('.area-asignada')).toContainText('valor de la construcción');
+
+  await page.getByLabel('Sí, las elijo').check();
+  await page.getByRole('combobox', { name: /^Zona/ }).selectOption('01');
+  await page.getByRole('combobox', { name: /^Manzana/ }).selectOption('001');
+  await page.getByRole('button', { name: 'Calcular estimación' }).click();
+
+  const resultado = page.locator('.resultado-estimacion');
+  await expect(resultado).toContainText('Estimación del inmueble');
+  const cedula = page.getByRole('region', { name: 'Cédula de estimación' });
+  await expect(cedula).toContainText('HD2 · Habitacional regular media');
+  // HD2, 10 years, normal, 2 levels: FEC 0.93330, FGC 0.90000, FN 1.00000, factor 0.83997 (rules 4.2).
+  for (const cifra of ['0.93330', '0.90000', '1.00000', '0.83997', '$10,391.00 /m²', '$8,728.13 /m²']) await expect(cedula).toContainText(cifra);
+  await expect(cedula).toContainText('No se pide');
+  await expect(cedula.getByRole('button', { name: 'Imprimir cédula' })).toBeVisible();
   await sinViolacionesGraves(page);
 });
 

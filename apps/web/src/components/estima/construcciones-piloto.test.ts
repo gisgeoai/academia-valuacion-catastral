@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { ANIOS, ANIOS_MAS_DE_80, catalogoConstruccion, categorias, clases, usos, valuarConstruccion } from './construcciones-piloto.ts';
+import { ANIOS, ANIOS_MAS_DE_80, catalogoConstruccion, categorias, clases, sumaEstimacion, usos, valuarConstruccion } from './construcciones-piloto.ts';
 
 const leer = (archivo: string) => readFileSync(new URL(`../../../../../data/catalogs/2027/${archivo}`, import.meta.url), 'utf8');
 const cat = catalogoConstruccion(leer('construction_unit_values.csv'), leer('typology_names.csv'), true);
@@ -57,4 +57,10 @@ test('past the useful life the age factor stays at 0.60000: «more than 80 years
 test('a typology not measured in m² or not in the table is refused', () => {
   assert.deepEqual(valuarConstruccion(cat, { tipologia: 'EB1', desplanteM2: '50.00', niveles: 1, anios: 1, conservacion: 'bueno' }), { ok: false, motivo: 'tipologia' });
   assert.deepEqual(valuarConstruccion(cat, { tipologia: 'ZZ9', desplanteM2: '50.00', niveles: 1, anios: 1, conservacion: 'bueno' }), { ok: false, motivo: 'tipologia' });
+});
+
+test('the estimate of the property adds the land and every construction: 340,500.25 + 872,813.00 + 12,000.10', () => {
+  // 872,813.00 + 12,000.10 = 884,813.10; + 340,500.25 = 1,225,313.35.
+  assert.deepEqual(sumaEstimacion('340500.25', ['872813.00', '12000.10']), { construcciones: '884813.10', total: '1225313.35' });
+  assert.deepEqual(sumaEstimacion('340500.25', []), { construcciones: '0.00', total: '340500.25' });
 });

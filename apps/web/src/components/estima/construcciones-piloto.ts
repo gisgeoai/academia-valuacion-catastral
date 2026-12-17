@@ -8,7 +8,7 @@
 import { leerValoresConstruccion } from '../../../../../packages/motor-valuacion/src/adaptadores/csv-tablas.ts';
 import { tablasEnMemoria } from '../../../../../packages/motor-valuacion/src/adaptadores/tablas-en-memoria.ts';
 import { valorUnidadConstructiva, type GradoConservacion } from '../../../../../packages/motor-valuacion/src/construccion.ts';
-import { toFixed } from '../../../../../packages/motor-valuacion/src/decimal.ts';
+import { add, decimal, round, toFixed } from '../../../../../packages/motor-valuacion/src/decimal.ts';
 import type { TablasConstruccion } from '../../../../../packages/motor-valuacion/src/puertos/tablas-construccion.ts';
 import { superficieConstruidaDibujada } from '../../../../../packages/motor-valuacion/src/superficie-dibujada.ts';
 import { vidaUtilDeTipologia } from '../../../../../packages/motor-valuacion/src/vida-util.ts';
@@ -151,4 +151,14 @@ export function valuarConstruccion(c: CatalogoConstruccion, e: ConstruccionElegi
     valorUnitarioAplicable: toFixed(v.valorUnitarioAplicable, 2),
     valor: toFixed(v.valor, 2),
   };
+}
+
+/**
+ * The estimate of the property: the land estimate without factors plus the value of each construction
+ * (VCC, the sum of the units, Manual IV.4.2 step 7), to two decimals. Not a cadastral value: the land
+ * part omits its factors (section 3.6).
+ */
+export function sumaEstimacion(terreno: string, construcciones: readonly string[]): { construcciones: string; total: string } {
+  const vcc = construcciones.reduce((s, v) => add(s, decimal(v)), decimal('0'));
+  return { construcciones: toFixed(round(vcc, 2), 2), total: toFixed(round(add(decimal(terreno), vcc), 2), 2) };
 }
