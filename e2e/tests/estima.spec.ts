@@ -319,6 +319,63 @@ test('a construction drawn on its own layer and chosen from lists is valued by t
   await sinViolacionesGraves(page);
 });
 
+test('a closed drawing can be edited before computing: tap a vertex and its new place, or move it to the cross, and undo', async ({ page }) => {
+  await servirTeselas(page);
+  await servirManzanas(page, false);
+  await abrirMapa(page);
+  const lienzo = page.locator('.lienzo-mapa-gl canvas');
+  const caja = (await lienzo.boundingBox())!;
+  const esquina = { x: caja.width / 2 - 80, y: caja.height / 2 - 60 };
+  await lienzo.click({ position: esquina });
+  await lienzo.click({ position: { x: caja.width / 2 + 80, y: caja.height / 2 + 60 } });
+  await page.getByLabel('No, solo el terreno').check();
+  await page.getByLabel('Mi terreno está dentro de una sola manzana').check();
+  await page.getByLabel('Sí, las elijo').check();
+  await page.getByRole('combobox', { name: /^Zona/ }).selectOption('01');
+  await page.getByRole('combobox', { name: /^Manzana/ }).selectOption('001');
+  const calcular = page.getByRole('button', { name: 'Calcular estimación' });
+  const superficie = page.locator('.resultado-estimacion').getByText(/m²/).first();
+  await calcular.click();
+  const antes = await superficie.textContent();
+
+  // Tap a corner, then its new place: one pointer, no drag (WCAG 2.5.7).
+  await page.getByRole('button', { name: 'Editar forma' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Toca un vértice' })).toBeVisible();
+  await lienzo.click({ position: esquina });
+  await expect(page.getByText(/Vértice \d elegido/)).toBeVisible();
+  await lienzo.click({ position: { x: esquina.x - 50, y: esquina.y - 40 } });
+  await expect(page.locator('.resultado-estimacion')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Terminar edición' }).click();
+  await calcular.click();
+  const despues = await superficie.textContent();
+  expect(despues).not.toEqual(antes);
+
+  // With the keyboard: choose a vertex in the list and move it to the cross; then undo it.
+  await page.getByRole('button', { name: 'Editar forma' }).click();
+  await page.getByRole('combobox', { name: 'Vértice que mueves' }).selectOption({ label: 'Vértice 3' });
+  await page.getByRole('button', { name: 'Mover el vértice a la cruz' }).click();
+  await page.getByRole('button', { name: 'Deshacer movimiento' }).click();
+  await expect(page.getByRole('button', { name: 'Deshacer movimiento' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Terminar edición' }).click();
+  await calcular.click();
+  await expect(superficie).toHaveText(despues!);
+
+  // Dragging a vertex moves it too, and the map does not pan under it.
+  await page.getByRole('button', { name: 'Editar forma' }).click();
+  await lienzo.scrollIntoViewIfNeeded();
+  const ahora = (await lienzo.boundingBox())!;
+  const opuesta = { x: ahora.x + ahora.width / 2 + 80, y: ahora.y + ahora.height / 2 + 60 };
+  await page.mouse.move(opuesta.x, opuesta.y);
+  await page.mouse.down();
+  await page.mouse.move(opuesta.x + 30, opuesta.y + 30, { steps: 5 });
+  await page.mouse.up();
+  await expect(page.getByRole('button', { name: 'Deshacer movimiento' })).toBeEnabled();
+  await page.getByRole('button', { name: 'Terminar edición' }).click();
+  await calcular.click();
+  await expect(superficie).not.toHaveText(despues!);
+  await sinViolacionesGraves(page);
+});
+
 test('up to 10 constructions, with the reminder that it is an exercise before the tenth', async ({ page }) => {
   await servirTeselas(page);
   await servirManzanas(page, false);

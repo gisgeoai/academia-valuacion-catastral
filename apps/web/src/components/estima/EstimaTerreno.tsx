@@ -92,6 +92,45 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
   const vertices = dibujos[0]!.vertices;
   const cerrado = dibujos[0]!.cerrado;
   const mapa = useRef<MapaDibujoControl>(null);
+
+  // Editing a closed drawing before computing (maintainer, session 18): choose a vertex, then move it
+  // by a tap, a drag or the cross. Each move can be undone; a rectangle with a moved corner becomes a
+  // polygon. The engine checks the new shape when the estimate is computed, as with any drawing.
+  const [editando, setEditando] = useState(false);
+  const [elegido, setElegido] = useState(-1);
+  const [previos, setPrevios] = useState<readonly (readonly PuntoGeografico[])[]>([]);
+  const guardarAntesDeMover = useRef(true);
+  const terminarEdicion = () => {
+    setEditando(false);
+    setElegido(-1);
+    setPrevios([]);
+  };
+  useEffect(terminarEdicion, [activo]);
+  const elegirVertice = (i: number) => {
+    setElegido(i);
+    guardarAntesDeMover.current = true;
+  };
+  const moverVertice = (i: number, punto: PuntoGeografico) => {
+    setDibujos((ds) =>
+      ds.map((d, k) => {
+        if (k !== activo || !d.cerrado || i < 0 || i >= d.vertices.length) return d;
+        if (guardarAntesDeMover.current) {
+          guardarAntesDeMover.current = false;
+          setPrevios((h) => [...h, d.vertices]);
+        }
+        return { ...d, forma: 'poligono', vertices: d.vertices.map((v, j) => (j === i ? punto : v)) };
+      }),
+    );
+    setResultado(null);
+  };
+  const deshacerMovimiento = () => {
+    const anterior = previos[previos.length - 1];
+    if (anterior === undefined) return;
+    actualizar({ vertices: anterior });
+    setPrevios(previos.slice(0, -1));
+    guardarAntesDeMover.current = true;
+    setResultado(null);
+  };
   const dialogo = useRef<HTMLDialogElement>(null);
   const [instruccionesVistas, setInstruccionesVistas] = useState(false);
 
@@ -162,6 +201,7 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
   }, [codigo, centro, geo]);
 
   const borrarDibujo = () => {
+    terminarEdicion();
     actualizar({ vertices: [], pendiente: null, cerrado: false });
     setResultado(null);
     if (activo === 0) {
@@ -205,6 +245,7 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
   };
 
   const cambiarForma = (f: Forma) => {
+    terminarEdicion();
     actualizar({ forma: f, vertices: [], pendiente: null, cerrado: false });
     setResultado(null);
   };
@@ -219,6 +260,10 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
     () => (geo !== null && cerrado ? manzanaDelDibujo(geo, vertices) : null),
     [geo, cerrado, vertices],
   );
+  // An accepted block stays accepted only while the drawing proposes that same block: editing the lot
+  // into another block asks for the reader's check again.
+  const llavePropuesta = propuesta === null ? '' : `${propuesta.zona}|${propuesta.manzana}`;
+  useEffect(() => setAceptaPropuesta(false), [llavePropuesta]);
   const codigoDeLista = datos?.areas.find((a) => claveDeArea(a) === area)?.cod;
   // The block the VUS is located with: chosen, proposed by the drawing and accepted, or, from the
   // list, any block of the chosen area (an area code has the same figures in every zone, V4 (b)).
@@ -428,9 +473,34 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
             etiqueta={ESTIMA.mapaEtiqueta}
             textoSinMapa={ESTIMA.sinMapa}
             onPunto={alPunto}
+            editando={editando}
+            verticeElegido={elegido}
+            onElegirVertice={elegirVertice}
+            onMoverVertice={moverVertice}
           />
           </Suspense>
 
+          {editando ? (
+          <div className="barra-dibujo barra-edicion">
+            <p className="nota-capa" role="status">{elegido < 0 ? ESTIMA.edicionElige : ESTIMA.edicionMueve(elegido + 1)}</p>
+            <label className="campo">
+              <span>{ESTIMA.verticeQueMueves}</span>
+              <select value={elegido < 0 ? '' : String(elegido)} onChange={(e) => elegirVertice(e.target.value === '' ? -1 : Number(e.target.value))}>
+                <option value="">{ESTIMA.elegirVertice}</option>
+                {verticesActivos.map((_, i) => <option key={i} value={i}>{ESTIMA.verticeN(i + 1)}</option>)}
+              </select>
+            </label>
+            <button type="button" className="boton-secundario" onClick={() => { const c = mapa.current?.centro(); if (c) moverVertice(elegido, c); }} disabled={elegido < 0}>
+              {ESTIMA.moverACruz}
+            </button>
+            <button type="button" className="boton-secundario" onClick={deshacerMovimiento} disabled={previos.length === 0}>
+              {ESTIMA.deshacerMovimiento}
+            </button>
+            <button type="button" className="boton-primario" onClick={terminarEdicion}>
+              {ESTIMA.terminarEdicion}
+            </button>
+          </div>
+          ) : (
           <div className="barra-dibujo">
             <button type="button" className="boton-secundario" onClick={() => { const c = mapa.current?.centro(); if (c) alPunto(c); }} disabled={cerradoActivo || verticesActivos.length >= VERTICES_MAXIMOS}>
               {ESTIMA.agregarCentro}
@@ -443,10 +513,16 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
                 {ESTIMA.cerrar}
               </button>
             ) : null}
+            {cerradoActivo ? (
+              <button type="button" className="boton-secundario" onClick={() => { setEditando(true); setElegido(-1); }}>
+                {ESTIMA.editarForma}
+              </button>
+            ) : null}
             <button type="button" className="boton-secundario" onClick={borrarDibujo} disabled={verticesActivos.length === 0 && pendiente === null}>
               {ESTIMA.borrar}
             </button>
           </div>
+          )}
 
           <div className="estado-dibujo" role="status">
             <p className={`contador-vertices contador-${conteo}`}>{ESTIMA.conteo(verticesActivos.length, VERTICES_MAXIMOS)}</p>
