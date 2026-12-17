@@ -18,6 +18,8 @@ import { VERTICES_MAXIMOS, agregarVertice, estadoConteo, estimar, medir, type Fo
 import type { DibujoFijo, MapaDibujoControl } from './MapaDibujo.tsx';
 import CedulaEstimacion, { type RenglonConstruccion } from './CedulaEstimacion.tsx';
 import { nombresCsv, valoresCsv } from './catalogo-construccion.ts';
+import { IconoSvg } from '../simulador/piezas.tsx';
+import { enlaceAlGlosario, primeraOracion, tipologiasDelCsv } from '../../lib/tipologias.ts';
 import {
   ANIOS,
   ANIOS_MAS_DE_80,
@@ -63,7 +65,9 @@ interface Ficha {
   readonly conservacion: '' | GradoConservacion;
 }
 const FICHA_VACIA: Ficha = { uso: '', clase: '', tipologia: '', niveles: 1, anios: '', conservacion: '' };
-const MAX_CONSTRUCCIONES = 3;
+const MAX_CONSTRUCCIONES = 10;
+/** From this many constructions on, the page reminds the reader the result is an exercise (maintainer, session 18). */
+const AVISO_CONSTRUCCIONES_DESDE = 7;
 const OTRA = '__otra__';
 
 export default function EstimaTerreno({ municipios }: { municipios: readonly MunicipioOpcion[] }) {
@@ -250,6 +254,7 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
   const reiniciar = () => setResultado(null);
 
   const catalogo = useMemo(() => catalogoConstruccion(valoresCsv, nombresCsv, edicionEnPractica(new Date())), []);
+  const glosarioTipologias = useMemo(() => new Map(tipologiasDelCsv(nombresCsv).map((x) => [x.codigo, x])), []);
   // The other layers, closed, under the drawing in progress.
   const fijos = useMemo<DibujoFijo[]>(
     () => dibujos.flatMap((d, i) => (i === activo || !d.cerrado ? [] : [{ vertices: d.vertices, capa: i === 0 ? 'terreno' : 'construccion' }])),
@@ -545,6 +550,21 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
                         </select>
                       </label>
                     </div>
+                    {(() => {
+                      const g = glosarioTipologias.get(f.tipologia);
+                      if (g === undefined) return null;
+                      return (
+                        <div className="tipologia-breve">
+                          <IconoSvg nombre={g.icono} />
+                          <p>
+                            <strong>{g.termino}.</strong> {primeraOracion(g.estructura)}{' '}
+                            <a href={enlaceAlGlosario(g.codigo)} target="_blank" rel="noopener noreferrer">
+                              {ESTIMA.verEnGlosario}<span className="solo-lector">{ESTIMA.abreOtraPestana}</span>
+                            </a>
+                          </p>
+                        </div>
+                      );
+                    })()}
                     {c.estado === 'lista' && c.valor.ok ? (
                       <p className="area-asignada" role="status">{ESTIMA.construccionValor(medida(c.valor.superficieConstruida, 'm²'), dinero(c.valor.valor))}</p>
                     ) : null}
@@ -555,7 +575,11 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
               <button type="button" className="boton-secundario" onClick={agregarConstruccion} disabled={fichas.length >= MAX_CONSTRUCCIONES}>
                 {fichas.length === 0 ? ESTIMA.agregarConstruccion : ESTIMA.agregarOtraConstruccion}
               </button>
-              {fichas.length >= MAX_CONSTRUCCIONES ? <p className="campo-ayuda">{ESTIMA.maxConstrucciones}</p> : null}
+              {fichas.length >= MAX_CONSTRUCCIONES ? (
+                <p className="aviso-estimacion" role="status">{ESTIMA.maxConstrucciones}</p>
+              ) : fichas.length >= AVISO_CONSTRUCCIONES_DESDE ? (
+                <p className="aviso-estimacion" role="status">{ESTIMA.avisoCercaDelMaximo(fichas.length)}</p>
+              ) : null}
             </>
           ) : null}
         </section>

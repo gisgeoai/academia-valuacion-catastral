@@ -544,6 +544,12 @@ main.estima {
   margin-bottom: var(--espacio-xs);
 }
 
+/* Up to 11 layers (the lot and 10 constructions): compact options that share a row, still 44 px tall. */
+.selector-capa label {
+  flex: 0 1 auto;
+  min-width: 9.5rem;
+}
+
 .nota-capa {
   margin: 0 0 var(--espacio-sm);
   padding-left: var(--espacio-sm);
@@ -684,4 +690,21 @@ main.estima {
     min-width: 0;
     font-size: 8pt;
   }
+}
+
+/* tipologia-breve: the chosen typology in one line, its icon, and its entry in the glossary. */
+.tipologia-breve {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: var(--espacio-xs);
+  align-items: start;
+  margin: var(--espacio-sm) 0 0;
+}
+
+.tipologia-breve .icono {
+  color: var(--color-acento);
+}
+
+.tipologia-breve p {
+  margin: 0;
 }

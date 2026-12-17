@@ -84,7 +84,7 @@ export const ESTIMA = {
   conConstruccionSi: 'Sí, quiero agregarla',
   conConstruccionNo: 'No, solo el terreno',
   construccionAyuda:
-    'Por cada construcción, dibuja su planta baja en el mapa y elige sus datos en las listas. Si tiene partes de uso o calidad distintos, agrégalas como construcciones aparte (hasta 3).',
+    'Por cada construcción, dibuja su planta baja en el mapa y elige sus datos en las listas. Si tiene partes de uso o calidad distintos, agrégalas como construcciones aparte, del mismo tipo o de tipos distintos (hasta 10).',
   construccionN: (n: number) => `Construcción ${n}`,
   construccionSinDibujo: 'Falta dibujar su planta baja en el mapa.',
   construccionDesplante: (m2: string) => `Planta baja dibujada: ${m2}.`,
@@ -94,7 +94,10 @@ export const ESTIMA = {
   agregarConstruccion: 'Agregar construcción',
   agregarOtraConstruccion: 'Agregar otra construcción',
   quitarConstruccion: 'Quitar esta construcción',
-  maxConstrucciones: 'El piloto admite hasta 3 construcciones.',
+  maxConstrucciones:
+    'Llegaste al máximo de 10 construcciones. El resultado es un valor aproximado: sirve únicamente como ejercicio de valuación y no es una valuación oficial.',
+  avisoCercaDelMaximo: (n: number) =>
+    `Llevas ${n} de 10 construcciones. Mientras más agregues, más pesa lo que elegiste en las listas: el resultado es un valor aproximado, sirve únicamente como ejercicio de valuación y no es una valuación oficial.`,
   uso: 'Uso',
   elegirUso: 'Elige el uso',
   clase: 'Clase',
@@ -102,6 +105,8 @@ export const ESTIMA = {
   categoria: 'Categoría',
   elegirCategoria: 'Elige la categoría',
   opcionCategoria: (categoria: string, codigo: string) => `${categoria} (${codigo})`,
+  verEnGlosario: 'Ver su ficha en el glosario',
+  abreOtraPestana: ' (abre en otra pestaña)',
   niveles: 'Niveles',
   opcionNiveles: (n: number) => (n === 1 ? '1 nivel' : `${n} niveles`),
   antiguedad: 'Antigüedad',

@@ -319,6 +319,27 @@ test('a construction drawn on its own layer and chosen from lists is valued by t
   await sinViolacionesGraves(page);
 });
 
+test('up to 10 constructions, with the reminder that it is an exercise before the tenth', async ({ page }) => {
+  await servirTeselas(page);
+  await servirManzanas(page, false);
+  await abrirMapa(page);
+  const lienzo = page.locator('.lienzo-mapa-gl canvas');
+  const caja = (await lienzo.boundingBox())!;
+  await lienzo.click({ position: { x: caja.width / 2 - 80, y: caja.height / 2 - 60 } });
+  await lienzo.click({ position: { x: caja.width / 2 + 80, y: caja.height / 2 + 60 } });
+  await page.getByLabel('Sí, quiero agregarla').check();
+  const agregar = page.getByRole('button', { name: /Agregar (otra )?construcción/ });
+  for (let n = 1; n <= 6; n += 1) await agregar.click();
+  await expect(page.getByText(/Llevas \d+ de 10 construcciones/)).toHaveCount(0);
+  await agregar.click();
+  await expect(page.getByText('Llevas 7 de 10 construcciones', { exact: false })).toContainText('no es una valuación oficial');
+  for (let n = 8; n <= 10; n += 1) await agregar.click();
+  await expect(page.getByRole('group', { name: 'Construcción 10' })).toBeVisible();
+  await expect(agregar).toBeDisabled();
+  await expect(page.getByText('Llegaste al máximo de 10 construcciones', { exact: false })).toContainText('ejercicio de valuación');
+  await sinViolacionesGraves(page);
+});
+
 test('the commercial value preview page and the tools tabs', async ({ page }) => {
   await page.goto('/');
   const pestanas = page.getByRole('navigation', { name: 'Herramientas' });
