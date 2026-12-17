@@ -394,8 +394,8 @@ dibuja como su **planta baja** y se describe solo con listas; el motor hace toda
   misma planta; la cédula lo dice y el lector puede partir la construcción en varias si no es así.
 - Solo las tipologías del Decreto 386 que se valúan por **m²** (100 de 119); las que tienen otra
   unidad (por ejemplo, por pieza) quedan fuera del piloto.
-- Antigüedad: lista de 0 a 80 años y «más de 80», que se valúa como 81 años (el FEC tiene piso de
-  0.60, así que da lo mismo cualquier edad mayor a la vida útil). **criterio** de la lista, no de la norma.
+- Antigüedad: lista de 0 a 80 años y «más de 80», que se valúa como 81 años (la vida útil más larga es
+  de 80 años y pasada la vida útil el FEC queda en 0.60000, §4.2: cualquier edad mayor a 80 da lo mismo). **criterio** de la lista, no de la norma.
 - Las tipologías del glosario citan la «Estructura» y la «Techumbre» de su ficha (RCAT art. 48) textuales.
 - Revisión técnica de apoyo pendiente: `vale-valuadora`, y después un valuador certificado.
 
