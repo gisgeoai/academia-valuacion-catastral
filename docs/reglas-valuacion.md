@@ -205,6 +205,56 @@ conservación, tipología (clase y categoría) y fecha de construcción o últim
 insumos se acreditan **con documento**, no con juicio: el área de restricción (dictamen oficial) y el
 acceso principal (licencia de alineamiento y número oficial).
 
+### 3.6 Superficie dibujada sobre el mapa y estimación sin factores (piloto «Estima tu terreno»)
+
+La página del piloto deja que la persona **dibuje** su terreno sobre un mapa base de OpenStreetMap y
+elija su área homogénea de la lista publicada. Lo que se calcula ahí **no es el valor catastral**: es
+una estimación educativa, y el motor la nombra así.
+
+**Qué es la superficie del terreno.** La superficie de terreno es «el área expresada en metros
+cuadrados registrada en el documento que acredite la propiedad o la obtenida por la autoridad
+catastral municipal mediante un levantamiento topográfico o verificación física del inmueble»
+(Manual, formato «Muestreo de operaciones comerciales», instructivo de llenado, Gaceta p. 172). La
+figura y la superficie del terreno se determinan con un **levantamiento planimétrico** con instrumentos
+de precisión (Manual III.1.4.2, levantamiento con instrumentos de precisión, núm. II, Gaceta p. 30). Un dibujo sobre un mapa no es ninguna de
+las dos: el motor la llama **superficie dibujada** y nunca la usa como SP de §3.1.
+
+**Sistema de referencia.** «El sistema de referencia espacial será el de la proyección Universal
+Transversa de Mercator (UTM) con datum WGS84 y esferoide WGS84, que para la entidad correspondería la
+zona 14» (Manual VI.4.1, criterios para la elaboración de la cartografía, núm. 8, Gaceta p. 103). El
+motor proyecta cada vértice (longitud y latitud WGS84) a **UTM zona 14 norte** (EPSG:32614: meridiano
+central 99° O, factor de escala 0.9996, falso este 500 000 m, falso norte 0 m) y mide el área en ese
+plano, nunca en grados. Todo el Estado de México (99.0° ± 1.7° O) cae dentro de la zona 14 (102° a 96° O).
+
+- **criterio (geodesia, no valuación).** La proyección usa la serie de Krüger de sexto orden en el
+  tercer aplanamiento (Karney 2011, *Transverse Mercator with an accuracy of a few nanometers*, J.
+  Geodesy 85:475–485), que necesita funciones trigonométricas y por eso se calcula en punto flotante
+  binario. Cada coordenada proyectada se redondea al **milímetro** y desde ahí todo es aritmética
+  decimal exacta (§5): el área por la fórmula del polígono (fórmula del topógrafo), su valor absoluto
+  entre dos, redondeada a **2 decimales** como toda superficie de terreno (§5).
+- El área en el plano UTM difiere del área sobre el terreno por el factor de escala de la proyección
+  (en el Estado de México, menos de 0.1 %). Es la misma superficie que mediría la cartografía catastral
+  del Manual, que trabaja en ese plano.
+
+**Validación del dibujo.** El motor rechaza, con un error que dice cuál falla:
+
+| Condición | Por qué |
+| --- | --- |
+| Menos de 3 vértices distintos, o dos vértices seguidos iguales | No hay polígono |
+| Lados que se cruzan (polígono no simple) | La fórmula del topógrafo resta áreas y el resultado no es una superficie |
+| Un vértice fuera de la zona 14 (longitud fuera de 102° a 96° O) o fuera del intervalo de latitud de UTM | La proyección de la zona no aplica |
+| Superficie dibujada mayor que **50 000 m² (5 ha)** | **Decisión de producto**, no norma: el piloto es para lotes urbanos (decisión del mantenedor, 17-dic-2026) |
+
+El primer vértice puede repetirse al final (anillo cerrado, como lo entrega un mapa); el motor lo
+quita antes de validar.
+
+**Estimación sin factores.** Con la superficie dibujada y el VUS del área homogénea elegida, la
+estimación es `VUS × superficie dibujada`, redondeada a 2 decimales (§5). **criterio:** omite los siete
+factores del paso CUARTO de §3.1, porque un dibujo no da frente, fondo, posición ni topografía; así que
+equivale a suponer que los siete valen 1.00000. Eso no es lo mismo que el lote tipo: un predio con otra
+superficie que la del área base tendría un factor de área distinto de 1 (§3.3). No es el VCT de §3.1, no considera
+construcciones y se presenta siempre con esa advertencia (pendiente núm. 26 de §10).
+
 ## 4. Valor de la construcción
 
 ### 4.1 Secuencia (Manual IV.4.2)
@@ -581,6 +631,10 @@ para proponer valores**, nunca como paso del cálculo del valor catastral.
     del CFEM 199.
 12. **Nunca** se infieren insumos de juicio (§3.5), ni se calcula un valor con una edición que no
     esté en el estado permitido.
+13. **Superficie dibujada (piloto, §3.6):** cada vértice WGS84 a UTM zona 14 norte (EPSG:32614),
+    redondeado al milímetro; fórmula del topógrafo exacta sobre un polígono simple; 2 decimales; tope
+    de 50 000 m². **Estimación sin factores** = VUS × superficie dibujada, a 2 decimales. Ninguna de
+    las dos entra a la secuencia del VCT.
 
 ### 9.1 Casos de prueba iniciales
 
@@ -650,6 +704,7 @@ oficial se consulta además ante el IGECEM.
 | 23 | Si el **valor unitario aplicable se redondea antes** de multiplicar por la superficie: el texto del Manual lo redondea a 2 decimales (IV.4.1, paso CUARTO, núms. 4 y 5), mientras que la expresión compacta `VCT = SP (VUS (FFe × … × FR))` lo multiplica sin redondear. Caso análogo en construcción: el ejemplo resuelto de IV.4.3.4 multiplica sin redondear los valores unitarios de construcción del estacionamiento y la barda (§5.1), contra IV.4.2, paso QUINTO, núms. 3 y 4. El motor sigue el texto | **IGECEM** |
 | 24 | Cómo se redondea el **VCT final**: el Manual no le fija decimales (IV.4.1, paso CUARTO, núm. 5); la Academia lo redondea a 2 decimales (§5) | **IGECEM** |
 | 25 | Redondear a 2 decimales la **mitad del fondo** en manzanero, cabecero y frentes no contiguos antes de compararla y de usarla en FFo (§3.4, §5) | Valuador certificado |
+| 26 | Si una **estimación sin factores** sobre una superficie dibujada en el mapa (§3.6) puede mostrarse al público como referencia educativa, y con qué advertencias | Valuador certificado |
 
 ## 11. Trazabilidad
 
