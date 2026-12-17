@@ -37,7 +37,14 @@ El sitio tiene tres espacios que **no se mezclan**. Lo que informa y enseña nun
 - **Reglas pendientes antes de publicar un anuncio** (no verificadas aún):
   1. Cómo se marca y se distingue un anuncio; ningún anuncio en Orienta ni dentro de una lección (Priscila, Tere).
   2. Sin escudos, logotipos ni nombres de dependencias en anuncios; las dependencias solo aparecen en Orienta como enlace informativo (Regina, Priscila).
-  3. Si la ley del notariado del Estado de México limita la publicidad de las notarías: revisar el texto vigente (Regina).
+  3. Notarías (revisado el 17-dic-2026 en el texto oficial de `legislacion.edomex.gob.mx`: Ley del Notariado del
+     Estado de México, última reforma 3-abr-2025, y su Reglamento, última reforma 15-abr-2021; lectura automática
+     del documento Word oficial, pendiente de cotejo con el PDF por Regina). Ninguna de las dos **prohíbe** que un
+     notario se anuncie. Lo que el anuncio no puede hacer: (a) mostrar una oficina distinta de la registrada
+     (Ley, art. 20 fr. XI y art. 156 fr. I inciso f; Reglamento, art. 6); (b) ofrecer honorarios fuera del arancel
+     publicado (Ley, art. 20 fr. VI y art. 153 fr. VIII); (c) ofrecer servicios de abogado postulante, corredor
+     público o comerciante (Ley, art. 21 fr. I). Quien **no** es notario no puede anunciar servicios de notaría
+     (Ley, art. 159 fr. I a III): el sitio solo acepta anuncios de notarías con su número de notaría.
   4. Quién es el responsable frente a los anunciantes y cómo se factura, sin nombres en el repositorio (regla 7); aviso de privacidad formal antes de pedir cualquier dato (Priscila).
 
 ### 1.4 Valuación comercial
