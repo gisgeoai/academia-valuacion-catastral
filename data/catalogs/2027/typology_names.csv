@@ -1,0 +1,120 @@
+code,name,use_name,class_name,category,rcat_page
+HA1,HABITACIONAL PRECARIA BAJA,Habitacional,Precaria,Baja,37
+HA2,HABITACIONAL PRECARIA MEDIA,Habitacional,Precaria,Media,38
+HA3,HABITACIONAL PRECARIA ALTA,Habitacional,Precaria,Alta,39
+HB1,HABITACIONAL ECONÓMICA BAJA,Habitacional,Económica,Baja,40
+HB2,HABITACIONAL ECONÓMICA MEDIA,Habitacional,Económica,Media,42
+HB3,HABITACIONAL ECONÓMICA ALTA,Habitacional,Económica,Alta,43
+HC1,HABITACIONAL INTERÉS SOCIAL BAJA,Habitacional,Interés social,Baja,45
+HC2,HABITACIONAL INTERÉS SOCIAL MEDIA,Habitacional,Interés social,Media,46
+HC3,HABITACIONAL INTERÉS SOCIAL ALTA,Habitacional,Interés social,Alta,48
+HD1,HABITACIONAL REGULAR BAJA,Habitacional,Regular,Baja,49
+HD2,HABITACIONAL REGULAR MEDIA,Habitacional,Regular,Media,51
+HD3,HABITACIONAL REGULAR ALTA,Habitacional,Regular,Alta,53
+HE1,HABITACIONAL BUENA BAJA,Habitacional,Buena,Baja,55
+HE2,HABITACIONAL BUENA MEDIA,Habitacional,Buena,Media,56
+HE3,HABITACIONAL BUENA ALTA,Habitacional,Buena,Alta,58
+HF1,HABITACIONAL MUY BUENA BAJA,Habitacional,Muy buena,Baja,61
+HF2,HABITACIONAL MUY BUENA MEDIA,Habitacional,Muy buena,Media,63
+HF3,HABITACIONAL MUY BUENA ALTA,Habitacional,Muy buena,Alta,65
+HG1,HABITACIONAL LUJO BAJA,Habitacional,Lujo,Baja,67
+HG2,HABITACIONAL LUJO MEDIA,Habitacional,Lujo,Media,70
+HG3,HABITACIONAL LUJO ALTA,Habitacional,Lujo,Alta,72
+CA1,COMERCIAL ECONÓMICA BAJA,Comercial,Económica,Baja,75
+CA2,COMERCIAL ECONÓMICA MEDIA,Comercial,Económica,Media,77
+CA3,COMERCIAL ECONÓMICA ALTA,Comercial,Económica,Alta,78
+CB1,COMERCIAL REGULAR BAJA,Comercial,Regular,Baja,79
+CB2,COMERCIAL REGULAR MEDIA,Comercial,Regular,Media,81
+CB3,COMERCIAL REGULAR ALTA,Comercial,Regular,Alta,82
+CC1,COMERCIAL BUENA BAJA,Comercial,Buena,Baja,84
+CC2,COMERCIAL BUENA MEDIA,Comercial,Buena,Media,86
+CC3,COMERCIAL BUENA ALTA,Comercial,Buena,Alta,87
+CD1,COMERCIAL MUY BUENA BAJA,Comercial,Muy buena,Baja,89
+CD2,COMERCIAL MUY BUENA MEDIA,Comercial,Muy buena,Media,91
+CD3,COMERCIAL MUY BUENA ALTA,Comercial,Muy buena,Alta,93
+CE1,COMERCIAL LUJO BAJA,Comercial,Lujo,Baja,95
+CE2,COMERCIAL LUJO MEDIA,Comercial,Lujo,Media,97
+CE3,COMERCIAL LUJO ALTA,Comercial,Lujo,Alta,99
+CF1,COMERCIAL DEPARTAMENTAL BAJA,Comercial,Departamental,Baja,101
+CF2,COMERCIAL DEPARTAMENTAL MEDIA,Comercial,Departamental,Media,102
+CF3,COMERCIAL DEPARTAMENTAL ALTA,Comercial,Departamental,Alta,104
+CF4,COMERCIAL DEPARTAMENTAL MUY ALTA,Comercial,Departamental,Muy alta,106
+IA1,INDUSTRIAL ECONÓMICA BAJA,Industrial,Económica,Baja,108
+IA2,INDUSTRIAL ECONÓMICA MEDIA,Industrial,Económica,Media,109
+IA3,INDUSTRIAL ECONÓMICA ALTA,Industrial,Económica,Alta,110
+IB1,INDUSTRIAL LIGERA BAJA,Industrial,Ligera,Baja,112
+IB2,INDUSTRIAL LIGERA MEDIA,Industrial,Ligera,Media,113
+IB3,INDUSTRIA LIGERA ALTA,Industrial,Ligera,Alta,114
+IC1,INDUSTRIAL MEDIANA BAJA,Industrial,Mediana,Baja,116
+IC2,INDUSTRIAL MEDIANA MEDIA,Industrial,Mediana,Media,118
+IC3,INDUSTRIAL MEDIANA ALTA,Industrial,Mediana,Alta,119
+ID1,INDUSTRIAL PESADA BAJA,Industrial,Pesada,Baja,121
+ID2,INDUSTRIAL PESADA MEDIA,Industrial,Pesada,Media,122
+ID3,INDUSTRIAL PESADA ALTA,Industrial,Pesada,Alta,124
+IF1,INDUSTRIAL COMPLEMENTARIA BAJA,Industrial,Complementaria,Baja,125
+IG2,INDUSTRIAL COMPLEMENTARIA MEDIA,Industrial,Complementaria,Media,127
+IH3,INDUSTRIAL COMPLEMENTARIA ALTA,Industrial,Complementaria,Alta,128
+IH4,INDUSTRIAL COMPLEMENTARIA MUY ALTA,Industrial,Complementaria,Muy alta,129
+II1,INDUSTRIAL TANQUE BAJA (CISTERNA),Industrial,Tanque (cisterna),Baja,131
+IJ2,INDUSTRIAL TANQUE MEDIA (ELEVADO METÁLICO),Industrial,Tanque (elevado metálico),Media,132
+IK3,INDUSTRIAL TANQUE ALTA (ELEVADO CONCRETO),Industrial,Tanque (elevado concreto),Alta,133
+IK4,INDUSTRIAL PLANTA TRATADORA MUY ALTA,Industrial,Planta tratadora,Muy alta,134
+IL1,INDUSTRIAL SILO BAJA (METÁLICO),Industrial,Silo (metálico),Baja,134
+IM2,INDUSTRIAL SILO ALTA (CONCRETO),Industrial,Silo (concreto),Alta,135
+IQ2,INDUSTRIAL BÁSCULA MEDIA,Industrial,Báscula,Media,136
+QA1,EQUIPAMIENTO CINE AUDITORIO BAJA,Equipamiento,Cine auditorio,Baja,137
+QA2,EQUIPAMIENTO CINE AUDITORIO MEDIA,Equipamiento,Cine auditorio,Media,138
+QB3,EQUIPAMIENTO CINE AUDITORIO ALTA,Equipamiento,Cine auditorio,Alta,140
+QC1,EQUIPAMIENTO ESCUELA BAJA,Equipamiento,Escuela,Baja,141
+QC2,EQUIPAMIENTO ESCUELA MEDIA,Equipamiento,Escuela,Media,143
+QC3,EQUIPAMIENTO ESCUELA ALTA,Equipamiento,Escuela,Alta,145
+QD1,EQUIPAMIENTO OFICINAS BAJA,Equipamiento,Oficinas,Baja,146
+QD2,EQUIPAMIENTO OFICINAS MEDIA,Equipamiento,Oficinas,Media,148
+QD3,EQUIPAMIENTO OFICINAS ALTA,Equipamiento,Oficinas,Alta,149
+QD4,EQUIPAMIENTO OFICINAS MUY ALTA,Equipamiento,Oficinas,Muy alta,151
+QE1,EQUIPAMIENTO ESTACIONAMIENTO BAJA,Equipamiento,Estacionamiento,Baja,153
+QE2,EQUIPAMIENTO ESTACIONAMIENTO MEDIA,Equipamiento,Estacionamiento,Media,154
+QE3,EQUIPAMIENTO HELIPUERTO ALTA,Equipamiento,Helipuerto,Alta,155
+QF1,EQUIPAMIENTO HOSPITAL BAJA,Equipamiento,Hospital,Baja,156
+QF2,EQUIPAMIENTO HOSPITAL MEDIA,Equipamiento,Hospital,Media,158
+QG3,EQUIPAMIENTO HOSPITAL ALTA,Equipamiento,Hospital,Alta,159
+QH1,EQUIPAMIENTO HOTEL REGULAR BAJA,Equipamiento,Hotel regular,Baja,162
+QH2,EQUIPAMIENTO HOTEL REGULAR MEDIA,Equipamiento,Hotel regular,Media,163
+QH3,EQUIPAMIENTO HOTEL REGULAR ALTA,Equipamiento,Hotel regular,Alta,164
+QI1,EQUIPAMIENTO HOTEL BUENO BAJA,Equipamiento,Hotel bueno,Baja,166
+QI2,EQUIPAMIENTO HOTEL BUENO MEDIA,Equipamiento,Hotel bueno,Media,167
+QI3,EQUIPAMIENTO HOTEL BUENO ALTA,Equipamiento,Hotel bueno,Alta,169
+QL1,EQUIPAMIENTO HOTEL MUY BUENO BAJA,Equipamiento,Hotel muy bueno,Baja,171
+QL2,EQUIPAMIENTO HOTEL MUY BUENO MEDIA,Equipamiento,Hotel muy bueno,Media,173
+QL3,EQUIPAMIENTO HOTEL MUY BUENO ALTA,Equipamiento,Hotel muy bueno,Alta,175
+QJ1,EQUIPAMIENTO MERCADO BAJA,Equipamiento,Mercado,Baja,177
+QK2,EQUIPAMIENTO MERCADO MEDIA,Equipamiento,Mercado,Media,179
+EA1,ESPECIAL ALBERCA BAJA (SENCILLA),Especial,Alberca (sencilla),Baja,181
+EA2,ESPECIAL ALBERCA MEDIA (EQUIPADA),Especial,Alberca (equipada),Media,181
+EB1,ESPECIAL BARDA BAJA (MALLA O SIMILAR),Especial,Barda (malla o similar),Baja,182
+EC2,ESPECIAL BARDA MEDIA (TABIQUE O SIMILAR),Especial,Barda (tabique o similar),Media,182
+EC3,ESPECIAL BARDA ALTA (PIEDRA O SIMILAR),Especial,Barda (piedra o similar),Alta,183
+EC4,ESPECIAL BARDA MUY ALTA (PERFILES METÁLICOS),Especial,Barda (perfiles metálicos),Muy alta,183
+ED1,ESPECIAL CANCHA BAJA (ARCILLA O ASFALTO),Especial,Cancha (arcilla o asfalto),Baja,184
+ED2,ESPECIAL CANCHA MEDIA (CONCRETO),Especial,Cancha (concreto),Media,184
+EG1,ESPECIAL COBERTIZO BAJA,Especial,Cobertizo,Baja,185
+EG2,ESPECIAL COBERTIZO MEDIA,Especial,Cobertizo,Media,185
+EH3,ESPECIAL COBERTIZO ALTA,Especial,Cobertizo,Alta,186
+EH4,ESPECIAL COBERTIZO MUY ALTA,Especial,Cobertizo,Muy alta,186
+EI1,ESPECIAL ELEVADOR BAJA (MONTACARGAS),Especial,Elevador (montacargas),Baja,187
+EJ2,ESPECIAL ELEVADOR MEDIA (ESCALERAS ELÉCTRICAS),Especial,Elevador (escaleras eléctricas),Media,188
+EK3,ESPECIALES ELEVADOR ALTA (HABITACIONAL OFICINAS),Especial,Elevador (habitacional oficinas),Alta,188
+EK4,ESPECIAL ELEVADOR MUY ALTA (COMERCIAL O CAMILLERO),Especial,Elevador (comercial o camillero),Muy alta,189
+EE1,ESPECIAL CANCHA MURO BAJA (FRONTÓN),Especial,Cancha muro (frontón),Baja,190
+EF2,ESPECIAL CANCHA MURO MEDIA (SQUASH),Especial,Cancha muro (squash),Media,190
+EL1,ESPECIAL PAVIMENTO BAJA (ASFALTO O SIMILAR),Especial,Pavimento (asfalto o similar),Baja,191
+EL2,ESPECIAL PAVIMENTO MEDIA (CONCRETO),Especial,Pavimento (concreto),Media,192
+EL3,ESPECIAL PAVIMENTO ALTA (ESPECIAL O SIMILAR),Especial,Pavimento (especial o similar),Alta,193
+EM1,CANCHA CÉSPED (BAJA),Especial,Cancha césped,Baja,194
+EQ1,ESPECIAL CONTENEDOR BAJA,Especial,Contenedor,Baja,195
+EQ2,ESPECIAL CONTENEDOR ALTA,Especial,Contenedor,Alta,196
+ER1,ESPECIAL ANTENA BAJA,Especial,Antena,Baja,196
+ER2,ESPECIAL ANTENA ALTA,Especial,Antena,Alta,196
+ES1,ESPECIAL ESPECTACULAR BAJA,Especial,Espectacular,Baja,197
+ES2,ESPECIAL ESPECTACULAR ALTA,Especial,Espectacular,Alta,197
+EN1,GRADAS MEDIA (CONCRETO),Especial,Gradas (concreto),Media,195
