@@ -6,6 +6,7 @@ export {
   estimacionSinFactores,
   proyectarUtm14,
   superficieDibujada,
+  superficieConstruidaDibujada,
   SUPERFICIE_DIBUJADA_MAXIMA_M2,
   type EstimacionSinFactores,
   type PuntoGeografico,
