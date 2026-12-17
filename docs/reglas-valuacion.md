@@ -255,23 +255,14 @@ equivale a suponer que los siete valen 1.00000. Eso no es lo mismo que el lote t
 superficie que la del área base tendría un factor de área distinto de 1 (§3.3). No es el VCT de §3.1, no considera
 construcciones y se presenta siempre con esa advertencia (pendiente núm. 26 de §10).
 
-**Una digitalización, una manzana; hasta tres por propiedad.** (Decisión del mantenedor,
-17-dic-2026.) Ninguna digitalización puede abarcar dos manzanas, igual que una clave catastral
-pertenece a una sola manzana (CFEM art. 188; §8). Si la propiedad ocupa dos o más manzanas, la
-persona dibuja **una digitalización por manzana**, como máximo **3**, y elige para cada una el área
-homogénea de su manzana:
-
-- Cada digitalización se mide y se estima sola, con el VUS de su área: `VUSᵢ × superficieᵢ`, a 2
-  decimales.
-- La estimación de la propiedad es la **suma** de esas estimaciones ya redondeadas. **criterio:** se
-  redondea cada parte y luego se suma, como pesos con centavos de cada parte, y no se vuelve a
-  redondear la suma (§5).
-- El tope de 50 000 m² se aplica a la **suma** de las superficies, porque topa la propiedad, no cada
-  trazo. **criterio** de producto.
-- El motor no puede comprobar que un trazo quede dentro de una manzana: el sitio no publica la
-  geometría de las manzanas (los archivos de referencia del IGECEM se quedan en local, decisión C1 de
-  la sesión 18). La página se lo pide a la persona y lo dice en la advertencia; la comprobación
-  automática queda pendiente (núm. 27 de §10).
+**Un dibujo, una manzana.** (Decisión del mantenedor, 17-dic-2026.) El dibujo no puede abarcar dos
+manzanas, igual que una clave catastral pertenece a una sola manzana (CFEM art. 188; §8). Una
+propiedad que ocupa dos manzanas son dos predios, con dos claves: se estima cada uno por separado,
+con el VUS del área de su manzana. **criterio** de producto: el piloto no suma partes, porque el
+motor no puede comprobar en qué manzana cae un trazo (el sitio no publica la geometría de las
+manzanas; los archivos de referencia del IGECEM se quedan en local, decisión C1 de la sesión 18). La
+página lo pide a la persona y lo dice en la advertencia; la comprobación automática queda pendiente
+(núm. 27 de §10).
 
 ## 4. Valor de la construcción
 
@@ -652,8 +643,8 @@ para proponer valores**, nunca como paso del cálculo del valor catastral.
 13. **Superficie dibujada (piloto, §3.6):** cada vértice WGS84 a UTM zona 14 norte (EPSG:32614),
     redondeado al milímetro; fórmula del topógrafo exacta sobre un polígono simple; 2 decimales; tope
     de 50 000 m². **Estimación sin factores** = VUS × superficie dibujada, a 2 decimales. Ninguna de
-    las dos entra a la secuencia del VCT. Una digitalización por manzana, de 1 a 3 por propiedad; la
-    estimación de la propiedad es la suma de las partes redondeadas y el tope topa la suma.
+    las dos entra a la secuencia del VCT. Un dibujo por manzana; una propiedad en dos manzanas son dos
+    predios y se estiman por separado.
 
 ### 9.1 Casos de prueba iniciales
 
@@ -724,7 +715,7 @@ oficial se consulta además ante el IGECEM.
 | 24 | Cómo se redondea el **VCT final**: el Manual no le fija decimales (IV.4.1, paso CUARTO, núm. 5); la Academia lo redondea a 2 decimales (§5) | **IGECEM** |
 | 25 | Redondear a 2 decimales la **mitad del fondo** en manzanero, cabecero y frentes no contiguos antes de compararla y de usarla en FFo (§3.4, §5) | Valuador certificado |
 | 26 | Si una **estimación sin factores** sobre una superficie dibujada en el mapa (§3.6) puede mostrarse al público como referencia educativa, y con qué advertencias | Valuador certificado |
-| 27 | Cómo comprobar sin publicar cartografía institucional que una digitalización no rebase su manzana (geometría pública de manzanas, por ejemplo del INEGI, o un trazo de calles de OSM) (§3.6) | Gisela · Dani |
+| 27 | Cómo comprobar sin publicar cartografía institucional que un dibujo no rebase su manzana (geometría pública de manzanas, por ejemplo del INEGI, o un trazo de calles de OSM) (§3.6) | Gisela · Dani |
 
 ## 11. Trazabilidad
 

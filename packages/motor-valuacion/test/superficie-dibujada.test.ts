@@ -1,8 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   areaEnPlano,
-  DIGITALIZACIONES_MAXIMAS,
-  estimacionPorManzanas,
   decimal,
   estimacionSinFactores,
   proyectarUtm14,
@@ -369,84 +367,3 @@ describe('segmentosSeTocan (exact test of two closed segments)', () => {
   });
 });
 
-describe('estimacionPorManzanas (one drawing per block, up to 3)', () => {
-  // docs/reglas-valuacion.md section 3.6: each drawing lies in one block and is estimated with the
-  // VUS of its block's area; the property is the sum of the rounded parts; the cap tops the sum.
-
-  it('allows at most 3 drawings', () => {
-    expect(DIGITALIZACIONES_MAXIMAS).toBe(3);
-  });
-
-  it('with one drawing, equals the estimate of that drawing', () => {
-    // 465.09 × 1250.50 = 581595.045 -> 581595.05
-    const e = estimacionPorManzanas([{ superficieDibujadaM2: '465.09', valorUnitarioSuelo: '1250.50' }]);
-    expect(toText(e.estimacion)).toBe('581595.05');
-    expect(toText(e.superficieTotalM2)).toBe('465.09');
-    expect(e.partes).toHaveLength(1);
-  });
-
-  it('adds two blocks with different unit values', () => {
-    // 465.09 × 1250.50 = 581595.05; 200 × 980 = 196000.00; sum 777595.05. Surface 665.09.
-    const e = estimacionPorManzanas([
-      { superficieDibujadaM2: '465.09', valorUnitarioSuelo: '1250.50' },
-      { superficieDibujadaM2: '200', valorUnitarioSuelo: '980' },
-    ]);
-    expect(toFixed(e.estimacion, 2)).toBe('777595.05');
-    expect(toText(e.superficieTotalM2)).toBe('665.09');
-    expect(e.partes.map((p) => toFixed(p.estimacion, 2))).toEqual(['581595.05', '196000.00']);
-  });
-
-  it('adds three blocks', () => {
-    // 581595.05 + 196000.00 + 75.01 (100.01 × 0.75 = 75.0075) = 777670.06. Surface 765.10.
-    const e = estimacionPorManzanas([
-      { superficieDibujadaM2: '465.09', valorUnitarioSuelo: '1250.50' },
-      { superficieDibujadaM2: '200', valorUnitarioSuelo: '980' },
-      { superficieDibujadaM2: '100.01', valorUnitarioSuelo: '0.75' },
-    ]);
-    expect(toFixed(e.estimacion, 2)).toBe('777670.06');
-    expect(toFixed(e.superficieTotalM2, 2)).toBe('765.10');
-  });
-
-  it('rounds each part before adding, and not the sum (criterio)', () => {
-    // Each part: 1 × 0.005 = 0.005 -> 0.01. Sum of rounded parts 0.03; rounding the exact sum
-    // (0.015) would give 0.02.
-    const parte = { superficieDibujadaM2: '1', valorUnitarioSuelo: '0.005' };
-    expect(toFixed(estimacionPorManzanas([parte, parte, parte]).estimacion, 2)).toBe('0.03');
-  });
-
-  it('accepts a sum of surfaces of exactly 50000 m²', () => {
-    const e = estimacionPorManzanas([
-      { superficieDibujadaM2: '25000', valorUnitarioSuelo: '1' },
-      { superficieDibujadaM2: '25000', valorUnitarioSuelo: '1' },
-    ]);
-    expect(toText(e.superficieTotalM2)).toBe('50000');
-  });
-
-  it('rejects a sum of surfaces over 50000 m², even if each drawing is under it', () => {
-    // 30000 + 20000.01 = 50000.01
-    expect(() =>
-      estimacionPorManzanas([
-        { superficieDibujadaM2: '30000', valorUnitarioSuelo: '1' },
-        { superficieDibujadaM2: '20000.01', valorUnitarioSuelo: '1' },
-      ]),
-    ).toThrow(/50000/);
-  });
-
-  it('rejects no drawings', () => {
-    expect(() => estimacionPorManzanas([])).toThrow(/1 to 3/);
-  });
-
-  it('rejects a fourth drawing', () => {
-    const parte = { superficieDibujadaM2: '10', valorUnitarioSuelo: '1' };
-    expect(() => estimacionPorManzanas([parte, parte, parte, parte])).toThrow(/1 to 3/);
-  });
-
-  it('rejects a part with an invalid unit value', () => {
-    expect(() =>
-      estimacionPorManzanas([
-        { superficieDibujadaM2: '10', valorUnitarioSuelo: '1' },
-        { superficieDibujadaM2: '10', valorUnitarioSuelo: '0' },
-      ]),
-    ).toThrow(/valorUnitarioSuelo/);
-  });
-});
