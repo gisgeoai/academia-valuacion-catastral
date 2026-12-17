@@ -39,6 +39,32 @@ async function servirTeselas(page: Page): Promise<string[]> {
   return pedidas;
 }
 
+/** Coaxustenco, the place abrirMapa centres the map on (data/map/2027/pilot_places.json). */
+const COAXUSTENCO = (() => {
+  const doc = JSON.parse(readFileSync(new URL('../../data/map/2027/pilot_places.json', import.meta.url), 'utf8')) as {
+    municipalities: { cadastral_code: string; places: { name: string; lon: number; lat: number }[] }[];
+  };
+  const l = doc.municipalities.find((m) => m.cadastral_code === '103')!.places.find((p) => p.name === 'Coaxustenco')!;
+  return { lon: l.lon, lat: l.lat };
+})();
+
+/**
+ * Serves synthetic blocks in place of the Atlas ones, so the proposal does not depend on the data:
+ * with `conManzana`, one square block, zone 01 block 005, about 4 km wide around the centre of the map,
+ * crossed by a line named PASEO SAN ISIDRO (a street with band 315 in that block, Decree 386 p. 583).
+ */
+async function servirManzanas(page: Page, conManzana: boolean) {
+  const { lon, lat } = COAXUSTENCO;
+  const d = 0.02;
+  const geo = conManzana
+    ? {
+        manzanas: [{ z: '01', m: '005', r: [[[lon - d, lat - d], [lon + d, lat - d], [lon + d, lat + d], [lon - d, lat + d], [lon - d, lat - d]]] }],
+        calles: [{ c: 'PASEO SAN ISIDRO', l: [[[lon - d, lat], [lon + d, lat]]] }],
+      }
+    : { manzanas: [], calles: [] };
+  await page.route('**/estima-tu-terreno/manzanas/*.json', (route) => route.fulfill({ json: geo }));
+}
+
 async function sinViolacionesGraves(page: Page) {
   const { violations } = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
@@ -124,7 +150,8 @@ test('a rectangle drawn with two clicks gives the engine surface and estimate, w
   const [ent2, dec2] = toFixed(e.estimacion, 2).split('.');
   await expect(resultado).toContainText(`$${conMiles(ent2!)}.${dec2}`);
   await expect(resultado).toContainText('$2,837.00 /m²');
-  await expect(resultado).toContainText('001 · zona 01, manzana 001');
+  await expect(resultado).toContainText('Zona 01, manzana 001');
+  await expect(resultado).toContainText('Área homogénea 001 (H2)');
   await expect(resultado.getByRole('link', { name: 'Conoce el valor comercial' })).toHaveAttribute('href', '/valor-comercial/');
   await expect(resultado).toContainText('no tu valor catastral');
   await expect(resultado.getByRole('link', { name: /Decreto 386, tablas 2027, pág\. 583/ })).toHaveAttribute('href', /#page=583$/);
@@ -173,6 +200,7 @@ test('a polygon warns at 40 vertices and stops at 50; undo and close work', asyn
 
 test('without zone and block, the reader must accept the notice before choosing the area from the list', async ({ page }) => {
   await servirTeselas(page);
+  await servirManzanas(page, false);
   await abrirMapa(page);
   const lienzo = page.locator('.lienzo-mapa-gl canvas');
   const caja = (await lienzo.boundingBox())!;
@@ -180,7 +208,7 @@ test('without zone and block, the reader must accept the notice before choosing 
   await lienzo.click({ position: { x: caja.width / 2 + 40, y: caja.height / 2 + 30 } });
   await page.getByLabel('Mi terreno está dentro de una sola manzana').check();
   await page.getByLabel('No las conozco').check();
-  await expect(page.getByRole('heading', { name: 'No podemos ubicar tu manzana con el dibujo' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'No pudimos ubicar tu manzana con el dibujo' })).toBeVisible();
   await expect(page.getByRole('combobox', { name: /^Área homogénea/ })).toHaveCount(0);
   await page.getByRole('button', { name: 'Calcular estimación' }).click();
   await expect(page.getByRole('alert')).toHaveText('Para elegir el área sin tu zona ni tu manzana, primero acepta el aviso.');
@@ -189,6 +217,42 @@ test('without zone and block, the reader must accept the notice before choosing 
   await page.getByRole('button', { name: 'Calcular estimación' }).click();
   const resultado = page.locator('.resultado-estimacion');
   await expect(resultado).toContainText('Elegida de la lista, sin zona ni manzana.');
+  await sinViolacionesGraves(page);
+});
+
+test('the drawing proposes its block and the street beside it; the reader accepts, and the band VUS applies', async ({ page }) => {
+  await servirTeselas(page);
+  await servirManzanas(page, true);
+  await abrirMapa(page);
+  const lienzo = page.locator('.lienzo-mapa-gl canvas');
+  const caja = (await lienzo.boundingBox())!;
+  await lienzo.click({ position: { x: caja.width / 2 - 40, y: caja.height / 2 - 30 } });
+  await lienzo.click({ position: { x: caja.width / 2 + 40, y: caja.height / 2 + 30 } });
+  await page.getByLabel('Mi terreno está dentro de una sola manzana').check();
+  await page.getByLabel('No las conozco').check();
+
+  const propuesta = page.getByRole('region', { name: 'Ubicamos tu dibujo en el mapa catastral' });
+  await expect(propuesta).toContainText('Tu dibujo cae en la zona 01, manzana 005.');
+  await page.getByRole('button', { name: 'Calcular estimación' }).click();
+  await expect(page.getByRole('alert')).toHaveText('Para usar la zona y la manzana de tu dibujo, primero acéptalas.');
+  await propuesta.getByLabel('Acepto la zona y la manzana asignadas con mi dibujo').check();
+
+  // Block 005 has bands; the street the drawing touches is proposed and already chosen.
+  const calles = page.getByRole('group', { name: '¿A qué calle da el acceso principal de tu terreno?' });
+  await expect(calles.getByLabel(/PASEO SAN ISIDRO/)).toBeChecked();
+  await expect(calles).toContainText('(junto a tu dibujo)');
+  await page.getByRole('button', { name: 'Calcular estimación' }).click();
+  const resultado = page.locator('.resultado-estimacion');
+  await expect(resultado).toContainText('Zona 01, manzana 005');
+  await expect(resultado).toContainText('Banda 315 · PASEO SAN ISIDRO');
+  await expect(resultado).toContainText('$3,263.00 /m²');
+  await expect(resultado.getByRole('link', { name: /pág\. 583/ })).toHaveAttribute('href', /#page=583$/);
+
+  // Another street without a band: the area VUS of the block applies instead.
+  await calles.getByLabel('A otra calle').check();
+  await expect(resultado).toHaveCount(0);
+  await page.getByRole('button', { name: 'Calcular estimación' }).click();
+  await expect(page.locator('.resultado-estimacion')).toContainText('Área homogénea');
   await sinViolacionesGraves(page);
 });
 
