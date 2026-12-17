@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Volver from '../../components/navegacion/Volver.astro';
+import Herramientas from '../../components/navegacion/Herramientas.astro';
 import '../../styles/simulador.css';
 import '../../styles/estima.css';
 import { ESTIMA } from '../../content/estima/textos.ts';
@@ -15,6 +16,7 @@ const municipios = MUNICIPIOS_PILOTO.map((m) => ({ codigo: m.cadastral_code, nom
 <Base titulo={ESTIMA.titulo} descripcion={ESTIMA.descripcion}>
   <main class="lectura estima">
     <Volver href="/" texto="Volver al inicio" />
+    <Herramientas actual="estima" />
     <p class="etiqueta">{ESTIMA.etiqueta}</p>
     <h1>{ESTIMA.titulo}</h1>
     <p class="resumen">{ESTIMA.resumen}</p>

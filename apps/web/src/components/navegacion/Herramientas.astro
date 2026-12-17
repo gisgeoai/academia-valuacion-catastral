@@ -1,0 +1,28 @@
+---
+/**
+ * pestanas-herramientas (DESIGN.md section 8): the site's three tools as tabs of links. A tool that is
+ * not ready says «Próximamente» in words, not by color alone, and still opens its preview page.
+ */
+interface Props {
+  actual?: 'simulador' | 'estima' | 'comercial';
+}
+const { actual } = Astro.props;
+const PESTANAS = [
+  { id: 'simulador', href: '/simulador/', texto: 'Simulador de predio', nota: null },
+  { id: 'estima', href: '/estima-tu-terreno/', texto: 'Estima tu terreno', nota: 'Piloto' },
+  { id: 'comercial', href: '/valor-comercial/', texto: 'Valor comercial', nota: 'Próximamente' },
+] as const;
+---
+
+<nav class="pestanas-herramientas" aria-label="Herramientas">
+  <ul>
+    {PESTANAS.map((p) => (
+      <li>
+        <a href={p.href} aria-current={actual === p.id ? 'page' : undefined}>
+          <span>{p.texto}</span>
+          {p.nota === null ? null : <span class="pestana-nota">{p.nota}</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
