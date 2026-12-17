@@ -16,6 +16,32 @@ export function seCruzan(a: Caja, b: Caja): boolean {
   return a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
 }
 
+/** Points spread over a box (corners, edges and inside), to test what a name actually covers. */
+export function puntosDe(caja: Caja, columnas = 8, filas = 3): { x: number; y: number }[] {
+  const puntos = [];
+  for (let i = 0; i <= columnas; i++) {
+    for (let j = 0; j <= filas; j++) puntos.push({ x: caja.x + (caja.width * i) / columnas, y: caja.y + (caja.height * j) / filas });
+  }
+  return puntos;
+}
+
+/**
+ * Whether a name, drawn as SVG text, covers the chosen municipality: their boxes cross and some point of
+ * the name falls on the municipality's fill or outline (a box alone would hide names beside a concave one).
+ */
+function tapa(texto: SVGTextElement, municipio: SVGPathElement): boolean {
+  const caja = texto.getBBox();
+  if (caja.width === 0 || !seCruzan(caja, municipio.getBBox())) return false;
+  const svg = municipio.ownerSVGElement;
+  if (!svg) return true;
+  const punto = svg.createSVGPoint();
+  return puntosDe(caja).some(({ x, y }) => {
+    punto.x = x;
+    punto.y = y;
+    return municipio.isPointInFill(punto) || municipio.isPointInStroke(punto);
+  });
+}
+
 export function elegir(raiz: HTMLElement, codigo: string): void {
   for (const ficha of raiz.querySelectorAll<HTMLElement>('[data-ficha]')) ficha.hidden = ficha.dataset.ficha !== codigo;
   for (const path of raiz.querySelectorAll<SVGPathElement>('[data-municipio]')) {
@@ -24,12 +50,16 @@ export function elegir(raiz: HTMLElement, codigo: string): void {
     // Drawn last, so the neighbors do not cover its outline: the smallest municipalities need it.
     if (elegido) path.parentNode?.append(path);
   }
-  // «Estado de México» steps aside when it would cover the chosen municipality; the panel names it.
-  const nombre = raiz.querySelector<SVGGElement>('.mapa-estado-nombre');
+  // «Estado de México» and the name of a neighbour step aside when they would cover the chosen
+  // municipality; the panel names it, and the map's description names the neighbours.
   const elegido = raiz.querySelector<SVGPathElement>('.mapa-elegido');
+  const nombre = raiz.querySelector<SVGGElement>('.mapa-estado-nombre');
   if (nombre) {
     const texto = [...nombre.querySelectorAll<SVGTextElement>('text')].find((t) => t.getBBox().width > 0);
-    nombre.classList.toggle('apartado', !!elegido && !!texto && seCruzan(texto.getBBox(), elegido.getBBox()));
+    nombre.classList.toggle('apartado', !!elegido && !!texto && tapa(texto, elegido));
+  }
+  for (const vecino of raiz.querySelectorAll<SVGTextElement>('.mapa-vecinos-nombres text')) {
+    vecino.classList.toggle('apartado', !!elegido && tapa(vecino, elegido));
   }
   const vacio = raiz.querySelector<HTMLElement>('[data-mapa-vacio]');
   if (vacio) vacio.hidden = codigo !== '';
