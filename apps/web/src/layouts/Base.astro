@@ -9,6 +9,8 @@ interface Props {
   descripcion: string;
 }
 const { titulo, descripcion } = Astro.props;
+// Canonical URL on the production domain, so previews and query strings (?posicion=) are not indexed apart.
+const canonica = new URL(Astro.url.pathname, Astro.site ?? 'https://catastroabierto.org').toString();
 ---
 
 <html lang="es-MX">
@@ -16,6 +18,7 @@ const { titulo, descripcion } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonica} />
     <script is:inline src="/tema.js"></script>
     <PrecargaFuentes />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
