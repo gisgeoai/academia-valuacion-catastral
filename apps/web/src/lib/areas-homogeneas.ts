@@ -79,3 +79,23 @@ export function areasDeManzana(areas: readonly AreaHomogenea[], zona: string, ma
   const m = manzana.trim().padStart(3, '0');
   return areas.filter((a) => a.zona === z && a.manzanas.includes(m));
 }
+
+/** The zones of a municipality that the decree lists, sorted. */
+export function zonasDe(areas: readonly AreaHomogenea[]): string[] {
+  return [...new Set(areas.map((a) => a.zona))].sort();
+}
+
+/** The blocks the decree lists in a zone, sorted, each once. */
+export function manzanasDeZona(areas: readonly AreaHomogenea[], zona: string): string[] {
+  return [...new Set(areas.filter((a) => a.zona === zona).flatMap((a) => a.manzanas))].sort();
+}
+
+/**
+ * The homogeneous area of a zone and block. In the 2027 decree each published zone and block belongs
+ * to one area only (checked over the 125 municipalities in piloto.test.ts); if a block were listed by
+ * two areas the answer would be ambiguous and this returns undefined, so the reader chooses.
+ */
+export function areaDeManzana(areas: readonly AreaHomogenea[], zona: string, manzana: string): AreaHomogenea | undefined {
+  const encontradas = areasDeManzana(areas, zona, manzana);
+  return encontradas.length === 1 ? encontradas[0] : undefined;
+}

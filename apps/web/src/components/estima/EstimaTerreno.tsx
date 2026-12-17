@@ -11,7 +11,7 @@ import type { PuntoGeografico } from '../../../../../packages/motor-valuacion/sr
 import { ESTIMA, MOTIVO } from '../../content/estima/textos.ts';
 import { dinero, medida, valorUnitario } from '../../lib/formato.ts';
 import { enlaceAlDecreto } from '../../lib/normas.ts';
-import { areasDeManzana, type AreaHomogenea, type DatosMunicipio } from '../../lib/areas-homogeneas.ts';
+import { areaDeManzana, manzanasDeZona, zonasDe, type AreaHomogenea, type DatosMunicipio } from '../../lib/areas-homogeneas.ts';
 import { VERTICES_MAXIMOS, agregarVertice, estadoConteo, estimar, type Forma, type Resultado } from './dibujo.ts';
 import type { MapaDibujoControl } from './MapaDibujo.tsx';
 
@@ -45,8 +45,12 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
 
   // Step 3: the area and the result.
   const [unaManzana, setUnaManzana] = useState(false);
+  // «conozco»: the reader chooses zone and block and the area follows; «no-conozco»: after accepting
+  // the notice, the reader chooses the area from the whole list.
+  const [ubicacion, setUbicacion] = useState<'' | 'conozco' | 'no-conozco'>('');
   const [zona, setZona] = useState('');
   const [manzana, setManzana] = useState('');
+  const [aceptaSinManzana, setAceptaSinManzana] = useState(false);
   const [area, setArea] = useState('');
   const [resultado, setResultado] = useState<Resultado | null>(null);
   const [falta, setFalta] = useState<string | null>(null);
@@ -57,6 +61,8 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
     setLugar('');
     setCentro(null);
     setArea('');
+    setZona('');
+    setManzana('');
     if (codigo === '') return undefined;
     const guardado = cache.current.get(codigo);
     if (guardado !== undefined) {
@@ -126,17 +132,18 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
     borrarDibujo();
   };
 
-  const areasVisibles = useMemo(() => {
-    if (datos === null) return [];
-    if (zona.trim() === '' || manzana.trim() === '') return datos.areas;
-    return areasDeManzana(datos.areas, zona, manzana);
-  }, [datos, zona, manzana]);
-  const filtroSinCoincidencias = datos !== null && zona.trim() !== '' && manzana.trim() !== '' && areasVisibles.length === 0;
-  const areaElegida = datos?.areas.find((a) => claveDeArea(a) === area);
+  const zonas = useMemo(() => (datos === null ? [] : zonasDe(datos.areas)), [datos]);
+  const manzanas = useMemo(() => (datos === null || zona === '' ? [] : manzanasDeZona(datos.areas, zona)), [datos, zona]);
+  const areaPorManzana = datos !== null && zona !== '' && manzana !== '' ? areaDeManzana(datos.areas, zona, manzana) : undefined;
+  const areaDeLista = datos?.areas.find((a) => claveDeArea(a) === area);
+  const areaElegida = ubicacion === 'conozco' ? areaPorManzana : ubicacion === 'no-conozco' && aceptaSinManzana ? areaDeLista : undefined;
 
   const calcular = () => {
     if (!cerrado) return setFalta(ESTIMA.faltaDibujo);
     if (!unaManzana) return setFalta(ESTIMA.faltaManzana);
+    if (ubicacion === '') return setFalta(ESTIMA.faltaUbicacion);
+    if (ubicacion === 'conozco' && areaElegida === undefined) return setFalta(ESTIMA.faltaManzanaElegida);
+    if (ubicacion === 'no-conozco' && !aceptaSinManzana) return setFalta(ESTIMA.faltaAceptar);
     if (areaElegida === undefined) return setFalta(ESTIMA.faltaArea);
     setFalta(null);
     setResultado(estimar(vertices, areaElegida.vus));
@@ -262,33 +269,66 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
           </label>
           <p id="estima-ayuda-manzana" className="campo-ayuda">{ESTIMA.unaManzanaAyuda}</p>
 
-          <fieldset className="buscar-area">
-            <legend>{ESTIMA.buscarTitulo}</legend>
-            <p className="campo-ayuda">{ESTIMA.buscarAyuda}</p>
-            <div className="estima-campos">
-              <label className="campo campo-corto">
-                <span className="campo-etiqueta">{ESTIMA.zona}</span>
-                <input inputMode="numeric" pattern="[0-9]*" maxLength={2} autoComplete="off" value={zona} onChange={(e) => setZona(e.target.value.replace(/\D/g, ''))} />
-              </label>
-              <label className="campo campo-corto">
-                <span className="campo-etiqueta">{ESTIMA.manzana}</span>
-                <input inputMode="numeric" pattern="[0-9]*" maxLength={3} autoComplete="off" value={manzana} onChange={(e) => setManzana(e.target.value.replace(/\D/g, ''))} />
-              </label>
-            </div>
-            {filtroSinCoincidencias ? <p className="campo-ayuda" role="status">{ESTIMA.sinCoincidencias}</p> : null}
+          <fieldset className="ubicar-manzana">
+            <legend>{ESTIMA.ubicacionTitulo}</legend>
+            <label className="casilla">
+              <input type="radio" name="ubicacion" checked={ubicacion === 'conozco'} onChange={() => { setUbicacion('conozco'); setResultado(null); }} aria-describedby="estima-ayuda-conozco" />
+              <span>{ESTIMA.conozco}</span>
+            </label>
+            <p id="estima-ayuda-conozco" className="campo-ayuda">{ESTIMA.conozcoAyuda}</p>
+            <label className="casilla">
+              <input type="radio" name="ubicacion" checked={ubicacion === 'no-conozco'} onChange={() => { setUbicacion('no-conozco'); setResultado(null); }} />
+              <span>{ESTIMA.noConozco}</span>
+            </label>
           </fieldset>
 
-          <label className="campo">
-            <span className="campo-etiqueta">{ESTIMA.area}</span>
-            <select value={area} onChange={(e) => { setArea(e.target.value); setResultado(null); }}>
-              <option value="">{ESTIMA.elegirArea}</option>
-              {(filtroSinCoincidencias ? datos.areas : areasVisibles).map((a) => (
-                <option key={claveDeArea(a)} value={claveDeArea(a)}>
-                  {ESTIMA.opcionArea(a.cod, a.zona, a.tipo, valorUnitario(a.vus))}
-                </option>
-              ))}
-            </select>
-          </label>
+          {ubicacion === 'conozco' ? (
+            <div className="buscar-area">
+              <div className="estima-campos">
+                <label className="campo campo-medio">
+                  <span className="campo-etiqueta">{ESTIMA.zona}</span>
+                  <select value={zona} onChange={(e) => { setZona(e.target.value); setManzana(''); setResultado(null); }}>
+                    <option value="">{ESTIMA.elegirZona}</option>
+                    {zonas.map((z) => <option key={z} value={z}>{z}</option>)}
+                  </select>
+                </label>
+                <label className="campo campo-medio">
+                  <span className="campo-etiqueta">{ESTIMA.manzana}</span>
+                  <select value={manzana} onChange={(e) => { setManzana(e.target.value); setResultado(null); }} disabled={zona === ''}>
+                    <option value="">{ESTIMA.elegirManzana}</option>
+                    {manzanas.map((m) => <option key={m} value={m}>{m}</option>)}
+                  </select>
+                </label>
+              </div>
+              {areaPorManzana !== undefined ? (
+                <p className="area-asignada" role="status">{ESTIMA.areaAsignada(areaPorManzana.cod, areaPorManzana.tipo, valorUnitario(areaPorManzana.vus))}</p>
+              ) : null}
+            </div>
+          ) : null}
+
+          {ubicacion === 'no-conozco' ? (
+            <div className="aviso-sin-manzana" role="region" aria-labelledby="estima-aviso-sin-manzana">
+              <h3 id="estima-aviso-sin-manzana">{ESTIMA.avisoSinManzanaTitulo}</h3>
+              <p>{ESTIMA.avisoSinManzana}</p>
+              <label className="casilla">
+                <input type="checkbox" checked={aceptaSinManzana} onChange={(e) => { setAceptaSinManzana(e.target.checked); setResultado(null); }} />
+                <span>{ESTIMA.aceptoSinManzana}</span>
+              </label>
+              {aceptaSinManzana ? (
+                <label className="campo">
+                  <span className="campo-etiqueta">{ESTIMA.area}</span>
+                  <select value={area} onChange={(e) => { setArea(e.target.value); setResultado(null); }}>
+                    <option value="">{ESTIMA.elegirArea}</option>
+                    {datos.areas.map((a) => (
+                      <option key={claveDeArea(a)} value={claveDeArea(a)}>
+                        {ESTIMA.opcionArea(a.cod, a.zona, a.tipo, valorUnitario(a.vus))}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              ) : null}
+            </div>
+          ) : null}
 
           <button type="button" className="boton-primario" onClick={calcular}>
             {ESTIMA.calcular}
@@ -301,6 +341,7 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
                 <>
                   <h3>{ESTIMA.resultado}</h3>
                   <dl>
+                    <div><dt>{ESTIMA.areaResultado}</dt><dd>{ubicacion === 'conozco' ? `${areaElegida.cod} · zona ${zona}, manzana ${manzana}` : `${areaElegida.cod} · zona ${areaElegida.zona}`}{ubicacion === 'no-conozco' ? <span className="area-sin-codigos"> {ESTIMA.areaSinCodigos}</span> : null}</dd></div>
                     <div><dt>{ESTIMA.superficie}</dt><dd className="cifra">{medida(resultado.superficieM2, 'm²')}</dd></div>
                     <div><dt>{ESTIMA.valorUnitario}</dt><dd className="cifra">{valorUnitario(resultado.valorUnitario)}</dd></div>
                     <div className="resultado-total"><dt>{ESTIMA.estimacion}</dt><dd className="cifra">{dinero(resultado.estimacion)}</dd></div>
@@ -312,6 +353,11 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
                   </p>
                   <p className="aviso-estimacion">{ESTIMA.avisoResultado}</p>
                   <p className="resultado-criterio">{ESTIMA.criterioResultado}</p>
+                  <aside className="gancho-comercial" aria-labelledby="estima-gancho">
+                    <h4 id="estima-gancho">{ESTIMA.ganchoTitulo} <span className="pestana-nota">{ESTIMA.ganchoNota}</span></h4>
+                    <p>{ESTIMA.gancho}</p>
+                    <a href="/valor-comercial/">{ESTIMA.ganchoEnlace}</a>
+                  </aside>
                 </>
               ) : (
                 <p className="aviso-rechazo">{MOTIVO[resultado.motivo]}</p>
