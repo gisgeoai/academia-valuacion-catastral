@@ -1,0 +1,183 @@
+/**
+ * «Estima tu terreno» (pilot, docs/reglas-valuacion.md section 3.6): choose the place, draw, choose the
+ * area and read the estimate, under the site's real CSP. The base map's tiles come from a small extract
+ * (e2e/fixtures/mapa-prueba.pmtiles, © OpenStreetMap contributors, ODbL) served in place of the R2
+ * bucket, which only answers the production site.
+ */
+import { readFileSync } from 'node:fs';
+
+import AxeBuilder from '@axe-core/playwright';
+import type { Page } from '@playwright/test';
+
+import { superficieDibujada } from '../../packages/motor-valuacion/src/superficie-dibujada.ts';
+import { estimacionSinFactores } from '../../packages/motor-valuacion/src/superficie-dibujada.ts';
+import { toFixed } from '../../packages/motor-valuacion/src/decimal.ts';
+import { expect, test } from './csp.ts';
+
+const TESELAS = readFileSync(new URL('../fixtures/mapa-prueba.pmtiles', import.meta.url));
+
+/** Serves the extract with HTTP ranges and CORS, as the R2 bucket does for the production site. */
+async function servirTeselas(page: Page): Promise<string[]> {
+  const pedidas: string[] = [];
+  await page.route('https://mapa.catastroabierto.org/**', async (route) => {
+    const rango = /bytes=(\d+)-(\d+)/.exec(route.request().headers()['range'] ?? '');
+    const desde = rango === null ? 0 : Number(rango[1]);
+    const hasta = rango === null ? TESELAS.length - 1 : Math.min(Number(rango[2]), TESELAS.length - 1);
+    pedidas.push(route.request().url());
+    await route.fulfill({
+      status: 206,
+      body: TESELAS.subarray(desde, hasta + 1),
+      headers: {
+        'access-control-allow-origin': '*',
+        'access-control-expose-headers': 'ETag, Content-Range, Content-Length, Accept-Ranges',
+        'content-range': `bytes ${desde}-${hasta}/${TESELAS.length}`,
+        'content-type': 'application/vnd.pmtiles',
+        etag: '"prueba"',
+      },
+    });
+  });
+  return pedidas;
+}
+
+async function sinViolacionesGraves(page: Page) {
+  const { violations } = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  const graves = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+  expect(graves.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+}
+
+/** Metepec (103), centred on the OpenStreetMap neighbourhood «Coaxustenco», instructions closed. */
+async function abrirMapa(page: Page) {
+  await page.goto('/estima-tu-terreno/');
+  await page.getByLabel('Municipio').selectOption('103');
+  const lugar = page.getByLabel('Colonia o localidad');
+  await expect(lugar).toBeEnabled();
+  await lugar.selectOption({ label: 'Coaxustenco' });
+  await page.getByRole('button', { name: 'Ver en el mapa' }).click();
+  const dialogo = page.getByRole('dialog', { name: 'Cómo dibujar tu terreno' });
+  await expect(dialogo).toBeVisible();
+  await dialogo.getByRole('button', { name: 'Entendido' }).click();
+  await expect(dialogo).toBeHidden();
+  await expect(page.locator('.lienzo-mapa-gl[data-listo="si"]')).toBeVisible({ timeout: 20_000 });
+}
+
+/** The vertices the page lists, as the engine takes them. */
+async function verticesDeLaPagina(page: Page) {
+  const items = page.locator('.lista-vertices li');
+  const n = await items.count();
+  const vertices = [];
+  for (let i = 0; i < n; i += 1) {
+    const li = items.nth(i);
+    vertices.push({ lon: Number(await li.getAttribute('data-lon')), lat: Number(await li.getAttribute('data-lat')) });
+  }
+  return vertices;
+}
+
+test('step 1 has no serious accessibility violations and loads no map yet', async ({ page }) => {
+  const pedidas = await servirTeselas(page);
+  await page.goto('/estima-tu-terreno/');
+  await expect(page.locator('h1')).toHaveText('Estima tu terreno');
+  await expect(page.getByLabel('Colonia o localidad')).toBeDisabled();
+  await sinViolacionesGraves(page);
+  expect(pedidas).toEqual([]);
+});
+
+test('a rectangle drawn with two clicks gives the engine surface and estimate, with the warning and the source', async ({ page }) => {
+  const pedidas = await servirTeselas(page);
+  await abrirMapa(page);
+  expect(pedidas.length).toBeGreaterThan(0);
+
+  const lienzo = page.locator('.lienzo-mapa-gl canvas');
+  const caja = (await lienzo.boundingBox())!;
+  await lienzo.click({ position: { x: caja.width / 2 - 60, y: caja.height / 2 - 40 } });
+  await expect(page.getByText('Primera esquina marcada')).toBeVisible();
+  await lienzo.click({ position: { x: caja.width / 2 + 60, y: caja.height / 2 + 40 } });
+  await expect(page.getByText('4 de 50 vértices')).toBeVisible();
+  await expect(page.getByText('Polígono cerrado.')).toBeVisible();
+
+  // Each missing step is said before computing.
+  await page.getByRole('button', { name: 'Calcular estimación' }).click();
+  await expect(page.getByRole('alert')).toHaveText('Confirma que tu terreno está dentro de una sola manzana.');
+  await page.getByLabel('Mi terreno está dentro de una sola manzana').check();
+  await page.getByRole('button', { name: 'Calcular estimación' }).click();
+  await expect(page.getByRole('alert')).toHaveText('Elige el área homogénea de tu manzana.');
+
+  // Zone 01, block 001 of Metepec is in area 001 (Decree 386, p. 583).
+  await page.getByLabel('Zona', { exact: true }).fill('1');
+  await page.getByLabel('Manzana', { exact: true }).fill('1');
+  const area = page.getByRole('combobox', { name: /^Área homogénea/ });
+  await expect(area.locator('option')).toHaveCount(2);
+  await area.selectOption({ index: 1 });
+  await page.getByRole('button', { name: 'Calcular estimación' }).click();
+
+  const resultado = page.locator('.resultado-estimacion');
+  await expect(resultado.getByRole('heading', { name: 'Estimación aproximada' })).toBeVisible();
+  const vertices = await verticesDeLaPagina(page);
+  expect(vertices).toHaveLength(4);
+  const superficie = superficieDibujada(vertices);
+  const e = estimacionSinFactores(superficie, '2837.00');
+  const conMiles = (t: string) => t.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const [entero, dec] = toFixed(superficie, 2).split('.');
+  await expect(resultado).toContainText(`${conMiles(entero!)}.${dec} m²`);
+  const [ent2, dec2] = toFixed(e.estimacion, 2).split('.');
+  await expect(resultado).toContainText(`$${conMiles(ent2!)}.${dec2}`);
+  await expect(resultado).toContainText('$2,837.00 /m²');
+  await expect(resultado).toContainText('no tu valor catastral');
+  await expect(resultado.getByRole('link', { name: /Decreto 386, tablas 2027, pág\. 583/ })).toHaveAttribute('href', /#page=583$/);
+  await sinViolacionesGraves(page);
+});
+
+test('with the keyboard: the cross, the arrows and «Agregar vértice en la cruz» draw a rectangle', async ({ page }) => {
+  await servirTeselas(page);
+  await abrirMapa(page);
+  await page.getByRole('button', { name: 'Agregar vértice en la cruz' }).click();
+  await page.locator('.lienzo-mapa-gl canvas').focus();
+  for (const tecla of ['ArrowRight', 'ArrowRight', 'ArrowDown', 'ArrowDown']) await page.keyboard.press(tecla);
+  await page.waitForTimeout(600);
+  const agregar = page.getByRole('button', { name: 'Agregar vértice en la cruz' });
+  await agregar.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('4 de 50 vértices')).toBeVisible();
+  await expect(agregar).toBeDisabled();
+});
+
+test('a polygon warns at 40 vertices and stops at 50; undo and close work', async ({ page }) => {
+  await servirTeselas(page);
+  await abrirMapa(page);
+  await page.getByText('Polígono', { exact: true }).click();
+  const lienzo = page.locator('.lienzo-mapa-gl canvas');
+  const caja = (await lienzo.boundingBox())!;
+  const r = Math.min(caja.width, caja.height) / 3;
+  // Points around a circle, in order: a simple polygon.
+  const punto = (i: number) => ({ x: caja.width / 2 + r * Math.cos((2 * Math.PI * i) / 50), y: caja.height / 2 + r * Math.sin((2 * Math.PI * i) / 50) });
+  for (let i = 0; i < 40; i += 1) await lienzo.click({ position: punto(i) });
+  await expect(page.getByText('40 de 50 vértices')).toBeVisible();
+  await expect(page.locator('.aviso-cerrar-poligono')).toContainText('estimación aproximada');
+  for (let i = 40; i < 50; i += 1) await lienzo.click({ position: punto(i) });
+  await expect(page.getByText('50 de 50 vértices')).toBeVisible();
+  await expect(page.locator('.aviso-cerrar-poligono')).toContainText('Llegaste a 50 vértices');
+  await expect(page.getByRole('button', { name: 'Agregar vértice en la cruz' })).toBeDisabled();
+  await lienzo.click({ position: { x: 10, y: 10 } });
+  await expect(page.getByText('50 de 50 vértices')).toBeVisible();
+  await page.getByRole('button', { name: 'Deshacer vértice' }).click();
+  await expect(page.getByText('49 de 50 vértices')).toBeVisible();
+  await page.getByRole('button', { name: 'Cerrar polígono' }).click();
+  await expect(page.getByText('Polígono cerrado.')).toBeVisible();
+  await page.getByRole('button', { name: 'Borrar dibujo' }).click();
+  await expect(page.getByText('0 de 50 vértices')).toBeVisible();
+});
+
+for (const [width, height] of [[320, 568], [375, 667]] as const) {
+  test(`at ${width}x${height} the open map has no sideways scroll and the instructions fit`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await servirTeselas(page);
+    await abrirMapa(page);
+    const ancho = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(ancho).toBeLessThanOrEqual(width);
+    await page.getByRole('button', { name: 'Cómo dibujar' }).click();
+    const dialogo = page.getByRole('dialog', { name: 'Cómo dibujar tu terreno' });
+    await expect(dialogo.getByRole('button', { name: 'Entendido' })).toBeInViewport();
+    await sinViolacionesGraves(page);
+  });
+}

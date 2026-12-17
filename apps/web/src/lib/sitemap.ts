@@ -1,7 +1,7 @@
 // Sitemap for search engines (sitemaps.org protocol 0.9). Only public pages; the 404 page is left out.
 // The list is explicit: a new page must be added here, and the e2e test checks every link in the sitemap answers 200.
 
-const PAGINAS_FIJAS = ['/', '/glosario/', '/privacidad/', '/simulador/'];
+const PAGINAS_FIJAS = ['/', '/estima-tu-terreno/', '/glosario/', '/privacidad/', '/simulador/'];
 
 export function rutasDelSitio(clavesDeCasos: readonly string[]): string[] {
   const casos = clavesDeCasos.map((clave) => `/simulador/${clave}/`);
