@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { desplazamiento, escala, seCruzan } from './mapa.ts';
+import { desplazamiento, escala, puntosDe, seCruzan } from './mapa.ts';
 
 test('a block that is already visible does not move the page', () => {
   assert.equal(desplazamiento(8, 592, 600, 8), 0);
@@ -28,4 +28,12 @@ test('seCruzan: overlapping boxes cross, boxes side by side or touching do not',
   assert.equal(seCruzan(a, { x: 10, y: 0, width: 5, height: 5 }), false);
   assert.equal(seCruzan(a, { x: 20, y: 20, width: 5, height: 5 }), false);
   assert.equal(seCruzan(a, { x: 2, y: 2, width: 2, height: 2 }), true);
+});
+
+test('puntosDe: a grid over the box, corners included', () => {
+  const puntos = puntosDe({ x: 10, y: 20, width: 80, height: 30 }, 8, 3);
+  assert.equal(puntos.length, 9 * 4);
+  assert.deepEqual(puntos[0], { x: 10, y: 20 });
+  assert.deepEqual(puntos.at(-1), { x: 90, y: 50 });
+  assert.ok(puntos.some((p) => p.x === 50 && p.y === 30));
 });

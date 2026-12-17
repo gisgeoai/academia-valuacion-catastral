@@ -68,8 +68,10 @@ for (const [width, height] of [[320, 568], [375, 667], [390, 844], [800, 1100], 
     const lista = page.getByLabel('Municipio', { exact: true });
     const mapa = page.getByRole('img', { name: /Mapa de los 125 municipios/ });
     await expect(lista).toBeInViewport({ ratio: 1 });
-    // A landscape phone is too short for the title and the whole map; one choice brings it all.
-    if (height >= 500) await expect(mapa).toBeInViewport({ ratio: 0.99 });
+    // On arrival the whole map is seen from 768 px wide. A portrait phone gives the map the whole width
+    // instead, so it may continue below the fold; a landscape phone is too short. One choice brings it all.
+    if (width >= 768 && height >= 500) await expect(mapa).toBeInViewport({ ratio: 0.99 });
+    else await expect(mapa).toBeInViewport();
     for (const elegir of [
       () => lista.selectOption('001'),
       () => page.locator('[data-municipio="001"]').click({ force: true }),
@@ -83,6 +85,17 @@ for (const [width, height] of [[320, 568], [375, 667], [390, 844], [800, 1100], 
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
 }
+
+test('on a portrait phone the map takes the whole width of the card, unless that would push the panel out of view', async ({ page }) => {
+  for (const [width, height, minimo] of [[320, 568, 240], [360, 640, 310], [375, 667, 342], [390, 844, 357]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    const dibujo = (await page.locator('.mapa-svg').boundingBox())!;
+    const figura = (await page.locator('.mapa-figura').boundingBox())!;
+    expect(dibujo.width, `${width}x${height}`).toBeGreaterThanOrEqual(minimo);
+    if (width >= 375) expect(figura.width - dibujo.width, `${width}x${height}`).toBeLessThanOrEqual(1);
+  }
+});
 
 test('on a phone, clicking the map brings the municipality panel into view and focuses it', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 700 });
@@ -237,4 +250,20 @@ test('the state name steps aside when it would cover the chosen municipality, an
   await lista.selectOption('001'); // Cuautitlán, far from it
   await expect(nombre).not.toHaveClass(/apartado/);
   await expect(nombre.locator('text:visible')).toHaveCount(1);
+});
+
+test('the name of a neighbour steps aside when it would cover the chosen municipality, and comes back for another', async ({ page }) => {
+  for (const [width, height] of [[375, 667], [1366, 768]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    const lista = page.getByLabel('Municipio', { exact: true });
+    const tlaxcala = page.locator('.mapa-vecinos-nombres [data-vecino="29"]');
+    await lista.selectOption('079'); // Texcoco, under the name of Tlaxcala
+    await expect(tlaxcala).toHaveClass(/apartado/);
+    await expect(tlaxcala).toBeHidden();
+    await expect(page.locator('.mapa-vecinos-nombres text.apartado')).toHaveCount(1);
+    await lista.selectOption('001'); // Cuautitlán, under no name
+    await expect(tlaxcala).not.toHaveClass(/apartado/);
+    await expect(page.locator('.mapa-vecinos-nombres text:visible')).toHaveCount(8);
+  }
 });
