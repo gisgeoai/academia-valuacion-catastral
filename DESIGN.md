@@ -886,6 +886,30 @@ Ayudan a reconocer un tema antes de leerlo. Reglas:
     «criterio».
   - **`gancho-comercial`** — dentro del resultado, después de las advertencias: título nivel 4 con la
     etiqueta «Próximamente» (`pestana-nota`) y un enlace a `/valor-comercial/`. No pide datos.
+  - **`selector-capa`** — encima del mapa, opciones de `selector-forma` más compactas (mínimo 9.5 rem,
+    44 px de alto, comparten renglón): «Terreno» y «Construcción 1…10», cada una con «· cerrada» o «· sin
+    cerrar». El terreno se dibuja en `acento` con relleno 0.18; una construcción en `texto` con relleno
+    0.30, para distinguirlas sin depender del tono. Las capas no activas se ven debajo, fijas.
+  - **Editar forma** — en un dibujo cerrado, el botón «Editar forma» cambia la barra del mapa por la de
+    edición: un `status` que dice qué hacer, la lista «Vértice que mueves», «Mover el vértice a la
+    cruz», «Deshacer movimiento» y «Terminar edición» (primario). Un toque en un vértice lo elige (área de
+    44 px) y el siguiente toque lo mueve; también se arrastra (WCAG 2.5.7: siempre hay alternativa de un
+    solo toque y de teclado). El vértice elegido es más grande (radio 9) y relleno, no solo de otro color.
+  - **`ficha-construccion`** — un `fieldset` por construcción (hasta 10), con su estado de planta baja,
+    el botón para dibujarla y seis listas (uso, clase, categoría, niveles, antigüedad, conservación): no
+    se escribe nada. Bajo la categoría, **`tipologia-breve`**: su icono (24 px, `acento`), el nombre, la
+    primera oración de su «Estructura» del Reglamento y el enlace «Ver su ficha en el glosario». Desde la
+    séptima construcción, y al llegar a diez, un `aviso-estimacion` recuerda que el resultado es
+    aproximado, un ejercicio y no una valuación oficial.
+  - **`cedula-estimacion`** — después del resultado: ubicación (sin clave catastral), terreno, tabla de
+    construcciones con todos sus factores en una región desplazable (`tabIndex=0`), resumen, fuentes y
+    «Imprimir cédula». Al imprimir solo se ve la cédula. Dice que no es un formato oficial y no pide
+    datos personales.
+- **Glosario · Sección especial** — después de «Temas», un `h2` «Sección especial» con un solo tema
+  plegable, «Tipologías de construcción · 119», agrupado por uso (`h4`). Cada tipología lleva su icono
+  (`tipo-*`: uno por uso y uno por clase especial: alberca, barda, cancha, elevador, antena, pavimento,
+  cobertizo), su descripción breve y la cita textual de su ficha (RCAT art. 48, con página). No entra al
+  índice A–Z; el buscador la sugiere después de los términos, con su icono a la izquierda.
 - **`pestanas-herramientas`** — `nav` «Herramientas» con tres enlaces (Simulador de predio, Estima tu
   terreno · Piloto, Valor comercial · Próximamente), cada uno de 44 px de alto, fondo `superficie`,
   borde `borde-control` y radio `md`; el actual lleva `aria-current="page"`, texto `texto`, borde
