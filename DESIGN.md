@@ -680,8 +680,10 @@ el buscador también a 320 × 568. Abajo de 768 px no hay epígrafe y el aviso d
 Solo un tema abierto a la vez; su título queda fijo arriba mientras se recorren sus términos.
 
 La portada se prueba en `e2e/tests/mapa.spec.ts` a 320 × 568, 375 × 667, 390 × 844, 800 × 1100, 844 × 390,
-1366 × 650 y 1440 × 900. Excepción: en un teléfono horizontal el mapa completo entra al elegir, no al
-llegar.
+1366 × 650 y 1440 × 900. Excepciones: en un teléfono horizontal el mapa completo entra al elegir, no al
+llegar; en un teléfono vertical el mapa ocupa todo el ancho de la tarjeta (decisión del mantenedor, sesión 17)
+y al llegar puede seguir bajo el pliegue: su alto solo se limita donde la lista, el mapa completo y la ficha
+no cabrían juntos al elegir (a 320 × 568 mide unos 245 px de ancho, antes 166).
 
 **Impresión y PDF** (`ficha-predio`): papel blanco, texto negro, sin fondos; cada cifra conserva su
 sello en texto; los enlaces imprimen su destino; la ficha cabe en A4 vertical y lleva el aviso de uso
@@ -840,7 +842,9 @@ Ayudan a reconocer un tema antes de leerlo. Reglas:
   (Qro., Hgo., Tlax., Pue., Mor., Gro., Mich.); la capital es «CDMX» siempre, porque no cabe más. Junto a
   un borde, el nombre crece hacia dentro. «Estado de México» va dentro del estado, en el punto con más
   espacio, en mayúsculas `texto-suave` a 14 px (12 px abajo de 375 px): en un renglón desde 1,200 px y en
-  dos abajo; se oculta si taparía al municipio elegido y el `figcaption` lo lleva para el lector. Debajo,
+  dos abajo; se oculta si taparía al municipio elegido y el `figcaption` lo lleva para el lector; el nombre de un
+  estado colindante también se oculta si taparía al municipio elegido (Texcoco bajo «Tlax.») y vuelve al
+  elegir otro. Debajo,
   la fuente: «Fuente: INEGI, Marco Geoestadístico 2024; contornos simplificados, no oficiales», en un
   renglón desde 768 px y en dos como máximo en el teléfono. La ficha, dentro de la tarjeta, no es otra tarjeta: lleva solo el filete izquierdo de 3 px
   `acento` (nivel 3).

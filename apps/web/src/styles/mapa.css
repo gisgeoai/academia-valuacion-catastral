@@ -21,9 +21,13 @@ main.portada {
   margin: 0;
 }
 
-/* Phone: one column. --mapa-lado is the screen height minus what the title, the card and the list need above the map. */
+/*
+ * Phone: one column, and the map takes the whole width of the card. --mapa-lado caps its height only
+ * where the list, the whole map and the panel would not fit together after a choice (the screen height
+ * minus the list, the panel and their gaps), so on arrival the map may continue below the fold.
+ */
 .portada-consulta {
-  --mapa-lado: clamp(180px, calc(100svh - 25rem), 100vw);
+  --mapa-lado: clamp(180px, calc(100svh - 17rem), 100vw);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--espacio-xl);
@@ -122,8 +126,9 @@ main.portada {
   display: none;
 }
 
-/* It steps aside when it would cover the chosen municipality (mapa.ts). */
-.mapa-estado-nombre.apartado {
+/* A name steps aside when it would cover the chosen municipality (mapa.ts). */
+.mapa-estado-nombre.apartado,
+.mapa-vecinos-nombres text.apartado {
   visibility: hidden;
 }
 
@@ -248,8 +253,9 @@ main.portada {
     line-height: var(--tipo-titulo-3-interlinea);
   }
 
+  /* The panel is taller here (its figures wrap), so the cap leaves it more room. */
   .portada-consulta {
-    --mapa-lado: clamp(150px, calc(100svh - 25rem), 100vw);
+    --mapa-lado: clamp(150px, calc(100svh - 20rem), 100vw);
   }
 
   .mapa-ficha {
