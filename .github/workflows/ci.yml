@@ -157,9 +157,13 @@ jobs:
         run: |
           PGDATABASE=academia bash db/migrate.sh | tee second-run.txt
           ! grep -q '^apply' second-run.txt
+      - uses: actions/setup-python@v7
+        id: py
+        with:
+          python-version: "3.12" # DuckDB 1.1.3 publishes wheels up to 3.12/3.13; the lab uses 3.12
       - name: Pipeline dependencies (data-pipeline/requirements.txt)
         run: |
-          python3 -m venv .venv
+          "${{ steps.py.outputs.python-path }}" -m venv .venv
           .venv/bin/pip install -r data-pipeline/requirements.txt
       - name: Pipeline tests (V1-V6, no database)
         run: .venv/bin/python -m unittest discover -s data-pipeline/tests -v
