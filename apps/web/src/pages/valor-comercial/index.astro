@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import Volver from '../../components/navegacion/Volver.astro';
+import Herramientas from '../../components/navegacion/Herramientas.astro';
+import '../../styles/simulador.css';
+import '../../styles/estima.css';
+import { COMERCIAL as T } from '../../content/comercial/textos.ts';
+---
+
+<Base titulo={`${T.titulo} · ${T.etiqueta}`} descripcion={T.descripcion}>
+  <main class="lectura estima comercial">
+    <Volver href="/" texto="Volver al inicio" />
+    <Herramientas actual="comercial" />
+    <p class="etiqueta">{T.etiqueta}</p>
+    <h1>{T.titulo}</h1>
+    <p class="resumen">{T.resumen}</p>
+
+    <section class="estima-paso" aria-labelledby="comercial-diferencia">
+      <h2 id="comercial-diferencia">{T.diferenciaTitulo}</h2>
+      <dl class="comparacion-valores">
+        <div><dt>Valor catastral</dt><dd>{T.catastral}</dd></div>
+        <div><dt>Valor comercial</dt><dd>{T.comercial}</dd></div>
+      </dl>
+    </section>
+
+    <section class="estima-paso" aria-labelledby="comercial-usos">
+      <h2 id="comercial-usos">{T.usosTitulo}</h2>
+      <ul class="usos-comercial">
+        {T.usos.map(([titulo, texto, cita]) => (
+          <li><strong>{titulo}.</strong> {texto} <span class="cita-texto">({cita})</span></li>
+        ))}
+      </ul>
+      <h3>{T.herenciaTitulo}</h3>
+      <p>{T.herencia}</p>
+    </section>
+
+    <section class="estima-paso proximamente" aria-labelledby="comercial-proximo">
+      <h2 id="comercial-proximo">{T.proximoTitulo}</h2>
+      <ul>{T.proximo.map((p) => <li>{p}</li>)}</ul>
+      <p>{T.mientras}</p>
+      <a href="/estima-tu-terreno/" class="boton-primario">{T.irAEstima}</a>
+    </section>
+
+    <p class="aviso-estimacion">{T.aviso}</p>
+  </main>
+</Base>

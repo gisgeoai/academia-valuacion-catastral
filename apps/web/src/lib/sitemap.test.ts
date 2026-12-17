@@ -14,6 +14,7 @@ test('the site routes are the fixed pages plus one per simulator case, sorted, w
     '/simulador/',
     '/simulador/SYN-2027-P001/',
     '/simulador/SYN-2027-P002/',
+    '/valor-comercial/',
   ]);
   assert.ok(!rutas.some((r) => r.includes('404')));
 });

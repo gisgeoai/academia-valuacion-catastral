@@ -867,8 +867,30 @@ Ayudan a reconocer un tema antes de leerlo. Reglas:
     aparece el mapa y otra vez con «Cómo dibujar». En el teléfono es una hoja desde abajo, alto máximo 90 %
     de la pantalla, con desplazamiento propio.
   - **`aviso-estimacion`** — filete `criterio`; va arriba de la página y dentro de cada resultado.
-  - **`resultado-estimacion`** — tarjeta nivel 1: superficie dibujada, valor unitario y la estimación en
-    `cifra-destacada`; debajo, la cita al Decreto 386 con su página, el aviso y el renglón «criterio».
+  - **`ubicar-manzana`** — radios nativos «Sí, las elijo» / «No las conozco». Con el primero, dos
+    `select` de medio ancho (`campo-medio`): zona y manzana del decreto; debajo, **`area-asignada`**
+    (fondo `acento-lavado`, radio `sm`, región `status`) con el área y su VUS.
+  - **`manzana-propuesta`** — con «No las conozco» y un dibujo que cae en una manzana: fondo `superficie`,
+    filete izquierdo de 4 px `acento`, título nivel 3 «Ubicamos tu dibujo en el mapa catastral», la clave
+    propuesta en peso de etiqueta, la fuente en `campo-ayuda` y una casilla obligatoria para aceptarla. Si
+    un vértice cae en otra manzana, **`aviso-varias`** con filete `criterio`.
+  - **`aviso-sin-manzana`** — si el dibujo no cae en ninguna manzana: filete `criterio`, el aviso y una
+    casilla obligatoria antes de la lista de áreas.
+  - **`calle-acceso`** — `fieldset` con radios: las calles con banda de la manzana, tal como las imprime
+    el decreto, y «A otra calle»; la que corre junto al dibujo lleva «(junto a tu dibujo)» en
+    `texto-suave` y viene marcada. **`banda-ambigua`** (filete `criterio`) aparece solo si esa calle tiene
+    dos valores publicados: un radio por banda, con el renglón «criterio».
+  - **`resultado-estimacion`** — tarjeta nivel 1: ubicación (zona y manzana), de dónde sale el valor
+    («Área homogénea 001 (H2)» o «Banda 315 · PASEO SAN ISIDRO»), superficie dibujada, valor unitario y la
+    estimación en `cifra-destacada`; debajo, la cita al Decreto 386 con su página, el aviso y el renglón
+    «criterio».
+  - **`gancho-comercial`** — dentro del resultado, después de las advertencias: título nivel 4 con la
+    etiqueta «Próximamente» (`pestana-nota`) y un enlace a `/valor-comercial/`. No pide datos.
+- **`pestanas-herramientas`** — `nav` «Herramientas» con tres enlaces (Simulador de predio, Estima tu
+  terreno · Piloto, Valor comercial · Próximamente), cada uno de 44 px de alto, fondo `superficie`,
+  borde `borde-control` y radio `md`; el actual lleva `aria-current="page"`, texto `texto`, borde
+  `acento` y un filete inferior interior de 3 px `acento`. La nota «Próximamente» (`pestana-nota`) va en
+  epígrafe sobre `superficie-hundida`. Va arriba del contenido de cada herramienta.
 - **`croquis`** — el esquema de la manzana de cada caso del simulador. No es un mapa, y lo dice arriba
   del dibujo: la tabla publica códigos y calles, no su ubicación. Cada capa se distingue **sin color**:
   el área, relleno `mapa-area` y contorno de raya larga que sale por los bordes del dibujo (cerrado

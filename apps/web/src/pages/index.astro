@@ -6,6 +6,7 @@ import '../styles/mapa.css';
 import BotonTema from '../components/BotonTema.astro';
 import Icono from '../components/Icono.astro';
 import MapaEstado from '../components/mapa/MapaEstado.astro';
+import Herramientas from '../components/navegacion/Herramientas.astro';
 import NotaPractica from '../components/NotaPractica.astro';
 import PrecargaFuentes from '../components/PrecargaFuentes.astro';
 import { AVISO_PIE, NOMBRE_SITIO, PORTADA as T } from '../content/portada/textos.ts';
@@ -53,6 +54,7 @@ const casos = SIMULADOR.cases.length;
           <a href="/simulador/" class="boton-primario">{T.simulador.boton}</a>
           <NotaPractica />
           <p class="con-icono"><Icono nombre="glosario" /><span>¿Un término nuevo? Búscalo en el <a href="/glosario/">glosario</a>.</span></p>
+          <Herramientas />
         </section>
       </MapaEstado>
 

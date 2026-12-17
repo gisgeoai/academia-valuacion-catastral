@@ -3,7 +3,9 @@ import { expect, test } from './csp.ts';
 test('the home page leads to the simulator', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle('Aprende Valuación Catastral');
-  await expect(page.getByText('Próximamente')).toHaveCount(0);
+  // The only «Próximamente» is the commercial-value tab, a hook to the next tool; no step is promised.
+  await expect(page.getByText('Próximamente')).toHaveCount(1);
+  await expect(page.getByRole('navigation', { name: 'Herramientas' }).getByText('Próximamente')).toHaveCount(1);
   await page.getByRole('link', { name: 'Elegir un caso' }).click();
   await expect(page).toHaveURL(/\/simulador\/$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Elige un caso' })).toBeVisible();
