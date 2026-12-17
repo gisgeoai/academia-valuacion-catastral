@@ -14,9 +14,27 @@ import { ESTIMA, MOTIVO } from '../../content/estima/textos.ts';
 import { dinero, medida, valorUnitario } from '../../lib/formato.ts';
 import { enlaceAlDecreto } from '../../lib/normas.ts';
 import { manzanasDeZona, zonasDe, type AreaHomogenea, type DatosMunicipio } from '../../lib/areas-homogeneas.ts';
-import { VERTICES_MAXIMOS, agregarVertice, estadoConteo, estimar, type Forma, type Resultado } from './dibujo.ts';
-import type { MapaDibujoControl } from './MapaDibujo.tsx';
-import { callesJuntoAlDibujo, decodificarGeo, manzanaDelDibujo, type GeoMunicipio, type GeoMunicipioCodificado } from './ubicar-dibujo.ts';
+import { VERTICES_MAXIMOS, agregarVertice, estadoConteo, estimar, medir, type Forma, type MotivoRechazo, type Resultado } from './dibujo.ts';
+import type { DibujoFijo, MapaDibujoControl } from './MapaDibujo.tsx';
+import CedulaEstimacion, { type RenglonConstruccion } from './CedulaEstimacion.tsx';
+import { nombresCsv, valoresCsv } from './catalogo-construccion.ts';
+import { IconoSvg } from '../simulador/piezas.tsx';
+import { enlaceAlGlosario, primeraOracion, tipologiasDelCsv } from '../../lib/tipologias.ts';
+import {
+  ANIOS,
+  ANIOS_MAS_DE_80,
+  CONSERVACION,
+  NIVELES,
+  catalogoConstruccion,
+  categorias,
+  clases,
+  sumaEstimacion,
+  usos,
+  valuarConstruccion,
+  type ValorConstruccionPiloto,
+} from './construcciones-piloto.ts';
+import type { GradoConservacion } from '../../../../../packages/motor-valuacion/src/construccion.ts';
+import { callesJuntoAlDibujo, dentro, decodificarGeo, manzanaDelDibujo, type GeoMunicipio, type GeoMunicipioCodificado } from './ubicar-dibujo.ts';
 import { callesConBanda, edicionEnPractica, manzanaDeArea, tablasDelMunicipio, vusDelPredio } from './vus-piloto.ts';
 
 // MapLibre (about 1 MB) loads only when the map opens, so step 1 stays light.
@@ -28,6 +46,28 @@ export interface MunicipioOpcion {
 }
 
 const claveDeArea = (a: AreaHomogenea) => `${a.zona}|${a.cod}`;
+
+interface Dibujo {
+  readonly forma: Forma;
+  readonly vertices: readonly PuntoGeografico[];
+  readonly pendiente: PuntoGeografico | null;
+  readonly cerrado: boolean;
+}
+const DIBUJO_VACIO: Dibujo = { forma: 'rectangulo', vertices: [], pendiente: null, cerrado: false };
+
+/** What the reader chooses for one construction: every field a list, nothing typed. */
+interface Ficha {
+  readonly uso: string;
+  readonly clase: string;
+  readonly tipologia: string;
+  readonly niveles: number;
+  readonly anios: string;
+  readonly conservacion: '' | GradoConservacion;
+}
+const FICHA_VACIA: Ficha = { uso: '', clase: '', tipologia: '', niveles: 1, anios: '', conservacion: '' };
+const MAX_CONSTRUCCIONES = 10;
+/** From this many constructions on, the page reminds the reader the result is an exercise (maintainer, session 18). */
+const AVISO_CONSTRUCCIONES_DESDE = 7;
 const OTRA = '__otra__';
 
 export default function EstimaTerreno({ municipios }: { municipios: readonly MunicipioOpcion[] }) {
@@ -40,11 +80,57 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
   const cache = useRef(new Map<string, DatosMunicipio>());
 
   // Step 2: the drawing.
-  const [forma, setForma] = useState<Forma>('rectangulo');
-  const [vertices, setVertices] = useState<readonly PuntoGeografico[]>([]);
-  const [pendiente, setPendiente] = useState<PuntoGeografico | null>(null);
-  const [cerrado, setCerrado] = useState(false);
+  // Drawing 0 is the lot; drawings 1 to 3, the constructions on it. The tools edit the active one.
+  const [dibujos, setDibujos] = useState<readonly Dibujo[]>([DIBUJO_VACIO]);
+  const [activo, setActivo] = useState(0);
+  const actual = dibujos[activo] ?? DIBUJO_VACIO;
+  const { forma, pendiente } = actual;
+  const verticesActivos = actual.vertices;
+  const cerradoActivo = actual.cerrado;
+  const actualizar = (cambio: Partial<Dibujo>) => setDibujos((ds) => ds.map((d, i) => (i === activo ? { ...d, ...cambio } : d)));
+  // The lot, which steps 3 and 4 read.
+  const vertices = dibujos[0]!.vertices;
+  const cerrado = dibujos[0]!.cerrado;
   const mapa = useRef<MapaDibujoControl>(null);
+
+  // Editing a closed drawing before computing (maintainer, session 18): choose a vertex, then move it
+  // by a tap, a drag or the cross. Each move can be undone; a rectangle with a moved corner becomes a
+  // polygon. The engine checks the new shape when the estimate is computed, as with any drawing.
+  const [editando, setEditando] = useState(false);
+  const [elegido, setElegido] = useState(-1);
+  const [previos, setPrevios] = useState<readonly (readonly PuntoGeografico[])[]>([]);
+  const guardarAntesDeMover = useRef(true);
+  const terminarEdicion = () => {
+    setEditando(false);
+    setElegido(-1);
+    setPrevios([]);
+  };
+  useEffect(terminarEdicion, [activo]);
+  const elegirVertice = (i: number) => {
+    setElegido(i);
+    guardarAntesDeMover.current = true;
+  };
+  const moverVertice = (i: number, punto: PuntoGeografico) => {
+    setDibujos((ds) =>
+      ds.map((d, k) => {
+        if (k !== activo || !d.cerrado || i < 0 || i >= d.vertices.length) return d;
+        if (guardarAntesDeMover.current) {
+          guardarAntesDeMover.current = false;
+          setPrevios((h) => [...h, d.vertices]);
+        }
+        return { ...d, forma: 'poligono', vertices: d.vertices.map((v, j) => (j === i ? punto : v)) };
+      }),
+    );
+    setResultado(null);
+  };
+  const deshacerMovimiento = () => {
+    const anterior = previos[previos.length - 1];
+    if (anterior === undefined) return;
+    actualizar({ vertices: anterior });
+    setPrevios(previos.slice(0, -1));
+    guardarAntesDeMover.current = true;
+    setResultado(null);
+  };
   const dialogo = useRef<HTMLDialogElement>(null);
   const [instruccionesVistas, setInstruccionesVistas] = useState(false);
 
@@ -62,6 +148,9 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
   // else its name; and the band code where the decree publishes two values for that street.
   const [eleccion, setEleccion] = useState({ llave: '', calle: '', banda: '' });
   const [geo, setGeo] = useState<GeoMunicipio | null>(null);
+  // Step 3: the constructions, one card per drawing 1 to 3.
+  const [conConstruccion, setConConstruccion] = useState<'' | 'si' | 'no'>('');
+  const [fichas, setFichas] = useState<readonly Ficha[]>([]);
   const [resultado, setResultado] = useState<Resultado | null>(null);
   const [falta, setFalta] = useState<string | null>(null);
 
@@ -112,18 +201,24 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
   }, [codigo, centro, geo]);
 
   const borrarDibujo = () => {
-    setVertices([]);
-    setPendiente(null);
-    setCerrado(false);
+    terminarEdicion();
+    actualizar({ vertices: [], pendiente: null, cerrado: false });
     setResultado(null);
-    setAceptaPropuesta(false);
-    setEleccion({ llave: '', calle: '', banda: '' });
+    if (activo === 0) {
+      setAceptaPropuesta(false);
+      setEleccion({ llave: '', calle: '', banda: '' });
+    }
   };
 
   const verMapa = () => {
     const l = datos?.lugares.find((x) => `${x.lon},${x.lat}` === lugar);
     if (l === undefined) return;
-    borrarDibujo();
+    setDibujos([DIBUJO_VACIO]);
+    setFichas([]);
+    setActivo(0);
+    setResultado(null);
+    setAceptaPropuesta(false);
+    setEleccion({ llave: '', calle: '', banda: '' });
     setCentro({ lon: l.lon, lat: l.lat });
   };
 
@@ -136,25 +231,23 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
   }, [centro, instruccionesVistas]);
 
   const alPunto = (punto: PuntoGeografico) => {
-    if (cerrado) return;
-    const r = agregarVertice(forma, vertices, pendiente, punto);
-    setVertices(r.vertices);
-    setPendiente(r.esquinaPendiente);
+    if (cerradoActivo) return;
+    const r = agregarVertice(forma, verticesActivos, pendiente, punto);
+    actualizar({ vertices: r.vertices, pendiente: r.esquinaPendiente, cerrado: forma === 'rectangulo' && r.vertices.length === 4 });
     setResultado(null);
-    if (forma === 'rectangulo' && r.vertices.length === 4) setCerrado(true);
   };
 
   const deshacer = () => {
     setResultado(null);
-    if (pendiente !== null) return setPendiente(null);
+    if (pendiente !== null) return actualizar({ pendiente: null });
     if (forma === 'rectangulo') return borrarDibujo();
-    setCerrado(false);
-    setVertices(vertices.slice(0, -1));
+    actualizar({ cerrado: false, vertices: verticesActivos.slice(0, -1) });
   };
 
   const cambiarForma = (f: Forma) => {
-    setForma(f);
-    borrarDibujo();
+    terminarEdicion();
+    actualizar({ forma: f, vertices: [], pendiente: null, cerrado: false });
+    setResultado(null);
   };
 
   const zonas = useMemo(() => (datos === null ? [] : zonasDe(datos.areas)), [datos]);
@@ -167,6 +260,10 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
     () => (geo !== null && cerrado ? manzanaDelDibujo(geo, vertices) : null),
     [geo, cerrado, vertices],
   );
+  // An accepted block stays accepted only while the drawing proposes that same block: editing the lot
+  // into another block asks for the reader's check again.
+  const llavePropuesta = propuesta === null ? '' : `${propuesta.zona}|${propuesta.manzana}`;
+  useEffect(() => setAceptaPropuesta(false), [llavePropuesta]);
   const codigoDeLista = datos?.areas.find((a) => claveDeArea(a) === area)?.cod;
   // The block the VUS is located with: chosen, proposed by the drawing and accepted, or, from the
   // list, any block of the chosen area (an area code has the same figures in every zone, V4 (b)).
@@ -201,8 +298,87 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
 
   const reiniciar = () => setResultado(null);
 
+  const catalogo = useMemo(() => catalogoConstruccion(valoresCsv, nombresCsv, edicionEnPractica(new Date())), []);
+  const glosarioTipologias = useMemo(() => new Map(tipologiasDelCsv(nombresCsv).map((x) => [x.codigo, x])), []);
+  // The other layers, closed, under the drawing in progress.
+  const fijos = useMemo<DibujoFijo[]>(
+    () => dibujos.flatMap((d, i) => (i === activo || !d.cerrado ? [] : [{ vertices: d.vertices, capa: i === 0 ? 'terreno' : 'construccion' }])),
+    [dibujos, activo],
+  );
+  const agregarConstruccion = () => {
+    if (fichas.length >= MAX_CONSTRUCCIONES) return;
+    setDibujos((ds) => [...ds, DIBUJO_VACIO]);
+    setFichas((fs) => [...fs, FICHA_VACIA]);
+    setActivo(dibujos.length);
+    reiniciar();
+    document.getElementById('estima-paso-2')?.scrollIntoView({ block: 'start' });
+  };
+  const quitarConstruccion = (i: number) => {
+    setDibujos((ds) => ds.filter((_, k) => k !== i + 1));
+    setFichas((fs) => fs.filter((_, k) => k !== i));
+    setActivo(0);
+    reiniciar();
+  };
+  const cambiarFicha = (i: number, cambio: Partial<Ficha>) => {
+    setFichas((fs) => fs.map((f, k) => (k === i ? { ...f, ...cambio } : f)));
+    reiniciar();
+  };
+  const dibujarConstruccion = (i: number) => {
+    setActivo(i + 1);
+    document.getElementById('estima-paso-2')?.scrollIntoView({ block: 'start' });
+  };
+
+  type EstadoConstruccion =
+    | { readonly estado: 'sin-dibujo' }
+    | { readonly estado: 'dibujo-invalido'; readonly motivo: MotivoRechazo }
+    | { readonly estado: 'incompleta'; readonly desplante: string; readonly fuera: boolean }
+    | { readonly estado: 'lista'; readonly desplante: string; readonly fuera: boolean; readonly valor: ValorConstruccionPiloto };
+  const anilloTerreno = useMemo(() => [vertices.map((v) => [v.lon, v.lat] as const)], [vertices]);
+  const construcciones = fichas.map((f, i): EstadoConstruccion => {
+    const d = dibujos[i + 1];
+    if (d === undefined || !d.cerrado) return { estado: 'sin-dibujo' };
+    const m = medir(d.vertices);
+    if (!m.ok) return { estado: 'dibujo-invalido', motivo: m.motivo };
+    const fuera = cerrado && d.vertices.some((p) => !dentro(p, anilloTerreno));
+    if (f.tipologia === '' || f.anios === '' || f.conservacion === '') return { estado: 'incompleta', desplante: m.superficieM2, fuera };
+    const valor = valuarConstruccion(catalogo, { tipologia: f.tipologia, desplanteM2: m.superficieM2, niveles: f.niveles, anios: Number(f.anios), conservacion: f.conservacion });
+    return { estado: 'lista', desplante: m.superficieM2, fuera, valor };
+  });
+  const renglones: RenglonConstruccion[] =
+    conConstruccion !== 'si'
+      ? []
+      : construcciones.flatMap((c, i) => {
+          const f = fichas[i]!;
+          if (c.estado !== 'lista' || !c.valor.ok || f.conservacion === '') return [];
+          const t = catalogo.tipologias.find((x) => x.codigo === f.tipologia);
+          return [{
+            numero: i + 1,
+            nombre: t === undefined ? '' : `${t.uso} ${t.clase.toLowerCase()} ${t.categoria.toLowerCase()}`,
+            desplante: c.desplante,
+            niveles: f.niveles,
+            antiguedad: ESTIMA.opcionAnios(Number(f.anios), Number(f.anios) === ANIOS_MAS_DE_80),
+            conservacion: ESTIMA.opcionConservacion[f.conservacion],
+            valor: c.valor,
+          }];
+        });
+
+  const suma = resultado?.ok === true ? sumaEstimacion(resultado.estimacion, renglones.map((r) => r.valor.valor)) : null;
+
   const calcular = () => {
     if (!cerrado) return setFalta(ESTIMA.faltaDibujo);
+    if (conConstruccion === '') return setFalta(ESTIMA.faltaConConstruccion);
+    if (conConstruccion === 'si') {
+      if (fichas.length === 0) return setFalta(ESTIMA.faltaAgregarConstruccion);
+      const n = construcciones.findIndex((c) => c.estado !== 'lista' || !c.valor.ok);
+      if (n >= 0) {
+        const c = construcciones[n]!;
+        return setFalta(
+          c.estado === 'sin-dibujo' ? ESTIMA.faltaDibujoConstruccion(n + 1)
+          : c.estado === 'dibujo-invalido' ? `${ESTIMA.construccionN(n + 1)}: ${MOTIVO[c.motivo]}`
+          : ESTIMA.faltaFichaConstruccion(n + 1),
+        );
+      }
+    }
     if (!unaManzana) return setFalta(ESTIMA.faltaManzana);
     if (ubicacion === '') return setFalta(ESTIMA.faltaUbicacion);
     if (ubicacion === 'conozco' && clave === undefined) return setFalta(ESTIMA.faltaManzanaElegida);
@@ -215,7 +391,7 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
     setResultado(estimar(vertices, vus.vus));
   };
 
-  const conteo = estadoConteo(vertices.length);
+  const conteo = estadoConteo(verticesActivos.length);
   const lugarElegido = datos?.lugares.find((x) => `${x.lon},${x.lat}` === lugar);
 
   return (
@@ -259,6 +435,19 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
               {ESTIMA.comoDibujar}
             </button>
           </div>
+          {dibujos.length > 1 ? (
+            <fieldset className="selector-forma selector-capa">
+              <legend>{ESTIMA.capaTitulo}</legend>
+              {dibujos.map((d, i) => (
+                <label key={i}>
+                  <input type="radio" name="capa" checked={activo === i} onChange={() => setActivo(i)} />
+                  <span>{i === 0 ? ESTIMA.capaTerreno : ESTIMA.capaConstruccion(i)}</span>
+                  <span className="selector-forma-ayuda">{d.cerrado ? ESTIMA.capaCerrada : ESTIMA.capaPendiente}</span>
+                </label>
+              ))}
+            </fieldset>
+          ) : null}
+          {activo > 0 ? <p className="nota-capa">{ESTIMA.notaCapaConstruccion(activo)}</p> : null}
           <fieldset className="selector-forma">
             <legend>{ESTIMA.forma}</legend>
             <label>
@@ -276,46 +465,79 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
             ref={mapa}
             bbox={datos.bbox}
             centro={centro}
-            vertices={vertices}
-            cerrado={cerrado}
+            vertices={verticesActivos}
+            cerrado={cerradoActivo}
             esquinaPendiente={pendiente}
+            capa={activo === 0 ? 'terreno' : 'construccion'}
+            fijos={fijos}
             etiqueta={ESTIMA.mapaEtiqueta}
             textoSinMapa={ESTIMA.sinMapa}
             onPunto={alPunto}
+            editando={editando}
+            verticeElegido={elegido}
+            onElegirVertice={elegirVertice}
+            onMoverVertice={moverVertice}
           />
           </Suspense>
 
+          {editando ? (
+          <div className="barra-dibujo barra-edicion">
+            <p className="nota-capa" role="status">{elegido < 0 ? ESTIMA.edicionElige : ESTIMA.edicionMueve(elegido + 1)}</p>
+            <label className="campo">
+              <span>{ESTIMA.verticeQueMueves}</span>
+              <select value={elegido < 0 ? '' : String(elegido)} onChange={(e) => elegirVertice(e.target.value === '' ? -1 : Number(e.target.value))}>
+                <option value="">{ESTIMA.elegirVertice}</option>
+                {verticesActivos.map((_, i) => <option key={i} value={i}>{ESTIMA.verticeN(i + 1)}</option>)}
+              </select>
+            </label>
+            <button type="button" className="boton-secundario" onClick={() => { const c = mapa.current?.centro(); if (c) moverVertice(elegido, c); }} disabled={elegido < 0}>
+              {ESTIMA.moverACruz}
+            </button>
+            <button type="button" className="boton-secundario" onClick={deshacerMovimiento} disabled={previos.length === 0}>
+              {ESTIMA.deshacerMovimiento}
+            </button>
+            <button type="button" className="boton-primario" onClick={terminarEdicion}>
+              {ESTIMA.terminarEdicion}
+            </button>
+          </div>
+          ) : (
           <div className="barra-dibujo">
-            <button type="button" className="boton-secundario" onClick={() => { const c = mapa.current?.centro(); if (c) alPunto(c); }} disabled={cerrado || vertices.length >= VERTICES_MAXIMOS}>
+            <button type="button" className="boton-secundario" onClick={() => { const c = mapa.current?.centro(); if (c) alPunto(c); }} disabled={cerradoActivo || verticesActivos.length >= VERTICES_MAXIMOS}>
               {ESTIMA.agregarCentro}
             </button>
-            <button type="button" className="boton-secundario" onClick={deshacer} disabled={vertices.length === 0 && pendiente === null}>
+            <button type="button" className="boton-secundario" onClick={deshacer} disabled={verticesActivos.length === 0 && pendiente === null}>
               {ESTIMA.deshacer}
             </button>
             {forma === 'poligono' ? (
-              <button type="button" className="boton-secundario" onClick={() => { setCerrado(true); setResultado(null); }} disabled={cerrado || vertices.length < 3}>
+              <button type="button" className="boton-secundario" onClick={() => { actualizar({ cerrado: true }); setResultado(null); }} disabled={cerradoActivo || verticesActivos.length < 3}>
                 {ESTIMA.cerrar}
               </button>
             ) : null}
-            <button type="button" className="boton-secundario" onClick={borrarDibujo} disabled={vertices.length === 0 && pendiente === null}>
+            {cerradoActivo ? (
+              <button type="button" className="boton-secundario" onClick={() => { setEditando(true); setElegido(-1); }}>
+                {ESTIMA.editarForma}
+              </button>
+            ) : null}
+            <button type="button" className="boton-secundario" onClick={borrarDibujo} disabled={verticesActivos.length === 0 && pendiente === null}>
               {ESTIMA.borrar}
             </button>
           </div>
+          )}
 
           <div className="estado-dibujo" role="status">
-            <p className={`contador-vertices contador-${conteo}`}>{ESTIMA.conteo(vertices.length, VERTICES_MAXIMOS)}</p>
+            <p className={`contador-vertices contador-${conteo}`}>{ESTIMA.conteo(verticesActivos.length, VERTICES_MAXIMOS)}</p>
             {pendiente !== null ? <p>{ESTIMA.esquinaPendiente}</p> : null}
-            {cerrado ? <p>{ESTIMA.cerrado}</p> : null}
-            {!cerrado && conteo !== 'normal' ? (
+            {cerradoActivo ? <p>{ESTIMA.cerrado}</p> : null}
+            {!cerradoActivo && conteo !== 'normal' ? (
               <p className={`aviso-cerrar-poligono aviso-${conteo}`}>{conteo === 'limite' ? ESTIMA.avisoLimite : ESTIMA.avisoCerca}</p>
             ) : null}
           </div>
 
-          {vertices.length > 0 ? (
+          {verticesActivos.length > 0 ? (
             <details className="lista-vertices">
-              <summary>{ESTIMA.verticesTitulo(vertices.length)}</summary>
+              <summary>{ESTIMA.verticesTitulo(verticesActivos.length)}</summary>
               <ol>
-                {vertices.map((v, i) => (
+                {verticesActivos.map((v, i) => (
                   <li key={i} data-lon={v.lon} data-lat={v.lat}>
                     {v.lat.toFixed(6)}, {v.lon.toFixed(6)}
                   </li>
@@ -327,8 +549,121 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
       ) : null}
 
       {datos !== null && centro !== null ? (
+        <section className="estima-paso" aria-labelledby="estima-paso-construccion">
+          <h2 id="estima-paso-construccion">3. {ESTIMA.pasoConstruccion}</h2>
+          <fieldset className="ubicar-manzana">
+            <legend>{ESTIMA.conConstruccionTitulo}</legend>
+            <label className="casilla">
+              <input type="radio" name="con-construccion" checked={conConstruccion === 'si'} onChange={() => { setConConstruccion('si'); reiniciar(); }} />
+              <span>{ESTIMA.conConstruccionSi}</span>
+            </label>
+            <label className="casilla">
+              <input type="radio" name="con-construccion" checked={conConstruccion === 'no'} onChange={() => { setConConstruccion('no'); reiniciar(); }} />
+              <span>{ESTIMA.conConstruccionNo}</span>
+            </label>
+          </fieldset>
+
+          {conConstruccion === 'si' ? (
+            <>
+              <p className="campo-ayuda">{ESTIMA.construccionAyuda}</p>
+              {fichas.map((f, i) => {
+                const c = construcciones[i]!;
+                const tipos = f.uso === '' || f.clase === '' ? [] : categorias(catalogo, f.uso, f.clase);
+                return (
+                  <fieldset className="ficha-construccion" key={i}>
+                    <legend>{ESTIMA.construccionN(i + 1)}</legend>
+                    <div className="ficha-dibujo">
+                      <p role="status">
+                        {c.estado === 'sin-dibujo' ? ESTIMA.construccionSinDibujo
+                          : c.estado === 'dibujo-invalido' ? MOTIVO[c.motivo]
+                          : ESTIMA.construccionDesplante(medida(c.desplante, 'm²'))}
+                      </p>
+                      {c.estado !== 'sin-dibujo' && c.estado !== 'dibujo-invalido' && c.fuera ? <p className="aviso-varias">{ESTIMA.construccionFuera}</p> : null}
+                      <button type="button" className="boton-secundario" onClick={() => dibujarConstruccion(i)}>
+                        {c.estado === 'sin-dibujo' ? ESTIMA.dibujarConstruccion : ESTIMA.redibujarConstruccion}
+                      </button>
+                    </div>
+                    <div className="estima-campos">
+                      <label className="campo campo-medio">
+                        <span className="campo-etiqueta">{ESTIMA.uso}</span>
+                        <select value={f.uso} onChange={(e) => cambiarFicha(i, { uso: e.target.value, clase: '', tipologia: '' })}>
+                          <option value="">{ESTIMA.elegirUso}</option>
+                          {usos(catalogo).map((u) => <option key={u} value={u}>{u}</option>)}
+                        </select>
+                      </label>
+                      <label className="campo campo-medio">
+                        <span className="campo-etiqueta">{ESTIMA.clase}</span>
+                        <select value={f.clase} disabled={f.uso === ''} onChange={(e) => cambiarFicha(i, { clase: e.target.value, tipologia: '' })}>
+                          <option value="">{ESTIMA.elegirClase}</option>
+                          {f.uso === '' ? null : clases(catalogo, f.uso).map((k) => <option key={k} value={k}>{k}</option>)}
+                        </select>
+                      </label>
+                      <label className="campo campo-medio">
+                        <span className="campo-etiqueta">{ESTIMA.categoria}</span>
+                        <select value={f.tipologia} disabled={f.clase === ''} onChange={(e) => cambiarFicha(i, { tipologia: e.target.value })}>
+                          <option value="">{ESTIMA.elegirCategoria}</option>
+                          {tipos.map((ti) => <option key={ti.codigo} value={ti.codigo}>{ESTIMA.opcionCategoria(ti.categoria, ti.codigo)}</option>)}
+                        </select>
+                      </label>
+                      <label className="campo campo-medio">
+                        <span className="campo-etiqueta">{ESTIMA.niveles}</span>
+                        <select value={f.niveles} onChange={(e) => cambiarFicha(i, { niveles: Number(e.target.value) })}>
+                          {NIVELES.map((n) => <option key={n} value={n}>{ESTIMA.opcionNiveles(n)}</option>)}
+                        </select>
+                      </label>
+                      <label className="campo campo-medio">
+                        <span className="campo-etiqueta">{ESTIMA.antiguedad}</span>
+                        <select value={f.anios} onChange={(e) => cambiarFicha(i, { anios: e.target.value })}>
+                          <option value="">{ESTIMA.elegirAntiguedad}</option>
+                          {ANIOS.map((a) => <option key={a} value={a}>{ESTIMA.opcionAnios(a, a === ANIOS_MAS_DE_80)}</option>)}
+                        </select>
+                      </label>
+                      <label className="campo campo-medio">
+                        <span className="campo-etiqueta">{ESTIMA.conservacion}</span>
+                        <select value={f.conservacion} onChange={(e) => cambiarFicha(i, { conservacion: e.target.value as GradoConservacion })}>
+                          <option value="">{ESTIMA.elegirConservacion}</option>
+                          {CONSERVACION.map((g) => <option key={g} value={g}>{ESTIMA.opcionConservacion[g]}</option>)}
+                        </select>
+                      </label>
+                    </div>
+                    {(() => {
+                      const g = glosarioTipologias.get(f.tipologia);
+                      if (g === undefined) return null;
+                      return (
+                        <div className="tipologia-breve">
+                          <IconoSvg nombre={g.icono} />
+                          <p>
+                            <strong>{g.termino}.</strong> {primeraOracion(g.estructura)}{' '}
+                            <a href={enlaceAlGlosario(g.codigo)} target="_blank" rel="noopener noreferrer">
+                              {ESTIMA.verEnGlosario}<span className="solo-lector">{ESTIMA.abreOtraPestana}</span>
+                            </a>
+                          </p>
+                        </div>
+                      );
+                    })()}
+                    {c.estado === 'lista' && c.valor.ok ? (
+                      <p className="area-asignada" role="status">{ESTIMA.construccionValor(medida(c.valor.superficieConstruida, 'm²'), dinero(c.valor.valor))}</p>
+                    ) : null}
+                    <button type="button" className="boton-secundario" onClick={() => quitarConstruccion(i)}>{ESTIMA.quitarConstruccion}</button>
+                  </fieldset>
+                );
+              })}
+              <button type="button" className="boton-secundario" onClick={agregarConstruccion} disabled={fichas.length >= MAX_CONSTRUCCIONES}>
+                {fichas.length === 0 ? ESTIMA.agregarConstruccion : ESTIMA.agregarOtraConstruccion}
+              </button>
+              {fichas.length >= MAX_CONSTRUCCIONES ? (
+                <p className="aviso-estimacion" role="status">{ESTIMA.maxConstrucciones}</p>
+              ) : fichas.length >= AVISO_CONSTRUCCIONES_DESDE ? (
+                <p className="aviso-estimacion" role="status">{ESTIMA.avisoCercaDelMaximo(fichas.length)}</p>
+              ) : null}
+            </>
+          ) : null}
+        </section>
+      ) : null}
+
+      {datos !== null && centro !== null ? (
         <section className="estima-paso" aria-labelledby="estima-paso-3">
-          <h2 id="estima-paso-3">3. {ESTIMA.paso3}</h2>
+          <h2 id="estima-paso-3">4. {ESTIMA.paso3}</h2>
           <label className="casilla">
             <input type="checkbox" checked={unaManzana} onChange={(e) => { setUnaManzana(e.target.checked); setResultado(null); }} aria-describedby="estima-ayuda-manzana" />
             <span>{ESTIMA.unaManzana}</span>
@@ -460,7 +795,13 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
                     <div><dt>{ESTIMA.origenResultado}</dt><dd>{vus.origen === 'banda' && vus.calle !== null ? ESTIMA.origenBanda(vus.codigosBanda.join(', '), vus.calle) : ESTIMA.origenArea(vus.codigoArea, vus.tipoArea)}</dd></div>
                     <div><dt>{ESTIMA.superficie}</dt><dd className="cifra">{medida(resultado.superficieM2, 'm²')}</dd></div>
                     <div><dt>{ESTIMA.valorUnitario}</dt><dd className="cifra">{valorUnitario(resultado.valorUnitario)}</dd></div>
-                    <div className="resultado-total"><dt>{ESTIMA.estimacion}</dt><dd className="cifra">{dinero(resultado.estimacion)}</dd></div>
+                    <div className={renglones.length === 0 ? 'resultado-total' : undefined}><dt>{ESTIMA.estimacion}</dt><dd className="cifra">{dinero(resultado.estimacion)}</dd></div>
+                    {renglones.length === 0 ? null : (
+                      <>
+                        <div><dt>{ESTIMA.estimacionConstrucciones(renglones.length)}</dt><dd className="cifra">{dinero(suma!.construcciones)}</dd></div>
+                        <div className="resultado-total"><dt>{ESTIMA.estimacionInmueble}</dt><dd className="cifra">{dinero(suma!.total)}</dd></div>
+                      </>
+                    )}
                   </dl>
                   <p className="resultado-fuente">
                     {vus.pagina === null ? null : (
@@ -469,8 +810,22 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
                       </a>
                     )}
                   </p>
-                  <p className="aviso-estimacion">{ESTIMA.avisoResultado}</p>
+                  <p className="aviso-estimacion">{renglones.length === 0 ? ESTIMA.avisoResultado : ESTIMA.avisoResultadoConConstruccion}</p>
                   <p className="resultado-criterio">{ESTIMA.criterioResultado}</p>
+                  <CedulaEstimacion
+                    fecha={new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' })}
+                    municipio={datos.nombre}
+                    ubicacion={desdeLista ? ESTIMA.areaSinCodigos : ESTIMA.ubicacion(clave.zona, clave.manzana)}
+                    origen={vus.origen === 'banda' && vus.calle !== null ? ESTIMA.origenBanda(vus.codigosBanda.join(', '), vus.calle) : ESTIMA.origenArea(vus.codigoArea, vus.tipoArea)}
+                    paginaSuelo={vus.pagina}
+                    superficieTerreno={resultado.superficieM2}
+                    vus={resultado.valorUnitario}
+                    estimacionTerreno={resultado.estimacion}
+                    construcciones={renglones}
+                    totalConstrucciones={suma!.construcciones}
+                    total={suma!.total}
+                    practica={tablas?.practica ?? false}
+                  />
                   <aside className="gancho-comercial" aria-labelledby="estima-gancho">
                     <h4 id="estima-gancho">{ESTIMA.ganchoTitulo} <span className="pestana-nota">{ESTIMA.ganchoNota}</span></h4>
                     <p>{ESTIMA.gancho}</p>

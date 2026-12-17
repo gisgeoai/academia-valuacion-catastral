@@ -244,6 +244,22 @@ export function estimacionSinFactores(superficieDibujadaM2: Numeric, valorUnitar
   };
 }
 
+/**
+ * Built surface of a construction drawn over the map: its drawn footprint times its levels, rounded to
+ * two decimals like every surface (section 5). criterio (section 3.6): it supposes every level has the
+ * footprint of the ground floor; the Manual measures the quantity of each unit in its own unit of
+ * measurement (IV.4.2, step 2), which a drawing cannot do level by level.
+ *
+ * @throws {RangeError} When the footprint is not above 0 or the levels are not a whole number from 1.
+ */
+export function superficieConstruidaDibujada(superficieDesplanteM2: Numeric, niveles: number): Decimal {
+  const desplante = positivo(superficieDesplanteM2, 'superficieDesplanteM2');
+  if (!Number.isInteger(niveles) || niveles < 1) {
+    throw new RangeError(`niveles must be a whole number of at least 1 (received ${niveles})`);
+  }
+  return round(mul(desplante, numeric(String(niveles))), DECIMALES_SUPERFICIE);
+}
+
 function positivo(value: Numeric, name: string): Decimal {
   const cifra = numeric(value);
   if (!isPositive(cifra)) {

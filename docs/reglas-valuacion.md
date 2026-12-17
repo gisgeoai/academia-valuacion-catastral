@@ -387,6 +387,18 @@ Reglas de interacción:
   catastral» (RCAT art. 48 fr. I). **criterio:** se cuentan **años cumplidos enteros** y la Academia
   usa como fecha de corte el **1 de enero del ejercicio** valuado, parametrizable (§10).
 
+**Construcciones en el piloto «Estima tu terreno»** (sesión 18). Cada construcción, hasta 10, se
+dibuja como su **planta baja** y se describe solo con listas; el motor hace todas las cifras
+(`superficieConstruidaDibujada`, `ubicarVuc`, `vidaUtilDeTipologia`, `valorUnidadConstructiva`).
+- **criterio:** superficie construida = planta baja dibujada × número de niveles. Supone niveles de la
+  misma planta; la cédula lo dice y el lector puede partir la construcción en varias si no es así.
+- Solo las tipologías del Decreto 386 que se valúan por **m²** (100 de 119); las que tienen otra
+  unidad (por ejemplo, por pieza) quedan fuera del piloto.
+- Antigüedad: lista de 0 a 80 años y «más de 80», que se valúa como 81 años (la vida útil más larga es
+  de 80 años y pasada la vida útil el FEC queda en 0.60000, §4.2: cualquier edad mayor a 80 da lo mismo). **criterio** de la lista, no de la norma.
+- Las tipologías del glosario citan la «Estructura» y la «Techumbre» de su ficha (RCAT art. 48) textuales.
+- Revisión técnica de apoyo pendiente: `vale-valuadora`, y después un valuador certificado.
+
 **No confundir tablas.** El Manual trae, en su apartado de **homologación de valores unitarios de
 suelo** (Gaceta 29-may-2024, págs. 91–93), otra tabla de factores de edad por rangos y otra escala de
 conservación de seis grados que llega a 1.20. Esa tabla sirve para homologar valores de mercado en el

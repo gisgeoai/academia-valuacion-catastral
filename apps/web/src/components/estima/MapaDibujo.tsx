@@ -73,18 +73,40 @@ function estilo(): StyleSpecification {
   };
 }
 
-function coleccion(vertices: readonly PuntoGeografico[], cerrado: boolean, pendiente: PuntoGeografico | null) {
+/** Which layer a drawing belongs to: the lot, or a construction on it. */
+export type CapaDibujo = 'terreno' | 'construccion';
+
+/** A drawing that is not being edited: closed, shown under the one in progress. */
+export interface DibujoFijo {
+  readonly vertices: readonly PuntoGeografico[];
+  readonly capa: CapaDibujo;
+}
+
+function coleccion(vertices: readonly PuntoGeografico[], cerrado: boolean, pendiente: PuntoGeografico | null, capa: CapaDibujo, elegido = -1) {
   const anillo = vertices.map((v) => [v.lon, v.lat]);
   const features: Feature[] = [];
+  const properties = { capa };
   if (cerrado && anillo.length >= 3) {
-    features.push({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [[...anillo, anillo[0]!]] } });
+    features.push({ type: 'Feature', properties, geometry: { type: 'Polygon', coordinates: [[...anillo, anillo[0]!]] } });
   } else if (anillo.length >= 2) {
-    features.push({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: anillo } });
+    features.push({ type: 'Feature', properties, geometry: { type: 'LineString', coordinates: anillo } });
   }
-  for (const v of pendiente === null ? vertices : [...vertices, pendiente]) {
-    features.push({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [v.lon, v.lat] } });
-  }
+  (pendiente === null ? vertices : [...vertices, pendiente]).forEach((v, indice) => {
+    features.push({ type: 'Feature', properties: { capa, indice, elegido: indice === elegido }, geometry: { type: 'Point', coordinates: [v.lon, v.lat] } });
+  });
   return { type: 'FeatureCollection' as const, features };
+}
+
+function fijos(dibujos: readonly DibujoFijo[]) {
+  return {
+    type: 'FeatureCollection' as const,
+    features: dibujos
+      .filter((d) => d.vertices.length >= 3)
+      .map((d): Feature => {
+        const anillo = d.vertices.map((v) => [v.lon, v.lat]);
+        return { type: 'Feature', properties: { capa: d.capa }, geometry: { type: 'Polygon', coordinates: [[...anillo, anillo[0]!]] } };
+      }),
+  };
 }
 
 export interface MapaDibujoProps {
@@ -93,10 +115,23 @@ export interface MapaDibujoProps {
   readonly vertices: readonly PuntoGeografico[];
   readonly cerrado: boolean;
   readonly esquinaPendiente: PuntoGeografico | null;
+  /** The layer of the drawing in progress. */
+  readonly capa: CapaDibujo;
+  /** The closed drawings of the other layers, shown under it. */
+  readonly fijos: readonly DibujoFijo[];
   readonly etiqueta: string;
   readonly textoSinMapa: string;
   readonly onPunto: (punto: PuntoGeografico) => void;
+  /** A closed drawing being edited: its vertices can be chosen and moved (maintainer, session 18). */
+  readonly editando?: boolean;
+  /** The chosen vertex, -1 for none. */
+  readonly verticeElegido?: number;
+  readonly onElegirVertice?: (indice: number) => void;
+  readonly onMoverVertice?: (indice: number, punto: PuntoGeografico) => void;
 }
+
+/** Pixels around a tap that still count as touching a vertex (a 44 px target, WCAG 2.5.8). */
+const TOLERANCIA_VERTICE_PX = 22;
 
 export interface MapaDibujoControl {
   /** The point under the cross at the centre of the map. */
@@ -108,6 +143,9 @@ const MapaDibujo = forwardRef<MapaDibujoControl, MapaDibujoProps>(function MapaD
   const mapa = useRef<MapaGl | null>(null);
   const alPunto = useRef(props.onPunto);
   alPunto.current = props.onPunto;
+  // Handlers are registered once per map, so they read the edit state through a ref.
+  const edicion = useRef(props);
+  edicion.current = props;
   const [sinMapa, setSinMapa] = useState(false);
   const [listo, setListo] = useState(false);
 
@@ -154,14 +192,73 @@ const MapaDibujo = forwardRef<MapaDibujoControl, MapaDibujoProps>(function MapaD
     instancia.getCanvas().setAttribute('aria-label', props.etiqueta);
     instancia.on('load', () => {
       const acento = token('--color-acento');
+      const texto = token('--color-texto');
       const fondo = token('--color-superficie');
-      instancia.addSource('dibujo', { type: 'geojson', data: coleccion([], false, null) });
-      instancia.addLayer({ id: 'dibujo-relleno', type: 'fill', source: 'dibujo', filter: ['==', '$type', 'Polygon'], paint: { 'fill-color': acento, 'fill-opacity': 0.18 } });
-      instancia.addLayer({ id: 'dibujo-borde', type: 'line', source: 'dibujo', filter: ['!=', '$type', 'Point'], paint: { 'line-color': acento, 'line-width': 3 } });
-      instancia.addLayer({ id: 'dibujo-vertices', type: 'circle', source: 'dibujo', filter: ['==', '$type', 'Point'], paint: { 'circle-radius': 5, 'circle-color': fondo, 'circle-stroke-color': acento, 'circle-stroke-width': 2 } });
+      // The lot in acento; a construction in texto, darker and filled more, so the two read apart
+      // without relying on hue alone.
+      const color = ['match', ['get', 'capa'], 'construccion', texto, acento] as unknown as string;
+      const relleno = ['match', ['get', 'capa'], 'construccion', 0.3, 0.18] as unknown as number;
+      instancia.addSource('fijos', { type: 'geojson', data: fijos([]) });
+      instancia.addLayer({ id: 'fijos-relleno', type: 'fill', source: 'fijos', paint: { 'fill-color': color, 'fill-opacity': relleno } });
+      instancia.addLayer({ id: 'fijos-borde', type: 'line', source: 'fijos', paint: { 'line-color': color, 'line-width': 2 } });
+      instancia.addSource('dibujo', { type: 'geojson', data: coleccion([], false, null, 'terreno') });
+      instancia.addLayer({ id: 'dibujo-relleno', type: 'fill', source: 'dibujo', filter: ['==', '$type', 'Polygon'], paint: { 'fill-color': color, 'fill-opacity': relleno } });
+      instancia.addLayer({ id: 'dibujo-borde', type: 'line', source: 'dibujo', filter: ['!=', '$type', 'Point'], paint: { 'line-color': color, 'line-width': 3 } });
+      instancia.addLayer({ id: 'dibujo-vertices', type: 'circle', source: 'dibujo', filter: ['==', '$type', 'Point'], paint: {
+        // The chosen vertex is bigger and filled, so it reads apart by size and fill, not hue alone.
+        'circle-radius': ['case', ['get', 'elegido'], 9, 5] as unknown as number,
+        'circle-color': ['case', ['get', 'elegido'], color, fondo] as unknown as string,
+        'circle-stroke-color': color,
+        'circle-stroke-width': 2,
+      } });
       setListo(true);
     });
-    instancia.on('click', (e) => alPunto.current({ lon: e.lngLat.lng, lat: e.lngLat.lat }));
+    const verticeEn = (x: number, y: number): number | null => {
+      if (instancia.getLayer('dibujo-vertices') === undefined) return null;
+      const r = TOLERANCIA_VERTICE_PX;
+      const hallado = instancia.queryRenderedFeatures([[x - r, y - r], [x + r, y + r]], { layers: ['dibujo-vertices'] })[0];
+      const indice = hallado?.properties?.['indice'];
+      return typeof indice === 'number' ? indice : null;
+    };
+    // Editing: a tap on a vertex chooses it and the next tap moves it there (one pointer, no drag:
+    // WCAG 2.5.7); a vertex can also be dragged.
+    let arrastre: number | null = null;
+    let arrastrado = false;
+    const empezar = (e: { point: { x: number; y: number }; preventDefault(): void }) => {
+      if (!edicion.current.editando) return;
+      const indice = verticeEn(e.point.x, e.point.y);
+      if (indice === null) return;
+      e.preventDefault();
+      arrastre = indice;
+      arrastrado = false;
+      edicion.current.onElegirVertice?.(indice);
+    };
+    const mover = (e: { lngLat: { lng: number; lat: number } }) => {
+      if (arrastre === null) return;
+      arrastrado = true;
+      edicion.current.onMoverVertice?.(arrastre, { lon: e.lngLat.lng, lat: e.lngLat.lat });
+    };
+    const soltar = () => {
+      arrastre = null;
+    };
+    instancia.on('mousedown', empezar);
+    instancia.on('touchstart', empezar);
+    instancia.on('mousemove', mover);
+    instancia.on('touchmove', mover);
+    instancia.on('mouseup', soltar);
+    instancia.on('touchend', soltar);
+    instancia.on('click', (e) => {
+      const p = edicion.current;
+      if (!p.editando) return alPunto.current({ lon: e.lngLat.lng, lat: e.lngLat.lat });
+      if (arrastrado) {
+        arrastrado = false;
+        return undefined;
+      }
+      const indice = verticeEn(e.point.x, e.point.y);
+      if (indice !== null) return p.onElegirVertice?.(indice);
+      if ((p.verticeElegido ?? -1) >= 0) p.onMoverVertice?.(p.verticeElegido!, { lon: e.lngLat.lng, lat: e.lngLat.lat });
+      return undefined;
+    });
     mapa.current = instancia;
     return () => {
       setListo(false);
@@ -180,13 +277,18 @@ const MapaDibujo = forwardRef<MapaDibujoControl, MapaDibujoProps>(function MapaD
   useEffect(() => {
     if (!listo) return;
     const fuente = mapa.current?.getSource<GeoJSONSource>('dibujo');
-    fuente?.setData(coleccion(props.vertices, props.cerrado, props.esquinaPendiente));
-  }, [listo, props.vertices, props.cerrado, props.esquinaPendiente]);
+    fuente?.setData(coleccion(props.vertices, props.cerrado, props.esquinaPendiente, props.capa, props.editando ? (props.verticeElegido ?? -1) : -1));
+  }, [listo, props.vertices, props.cerrado, props.esquinaPendiente, props.capa, props.editando, props.verticeElegido]);
+
+  useEffect(() => {
+    if (!listo) return;
+    mapa.current?.getSource<GeoJSONSource>('fijos')?.setData(fijos(props.fijos));
+  }, [listo, props.fijos]);
 
   if (sinMapa) return <p className="aviso-sin-mapa" role="alert">{props.textoSinMapa}</p>;
   return (
     <div className="lienzo-mapa">
-      <div ref={contenedor} className="lienzo-mapa-gl" data-listo={listo ? 'si' : 'no'} />
+      <div ref={contenedor} className="lienzo-mapa-gl" data-listo={listo ? 'si' : 'no'} data-editando={props.editando ? 'si' : 'no'} />
       <span className="lienzo-cruz" aria-hidden="true" />
     </div>
   );

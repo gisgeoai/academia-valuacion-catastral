@@ -3,6 +3,7 @@ import {
   areaEnPlano,
   decimal,
   estimacionSinFactores,
+  superficieConstruidaDibujada,
   proyectarUtm14,
   superficieDibujada,
   SUPERFICIE_DIBUJADA_MAXIMA_M2,
@@ -338,6 +339,26 @@ describe('estimacionSinFactores', () => {
   it('names the invalid argument', () => {
     expect(() => estimacionSinFactores('0', '100')).toThrow(/superficie/);
     expect(() => estimacionSinFactores('100', '0')).toThrow(/valorUnitarioSuelo/);
+  });
+});
+
+describe('superficieConstruidaDibujada (criterio, section 3.6: footprint × levels)', () => {
+  it('multiplies the drawn footprint by the levels: 72.35 m² × 2 = 144.70 m²', () => {
+    expect(toFixed(superficieConstruidaDibujada('72.35', 2), 2)).toBe('144.70');
+  });
+
+  it('keeps one level as the footprint itself: 98.04 × 1 = 98.04', () => {
+    expect(toFixed(superficieConstruidaDibujada('98.04', 1), 2)).toBe('98.04');
+  });
+
+  it('rounds to two decimals: 33.333 × 3 = 99.999 -> 100.00', () => {
+    expect(toFixed(superficieConstruidaDibujada('33.333', 3), 2)).toBe('100.00');
+  });
+
+  it('refuses a footprint that is not above 0 and levels that are not a whole number from 1', () => {
+    expect(() => superficieConstruidaDibujada('0', 1)).toThrow(/superficieDesplanteM2/);
+    expect(() => superficieConstruidaDibujada('50', 0)).toThrow(/niveles/);
+    expect(() => superficieConstruidaDibujada('50', 1.5)).toThrow(/niveles/);
   });
 });
 

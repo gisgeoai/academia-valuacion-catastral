@@ -13,7 +13,7 @@ const lista = panel?.querySelector<HTMLUListElement>('.indice-az-lista') ?? null
 const letras = [...document.querySelectorAll<HTMLAnchorElement>('.letra-az')];
 
 function terminosCon(letra: string): { id: string; nombre: string }[] {
-  return [...document.querySelectorAll<HTMLElement>('.glosario-termino dt[id]')]
+  return [...document.querySelectorAll<HTMLElement>('.glosario-temas .glosario-termino dt[id]')]
     .map((dt) => ({ id: dt.id, nombre: dt.textContent?.trim() ?? '' }))
     .filter((t) => letraDe(t.nombre) === letra)
     .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es-MX', { sensitivity: 'base' }));

@@ -97,3 +97,15 @@ export function estimar(vertices: readonly PuntoGeografico[], valorUnitario: str
     throw error;
   }
 }
+
+/** The drawn surface of a closed footprint, from the engine, or why it was refused. */
+export function medir(
+  vertices: readonly PuntoGeografico[],
+): { readonly ok: true; readonly superficieM2: string } | { readonly ok: false; readonly motivo: MotivoRechazo } {
+  try {
+    return { ok: true, superficieM2: toFixed(superficieDibujada(vertices), 2) };
+  } catch (error) {
+    if (error instanceof RangeError) return { ok: false, motivo: motivoDelError(error) };
+    throw error;
+  }
+}
