@@ -14,7 +14,7 @@
 
 Las cifras se extraen **solo con Python determinista** (regla 2 de `CLAUDE.md`). NotebookLM **no** genera números para la base: sirve para navegar el decreto, contestar preguntas sobre su texto y como **verificador independiente** por muestreo. La fuente de verdad es siempre la página del PDF.
 
-## 3. Protocolo de validación (5 capas)
+## 3. Protocolo de validación (6 capas)
 
 | # | Capa | Qué se comprueba | Falla si… |
 | --- | --- | --- | --- |
@@ -23,6 +23,8 @@ Las cifras se extraen **solo con Python determinista** (regla 2 de `CLAUDE.md`).
 | V3 | Completitud | 125 municipios detectados (y los que ratifican 2026 según el art. tercero); ninguna página de tablas sin registros; ninguna manzana huérfana sin registro padre | conteos no cuadran |
 | V4 | Coherencia | Los `cod` de área y de banda son **series separadas**, con clave `(tipo de registro, cod)`. **Error (bloquea), áreas:** (a) mismo `(municipio, zona, cod)` en dos renglones de área; (b) mismo `(municipio, cod)` con `tipo`, `frente`, `fondo`, `area` o `val_m2` distintos entre zonas; (c) misma `(zona, manzana)` en dos áreas distintas del municipio. **Error, bandas:** (g) mismo `(municipio, cod)` de banda con `val_m2` distinto en cualquier lugar o con `vialidad` distinta (medido en la corrida completa: 0 casos con vialidad distinta); (h) una manzana en dos renglones del mismo `(municipio, zona, cod)` de banda. **Advertencia (bitácora, no bloquea):** (e) mismo `(municipio, cod)` de área en varias zonas con atributos idénticos = «área multizona»; (i) `cod` de banda repetido con la misma vialidad y el mismo valor, una advertencia por `(municipio, cod)` con todos los lugares; (j) áreas y bandas del municipio comparten números de `cod` («separate series by kind»), una advertencia por municipio (Toluca, Metepec); (f) valores atípicos > 3 desviaciones del promedio (con ≥ 10 registros). Las advertencias (e) e (i) son *criterio: pendiente de valuador certificado*: la regla 19 del Manual dice que una banda pertenece a una sola área, pero el decreto repite bandas tal como se imprimen (verificado contra el PDF). Base: Manual Catastral 2024 (Gaceta 29-may-2024), reglas 19 y 20 del apartado de catálogos | cualquier error (a)–(c), (g), (h); las advertencias (e), (f), (i), (j) quedan sin explicar tras la revisión |
 | V5 | Verificación cruzada | Muestra aleatoria estratificada (p. ej. 3 registros por municipio ≈ 375): (a) se compara contra la imagen de la página; (b) se pregunta a NotebookLM el valor del mismo registro y se compara | cualquier diferencia → revisión humana y registro en bitácora |
+
+| V6 | Consistencia de los Parquet | Al construir `data/land_values/2027/parquet/` (`build_land_values_parquet.py`, desde los CSV ya validados con V1–V5): claves con el ancho impreso (municipio 3, zona 2, COD 3, manzana 3); todas las filas del mismo PDF (`pdf_sha256`); cada manzana en una sola área de su zona; cada manzana de una banda dentro de alguna área; un área una vez por zona; construir dos veces da los mismos bytes (prueba) | cualquier fallo: no se escribe ningún archivo |
 
 **Métrica de aceptación propuesta:** V1–V4 al 100 % sin errores (las advertencias de V4 no bloquean, pero cada una se registra y se revisa; la lectura «área multizona» es *criterio: pendiente de valuador certificado*); V5 con 0 diferencias en la muestra. Si aparece una diferencia, se amplía la muestra de ese municipio al 100 %.
 
