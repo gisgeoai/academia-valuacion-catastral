@@ -56,10 +56,21 @@ const COAXUSTENCO = (() => {
 async function servirManzanas(page: Page, conManzana: boolean) {
   const { lon, lat } = COAXUSTENCO;
   const d = 0.02;
+  // As data-pipeline/build_pilot_blocks.py serves them: integers of 0.00001°, first point then steps.
+  const codificar = (puntos: [number, number][]) => {
+    let px = 0;
+    let py = 0;
+    return puntos.flatMap(([x, y]) => {
+      const [ix, iy] = [Math.round(x * 1e5), Math.round(y * 1e5)];
+      const paso = [ix - px, iy - py];
+      [px, py] = [ix, iy];
+      return paso;
+    });
+  };
   const geo = conManzana
     ? {
-        manzanas: [{ z: '01', m: '005', r: [[[lon - d, lat - d], [lon + d, lat - d], [lon + d, lat + d], [lon - d, lat + d], [lon - d, lat - d]]] }],
-        calles: [{ c: 'PASEO SAN ISIDRO', l: [[[lon - d, lat], [lon + d, lat]]] }],
+        manzanas: [{ z: '01', m: '005', r: [codificar([[lon - d, lat - d], [lon + d, lat - d], [lon + d, lat + d], [lon - d, lat + d], [lon - d, lat - d]])] }],
+        calles: [{ c: 'PASEO SAN ISIDRO', l: [codificar([[lon - d, lat], [lon + d, lat]])] }],
       }
     : { manzanas: [], calles: [] };
   await page.route('**/estima-tu-terreno/manzanas/*.json', (route) => route.fulfill({ json: geo }));

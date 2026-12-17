@@ -16,7 +16,7 @@ import { enlaceAlDecreto } from '../../lib/normas.ts';
 import { manzanasDeZona, zonasDe, type AreaHomogenea, type DatosMunicipio } from '../../lib/areas-homogeneas.ts';
 import { VERTICES_MAXIMOS, agregarVertice, estadoConteo, estimar, type Forma, type Resultado } from './dibujo.ts';
 import type { MapaDibujoControl } from './MapaDibujo.tsx';
-import { callesJuntoAlDibujo, manzanaDelDibujo, type GeoMunicipio } from './ubicar-dibujo.ts';
+import { callesJuntoAlDibujo, decodificarGeo, manzanaDelDibujo, type GeoMunicipio, type GeoMunicipioCodificado } from './ubicar-dibujo.ts';
 import { callesConBanda, edicionEnPractica, manzanaDeArea, tablasDelMunicipio, vusDelPredio } from './vus-piloto.ts';
 
 // MapLibre (about 1 MB) loads only when the map opens, so step 1 stays light.
@@ -105,8 +105,8 @@ export default function EstimaTerreno({ municipios }: { municipios: readonly Mun
     if (codigo === '' || centro === null || geo !== null) return undefined;
     const cancelar = new AbortController();
     fetch(`/estima-tu-terreno/manzanas/${codigo}.json`, { signal: cancelar.signal })
-      .then((r) => (r.ok ? (r.json() as Promise<GeoMunicipio>) : null))
-      .then((g) => { if (g !== null) setGeo(g); })
+      .then((r) => (r.ok ? (r.json() as Promise<GeoMunicipioCodificado>) : null))
+      .then((g) => { if (g !== null) setGeo(decodificarGeo(g)); })
       .catch(() => undefined);
     return () => cancelar.abort();
   }, [codigo, centro, geo]);

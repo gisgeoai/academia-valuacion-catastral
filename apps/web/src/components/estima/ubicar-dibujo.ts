@@ -28,6 +28,32 @@ export interface GeoMunicipio {
   readonly calles: readonly CalleGeo[];
 }
 
+/** The file as served: each ring or line as integers of 0.00001°, first point then steps. */
+export interface GeoMunicipioCodificado {
+  readonly manzanas: readonly { readonly z: string; readonly m: string; readonly r: readonly (readonly number[])[] }[];
+  readonly calles: readonly { readonly c: string; readonly l: readonly (readonly number[])[] }[];
+}
+
+function decodificar(pasos: readonly number[]): [number, number][] {
+  const puntos: [number, number][] = [];
+  let x = 0;
+  let y = 0;
+  for (let i = 0; i + 1 < pasos.length; i += 2) {
+    x += pasos[i]!;
+    y += pasos[i + 1]!;
+    puntos.push([x / 1e5, y / 1e5]);
+  }
+  return puntos;
+}
+
+/** Reads a served file (data-pipeline/build_pilot_blocks.py, `encode`). */
+export function decodificarGeo(g: GeoMunicipioCodificado): GeoMunicipio {
+  return {
+    manzanas: g.manzanas.map((mz) => ({ z: mz.z, m: mz.m, r: mz.r.map(decodificar) })),
+    calles: g.calles.map((c) => ({ c: c.c, l: c.l.map(decodificar) })),
+  };
+}
+
 /** Even-odd rule over every ring: a point in an outer ring and out of its holes is inside. */
 export function dentro(p: PuntoGeografico, anillos: ManzanaGeo['r']): boolean {
   let adentro = false;

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { callesJuntoAlDibujo, dentro, distanciaM, manzanaDelDibujo, type GeoMunicipio } from './ubicar-dibujo.ts';
+import { callesJuntoAlDibujo, decodificarGeo, dentro, distanciaM, manzanaDelDibujo, type GeoMunicipio } from './ubicar-dibujo.ts';
 
 // Two synthetic blocks side by side, about 100 m each, with a street between them and one in front.
 const geo: GeoMunicipio = {
@@ -69,4 +69,10 @@ test('only the streets with a band of the block within 30 m are proposed, neares
     ['Avenida Hidalgo'],
   );
   assert.deepEqual(callesJuntoAlDibujo(geo, lote, ['CALLE MORELOS']), []);
+});
+
+test('decodes the served file: first point, then steps of 0.00001°', () => {
+  const g = decodificarGeo({ manzanas: [{ z: '01', m: '001', r: [[-9960000, 1926000, 1, 2, -1, -2]] }], calles: [{ c: 'X', l: [[-9960000, 1926000, 0, 5]] }] });
+  assert.deepEqual(g.manzanas[0]!.r[0], [[-99.6, 19.26], [-99.59999, 19.26002], [-99.6, 19.26]]);
+  assert.deepEqual(g.calles[0]!.l[0], [[-99.6, 19.26], [-99.6, 19.26005]]);
 });
