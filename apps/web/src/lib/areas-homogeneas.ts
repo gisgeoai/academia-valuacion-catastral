@@ -30,6 +30,9 @@ export interface DatosMunicipio {
   readonly bbox: readonly [number, number, number, number];
   readonly lugares: readonly LugarDelMapa[];
   readonly areas: readonly AreaHomogenea[];
+  /** The published CSVs of Decree 386, as text, for the engine's adapters (VUS by area or band). */
+  readonly csvAreas: string;
+  readonly csvBandas: string;
 }
 
 const COLUMNAS = [

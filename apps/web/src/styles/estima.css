@@ -427,6 +427,61 @@ main.estima {
   color: var(--color-texto-suave);
 }
 
+/* manzana-propuesta: the block the drawing falls in, which the reader accepts before it is used. */
+.manzana-propuesta {
+  margin: var(--espacio-sm) 0;
+  padding: var(--espacio-sm) var(--espacio-md) var(--espacio-md);
+  background: var(--color-superficie);
+  border-left: 4px solid var(--color-acento);
+  border-radius: var(--radio-sm);
+}
+
+.manzana-propuesta h3 {
+  margin: 0 0 var(--espacio-xs);
+  font-size: var(--tipo-titulo-3-tamano);
+}
+
+.manzana-propuesta p {
+  margin: 0 0 var(--espacio-xs);
+}
+
+.propuesta-clave {
+  font-weight: var(--tipo-etiqueta-campo-peso);
+}
+
+.aviso-varias {
+  padding-left: var(--espacio-sm);
+  border-left: 4px solid var(--color-criterio);
+}
+
+/* calle-acceso and banda-ambigua: the street of the main access chooses a value band (rules 3.2). */
+.calle-acceso,
+.banda-ambigua {
+  margin: var(--espacio-md) 0 var(--espacio-sm);
+  padding: 0;
+  border: 0;
+}
+
+.calle-acceso legend,
+.banda-ambigua legend {
+  margin-bottom: var(--espacio-xs);
+  padding: 0;
+  font-family: var(--tipo-etiqueta-campo-familia);
+  font-size: var(--tipo-etiqueta-campo-tamano);
+  font-weight: var(--tipo-etiqueta-campo-peso);
+}
+
+.banda-ambigua {
+  padding: var(--espacio-sm) var(--espacio-md);
+  background: var(--color-superficie);
+  border-left: 4px solid var(--color-criterio);
+  border-radius: var(--radio-sm);
+}
+
+.calle-sugerida {
+  color: var(--color-texto-suave);
+}
+
 /* gancho-comercial: the hook to the next tool, after the result and its warnings. */
 .gancho-comercial {
   margin-top: var(--espacio-md);
